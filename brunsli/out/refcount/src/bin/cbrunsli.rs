@@ -7017,13 +7017,13 @@ pub fn RunLengthCodeZeros_201(
             0
         } as u32),
     ));
-    let __rhs = (if CppLess::less(&(max_run_length_prefix).clone(), &max_prefix.as_pointer()) {
-        (max_run_length_prefix).clone()
-    } else {
-        max_prefix.as_pointer()
-    }
-    .read());
-    (*max_prefix.borrow_mut()) = __rhs;
+    (*max_prefix.borrow_mut()) =
+        (if CppLess::less(&(max_run_length_prefix).clone(), &max_prefix.as_pointer()) {
+            (max_run_length_prefix).clone()
+        } else {
+            max_prefix.as_pointer()
+        }
+        .read());
     max_run_length_prefix.write({ (*max_prefix.borrow()) });
     {
         let mut i: usize = 0_usize;
@@ -7578,7 +7578,7 @@ pub fn EncodeCounts_125(
                         (*logcounts.borrow_mut())[(i) as usize] = __rhs;
                         length = (i + 1);
                         if (i < omit_pos) {
-                            let __rhs = {
+                            (*omit_log.borrow_mut()) = {
                                 let __tmp_0: Value<i32> = Rc::new(RefCell::new(
                                     ((*logcounts.borrow())[(i) as usize] + 1),
                                 ));
@@ -7589,9 +7589,8 @@ pub fn EncodeCounts_125(
                                 }
                                 .read())
                             };
-                            (*omit_log.borrow_mut()) = __rhs;
                         } else {
-                            let __rhs = (if CppLess::less(
+                            (*omit_log.borrow_mut()) = (if CppLess::less(
                                 &omit_log.as_pointer(),
                                 &logcounts.decay().offset(i),
                             ) {
@@ -7600,7 +7599,6 @@ pub fn EncodeCounts_125(
                                 omit_log.as_pointer()
                             }
                             .read());
-                            (*omit_log.borrow_mut()) = __rhs;
                         }
                     }
                 }

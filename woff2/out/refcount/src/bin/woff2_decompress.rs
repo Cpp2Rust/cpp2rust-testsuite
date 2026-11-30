@@ -1065,34 +1065,30 @@ pub fn ComputeBbox_63(mut n_points: u32, mut points: Ptr<woff2_Point>, mut dst: 
             'for_body: {
                 let x: Value<i32> = Rc::new(RefCell::new(elem!(points, i).with(|__s| __s.x)));
                 let y: Value<i32> = Rc::new(RefCell::new(elem!(points, i).with(|__s| __s.y)));
-                let __rhs = (if CppLess::less(&x_min.as_pointer(), &x.as_pointer()) {
+                (*x_min.borrow_mut()) = (if CppLess::less(&x_min.as_pointer(), &x.as_pointer()) {
                     x_min.as_pointer()
                 } else {
                     x.as_pointer()
                 }
                 .read());
-                (*x_min.borrow_mut()) = __rhs;
-                let __rhs = (if CppLess::less(&x.as_pointer(), &x_max.as_pointer()) {
+                (*x_max.borrow_mut()) = (if CppLess::less(&x.as_pointer(), &x_max.as_pointer()) {
                     x_max.as_pointer()
                 } else {
                     x.as_pointer()
                 }
                 .read());
-                (*x_max.borrow_mut()) = __rhs;
-                let __rhs = (if CppLess::less(&y_min.as_pointer(), &y.as_pointer()) {
+                (*y_min.borrow_mut()) = (if CppLess::less(&y_min.as_pointer(), &y.as_pointer()) {
                     y_min.as_pointer()
                 } else {
                     y.as_pointer()
                 }
                 .read());
-                (*y_min.borrow_mut()) = __rhs;
-                let __rhs = (if CppLess::less(&y.as_pointer(), &y_max.as_pointer()) {
+                (*y_max.borrow_mut()) = (if CppLess::less(&y.as_pointer(), &y_max.as_pointer()) {
                     y_max.as_pointer()
                 } else {
                     y.as_pointer()
                 }
                 .read());
-                (*y_max.borrow_mut()) = __rhs;
             }
             i.prefix_inc();
         }
