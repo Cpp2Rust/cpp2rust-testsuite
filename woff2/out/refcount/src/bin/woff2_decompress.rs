@@ -298,8 +298,7 @@ pub fn Store255UShort_11(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>)
     ({ Write255UShort_10((packed.as_pointer()), val) });
     'loop_: for packed_byte in IterRange::new(packed.decay().begin(), packed.decay().end()) {
         let mut packed_byte: u8 = (packed_byte.iter_deref().read());
-        let __rhs = packed_byte;
-        elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+        elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(packed_byte);
     }
 }
 pub fn Read255UShort_12(mut buf: Ptr<woff2_Buffer>, mut value: Ptr<u32>) -> bool {
@@ -354,9 +353,9 @@ pub fn ReadBase128_17(mut buf: Ptr<woff2_Buffer>, mut value: Ptr<u32>) -> bool {
                 if ((result & 4261412864_u32) != 0) {
                     return false;
                 }
-                result = { ((result << 7) | ((((*code.borrow()) as i32) & 127) as u32)) };
+                result = ((result << 7) | ((((*code.borrow()) as i32) & 127) as u32));
                 if ((((*code.borrow()) as i32) & 128) == 0) {
-                    value.write({ result });
+                    value.write(result);
                     return true;
                 }
             }
@@ -387,8 +386,7 @@ pub fn StoreBase128_19(mut len: usize, mut offset: Ptr<usize>, mut dst: Ptr<u8>)
                 if (i < (size).wrapping_sub(1_usize)) {
                     b |= 128;
                 }
-                let __rhs = (b as u8);
-                elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+                elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((b as u8));
             }
             i.prefix_inc();
         }
@@ -565,32 +563,26 @@ pub fn Round4_30(mut value: u32) -> u32 {
     return (((value).wrapping_add(3_u32)) & (!3 as u32));
 }
 pub fn StoreU32_31(mut dst: Ptr<u8>, mut offset: usize, mut x: u32) -> usize {
-    elem!(dst, offset).write({ ((x >> 24) as u8) });
-    elem!(dst, (offset).wrapping_add(1_usize)).write({ ((x >> 16) as u8) });
-    elem!(dst, (offset).wrapping_add(2_usize)).write({ ((x >> 8) as u8) });
-    elem!(dst, (offset).wrapping_add(3_usize)).write({ (x as u8) });
+    elem!(dst, offset).write(((x >> 24) as u8));
+    elem!(dst, (offset).wrapping_add(1_usize)).write(((x >> 16) as u8));
+    elem!(dst, (offset).wrapping_add(2_usize)).write(((x >> 8) as u8));
+    elem!(dst, (offset).wrapping_add(3_usize)).write((x as u8));
     return (offset).wrapping_add(4_usize);
 }
 pub fn Store16_32(mut dst: Ptr<u8>, mut offset: usize, mut x: i32) -> usize {
-    elem!(dst, offset).write({ ((x >> 8) as u8) });
-    elem!(dst, (offset).wrapping_add(1_usize)).write({ (x as u8) });
+    elem!(dst, offset).write(((x >> 8) as u8));
+    elem!(dst, (offset).wrapping_add(1_usize)).write((x as u8));
     return (offset).wrapping_add(2_usize);
 }
 pub fn StoreU32_33(mut val: u32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
-    let __rhs = ((val >> 24) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = ((val >> 16) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = ((val >> 8) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = (val as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 24) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 16) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 8) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((val as u8));
 }
 pub fn Store16_34(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
-    let __rhs = ((val >> 8) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = (val as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 8) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((val as u8));
 }
 pub fn StoreBytes_35(mut data: Ptr<u8>, mut len: usize, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
     {
@@ -779,7 +771,7 @@ pub fn _SafeIntAddition_60(mut a: i32, mut b: i32, mut result: Ptr<i32>) -> bool
     {
         return false;
     }
-    result.write({ (a + b) });
+    result.write((a + b));
     return true;
 }
 pub fn TripletDecode_61(
@@ -825,19 +817,21 @@ pub fn TripletDecode_61(
                 if ((flag as i32) < 10) {
                     dx = 0;
                     dy = ({
-                        let _flag: i32 = (flag as i32);
-                        let _baseval: i32 = ({ (((flag as i32) & 14) << 7) } + {
-                            ((elem!(in_, triplet_index).read()) as i32)
-                        });
-                        WithSign_59(_flag, _baseval)
+                        WithSign_59(
+                            (flag as i32),
+                            ({ (((flag as i32) & 14) << 7) } + {
+                                ((elem!(in_, triplet_index).read()) as i32)
+                            }),
+                        )
                     });
                 } else if ((flag as i32) < 20) {
                     dx = ({
-                        let _flag: i32 = (flag as i32);
-                        let _baseval: i32 = ({ ((((flag as i32) - 10) & 14) << 7) } + {
-                            ((elem!(in_, triplet_index).read()) as i32)
-                        });
-                        WithSign_59(_flag, _baseval)
+                        WithSign_59(
+                            (flag as i32),
+                            ({ ((((flag as i32) - 10) & 14) << 7) } + {
+                                ((elem!(in_, triplet_index).read()) as i32)
+                            }),
+                        )
                     });
                     dy = 0;
                 } else if ((flag as i32) < 84) {
@@ -904,18 +898,10 @@ pub fn TripletDecode_61(
                     });
                 }
                 triplet_index = { (triplet_index).wrapping_add(n_data_bytes) };
-                if !({
-                    let _a: i32 = (*x.borrow());
-                    let _result: Ptr<i32> = (x.as_pointer());
-                    _SafeIntAddition_60(_a, dx, _result)
-                }) {
+                if !({ _SafeIntAddition_60({ (*x.borrow()) }, dx, (x.as_pointer())) }) {
                     return false;
                 }
-                if !({
-                    let _a: i32 = (*y.borrow());
-                    let _result: Ptr<i32> = (y.as_pointer());
-                    _SafeIntAddition_60(_a, dy, _result)
-                }) {
+                if !({ _SafeIntAddition_60({ (*y.borrow()) }, dy, (y.as_pointer())) }) {
                     return false;
                 }
                 let __rhs = woff2_Point {
@@ -928,7 +914,7 @@ pub fn TripletDecode_61(
             i.prefix_inc();
         }
     }
-    in_bytes_consumed.write({ (triplet_index as usize) });
+    in_bytes_consumed.write((triplet_index as usize));
     return true;
 }
 pub fn StorePoints_62(
@@ -1003,14 +989,12 @@ pub fn StorePoints_62(
                         if ((((flag_offset as usize) >= dst_size) as i64) != 0) {
                             return false;
                         }
-                        let __rhs = (repeat_count as u8);
-                        elem!(dst, flag_offset.postfix_inc()).write(__rhs);
+                        elem!(dst, flag_offset.postfix_inc()).write((repeat_count as u8));
                     }
                     if ((((flag_offset as usize) >= dst_size) as i64) != 0) {
                         return false;
                     }
-                    let __rhs = (flag as u8);
-                    elem!(dst, flag_offset.postfix_inc()).write(__rhs);
+                    elem!(dst, flag_offset.postfix_inc()).write((flag as u8));
                     repeat_count = 0;
                 }
                 last_x = point.with(|__s| __s.x);
@@ -1024,8 +1008,7 @@ pub fn StorePoints_62(
         if ((((flag_offset as usize) >= dst_size) as i64) != 0) {
             return false;
         }
-        let __rhs = (repeat_count as u8);
-        elem!(dst, flag_offset.postfix_inc()).write(__rhs);
+        elem!(dst, flag_offset.postfix_inc()).write((repeat_count as u8));
     }
     let mut xy_bytes: u32 = (x_bytes).wrapping_add(y_bytes);
     if (((((xy_bytes < x_bytes) || ((flag_offset).wrapping_add(xy_bytes) < flag_offset))
@@ -1045,28 +1028,24 @@ pub fn StorePoints_62(
                 let mut dx: i32 = ({ elem!(points, i).with(|__s| __s.x) } - { last_x });
                 if (dx == 0) {
                 } else if (dx > -256_i32) && (dx < 256) {
-                    let __rhs = ((dx.abs()) as u8);
-                    elem!(dst, x_offset.postfix_inc()).write(__rhs);
+                    elem!(dst, x_offset.postfix_inc()).write(((dx.abs()) as u8));
                 } else {
-                    let __rhs = (({ Store16_32((dst).clone(), (x_offset as usize), dx) }) as i32);
-                    x_offset = __rhs;
+                    x_offset = (({ Store16_32((dst).clone(), (x_offset as usize), dx) }) as i32);
                 }
                 last_x += dx;
                 let mut dy: i32 = ({ elem!(points, i).with(|__s| __s.y) } - { last_y });
                 if (dy == 0) {
                 } else if (dy > -256_i32) && (dy < 256) {
-                    let __rhs = ((dy.abs()) as u8);
-                    elem!(dst, y_offset.postfix_inc()).write(__rhs);
+                    elem!(dst, y_offset.postfix_inc()).write(((dy.abs()) as u8));
                 } else {
-                    let __rhs = (({ Store16_32((dst).clone(), (y_offset as usize), dy) }) as i32);
-                    y_offset = __rhs;
+                    y_offset = (({ Store16_32((dst).clone(), (y_offset as usize), dy) }) as i32);
                 }
                 last_y += dy;
             }
             i.prefix_inc();
         }
     }
-    glyph_size.write({ (y_offset as usize) });
+    glyph_size.write((y_offset as usize));
     return true;
 }
 pub fn ComputeBbox_63(mut n_points: u32, mut points: Ptr<woff2_Point>, mut dst: Ptr<u8>) {
@@ -1119,14 +1098,10 @@ pub fn ComputeBbox_63(mut n_points: u32, mut points: Ptr<woff2_Point>, mut dst: 
         }
     }
     let mut offset: usize = 2_usize;
-    let __rhs = ({ Store16_32((dst).clone(), offset, (*x_min.borrow())) });
-    offset = __rhs;
-    let __rhs = ({ Store16_32((dst).clone(), offset, (*y_min.borrow())) });
-    offset = __rhs;
-    let __rhs = ({ Store16_32((dst).clone(), offset, (*x_max.borrow())) });
-    offset = __rhs;
-    let __rhs = ({ Store16_32((dst).clone(), offset, (*y_max.borrow())) });
-    offset = __rhs;
+    offset = ({ Store16_32((dst).clone(), offset, { (*x_min.borrow()) }) });
+    offset = ({ Store16_32((dst).clone(), offset, { (*y_min.borrow()) }) });
+    offset = ({ Store16_32((dst).clone(), offset, { (*x_max.borrow()) }) });
+    offset = ({ Store16_32((dst).clone(), offset, { (*y_max.borrow()) }) });
 }
 pub fn SizeOfComposite_64(
     composite_stream: woff2_Buffer,
@@ -1183,7 +1158,7 @@ pub fn SizeOfComposite_64(
     let __rhs =
         ({ woff2_BufferImpl::offset(&composite_stream.as_pointer()) }).wrapping_sub(start_offset);
     size.write(__rhs);
-    have_instructions.write({ we_have_instructions });
+    have_instructions.write(we_have_instructions);
     return true;
 }
 pub fn Pad4_65(mut out: PtrDyn<dyn woff2_WOFF2Out>) -> bool {
@@ -1231,29 +1206,26 @@ pub fn StoreLoca_66(
             'for_body: {
                 let mut value: u32 = (index!(loca_values, i).read());
                 if (index_format != 0) {
-                    let __rhs = ({ StoreU32_31((dst).clone(), offset, value) });
-                    offset = __rhs;
+                    offset = ({ StoreU32_31((dst).clone(), offset, value) });
                 } else {
-                    let __rhs = ({ Store16_32((dst).clone(), offset, ((value >> 1) as i32)) });
-                    offset = __rhs;
+                    offset = ({ Store16_32((dst).clone(), offset, ((value >> 1) as i32)) });
                 }
             }
             i.prefix_inc();
         }
     }
     let __rhs = ({
-        let _buf: Ptr<u8> = (loca_content.decay().offset(0_usize));
-        let _size: usize = (*loca_content.borrow()).len();
-        ComputeULongSum_26(_buf, _size)
+        ComputeULongSum_26((loca_content.decay().offset(0_usize)), {
+            (*loca_content.borrow()).len()
+        })
     });
     checksum.write(__rhs);
-    if (({
-        (!({
-            let _buf: AnyPtr = (loca_content.decay().offset(0_usize)).to_any();
-            let _n: usize = (*loca_content.borrow()).len();
-            (*out.upgrade().deref_mut()).Write_2(_buf, _n)
-        }) as i64)
-    }) != 0)
+    if ((!({
+        (*out.upgrade().deref_mut()).Write_2((loca_content.decay().offset(0_usize)).to_any(), {
+            (*loca_content.borrow()).len()
+        })
+    }) as i64)
+        != 0)
     {
         return false;
     }
@@ -1444,15 +1416,14 @@ pub fn ReconstructGlyf_67(
                         return false;
                     }
                     let composite_size: Value<usize> = Rc::new(RefCell::new(0_usize));
-                    if (({
-                        (!({
-                            SizeOfComposite_64(
-                                (*composite_stream.borrow()).clone(),
-                                (composite_size.as_pointer()),
-                                (have_instructions.as_pointer()),
-                            )
-                        }) as i64)
-                    }) != 0)
+                    if ((!({
+                        SizeOfComposite_64(
+                            { (*composite_stream.borrow()).clone() },
+                            (composite_size.as_pointer()),
+                            (have_instructions.as_pointer()),
+                        )
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
@@ -1481,35 +1452,37 @@ pub fn ReconstructGlyf_67(
                     let __rhs = ({
                         Store16_32(
                             ({ (*glyph_buf.borrow()).decay() }),
-                            (*glyph_size.borrow()),
-                            ((*n_contours.borrow()) as i32),
+                            { (*glyph_size.borrow()) },
+                            { ((*n_contours.borrow()) as i32) },
                         )
                     });
                     (*glyph_size.borrow_mut()) = __rhs;
-                    if (({
-                        (!({
-                            woff2_BufferImpl::Read(
-                                &bbox_stream.as_pointer(),
+                    if ((!({
+                        woff2_BufferImpl::Read(
+                            &bbox_stream.as_pointer(),
+                            {
                                 ({ (*glyph_buf.borrow()).decay() })
-                                    .offset((*glyph_size.borrow()) as isize),
-                                8_usize,
-                            )
-                        }) as i64)
-                    }) != 0)
+                                    .offset((*glyph_size.borrow()) as isize)
+                            },
+                            8_usize,
+                        )
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
                     (*glyph_size.borrow_mut()) = { (*glyph_size.borrow()).wrapping_add(8_usize) };
-                    if (({
-                        (!({
-                            woff2_BufferImpl::Read(
-                                &composite_stream.as_pointer(),
+                    if ((!({
+                        woff2_BufferImpl::Read(
+                            &composite_stream.as_pointer(),
+                            {
                                 ({ (*glyph_buf.borrow()).decay() })
-                                    .offset((*glyph_size.borrow()) as isize),
-                                (*composite_size.borrow()),
-                            )
-                        }) as i64)
-                    }) != 0)
+                                    .offset((*glyph_size.borrow()) as isize)
+                            },
+                            { (*composite_size.borrow()) },
+                        )
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
@@ -1519,21 +1492,22 @@ pub fn ReconstructGlyf_67(
                         let __rhs = ({
                             Store16_32(
                                 ({ (*glyph_buf.borrow()).decay() }),
-                                (*glyph_size.borrow()),
-                                ((*instruction_size.borrow()) as i32),
+                                { (*glyph_size.borrow()) },
+                                { ((*instruction_size.borrow()) as i32) },
                             )
                         });
                         (*glyph_size.borrow_mut()) = __rhs;
-                        if (({
-                            (!({
-                                woff2_BufferImpl::Read(
-                                    &instruction_stream.as_pointer(),
+                        if ((!({
+                            woff2_BufferImpl::Read(
+                                &instruction_stream.as_pointer(),
+                                {
                                     ({ (*glyph_buf.borrow()).decay() })
-                                        .offset((*glyph_size.borrow()) as isize),
-                                    ((*instruction_size.borrow()) as usize),
-                                )
-                            }) as i64)
-                        }) != 0)
+                                        .offset((*glyph_size.borrow()) as isize)
+                                },
+                                { ((*instruction_size.borrow()) as usize) },
+                            )
+                        }) as i64)
+                            != 0)
                         {
                             return false;
                         }
@@ -1632,14 +1606,12 @@ pub fn ReconstructGlyf_67(
                     {
                         return false;
                     }
-                    if (({
-                        (!({
-                            woff2_BufferImpl::Skip(
-                                &glyph_stream.as_pointer(),
-                                (*triplet_bytes_consumed.borrow()),
-                            )
-                        }) as i64)
-                    }) != 0)
+                    if ((!({
+                        woff2_BufferImpl::Skip(&glyph_stream.as_pointer(), {
+                            (*triplet_bytes_consumed.borrow())
+                        })
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
@@ -1677,22 +1649,23 @@ pub fn ReconstructGlyf_67(
                     let __rhs = ({
                         Store16_32(
                             ({ (*glyph_buf.borrow()).decay() }),
-                            (*glyph_size.borrow()),
-                            ((*n_contours.borrow()) as i32),
+                            { (*glyph_size.borrow()) },
+                            { ((*n_contours.borrow()) as i32) },
                         )
                     });
                     (*glyph_size.borrow_mut()) = __rhs;
                     if have_bbox {
-                        if (({
-                            (!({
-                                woff2_BufferImpl::Read(
-                                    &bbox_stream.as_pointer(),
+                        if ((!({
+                            woff2_BufferImpl::Read(
+                                &bbox_stream.as_pointer(),
+                                {
                                     ({ (*glyph_buf.borrow()).decay() })
-                                        .offset((*glyph_size.borrow()) as isize),
-                                    8_usize,
-                                )
-                            }) as i64)
-                        }) != 0)
+                                        .offset((*glyph_size.borrow()) as isize)
+                                },
+                                8_usize,
+                            )
+                        }) as i64)
+                            != 0)
                         {
                             return false;
                         }
@@ -1711,11 +1684,10 @@ pub fn ReconstructGlyf_67(
                         let mut contour_ix: u32 = 0_u32;
                         'loop_: while (contour_ix < ((*n_contours.borrow()) as u32)) {
                             'for_body: {
-                                {
-                                    let rhs_0 = ((end_point as u32)
+                                end_point = {
+                                    ((end_point as u32)
                                         .wrapping_add(n_points_vec[(contour_ix as usize)]))
-                                        as i32;
-                                    end_point = rhs_0
+                                        as i32
                                 };
                                 if (((end_point >= 65536) as i64) != 0) {
                                     return false;
@@ -1723,7 +1695,7 @@ pub fn ReconstructGlyf_67(
                                 let __rhs = ({
                                     Store16_32(
                                         ({ (*glyph_buf.borrow()).decay() }),
-                                        (*glyph_size.borrow()),
+                                        { (*glyph_size.borrow()) },
                                         end_point,
                                     )
                                 });
@@ -1735,21 +1707,22 @@ pub fn ReconstructGlyf_67(
                     let __rhs = ({
                         Store16_32(
                             ({ (*glyph_buf.borrow()).decay() }),
-                            (*glyph_size.borrow()),
-                            ((*instruction_size.borrow()) as i32),
+                            { (*glyph_size.borrow()) },
+                            { ((*instruction_size.borrow()) as i32) },
                         )
                     });
                     (*glyph_size.borrow_mut()) = __rhs;
-                    if (({
-                        (!({
-                            woff2_BufferImpl::Read(
-                                &instruction_stream.as_pointer(),
+                    if ((!({
+                        woff2_BufferImpl::Read(
+                            &instruction_stream.as_pointer(),
+                            {
                                 ({ (*glyph_buf.borrow()).decay() })
-                                    .offset((*glyph_size.borrow()) as isize),
-                                ((*instruction_size.borrow()) as usize),
-                            )
-                        }) as i64)
-                    }) != 0)
+                                    .offset((*glyph_size.borrow()) as isize)
+                            },
+                            { ((*instruction_size.borrow()) as usize) },
+                        )
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
@@ -1760,20 +1733,19 @@ pub fn ReconstructGlyf_67(
                         && (({ ((elem!(overlap_bitmap, (i >> 3)).read()) as i32) } & {
                             (128 >> (i & 7_u32))
                         }) != 0);
-                    if (({
-                        (!({
-                            StorePoints_62(
-                                total_n_points,
-                                ({ (*points.borrow()).decay() }),
-                                ((*n_contours.borrow()) as u32),
-                                (*instruction_size.borrow()),
-                                has_overlap_bit,
-                                ({ (*glyph_buf.borrow()).decay() }),
-                                glyph_buf_size,
-                                (glyph_size.as_pointer()),
-                            )
-                        }) as i64)
-                    }) != 0)
+                    if ((!({
+                        StorePoints_62(
+                            total_n_points,
+                            ({ (*points.borrow()).decay() }),
+                            { ((*n_contours.borrow()) as u32) },
+                            { (*instruction_size.borrow()) },
+                            has_overlap_bit,
+                            ({ (*glyph_buf.borrow()).decay() }),
+                            glyph_buf_size,
+                            (glyph_size.as_pointer()),
+                        )
+                    }) as i64)
+                        != 0)
                     {
                         return false;
                     }
@@ -1786,14 +1758,13 @@ pub fn ReconstructGlyf_67(
                 let __rhs =
                     ((({ (*out.upgrade().deref_mut()).Size() }).wrapping_sub(glyf_start)) as u32);
                 (*loca_values.borrow_mut())[(i as usize)] = __rhs;
-                if (({
-                    (!({
-                        (*out.upgrade().deref_mut()).Write_2(
-                            ({ (*glyph_buf.borrow()).decay() }).to_any(),
-                            (*glyph_size.borrow()),
-                        )
-                    }) as i64)
-                }) != 0)
+                if ((!({
+                    (*out.upgrade().deref_mut())
+                        .Write_2(({ (*glyph_buf.borrow()).decay() }).to_any(), {
+                            (*glyph_size.borrow())
+                        })
+                }) as i64)
+                    != 0)
                 {
                     return false;
                 }
@@ -1801,15 +1772,12 @@ pub fn ReconstructGlyf_67(
                     return false;
                 }
                 {
-                    let rhs_0 = (glyf_checksum.read()).wrapping_add(
-                        ({
-                            ComputeULongSum_26(
-                                ({ (*glyph_buf.borrow()).decay() }),
-                                (*glyph_size.borrow()),
-                            )
-                        }),
-                    );
-                    glyf_checksum.write(rhs_0)
+                    let __tmp_4 = ({
+                        ComputeULongSum_26(({ (*glyph_buf.borrow()).decay() }), {
+                            (*glyph_size.borrow())
+                        })
+                    });
+                    glyf_checksum.write({ (glyf_checksum.read()).wrapping_add(__tmp_4) })
                 };
                 if (((*n_contours.borrow()) as i32) > 0) {
                     let x_min_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
@@ -2137,12 +2105,12 @@ pub fn ReadTableDirectory_73(
                     return false;
                 }
                 field!(table, src_offset).write(src_offset);
-                field!(table, src_length).write((*transform_length.borrow()));
+                field!(table, src_length).write({ (*transform_length.borrow()) });
                 src_offset = { (src_offset).wrapping_add((*transform_length.borrow())) };
-                field!(table, tag).write((*tag.borrow()));
+                field!(table, tag).write({ (*tag.borrow()) });
                 field!(table, flags).write(flags);
-                field!(table, transform_length).write((*transform_length.borrow()));
-                field!(table, dst_length).write((*dst_length.borrow()));
+                field!(table, transform_length).write({ (*transform_length.borrow()) });
+                field!(table, dst_length).write({ (*dst_length.borrow()) });
             }
             i.prefix_inc();
         }
@@ -2155,38 +2123,29 @@ pub fn StoreOffsetTable_74(
     mut flavor: u32,
     mut num_tables: u16,
 ) -> usize {
-    let __rhs = ({ StoreU32_31((result).clone(), offset, flavor) });
-    offset = __rhs;
-    let __rhs = ({ Store16_32((result).clone(), offset, (num_tables as i32)) });
-    offset = __rhs;
+    offset = ({ StoreU32_31((result).clone(), offset, flavor) });
+    offset = ({ Store16_32((result).clone(), offset, (num_tables as i32)) });
     let mut max_pow2: u32 = 0_u32;
     'loop_: while ((1_u32 << ((max_pow2).wrapping_add(1_u32))) <= (num_tables as u32)) {
         max_pow2.postfix_inc();
     }
     let mut output_search_range: u16 = (((1_u32 << max_pow2) << 4) as u16);
-    let __rhs = ({ Store16_32((result).clone(), offset, (output_search_range as i32)) });
-    offset = __rhs;
-    let __rhs = ({ Store16_32((result).clone(), offset, (max_pow2 as i32)) });
-    offset = __rhs;
-    let __rhs = ({
+    offset = ({ Store16_32((result).clone(), offset, (output_search_range as i32)) });
+    offset = ({ Store16_32((result).clone(), offset, (max_pow2 as i32)) });
+    offset = ({
         Store16_32(
             (result).clone(),
             offset,
             (((num_tables as i32) << 4) - (output_search_range as i32)),
         )
     });
-    offset = __rhs;
     return offset;
 }
 pub fn StoreTableEntry_75(mut result: Ptr<u8>, mut offset: u32, mut tag: u32) -> usize {
-    let __rhs = (({ StoreU32_31((result).clone(), (offset as usize), tag) }) as u32);
-    offset = __rhs;
-    let __rhs = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
-    offset = __rhs;
-    let __rhs = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
-    offset = __rhs;
-    let __rhs = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
-    offset = __rhs;
+    offset = (({ StoreU32_31((result).clone(), (offset as usize), tag) }) as u32);
+    offset = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
+    offset = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
+    offset = (({ StoreU32_31((result).clone(), (offset as usize), 0_u32) }) as u32);
     return (offset as usize);
 }
 pub fn ComputeOffsetToFirstTable_76(hdr: Ptr<WOFF2Header_56>) -> u64 {
@@ -2196,9 +2155,9 @@ pub fn ComputeOffsetToFirstTable_76(hdr: Ptr<WOFF2Header_56>) -> u64 {
     );
     if (hdr.with(|__s| __s.header_version) != 0) {
         offset = (({
-            let _header_version: u32 = hdr.with(|__s| __s.header_version);
-            let _num_fonts: u32 = (((*hdr.upgrade().deref()).ttc_fonts.len()) as u32);
-            CollectionHeaderSize_27(_header_version, _num_fonts)
+            CollectionHeaderSize_27(hdr.with(|__s| __s.header_version), {
+                (((*hdr.upgrade().deref()).ttc_fonts.len()) as u32)
+            })
         }) as u64)
             .wrapping_add(
                 (kSfntHeaderSize_23.with(|rc| *rc.borrow()) as u64)
@@ -2209,12 +2168,11 @@ pub fn ComputeOffsetToFirstTable_76(hdr: Ptr<WOFF2Header_56>) -> u64 {
             field_ref!(hdr, ttc_fonts).decay().end(),
         ) {
             let ttc_font: Ptr<TtcFont_55> = ttc_font.iter_deref();
-            {
-                let rhs_0 = (offset).wrapping_add(
+            offset = {
+                (offset).wrapping_add(
                     (kSfntEntrySize_24.with(|rc| *rc.borrow()) as u64)
                         .wrapping_mul(((*ttc_font.upgrade().deref()).table_indices.len() as u64)),
-                );
-                offset = rhs_0
+                )
             };
         }
     }
@@ -2339,10 +2297,11 @@ pub fn ReconstructFont_78(
                 }
                 if ({ table.with(|__s| __s.tag) } == { kHheaTableTag_6.with(|rc| *rc.borrow()) }) {
                     if !({
-                        let _data: Ptr<u8> =
-                            transformed_buf.offset((table.with(|__s| __s.src_offset)) as isize);
-                        let _data_size: usize = (table.with(|__s| __s.src_length) as usize);
-                        ReadNumHMetrics_70(_data, _data_size, (field_ptr!(info, num_hmetrics)))
+                        ReadNumHMetrics_70(
+                            transformed_buf.offset((table.with(|__s| __s.src_offset)) as isize),
+                            (table.with(|__s| __s.src_length) as usize),
+                            (field_ptr!(info, num_hmetrics)),
+                        )
                     }) {
                         return false;
                     }
@@ -2371,18 +2330,20 @@ pub fn ReconstructFont_78(
                             });
                         }
                         field!(table, dst_offset).write((dest_offset as u32));
-                        (*checksum.borrow_mut()) = ({
-                            let _buf: Ptr<u8> =
-                                transformed_buf.offset((table.with(|__s| __s.src_offset)) as isize);
-                            let _size: usize = (table.with(|__s| __s.src_length) as usize);
-                            ComputeULongSum_26(_buf, _size)
+                        let __rhs = ({
+                            ComputeULongSum_26(
+                                transformed_buf.offset((table.with(|__s| __s.src_offset)) as isize),
+                                (table.with(|__s| __s.src_length) as usize),
+                            )
                         });
+                        (*checksum.borrow_mut()) = __rhs;
                         if ((!({
-                            let _buf: AnyPtr = (transformed_buf
-                                .offset((table.with(|__s| __s.src_offset)) as isize))
-                            .to_any();
-                            let _n: usize = (table.with(|__s| __s.src_length) as usize);
-                            (*out.upgrade().deref_mut()).Write_2(_buf, _n)
+                            (*out.upgrade().deref_mut()).Write_2(
+                                (transformed_buf
+                                    .offset((table.with(|__s| __s.src_offset)) as isize))
+                                .to_any(),
+                                (table.with(|__s| __s.src_length) as usize),
+                            )
                         }) as i64)
                             != 0)
                         {
@@ -2400,12 +2361,10 @@ pub fn ReconstructFont_78(
                                 )
                             });
                             if ((!({
-                                let _data: Ptr<u8> = transformed_buf
-                                    .offset((table.with(|__s| __s.src_offset)) as isize);
-                                let _glyf_table: Ptr<woff2_Table> = (table).clone();
                                 ReconstructGlyf_67(
-                                    _data,
-                                    _glyf_table,
+                                    transformed_buf
+                                        .offset((table.with(|__s| __s.src_offset)) as isize),
+                                    (table).clone(),
                                     (checksum.as_pointer()),
                                     (loca_table).clone(),
                                     (loca_checksum.as_pointer()),
@@ -2426,19 +2385,13 @@ pub fn ReconstructFont_78(
                         }) {
                             field!(table, dst_offset).write((dest_offset as u32));
                             if ((!({
-                                let _transformed_buf: Ptr<u8> = transformed_buf
-                                    .offset((table.with(|__s| __s.src_offset)) as isize);
-                                let _transformed_size: usize =
-                                    (table.with(|__s| __s.src_length) as usize);
-                                let _num_glyphs: u16 = info.with(|__s| __s.num_glyphs);
-                                let _num_hmetrics: u16 = info.with(|__s| __s.num_hmetrics);
-                                let _x_mins: Ptr<Vec<i16>> = field_ref!(info, x_mins).as_pointer();
                                 ReconstructTransformedHmtx_71(
-                                    _transformed_buf,
-                                    _transformed_size,
-                                    _num_glyphs,
-                                    _num_hmetrics,
-                                    _x_mins,
+                                    transformed_buf
+                                        .offset((table.with(|__s| __s.src_offset)) as isize),
+                                    (table.with(|__s| __s.src_length) as usize),
+                                    info.with(|__s| __s.num_glyphs),
+                                    info.with(|__s| __s.num_hmetrics),
+                                    field_ref!(info, x_mins).as_pointer(),
                                     (checksum.as_pointer()),
                                     (out).clone(),
                                 )
@@ -2451,17 +2404,8 @@ pub fn ReconstructFont_78(
                             return false;
                         }
                     }
+                    let __rhs = (*checksum.borrow());
                     match (checksum_key.as_pointer(),) {
-                        (__tmp_4,) => field!(metadata, checksums).with_mut(
-                            |__v: &mut Map<
-                                (Value<u32>, Value<u32>),
-                                (Value<(Value<u32>, Value<u32>)>, Value<u32>),
-                            >| __v.subscript(__tmp_4, || 0_u32),
-                        ),
-                    }
-                    .write((*checksum.borrow()));
-                } else {
-                    (*checksum.borrow_mut()) = (match (checksum_key.as_pointer(),) {
                         (__tmp_5,) => field!(metadata, checksums).with_mut(
                             |__v: &mut Map<
                                 (Value<u32>, Value<u32>),
@@ -2469,10 +2413,21 @@ pub fn ReconstructFont_78(
                             >| __v.subscript(__tmp_5, || 0_u32),
                         ),
                     }
+                    .write(__rhs);
+                } else {
+                    let __rhs = (match (checksum_key.as_pointer(),) {
+                        (__tmp_6,) => field!(metadata, checksums).with_mut(
+                            |__v: &mut Map<
+                                (Value<u32>, Value<u32>),
+                                (Value<(Value<u32>, Value<u32>)>, Value<u32>),
+                            >| __v.subscript(__tmp_6, || 0_u32),
+                        ),
+                    }
                     .read());
+                    (*checksum.borrow_mut()) = __rhs;
                 }
                 font_checksum = { (font_checksum).wrapping_add((*checksum.borrow())) };
-                ({ StoreU32_31(table_entry.decay(), 0_usize, (*checksum.borrow())) });
+                ({ StoreU32_31(table_entry.decay(), 0_usize, { (*checksum.borrow()) }) });
                 ({
                     StoreU32_31(
                         table_entry.decay(),
@@ -2491,9 +2446,9 @@ pub fn ReconstructFont_78(
                     (*out.upgrade().deref_mut()).Write_3(
                         (table_entry.decay()).to_any(),
                         (((match (field_ptr!(table, tag),) {
-                            (__tmp_6,) => field!(info, table_entry_by_tag).with_mut(
+                            (__tmp_7,) => field!(info, table_entry_by_tag).with_mut(
                                 |__v: &mut Map<u32, (Value<u32>, Value<u32>)>| {
-                                    __v.subscript(__tmp_6, || 0_u32)
+                                    __v.subscript(__tmp_7, || 0_u32)
                                 },
                             ),
                         }
@@ -2506,10 +2461,9 @@ pub fn ReconstructFont_78(
                 {
                     return false;
                 }
-                {
-                    let rhs_0 = (font_checksum)
-                        .wrapping_add(({ ComputeULongSum_26(table_entry.decay(), 12_usize) }));
-                    font_checksum = rhs_0
+                font_checksum = {
+                    (font_checksum)
+                        .wrapping_add(({ ComputeULongSum_26(table_entry.decay(), 12_usize) }))
                 };
                 if ((!({ Pad4_65((out).clone()) }) as i64) != 0) {
                     return false;
@@ -2646,15 +2600,17 @@ pub fn ReadWOFF2Header_79(
         }
     }
     {
-        let mut __tmp_7 = { (hdr.with(|__s| __s.num_tables) as usize) };
+        let mut __tmp_8 = { (hdr.with(|__s| __s.num_tables) as usize) };
         field!(hdr, tables).with_mut(|__v: &mut Vec<woff2_Table>| {
-            __v.resize_with(__tmp_7, || <woff2_Table>::default())
+            __v.resize_with(__tmp_8, || <woff2_Table>::default())
         })
     };
     if ((!({
-        let _tables: Ptr<Vec<woff2_Table>> = (field_ref!(hdr, tables).as_pointer());
-        let _num_tables: usize = (hdr.with(|__s| __s.num_tables) as usize);
-        ReadTableDirectory_73((file.as_pointer()), _tables, _num_tables)
+        ReadTableDirectory_73(
+            (file.as_pointer()),
+            (field_ref!(hdr, tables).as_pointer()),
+            (hdr.with(|__s| __s.num_tables) as usize),
+        )
     }) as i64)
         != 0)
     {
@@ -2745,7 +2701,7 @@ pub fn ReadWOFF2Header_79(
                                     return false;
                                 }
                                 vec_elem!(ttc_font, table_indices, (j as usize))
-                                    .write(((*table_idx.borrow()) as u16));
+                                    .write({ ((*table_idx.borrow()) as u16) });
                                 let table: Ptr<woff2_Table> = field_ref!(hdr, tables)
                                     .decay()
                                     .offset(((*table_idx.borrow()) as usize));
@@ -2809,7 +2765,8 @@ pub fn ReadWOFF2Header_79(
             return false;
         }
         src_offset =
-            (({ Round4_30((*meta_offset.borrow()).wrapping_add((*meta_length.borrow()))) }) as u64);
+            (({ Round4_30({ (*meta_offset.borrow()).wrapping_add((*meta_length.borrow())) }) })
+                as u64);
         if (((src_offset > ((<u32>::MAX) as u64)) as i64) != 0) {
             return false;
         }
@@ -2819,7 +2776,8 @@ pub fn ReadWOFF2Header_79(
             return false;
         }
         src_offset =
-            (({ Round4_30((*priv_offset.borrow()).wrapping_add((*priv_length.borrow()))) }) as u64);
+            (({ Round4_30({ (*priv_offset.borrow()).wrapping_add((*priv_length.borrow())) }) })
+                as u64);
         if (((src_offset > ((<u32>::MAX) as u64)) as i64) != 0) {
             return false;
         }
@@ -2856,7 +2814,6 @@ pub fn WriteHeaders_80(
                 field_ref!(ttc_font, table_indices).decay().end(),
             ) {
                 let mut table_index: u16 = (table_index.iter_deref().read());
-                let __rhs = table_index;
                 match (field_ptr!(
                     field_ref!(hdr, tables)
                         .decay()
@@ -2864,11 +2821,11 @@ pub fn WriteHeaders_80(
                     tag
                 ),)
                 {
-                    (__tmp_8,) => {
-                        ({ (*sorted_index_by_tag.borrow_mut()).subscript(__tmp_8, || 0_u16) })
+                    (__tmp_9,) => {
+                        ({ (*sorted_index_by_tag.borrow_mut()).subscript(__tmp_9, || 0_u16) })
                     }
                 }
-                .write(__rhs);
+                .write(table_index);
             }
             let mut index: u16 = 0_u16;
             'loop_: for i in IterRange::new(
@@ -2880,57 +2837,48 @@ pub fn WriteHeaders_80(
                     .with(|__m: &Map<u32, (Value<u32>, Value<u16>)>| __m.end()),
             ) {
                 let i: Ptr<(Value<u32>, Value<u16>)> = i.iter_deref();
-                vec_elem!(ttc_font, table_indices, (index.postfix_inc() as usize))
-                    .write((*(*i.upgrade().deref()).1.borrow()));
+                let __rhs = (*(*i.upgrade().deref()).1.borrow());
+                vec_elem!(ttc_font, table_indices, (index.postfix_inc() as usize)).write(__rhs);
             }
         }
     } else {
         {
-            let mut __tmp_9 = { sorted_tables.decay().begin() };
-            let __n = sorted_tables.decay().end().iter_distance(&__tmp_9);
+            let mut __tmp_10 = { sorted_tables.decay().begin() };
+            let __n = sorted_tables.decay().end().iter_distance(&__tmp_10);
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_9.iter_at(__x), &__tmp_9.iter_at(__y)));
-            reorder(__order, |__i| __tmp_9.iter_at(__i));
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__tmp_10.iter_at(__x), &__tmp_10.iter_at(__y)));
+            reorder(__order, |__i| __tmp_10.iter_at(__i));
         };
     }
     let mut result: Ptr<u8> = (output.decay().offset(0_usize));
     let mut offset: usize = 0_usize;
     if (hdr.with(|__s| __s.header_version) != 0) {
-        let __rhs = ({ StoreU32_31((result).clone(), offset, hdr.with(|__s| __s.flavor)) });
-        offset = __rhs;
-        let __rhs = ({ StoreU32_31((result).clone(), offset, hdr.with(|__s| __s.header_version)) });
-        offset = __rhs;
-        let __rhs = ({
-            StoreU32_31(
-                (result).clone(),
-                offset,
-                (((*hdr.upgrade().deref()).ttc_fonts.len()) as u32),
-            )
+        offset = ({ StoreU32_31((result).clone(), offset, hdr.with(|__s| __s.flavor)) });
+        offset = ({ StoreU32_31((result).clone(), offset, hdr.with(|__s| __s.header_version)) });
+        offset = ({
+            StoreU32_31((result).clone(), offset, {
+                (((*hdr.upgrade().deref()).ttc_fonts.len()) as u32)
+            })
         });
-        offset = __rhs;
         let mut offset_table: usize = offset;
         {
             let mut i: usize = 0_usize;
             'loop_: while ({ i } < { (*hdr.upgrade().deref()).ttc_fonts.len() }) {
                 'for_body: {
-                    let __rhs = ({ StoreU32_31((result).clone(), offset, 0_u32) });
-                    offset = __rhs;
+                    offset = ({ StoreU32_31((result).clone(), offset, 0_u32) });
                 }
                 i.postfix_inc();
             }
         }
         if (hdr.with(|__s| __s.header_version) == 131072_u32) {
-            let __rhs = ({ StoreU32_31((result).clone(), offset, 0_u32) });
-            offset = __rhs;
-            let __rhs = ({ StoreU32_31((result).clone(), offset, 0_u32) });
-            offset = __rhs;
-            let __rhs = ({ StoreU32_31((result).clone(), offset, 0_u32) });
-            offset = __rhs;
+            offset = ({ StoreU32_31((result).clone(), offset, 0_u32) });
+            offset = ({ StoreU32_31((result).clone(), offset, 0_u32) });
+            offset = ({ StoreU32_31((result).clone(), offset, 0_u32) });
         }
         {
-            let mut __tmp_10 = { (*hdr.upgrade().deref()).ttc_fonts.len() };
+            let mut __tmp_11 = { (*hdr.upgrade().deref()).ttc_fonts.len() };
             field!(metadata, font_infos).with_mut(|__v: &mut Vec<WOFF2FontInfo_57>| {
-                __v.resize_with(__tmp_10, || <WOFF2FontInfo_57>::default())
+                __v.resize_with(__tmp_11, || <WOFF2FontInfo_57>::default())
             })
         };
         {
@@ -2938,16 +2886,17 @@ pub fn WriteHeaders_80(
             'loop_: while ({ i } < { (*hdr.upgrade().deref()).ttc_fonts.len() }) {
                 'for_body: {
                     let ttc_font: Ptr<TtcFont_55> = field_ref!(hdr, ttc_fonts).decay().offset(i);
-                    let __rhs = ({ StoreU32_31((result).clone(), offset_table, (offset as u32)) });
-                    offset_table = __rhs;
+                    offset_table =
+                        ({ StoreU32_31((result).clone(), offset_table, (offset as u32)) });
                     field!(ttc_font, dst_offset).write((offset as u32));
-                    let __rhs = ({
-                        let _flavor: u32 = ttc_font.with(|__s| __s.flavor);
-                        let _num_tables: u16 =
-                            (((*ttc_font.upgrade().deref()).table_indices.len()) as u16);
-                        StoreOffsetTable_74((result).clone(), offset, _flavor, _num_tables)
+                    offset = ({
+                        StoreOffsetTable_74(
+                            (result).clone(),
+                            offset,
+                            ttc_font.with(|__s| __s.flavor),
+                            { (((*ttc_font.upgrade().deref()).table_indices.len()) as u16) },
+                        )
                     });
-                    offset = __rhs;
                     'loop_: for table_index in IterRange::new(
                         field_ref!(ttc_font, table_indices).decay().begin(),
                         field_ref!(ttc_font, table_indices).decay().end(),
@@ -2961,18 +2910,19 @@ pub fn WriteHeaders_80(
                                 __v.subscript(tag.as_pointer(), || 0_u32)
                             })
                             .write((offset as u32));
-                        let __rhs = ({
-                            StoreTableEntry_75((result).clone(), (offset as u32), (*tag.borrow()))
+                        offset = ({
+                            StoreTableEntry_75((result).clone(), (offset as u32), {
+                                (*tag.borrow())
+                            })
                         });
-                        offset = __rhs;
                     }
                     let __rhs = ({
-                        let _buf: Ptr<u8> = (output
-                            .decay()
-                            .offset((ttc_font.with(|__s| __s.dst_offset) as usize)));
-                        let _size: usize =
-                            (offset).wrapping_sub((ttc_font.with(|__s| __s.dst_offset) as usize));
-                        ComputeULongSum_26(_buf, _size)
+                        ComputeULongSum_26(
+                            (output
+                                .decay()
+                                .offset((ttc_font.with(|__s| __s.dst_offset) as usize))),
+                            (offset).wrapping_sub((ttc_font.with(|__s| __s.dst_offset) as usize)),
+                        )
                     });
                     field!(ttc_font, header_checksum).write(__rhs);
                 }
@@ -2983,12 +2933,14 @@ pub fn WriteHeaders_80(
         field!(metadata, font_infos).with_mut(|__v: &mut Vec<WOFF2FontInfo_57>| {
             __v.resize_with(1_usize, || <WOFF2FontInfo_57>::default())
         });
-        let __rhs = ({
-            let _flavor: u32 = hdr.with(|__s| __s.flavor);
-            let _num_tables: u16 = hdr.with(|__s| __s.num_tables);
-            StoreOffsetTable_74((result).clone(), offset, _flavor, _num_tables)
+        offset = ({
+            StoreOffsetTable_74(
+                (result).clone(),
+                offset,
+                hdr.with(|__s| __s.flavor),
+                hdr.with(|__s| __s.num_tables),
+            )
         });
-        offset = __rhs;
         {
             let mut i: u16 = 0_u16;
             'loop_: while ({ (i as i32) } < { (hdr.with(|__s| __s.num_tables) as i32) }) {
@@ -3001,31 +2953,29 @@ pub fn WriteHeaders_80(
                             )
                         })
                         .write((offset as u32));
-                    let __rhs = ({
+                    offset = ({
                         StoreTableEntry_75((result).clone(), (offset as u32), {
                             (*sorted_tables.borrow())[(i as usize)].tag
                         })
                     });
-                    offset = __rhs;
                 }
                 i.prefix_inc();
             }
         }
     }
-    if (({
-        (!({
-            let _buf: AnyPtr = (output.decay().offset(0_usize)).to_any();
-            let _n: usize = (*output.borrow()).len();
-            (*out.upgrade().deref_mut()).Write_2(_buf, _n)
-        }) as i64)
-    }) != 0)
+    if ((!({
+        (*out.upgrade().deref_mut()).Write_2((output.decay().offset(0_usize)).to_any(), {
+            (*output.borrow()).len()
+        })
+    }) as i64)
+        != 0)
     {
         return false;
     }
     let __rhs = ({
-        let _buf: Ptr<u8> = (output.decay().offset(0_usize));
-        let _size: usize = (*output.borrow()).len();
-        ComputeULongSum_26(_buf, _size)
+        ComputeULongSum_26((output.decay().offset(0_usize)), {
+            (*output.borrow()).len()
+        })
     });
     field!(metadata, header_checksum).write(__rhs);
     return true;
@@ -3094,24 +3044,21 @@ pub fn ConvertWOFF2ToTTF_83(
     }
     let mut src_buf: Ptr<u8> = data.offset(({ (*hdr.borrow()).compressed_offset }) as isize);
     let uncompressed_buf: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::from_fn(
-        ({ ({ (*hdr.borrow()).uncompressed_size } as usize) }),
+        ({ (*hdr.borrow()).uncompressed_size } as usize),
         |_| 0_u8,
     )));
-    if (({ (({ (*hdr.borrow()).uncompressed_size } < 1_u32) as i64) }) != 0) {
+    if ((({ (*hdr.borrow()).uncompressed_size } < 1_u32) as i64) != 0) {
         return false;
     }
-    if (({
-        (!({
-            let _dst_size: usize = ({ (*hdr.borrow()).uncompressed_size } as usize);
-            let _src_size: usize = ({ (*hdr.borrow()).compressed_length } as usize);
-            Woff2Uncompress_72(
-                (uncompressed_buf.decay().offset(0_usize)),
-                _dst_size,
-                (src_buf).clone(),
-                _src_size,
-            )
-        }) as i64)
-    }) != 0)
+    if ((!({
+        Woff2Uncompress_72(
+            (uncompressed_buf.decay().offset(0_usize)),
+            ({ (*hdr.borrow()).uncompressed_size } as usize),
+            (src_buf).clone(),
+            ({ (*hdr.borrow()).compressed_length } as usize),
+        )
+    }) as i64)
+        != 0)
     {
         return false;
     }
@@ -3119,20 +3066,17 @@ pub fn ConvertWOFF2ToTTF_83(
         let mut i: usize = 0_usize;
         'loop_: while (i < (*metadata.borrow()).font_infos.len()) {
             'for_body: {
-                if (({
-                    (!({
-                        let _transformed_buf_size: u32 = { (*hdr.borrow()).uncompressed_size };
-                        let _hdr: Ptr<WOFF2Header_56> = (hdr.as_pointer());
-                        ReconstructFont_78(
-                            (uncompressed_buf.decay().offset(0_usize)),
-                            _transformed_buf_size,
-                            (metadata.as_pointer()),
-                            _hdr,
-                            i,
-                            (out).clone(),
-                        )
-                    }) as i64)
-                }) != 0)
+                if ((!({
+                    ReconstructFont_78(
+                        (uncompressed_buf.decay().offset(0_usize)),
+                        { (*hdr.borrow()).uncompressed_size },
+                        (metadata.as_pointer()),
+                        (hdr.as_pointer()),
+                        i,
+                        (out).clone(),
+                    )
+                }) as i64)
+                    != 0)
                 {
                     return false;
                 }
@@ -3268,7 +3212,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         __tmp2
     };
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({ GetFileContent_84((*filename.borrow()).clone()) }),
+        ({ GetFileContent_84({ (*filename.borrow()).clone() }) }),
     ));
     let mut raw_input: Ptr<u8> = input.decay().reinterpret_cast::<u8>();
     let output: Value<Vec<i8>> = Rc::new(RefCell::new(
@@ -3280,7 +3224,9 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                 ));
                 (match (Rc::new(RefCell::new(
                     (({
-                        ComputeWOFF2FinalSize_81((raw_input).clone(), ((*input.borrow()).len() - 1))
+                        ComputeWOFF2FinalSize_81((raw_input).clone(), {
+                            ((*input.borrow()).len() - 1)
+                        })
                     }) as u64),
                 ))
                 .as_pointer(),)
@@ -3307,16 +3253,18 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     let mut ok: bool = ({
         ConvertWOFF2ToTTF_83(
             (raw_input).clone(),
-            ((*input.borrow()).len() - 1),
+            { ((*input.borrow()).len() - 1) },
             (out.as_pointer()).to_dyn::<dyn woff2_WOFF2Out>(|w| w),
         )
     });
     if ok {
         ({
-            let _start: RandomAccessIterator<i8> = RandomAccessIterator::Vec(output.decay());
-            let _end: RandomAccessIterator<i8> = RandomAccessIterator::Vec(output.decay())
-                .iter_add(({ (({ (*out.borrow_mut()).Size() }) as isize) }));
-            SetFileContents_85((outfilename).clone(), _start, _end)
+            SetFileContents_85(
+                (outfilename).clone(),
+                RandomAccessIterator::Vec(output.decay()),
+                RandomAccessIterator::Vec(output.decay())
+                    .iter_add(({ (({ (*out.borrow_mut()).Size() }) as isize) })),
+            )
         });
     }
     return if ok { 0 } else { 1 };
@@ -3326,10 +3274,7 @@ impl woff2_WOFF2Out for woff2_WOFF2MemoryOut {
         return { self.offset_ };
     }
     fn Write_2(&mut self, mut buf: AnyPtr, mut n: usize) -> bool {
-        return ({
-            let _offset: usize = { self.offset_ };
-            self.Write_3(buf, _offset, n)
-        });
+        return ({ self.Write_3(buf, { self.offset_ }, n) });
     }
     fn Write_3(&mut self, mut buf: AnyPtr, mut offset: usize, mut n: usize) -> bool {
         if (offset > { self.buf_size_ }) || (n > ({ self.buf_size_ }).wrapping_sub(offset)) {
@@ -3359,10 +3304,7 @@ impl woff2_WOFF2Out for woff2_WOFF2StringOut {
         return { self.offset_ };
     }
     fn Write_2(&mut self, mut buf: AnyPtr, mut n: usize) -> bool {
-        return ({
-            let _offset: usize = { self.offset_ };
-            self.Write_3(buf, _offset, n)
-        });
+        return ({ self.Write_3(buf, { self.offset_ }, n) });
     }
     fn Write_3(&mut self, mut buf: AnyPtr, mut offset: usize, mut n: usize) -> bool {
         if (offset > { self.max_size_ }) || (n > ({ self.max_size_ }).wrapping_sub(offset)) {
@@ -3425,7 +3367,7 @@ pub trait RebuildMetadata_58Impl {
 }
 impl RebuildMetadata_58Impl for Ptr<RebuildMetadata_58> {
     fn move_assign(&self, _a0: Ptr<RebuildMetadata_58>) -> Ptr<RebuildMetadata_58> {
-        field!((*self), header_checksum).write({ { (*_a0.upgrade().deref()).header_checksum } });
+        field!((*self), header_checksum).write({ (*_a0.upgrade().deref()).header_checksum });
         field!((*self), font_infos).with_mut(|__b0| {
             (*__b0) = field!(_a0, font_infos).with_mut(std::mem::take);
         });
@@ -3440,9 +3382,9 @@ pub trait TtcFont_55Impl {
 }
 impl TtcFont_55Impl for Ptr<TtcFont_55> {
     fn move_assign(&self, _a0: Ptr<TtcFont_55>) -> Ptr<TtcFont_55> {
-        field!((*self), flavor).write({ { (*_a0.upgrade().deref()).flavor } });
-        field!((*self), dst_offset).write({ { (*_a0.upgrade().deref()).dst_offset } });
-        field!((*self), header_checksum).write({ { (*_a0.upgrade().deref()).header_checksum } });
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), dst_offset).write({ (*_a0.upgrade().deref()).dst_offset });
+        field!((*self), header_checksum).write({ (*_a0.upgrade().deref()).header_checksum });
         field!((*self), table_indices).with_mut(|__b0| {
             (*__b0) = field!(_a0, table_indices).with_mut(std::mem::take);
         });
@@ -3454,9 +3396,9 @@ pub trait WOFF2FontInfo_57Impl {
 }
 impl WOFF2FontInfo_57Impl for Ptr<WOFF2FontInfo_57> {
     fn move_assign(&self, _a0: Ptr<WOFF2FontInfo_57>) -> Ptr<WOFF2FontInfo_57> {
-        field!((*self), num_glyphs).write({ { (*_a0.upgrade().deref()).num_glyphs } });
-        field!((*self), index_format).write({ { (*_a0.upgrade().deref()).index_format } });
-        field!((*self), num_hmetrics).write({ { (*_a0.upgrade().deref()).num_hmetrics } });
+        field!((*self), num_glyphs).write({ (*_a0.upgrade().deref()).num_glyphs });
+        field!((*self), index_format).write({ (*_a0.upgrade().deref()).index_format });
+        field!((*self), num_hmetrics).write({ (*_a0.upgrade().deref()).num_hmetrics });
         field!((*self), x_mins).with_mut(|__b0| {
             (*__b0) = field!(_a0, x_mins).with_mut(std::mem::take);
         });
@@ -3471,15 +3413,12 @@ pub trait WOFF2Header_56Impl {
 }
 impl WOFF2Header_56Impl for Ptr<WOFF2Header_56> {
     fn move_assign(&self, _a0: Ptr<WOFF2Header_56>) -> Ptr<WOFF2Header_56> {
-        field!((*self), flavor).write({ { (*_a0.upgrade().deref()).flavor } });
-        field!((*self), header_version).write({ { (*_a0.upgrade().deref()).header_version } });
-        field!((*self), num_tables).write({ { (*_a0.upgrade().deref()).num_tables } });
-        field!((*self), compressed_offset)
-            .write({ { (*_a0.upgrade().deref()).compressed_offset } });
-        field!((*self), compressed_length)
-            .write({ { (*_a0.upgrade().deref()).compressed_length } });
-        field!((*self), uncompressed_size)
-            .write({ { (*_a0.upgrade().deref()).uncompressed_size } });
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
+        field!((*self), num_tables).write({ (*_a0.upgrade().deref()).num_tables });
+        field!((*self), compressed_offset).write({ (*_a0.upgrade().deref()).compressed_offset });
+        field!((*self), compressed_length).write({ (*_a0.upgrade().deref()).compressed_length });
+        field!((*self), uncompressed_size).write({ (*_a0.upgrade().deref()).uncompressed_size });
         field!((*self), tables).with_mut(|__b0| {
             (*__b0) = field!(_a0, tables).with_mut(std::mem::take);
         });
@@ -3543,13 +3482,13 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
         {
             return false;
         }
-        value.write({
+        value.write(
             (elem!(
                 (*self).with(|__s| __s.buffer_.clone()),
                 (*self).with(|__s| __s.offset_)
             )
-            .read())
-        });
+            .read()),
+        );
         field!((*self), offset_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -3588,7 +3527,7 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
         {
             return false;
         }
-        value.write({
+        value.write(
             (((((elem!(
                 (*self).with(|__s| __s.buffer_.clone()),
                 (*self).with(|__s| __s.offset_)
@@ -3605,8 +3544,8 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
                     (*self).with(|__s| __s.buffer_.clone()),
                     ((*self).with(|__s| __s.offset_)).wrapping_add(2_usize)
                 )
-                .read()) as u32))
-        });
+                .read()) as u32)),
+        );
         field!((*self), offset_).write({ ((*self).with(|__s| __s.offset_)).wrapping_add(3_usize) });
         return true;
     }

@@ -19,12 +19,14 @@ pub fn matmul_0(a: Ptr<Vec<Vec<i32>>>, b: Ptr<Vec<Vec<i32>>>, c: Ptr<Vec<Vec<i32
                                 let mut j: i32 = 0;
                                 'loop_: while (j < n) {
                                     'for_body: {
-                                        let __rhs = ({
-                                            (index!(index!(a, (i as usize)), (k as usize)).read())
-                                        } * {
-                                            (index!(index!(b, (k as usize)), (j as usize)).read())
-                                        });
                                         {
+                                            let __rhs = ({
+                                                (index!(index!(a, (i as usize)), (k as usize))
+                                                    .read())
+                                            } * {
+                                                (index!(index!(b, (k as usize)), (j as usize))
+                                                    .read())
+                                            });
                                             index!(index!(c, (i as usize)), (j as usize))
                                                 .with_mut(|__v| *__v = *__v + __rhs)
                                         };
@@ -65,10 +67,10 @@ fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while (j < N) {
                         'for_body: {
-                            let __rhs = ((i + j) % 7);
-                            index!(elem!(a.decay(), (i as usize)), (j as usize)).write(__rhs);
-                            let __rhs = ((i * j) % 5);
-                            index!(elem!(b.decay(), (i as usize)), (j as usize)).write(__rhs);
+                            index!(elem!(a.decay(), (i as usize)), (j as usize))
+                                .write(((i + j) % 7));
+                            index!(elem!(b.decay(), (i as usize)), (j as usize))
+                                .write(((i * j) % 5));
                         }
                         j.prefix_inc();
                     }

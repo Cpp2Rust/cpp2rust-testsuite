@@ -63,9 +63,7 @@ unsafe fn main_0() -> i32 {
                         'for_body: {
                             let mut p: *mut i32 = (*row).as_mut_ptr();
                             (unsafe {
-                                let _p: *mut i32 = p;
-                                let _n: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0));
-                                smooth_1(_p, _n)
+                                smooth_1(p, (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0)))
                             });
                             out += (unsafe {
                                 let _p: *const i32 = (p).cast_const();

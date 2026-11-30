@@ -298,8 +298,7 @@ pub fn Store255UShort_11(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>)
     ({ Write255UShort_10((packed.as_pointer()), val) });
     'loop_: for packed_byte in IterRange::new(packed.decay().begin(), packed.decay().end()) {
         let mut packed_byte: u8 = (packed_byte.iter_deref().read());
-        let __rhs = packed_byte;
-        elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+        elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(packed_byte);
     }
 }
 pub fn Read255UShort_12(mut buf: Ptr<woff2_Buffer>, mut value: Ptr<u32>) -> bool {
@@ -354,9 +353,9 @@ pub fn ReadBase128_17(mut buf: Ptr<woff2_Buffer>, mut value: Ptr<u32>) -> bool {
                 if ((result & 4261412864_u32) != 0) {
                     return false;
                 }
-                result = { ((result << 7) | ((((*code.borrow()) as i32) & 127) as u32)) };
+                result = ((result << 7) | ((((*code.borrow()) as i32) & 127) as u32));
                 if ((((*code.borrow()) as i32) & 128) == 0) {
-                    value.write({ result });
+                    value.write(result);
                     return true;
                 }
             }
@@ -387,8 +386,7 @@ pub fn StoreBase128_19(mut len: usize, mut offset: Ptr<usize>, mut dst: Ptr<u8>)
                 if (i < (size).wrapping_sub(1_usize)) {
                     b |= 128;
                 }
-                let __rhs = (b as u8);
-                elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+                elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((b as u8));
             }
             i.prefix_inc();
         }
@@ -607,32 +605,26 @@ impl woff2_FontCollection {
     }
 }
 pub fn StoreU32_28(mut dst: Ptr<u8>, mut offset: usize, mut x: u32) -> usize {
-    elem!(dst, offset).write({ ((x >> 24) as u8) });
-    elem!(dst, (offset).wrapping_add(1_usize)).write({ ((x >> 16) as u8) });
-    elem!(dst, (offset).wrapping_add(2_usize)).write({ ((x >> 8) as u8) });
-    elem!(dst, (offset).wrapping_add(3_usize)).write({ (x as u8) });
+    elem!(dst, offset).write(((x >> 24) as u8));
+    elem!(dst, (offset).wrapping_add(1_usize)).write(((x >> 16) as u8));
+    elem!(dst, (offset).wrapping_add(2_usize)).write(((x >> 8) as u8));
+    elem!(dst, (offset).wrapping_add(3_usize)).write((x as u8));
     return (offset).wrapping_add(4_usize);
 }
 pub fn Store16_29(mut dst: Ptr<u8>, mut offset: usize, mut x: i32) -> usize {
-    elem!(dst, offset).write({ ((x >> 8) as u8) });
-    elem!(dst, (offset).wrapping_add(1_usize)).write({ (x as u8) });
+    elem!(dst, offset).write(((x >> 8) as u8));
+    elem!(dst, (offset).wrapping_add(1_usize)).write((x as u8));
     return (offset).wrapping_add(2_usize);
 }
 pub fn StoreU32_30(mut val: u32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
-    let __rhs = ((val >> 24) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = ((val >> 16) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = ((val >> 8) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = (val as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 24) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 16) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 8) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((val as u8));
 }
 pub fn Store16_31(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
-    let __rhs = ((val >> 8) as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
-    let __rhs = (val as u8);
-    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(__rhs);
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(((val >> 8) as u8));
+    elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write((val as u8));
 }
 pub fn StoreBytes_32(mut data: Ptr<u8>, mut len: usize, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
     {
@@ -680,13 +672,11 @@ pub fn ReadTrueTypeFont_33(
                 {
                     return false;
                 }
-                let __rhs = { (*table.borrow()).length };
                 match (field_ptr!(table.as_pointer(), offset),) {
                     (__tmp_9,) => ({ (*intervals.borrow_mut()).subscript(__tmp_9, || 0_u32) }),
                 }
-                .write(__rhs);
-                (*table.borrow_mut()).data =
-                    { data.offset(({ (*table.borrow()).offset }) as isize) };
+                .write({ (*table.borrow()).length });
+                (*table.borrow_mut()).data = data.offset(({ (*table.borrow()).offset }) as isize);
                 if field_ptr!(font, tables).with(
                     |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                         __m.find(&field_ptr!(table.as_pointer(), tag))
@@ -904,7 +894,7 @@ pub fn FontFileSize_38(font: Ptr<woff2_Font>) -> usize {
         let mut end_offset: usize = ((padding_size)
             .wrapping_add((table.with(|__s| __s.offset) as usize)))
         .wrapping_add((table.with(|__s| __s.length) as usize));
-        let __rhs = (({
+        max_offset = (({
             let __tmp_14: Value<u64> = Rc::new(RefCell::new((max_offset as u64)));
             let __tmp_15: Value<u64> = Rc::new(RefCell::new((end_offset as u64)));
             (if CppLess::less(&__tmp_14.as_pointer(), &__tmp_15.as_pointer()) {
@@ -914,7 +904,6 @@ pub fn FontFileSize_38(font: Ptr<woff2_Font>) -> usize {
             }
             .read())
         }) as usize);
-        max_offset = __rhs;
     }
     return max_offset;
 }
@@ -925,7 +914,7 @@ pub fn FontCollectionFileSize_39(font_collection: Ptr<woff2_FontCollection>) -> 
         field_ref!(font_collection, fonts).decay().end(),
     ) {
         let font: Ptr<woff2_Font> = font.iter_deref();
-        let __rhs = (({
+        max_offset = (({
             let __tmp_17: Value<u64> = Rc::new(RefCell::new((max_offset as u64)));
             (match (
                 Rc::new(RefCell::new((({ FontFileSize_38((font).clone()) }) as u64))).as_pointer(),
@@ -940,19 +929,12 @@ pub fn FontCollectionFileSize_39(font_collection: Ptr<woff2_FontCollection>) -> 
             }
             .read())
         }) as usize);
-        max_offset = __rhs;
     }
     return max_offset;
 }
 pub fn WriteFont_40(font: Ptr<woff2_Font>, mut dst: Ptr<u8>, mut dst_size: usize) -> bool {
     let offset: Value<usize> = Rc::new(RefCell::new(0_usize));
-    return ({
-        let _font: Ptr<woff2_Font> = (font).clone();
-        let _offset: Ptr<usize> = (offset.as_pointer());
-        let _dst: Ptr<u8> = dst;
-        let _dst_size: usize = dst_size;
-        WriteFont_41(_font, _offset, _dst, _dst_size)
-    });
+    return ({ WriteFont_41((font).clone(), (offset.as_pointer()), dst, dst_size) });
 }
 pub fn WriteTableRecord_42(
     mut table: Ptr<woff2_Font_Table>,
@@ -965,7 +947,7 @@ pub fn WriteTableRecord_42(
         return false;
     }
     if ({ woff2_Font_TableImpl::IsReused(&table) }) {
-        table = { table.with(|__s| __s.reuse_of.clone()) };
+        table = table.with(|__s| __s.reuse_of.clone());
     }
     ({ StoreU32_30(table.with(|__s| __s.tag), (offset).clone(), (dst).clone()) });
     ({
@@ -997,11 +979,7 @@ pub fn WriteTable_43(
     mut dst: Ptr<u8>,
     mut dst_size: usize,
 ) -> bool {
-    if !({
-        let _offset: Ptr<usize> = (offset).clone();
-        let _dst_size: usize = dst_size;
-        WriteTableRecord_42((table).clone(), _offset, (dst).clone(), _dst_size)
-    }) {
+    if !({ WriteTableRecord_42((table).clone(), (offset).clone(), (dst).clone(), dst_size) }) {
         return false;
     }
     if !({ woff2_Font_TableImpl::IsReused(&table) }) {
@@ -1089,13 +1067,11 @@ pub fn WriteFont_41(
     ) {
         let i: Ptr<(Value<u32>, Value<woff2_Font_Table>)> = i.iter_deref();
         if !({
-            let _offset: Ptr<usize> = (offset).clone();
-            let _dst_size: usize = dst_size;
             WriteTable_43(
-                (*i.upgrade().deref()).1.as_pointer(),
-                _offset,
+                { (*i.upgrade().deref()).1.as_pointer() },
+                (offset).clone(),
                 (dst).clone(),
-                _dst_size,
+                dst_size,
             )
         }) {
             return false;
@@ -1136,7 +1112,7 @@ pub fn WriteFontCollection_44(
     });
     ({
         StoreU32_30(
-            (((*font_collection.upgrade().deref()).fonts.len()) as u32),
+            { (((*font_collection.upgrade().deref()).fonts.len()) as u32) },
             (offset.as_pointer()),
             (dst).clone(),
         )
@@ -1163,17 +1139,18 @@ pub fn WriteFontCollection_44(
                 let font: Ptr<woff2_Font> = field_ref!(font_collection, fonts).decay().offset(i);
                 ({
                     StoreU32_30(
-                        ((*offset.borrow()) as u32),
+                        { ((*offset.borrow()) as u32) },
                         (offset_table.as_pointer()),
                         (dst).clone(),
                     )
                 });
                 if !({
-                    let _font: Ptr<woff2_Font> = (font).clone();
-                    let _offset: Ptr<usize> = (offset.as_pointer());
-                    let _dst: Ptr<u8> = (dst).clone();
-                    let _dst_size: usize = dst_size;
-                    WriteFont_41(_font, _offset, _dst, _dst_size)
+                    WriteFont_41(
+                        (font).clone(),
+                        (offset.as_pointer()),
+                        (dst).clone(),
+                        dst_size,
+                    )
                 }) {
                     return false;
                 }
@@ -1184,14 +1161,10 @@ pub fn WriteFontCollection_44(
     return true;
 }
 pub fn NumGlyphs_45(font: Ptr<woff2_Font>) -> i32 {
-    let mut head_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kHeadTableTag_1.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
-    let mut loca_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kLocaTableTag_2.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
+    let mut head_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kHeadTableTag_1.with(|rc| *rc.borrow())) });
+    let mut loca_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kLocaTableTag_2.with(|rc| *rc.borrow())) });
     if (((head_table).is_null()) || ((loca_table).is_null()))
         || (head_table.with(|__s| __s.length) < 52_u32)
     {
@@ -1206,10 +1179,8 @@ pub fn NumGlyphs_45(font: Ptr<woff2_Font>) -> i32 {
         .wrapping_sub(1_u32)) as i32);
 }
 pub fn IndexFormat_46(font: Ptr<woff2_Font>) -> i32 {
-    let mut head_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kHeadTableTag_1.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
+    let mut head_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kHeadTableTag_1.with(|rc| *rc.borrow())) });
     if (head_table).is_null() {
         return 0;
     }
@@ -1224,18 +1195,12 @@ pub fn GetGlyphData_47(
     if (glyph_index < 0) {
         return false;
     }
-    let mut head_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kHeadTableTag_1.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
-    let mut loca_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kLocaTableTag_2.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
-    let mut glyf_table: Ptr<woff2_Font_Table> = ({
-        let _tag: u32 = kGlyfTableTag_0.with(|rc| *rc.borrow());
-        woff2_FontImpl::FindTable_3(&font, _tag)
-    });
+    let mut head_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kHeadTableTag_1.with(|rc| *rc.borrow())) });
+    let mut loca_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kLocaTableTag_2.with(|rc| *rc.borrow())) });
+    let mut glyf_table: Ptr<woff2_Font_Table> =
+        ({ woff2_FontImpl::FindTable_3(&font, kGlyfTableTag_0.with(|rc| *rc.borrow())) });
     if ((((head_table).is_null()) || ((loca_table).is_null())) || ((glyf_table).is_null()))
         || (head_table.with(|__s| __s.length) < 52_u32)
     {
@@ -1305,8 +1270,7 @@ pub fn RemoveDigitalSignature_48(mut font: Ptr<woff2_Font>) -> bool {
             .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
     {
         Map::erase(field_ptr!(font, tables), &({ (*it.borrow()).clone() }));
-        let __rhs = (((*font.upgrade().deref()).tables.len()) as u16);
-        field!(font, num_tables).write(__rhs);
+        field!(font, num_tables).write({ (((*font.upgrade().deref()).tables.len()) as u16) });
     }
     return true;
 }
@@ -1442,7 +1406,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         outfilename.decay()
     );
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(
-        ({ GetFileContent_49((*filename.borrow()).clone()) }),
+        ({ GetFileContent_49({ (*filename.borrow()).clone() }) }),
     ));
     let file: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
         { input.decay().reinterpret_cast::<u8>() },
@@ -1563,7 +1527,10 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                     i,
                     offset,
                     ((*flags.borrow()) as i32),
-                    Rc::new(RefCell::new(({ PrintTag_51(((*tag.borrow()) as i32),) }))).decay(),
+                    Rc::new(RefCell::new(
+                        ({ PrintTag_51({ ((*tag.borrow()) as i32) },) })
+                    ))
+                    .decay(),
                     (*origLength.borrow())
                 );
                 let mut xform_version: u8 = (((((*flags.borrow()) as i32) >> 6) & 3) as u8);
@@ -1639,10 +1606,10 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                                     j,
                                     Rc::new(RefCell::new(
                                         ({
-                                            PrintTag_51(
+                                            PrintTag_51({
                                                 (table_tags[((*table_idx.borrow()) as usize)]
-                                                    as i32),
-                                            )
+                                                    as i32)
+                                            })
                                         })
                                     ))
                                     .decay(),
@@ -1717,13 +1684,13 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
         {
             return false;
         }
-        value.write({
+        value.write(
             (elem!(
                 (*self).with(|__s| __s.buffer_.clone()),
                 (*self).with(|__s| __s.offset_)
             )
-            .read())
-        });
+            .read()),
+        );
         field!((*self), offset_).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -1762,7 +1729,7 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
         {
             return false;
         }
-        value.write({
+        value.write(
             (((((elem!(
                 (*self).with(|__s| __s.buffer_.clone()),
                 (*self).with(|__s| __s.offset_)
@@ -1779,8 +1746,8 @@ impl woff2_BufferImpl for Ptr<woff2_Buffer> {
                     (*self).with(|__s| __s.buffer_.clone()),
                     ((*self).with(|__s| __s.offset_)).wrapping_add(2_usize)
                 )
-                .read()) as u32))
-        });
+                .read()) as u32)),
+        );
         field!((*self), offset_).write({ ((*self).with(|__s| __s.offset_)).wrapping_add(3_usize) });
         return true;
     }
@@ -1877,8 +1844,8 @@ pub trait woff2_FontImpl {
 }
 impl woff2_FontImpl for Ptr<woff2_Font> {
     fn move_assign(&self, _a0: Ptr<woff2_Font>) -> Ptr<woff2_Font> {
-        field!((*self), flavor).write({ { (*_a0.upgrade().deref()).flavor } });
-        field!((*self), num_tables).write({ { (*_a0.upgrade().deref()).num_tables } });
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), num_tables).write({ (*_a0.upgrade().deref()).num_tables });
         field!((*self), tables).with_mut(|__b0| {
             (*__b0) = field!(_a0, tables).with_mut(std::mem::take);
         });
@@ -2008,8 +1975,8 @@ pub trait woff2_FontCollectionImpl {
 }
 impl woff2_FontCollectionImpl for Ptr<woff2_FontCollection> {
     fn move_assign(&self, _a0: Ptr<woff2_FontCollection>) -> Ptr<woff2_FontCollection> {
-        field!((*self), flavor).write({ { (*_a0.upgrade().deref()).flavor } });
-        field!((*self), header_version).write({ { (*_a0.upgrade().deref()).header_version } });
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
         field!((*self), tables).with_mut(|__b0| {
             (*__b0) = field!(_a0, tables).with_mut(std::mem::take);
         });
@@ -2025,16 +1992,16 @@ pub trait woff2_Font_TableImpl {
 }
 impl woff2_Font_TableImpl for Ptr<woff2_Font_Table> {
     fn move_assign(&self, _a0: Ptr<woff2_Font_Table>) -> Ptr<woff2_Font_Table> {
-        field!((*self), tag).write({ { (*_a0.upgrade().deref()).tag } });
-        field!((*self), checksum).write({ { (*_a0.upgrade().deref()).checksum } });
-        field!((*self), offset).write({ { (*_a0.upgrade().deref()).offset } });
-        field!((*self), length).write({ { (*_a0.upgrade().deref()).length } });
-        field!((*self), data).write({ { (*_a0.upgrade().deref()).data.clone() } });
+        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
+        field!((*self), checksum).write({ (*_a0.upgrade().deref()).checksum });
+        field!((*self), offset).write({ (*_a0.upgrade().deref()).offset });
+        field!((*self), length).write({ (*_a0.upgrade().deref()).length });
+        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
         field!((*self), buffer).with_mut(|__b0| {
             (*__b0) = field!(_a0, buffer).with_mut(std::mem::take);
         });
-        field!((*self), reuse_of).write({ { (*_a0.upgrade().deref()).reuse_of.clone() } });
-        field!((*self), flag_byte).write({ { (*_a0.upgrade().deref()).flag_byte } });
+        field!((*self), reuse_of).write({ (*_a0.upgrade().deref()).reuse_of.clone() });
+        field!((*self), flag_byte).write({ (*_a0.upgrade().deref()).flag_byte });
         return (*self).clone();
     }
     fn IsReused(&self) -> bool {

@@ -23,15 +23,11 @@ pub fn matmul_1(mut a: Ptr<Box<[i32]>>, mut b: Ptr<Box<[i32]>>, mut c: Ptr<Box<[
                                 'loop_: while (j < N_0.with(|rc| *rc.borrow())) {
                                     'for_body: {
                                         {
-                                            let __rhs = {
-                                                ({
-                                                    (elem!(a.offset((i) as isize).decay(), k)
-                                                        .read())
-                                                } * {
-                                                    (elem!(b.offset((k) as isize).decay(), j)
-                                                        .read())
-                                                })
-                                            };
+                                            let __rhs = ({
+                                                (elem!(a.offset((i) as isize).decay(), k).read())
+                                            } * {
+                                                (elem!(b.offset((k) as isize).decay(), j).read())
+                                            });
                                             elem!(c.offset((i) as isize).decay(), j)
                                                 .with_mut(|__v| *__v = *__v + __rhs)
                                         };
@@ -76,8 +72,8 @@ fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while (j < N_0.with(|rc| *rc.borrow())) {
                         'for_body: {
-                            (*a.borrow_mut())[(i) as usize][(j) as usize] = { ((i + j) % 7) };
-                            (*b.borrow_mut())[(i) as usize][(j) as usize] = { ((i * j) % 5) };
+                            (*a.borrow_mut())[(i) as usize][(j) as usize] = ((i + j) % 7);
+                            (*b.borrow_mut())[(i) as usize][(j) as usize] = ((i * j) % 5);
                         }
                         j.prefix_inc();
                     }

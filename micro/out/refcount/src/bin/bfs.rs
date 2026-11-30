@@ -63,7 +63,7 @@ pub fn BFS_0(graph: Ptr<Graph>, mut start_vertex: u32) -> Ptr<u32> {
         'loop_: while ({ i } < { graph.with(|__s| __s.V) }) {
             'for_body: {
                 elem!(visited, i).write(false);
-                elem!(pred, i).write({ i });
+                elem!(pred, i).write(i);
             }
             i.prefix_inc();
         }
@@ -81,10 +81,10 @@ pub fn BFS_0(graph: Ptr<Graph>, mut start_vertex: u32) -> Ptr<u32> {
                     if !(elem!(visited, adj_vertex).read()) {
                         elem!(visited, adj_vertex).write(true);
                         ({ QueueImpl::enqueue(&Q.as_pointer(), adj_vertex) });
-                        elem!(pred, adj_vertex).write({ (current_vertex as u32) });
+                        elem!(pred, adj_vertex).write((current_vertex as u32));
                     }
                 }
-                head = { head.with(|__s| __s.next.clone()) };
+                head = head.with(|__s| __s.next.clone());
             }
         }
     }
@@ -208,16 +208,14 @@ pub trait GraphImpl {
 }
 impl GraphImpl for Ptr<Graph> {
     fn push(&self, mut src: u32, mut dst: u32) {
-        let __rhs = Ptr::alloc(GraphNode {
+        elem!((*self).with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
             vertex: dst,
             next: (elem!((*self).with(|__s| __s.adj.clone()), src).read()),
-        });
-        elem!((*self).with(|__s| __s.adj.clone()), src).write(__rhs);
-        let __rhs = Ptr::alloc(GraphNode {
+        }));
+        elem!((*self).with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
             vertex: src,
             next: (elem!((*self).with(|__s| __s.adj.clone()), dst).read()),
-        });
-        elem!((*self).with(|__s| __s.adj.clone()), dst).write(__rhs);
+        }));
     }
 }
 pub trait QueueImpl {
@@ -230,12 +228,11 @@ impl QueueImpl for Ptr<Queue> {
         if ((*self).with(|__s| __s.back) == (*self).with(|__s| __s.capacity)) {
             return;
         }
-        let __rhs = (elem as u32);
         elem!(
             (*self).with(|__s| __s.elems.clone()),
             field!((*self), back).with_mut(|__v| __v.postfix_inc())
         )
-        .write(__rhs);
+        .write((elem as u32));
     }
     fn dequeue(&self) -> u32 {
         if ({ QueueImpl::empty(self) }) {

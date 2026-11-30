@@ -24,8 +24,7 @@ fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
-                            let __rhs = i;
-                            array.decay().offset((i as usize)).write(__rhs);
+                            array.decay().offset((i as usize)).write(i);
                         }
                         i.prefix_inc();
                     }

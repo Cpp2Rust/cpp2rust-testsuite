@@ -11,7 +11,7 @@ pub fn smooth_0(mut p: Ptr<i32>, mut n: i32) {
         let mut j: i32 = 1;
         'loop_: while (j < n) {
             'for_body: {
-                elem!(p, j).write({ (((elem!(p, j).read()) + (elem!(p, (j - 1)).read())) % 1000) });
+                elem!(p, j).write((((elem!(p, j).read()) + (elem!(p, (j - 1)).read())) % 1000));
             }
             j.prefix_inc();
         }
@@ -43,8 +43,8 @@ fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while (j < N) {
                         'for_body: {
-                            let __rhs = ((i * j) % 7);
-                            index!(elem!(grid.decay(), (i as usize)), (j as usize)).write(__rhs);
+                            index!(elem!(grid.decay(), (i as usize)), (j as usize))
+                                .write(((i * j) % 7));
                         }
                         j.prefix_inc();
                     }
@@ -64,16 +64,8 @@ fn main_0() -> i32 {
                         'for_body: {
                             let mut p: Ptr<i32> =
                                 (grid.decay().offset((i as usize)).decay().offset(0_usize));
-                            ({
-                                let _p: Ptr<i32> = (p).clone();
-                                let _n: i32 = N;
-                                smooth_0(_p, _n)
-                            });
-                            out += ({
-                                let _p: Ptr<i32> = (p).clone();
-                                let _end: Ptr<i32> = p.offset((N) as isize);
-                                sum_1(_p, _end)
-                            });
+                            ({ smooth_0((p).clone(), N) });
+                            out += ({ sum_1((p).clone(), p.offset((N) as isize)) });
                         }
                         i.prefix_inc();
                     }

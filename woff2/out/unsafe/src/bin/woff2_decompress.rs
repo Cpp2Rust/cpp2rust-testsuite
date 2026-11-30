@@ -1881,8 +1881,8 @@ pub unsafe fn ReconstructGlyf_67(
                 if ((!(unsafe { Pad4_65(out) }) as i64) != 0) {
                     return false;
                 }
-                (*glyf_checksum) = (*glyf_checksum).wrapping_add(
-                    (unsafe {
+                {
+                    let __tmp_4 = (unsafe {
                         ComputeULongSum_26(
                             (glyph_buf
                                 .as_deref_mut()
@@ -1890,8 +1890,9 @@ pub unsafe fn ReconstructGlyf_67(
                             .cast_const(),
                             glyph_size,
                         )
-                    }),
-                );
+                    });
+                    (*glyf_checksum) = (*glyf_checksum).wrapping_add(__tmp_4)
+                };
                 if ((n_contours as i32) > (0)) {
                     let mut x_min_buf: woff2_Buffer = woff2_Buffer::new(
                         {
@@ -2872,16 +2873,16 @@ pub unsafe fn WriteHeaders_80(
         }
     } else {
         {
-            let mut __tmp_4 = { sorted_tables.begin() };
-            let __n = sorted_tables.end().iter_distance(&__tmp_4);
+            let mut __tmp_5 = { sorted_tables.begin() };
+            let __n = sorted_tables.end().iter_distance(&__tmp_5);
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| (*__tmp_4.iter_at(__x)).cmp(&*__tmp_4.iter_at(__y)));
+            __order.sort_by(|&__x, &__y| (*__tmp_5.iter_at(__x)).cmp(&*__tmp_5.iter_at(__y)));
             let __values: Vec<_> = __order
                 .iter()
-                .map(|&__i| std::ptr::read(__tmp_4.iter_at(__i)))
+                .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
                 .collect();
             for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__tmp_4.iter_at(__i), __v);
+                std::ptr::write(__tmp_5.iter_at(__i), __v);
             }
         };
     }

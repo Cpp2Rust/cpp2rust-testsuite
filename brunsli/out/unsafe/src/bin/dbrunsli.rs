@@ -1249,7 +1249,7 @@ pub static mut kInitProb_80: std::cell::LazyCell<u8> =
 pub static mut kInitProbCount_81: std::cell::LazyCell<u8> =
     std::cell::LazyCell::new(|| unsafe { 3_u8 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, DestructibleUnsafe)]
 pub struct brunsli_Prob {
     prob8: u8,
     total: u8,
@@ -1674,7 +1674,7 @@ pub unsafe fn IsEmptyBlockContext_106(mut prev: *const i32, mut x: i32) -> i32 {
     return ((*prev.offset(((x) - (1)) as isize)) + (*prev.offset((x) as isize)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructibleUnsafe)]
 pub struct brunsli_ComponentStateDC {
     pub width: i32,
     pub is_zero_prob: brunsli_Prob,
@@ -1753,7 +1753,7 @@ impl brunsli_ComponentStateDC {
 }
 impl brunsli_ComponentStateDC {
     pub unsafe fn destructor(&mut self) {
-        brunsli_Prob::destructor(&mut self.is_zero_prob);
+        DestructibleUnsafe::destroy(&raw mut self.is_zero_prob);
     }
 }
 impl Default for brunsli_ComponentStateDC {
@@ -1762,7 +1762,7 @@ impl Default for brunsli_ComponentStateDC {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructibleUnsafe)]
 pub struct brunsli_ComponentState {
     pub width: i32,
     pub context_offset: i32,
@@ -1956,9 +1956,7 @@ impl brunsli_ComponentState {
 }
 impl brunsli_ComponentState {
     pub unsafe fn destructor(&mut self) {
-        for __e in self.num_nonzero_prob.iter_mut() {
-            brunsli_Prob::destructor(__e);
-        }
+        DestructibleUnsafe::destroy(&raw mut self.num_nonzero_prob);
     }
 }
 impl Default for brunsli_ComponentState {
@@ -3190,7 +3188,7 @@ pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT: brunsli_BrunsliDecode
 pub const brunsli_BrunsliDecoder_Status_ERROR: brunsli_BrunsliDecoder_Status = 2;
 pub const brunsli_BrunsliDecoder_Status_DONE: brunsli_BrunsliDecoder_Status = 3;
 #[repr(C)]
-#[derive(FnPtrArg, DestructorUnsafe)]
+#[derive(FnPtrArg, DestructibleUnsafe)]
 pub struct brunsli_BrunsliDecoder {
     jpg_: Option<Box<brunsli_JPEGData>>,
     state_: Option<Box<brunsli_internal_dec_State>>,
@@ -5592,67 +5590,67 @@ pub unsafe fn DecodeScanInfo_151(
     );
     'loop_: while true {
         'switch: {
-            match { ( ( * js ) . stage  as i32 )  } { __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  =>  { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg  ) ) . scan_info  [ ( ( * js ) . i  ) ] as *mut brunsli_JPEGScanInfo ) ;
-  ;
- ;
- if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 22_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } ( * si  ) . Ss   = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 6_u32 , ) } )  as i32 )  ;
- ( * si  ) . Se   = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 6_u32 , ) } )  as i32 )  ;
- ( * si  ) . Ah   = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 4_u32 , ) } )  as i32 )  ;
- ( * si  ) . Al   = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 4_u32 , ) } )  as i32 )  ;
- ( * si  ) . num_components   = ( ( ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } )  ) . wrapping_add ( 1_u32 ) ) as usize )  ;
- ( * js ) . j   = 0_usize  ;
- ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT  ;
- continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  =>  { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg  ) ) . scan_info  [ ( ( * js ) . i  ) ] as *mut brunsli_JPEGScanInfo ) ;
-  ;
- ;
- if ( ( ( * js ) . j  ) < ( ( * si  ) . num_components  ) ) { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 6_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } ( &mut ( * si  ) ) . components  [ ( ( * js ) . j  ) ] . comp_idx    = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } )  as u8 )  ;
- ( &mut ( * si  ) ) . components  [ ( ( * js ) . j  ) ] . dc_tbl_idx    = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } )  as i32 )  ;
- ( &mut ( * si  ) ) . components  [ ( ( * js ) . j  ) ] . ac_tbl_idx    = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } )  as i32 )  ;
- ( * js ) . j  .postfix_inc() ;
- } else { ( * js ) . last_block_idx   = - 1_i32  ;
- ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION  ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION as i32 )  =>  { { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 1_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } if ( ( unsafe { BrunsliBitReaderRead_126 ( br , 1_u32 , ) } )  != 0 ) { ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA  ;
- } else { ( * js ) . last_block_idx   = 0  ;
- ( * js ) . last_num   = 0  ;
- ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION  ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  =>  { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg  ) ) . scan_info  [ ( ( * js ) . i  ) ] as *mut brunsli_JPEGScanInfo ) ;
-  ;
- ;
- if ! ( ( unsafe { DecodeVarint_144 ( ( & mut ( * js ) . varint  as *mut brunsli_internal_dec_VarintState ) , br , 28_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } let mut block_idx : i32 = ( ( ( ( ( * js ) . last_block_idx  ) + ( ( ( * js ) . varint  . value  as i32 ) ) ) ) + ( 1 ) ) ;
-  ;
- ;
- ( * si  ) . reset_points  .push(block_idx )  ;
- ( * js ) . last_block_idx   = block_idx  ;
- if ( ( ( * js ) . last_block_idx  ) > ( ( ( ( 1 ) << ( 30 ) ) ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN  ;
- } ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION  ;
- continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION as i32 )  =>  { { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 1_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } if ( ( unsafe { BrunsliBitReaderRead_126 ( br , 1_u32 , ) } )  != 0 ) { ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA  ;
- } else { ( unsafe { maybe_add_zero_run  .call ( ) } ) ;
- ( * js ) . i  .prefix_inc() ;
- if ( ( ( * js ) . i  ) < ( ( * js ) . num_scans  ) ) { ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON  ;
- continue 'loop_ ;
- } return brunsli_BrunsliStatus_BRUNSLI_OK  ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA as i32 )  =>  { { if ! ( ( unsafe { DecodeVarint_144 ( ( & mut ( * js ) . varint  as *mut brunsli_internal_dec_VarintState ) , br , 28_usize , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
- } let mut block_idx : i32 = ( ( ( * js ) . last_block_idx  ) + ( ( ( * js ) . varint  . value  as i32 ) ) ) ;
-  ;
- ;
- if ( ( block_idx ) > ( ( * js ) . last_block_idx  ) ) { ( unsafe { maybe_add_zero_run  .call ( ) } ) ;
- } ( * js ) . last_num  .prefix_inc() ;
- ( * js ) . last_block_idx   = block_idx  ;
- if ( ( ( * js ) . last_block_idx  ) > ( ( ( ( 1 ) << ( 30 ) ) ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN  ;
- } ( * js ) . stage   = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION  ;
- continue 'loop_ ;
- } }, _ =>  { return brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR  ;
- }, }
+            match { ( ( * js ) . stage as i32 )  } { __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  => { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg ) ) . scan_info [ ( ( * js ) . i ) ] as *mut brunsli_JPEGScanInfo ) ;
+;
+;
+if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 22_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} ( * si ) . Ss = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 6_u32 , ) } ) as i32 ) ;
+( * si ) . Se = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 6_u32 , ) } ) as i32 ) ;
+( * si ) . Ah = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 4_u32 , ) } ) as i32 ) ;
+( * si ) . Al = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 4_u32 , ) } ) as i32 ) ;
+( * si ) . num_components = ( ( ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } ) ) . wrapping_add ( 1_u32 ) ) as usize ) ;
+( * js ) . j = 0_usize ;
+( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT ;
+continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  => { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg ) ) . scan_info [ ( ( * js ) . i ) ] as *mut brunsli_JPEGScanInfo ) ;
+;
+;
+if ( ( ( * js ) . j ) < ( ( * si ) . num_components ) ) { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 6_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} ( &mut ( * si ) ) . components [ ( ( * js ) . j ) ] . comp_idx = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } ) as u8 ) ;
+( &mut ( * si ) ) . components [ ( ( * js ) . j ) ] . dc_tbl_idx = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } ) as i32 ) ;
+( &mut ( * si ) ) . components [ ( ( * js ) . j ) ] . ac_tbl_idx = ( ( unsafe { BrunsliBitReaderRead_126 ( br , 2_u32 , ) } ) as i32 ) ;
+( * js ) . j .postfix_inc() ;
+} else { ( * js ) . last_block_idx = - 1_i32 ;
+( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION as i32 )  => { { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 1_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} if ( ( unsafe { BrunsliBitReaderRead_126 ( br , 1_u32 , ) } ) != 0 ) { ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA ;
+} else { ( * js ) . last_block_idx = 0 ;
+( * js ) . last_num = 0 ;
+( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  => { { let mut si : *mut brunsli_JPEGScanInfo = ( & mut ( &mut ( * jpg ) ) . scan_info [ ( ( * js ) . i ) ] as *mut brunsli_JPEGScanInfo ) ;
+;
+;
+if ! ( ( unsafe { DecodeVarint_144 ( ( & mut ( * js ) . varint as *mut brunsli_internal_dec_VarintState ) , br , 28_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let mut block_idx : i32 = ( ( ( ( ( * js ) . last_block_idx ) + ( ( ( * js ) . varint . value as i32 ) ) ) ) + ( 1 ) ) ;
+;
+;
+( * si ) . reset_points .push(block_idx ) ;
+( * js ) . last_block_idx = block_idx ;
+if ( ( ( * js ) . last_block_idx ) > ( ( ( ( 1 ) << ( 30 ) ) ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
+} ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ;
+continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION as i32 )  => { { if ! ( ( unsafe { BrunsliBitReaderCanRead_134 ( br , 1_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} if ( ( unsafe { BrunsliBitReaderRead_126 ( br , 1_u32 , ) } ) != 0 ) { ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA ;
+} else { ( unsafe { maybe_add_zero_run .call ( ) } ) ;
+( * js ) . i .prefix_inc() ;
+if ( ( ( * js ) . i ) < ( ( * js ) . num_scans ) ) { ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON ;
+continue 'loop_ ;
+} return brunsli_BrunsliStatus_BRUNSLI_OK ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA as i32 )  => { { if ! ( ( unsafe { DecodeVarint_144 ( ( & mut ( * js ) . varint as *mut brunsli_internal_dec_VarintState ) , br , 28_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let mut block_idx : i32 = ( ( ( * js ) . last_block_idx ) + ( ( ( * js ) . varint . value as i32 ) ) ) ;
+;
+;
+if ( ( block_idx ) > ( ( * js ) . last_block_idx ) ) { ( unsafe { maybe_add_zero_run .call ( ) } ) ;
+} ( * js ) . last_num .prefix_inc() ;
+( * js ) . last_block_idx = block_idx ;
+if ( ( ( * js ) . last_block_idx ) > ( ( ( ( 1 ) << ( 30 ) ) ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
+} ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION ;
+continue 'loop_ ;
+} }, _ => { return brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR ;
+}, }
         };
     }
     panic!("ub: non-void function does not return a value")
@@ -5764,10 +5762,7 @@ pub unsafe fn DecodeNumNonzeros_154(
                         in_,
                     )
                 });
-                (unsafe {
-                    let _val: i32 = bit;
-                    brunsli_Prob::Add(&mut (*bst.offset((ctx) as isize)), _val)
-                });
+                (unsafe { brunsli_Prob::Add(&mut (*bst.offset((ctx) as isize)), bit) });
                 ctx = ((2_usize).wrapping_mul(ctx)).wrapping_add((bit as usize));
             }
             b.prefix_inc();
@@ -5929,7 +5924,7 @@ pub unsafe fn DecodeDC_157(
                                                         (*s).ans_decoder = ans;
                                                         (*s).bit_reader = br;
                                                         (*s).arith_decoder = ac;
-                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
+                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
                                                     }
                                                     let is_empty_ctx: i32 = (unsafe {
                                                         IsEmptyBlockContext_106(
@@ -5993,11 +5988,9 @@ pub unsafe fn DecodeDC_157(
                                                         });
                                                         if !(is_zero != 0) {
                                                             let avg_ctx: i32 = (unsafe {
-                                                                let _vals: *const i32 =
-                                                                    (prev_abs).cast_const();
-                                                                let _x: i32 = x;
                                                                 WeightedAverageContextDC_97(
-                                                                    _vals, _x,
+                                                                    (prev_abs).cast_const(),
+                                                                    x,
                                                                 )
                                                             });
                                                             let sign_ctx: i32 = (((*prev_sgn
@@ -6010,7 +6003,7 @@ pub unsafe fn DecodeDC_157(
                                                                     [(sign_ctx as usize)]
                                                                     as *mut brunsli_Prob);
                                                             sign = (unsafe {
-                                                                brunsli_BinaryArithmeticDecoder :: ReadBit ( &mut ac  , ( ( unsafe { brunsli_Prob :: get_proba ( & ( * ( sign_p ) .cast_const()  )  , ) } )  as i32 ) , in_ , )
+                                                                brunsli_BinaryArithmeticDecoder :: ReadBit ( &mut ac , ( ( unsafe { brunsli_Prob :: get_proba ( & ( * ( sign_p ) .cast_const() ) , ) } ) as i32 ) , in_ , )
                                                             });
                                                             (unsafe {
                                                                 brunsli_Prob::Add(
@@ -6022,30 +6015,33 @@ pub unsafe fn DecodeDC_157(
                                                                 .offset((avg_ctx) as isize))
                                                                 as i32);
                                                             let mut code: i32 = (unsafe {
-                                                                let _code: *const brunsli_ANSDecodingData  = & ( * ( * state  ) . entropy_codes  . offset ( ( entropy_ix ) as isize ) ) ;
-                                                                let _in_: *mut brunsli_WordSource =
-                                                                    in_;
                                                                 brunsli_ANSDecoder::ReadSymbol(
-                                                                    &mut ans, _code, _in_,
+                                                                    &mut ans,
+                                                                    &(*(*state)
+                                                                        .entropy_codes
+                                                                        .offset(
+                                                                            (entropy_ix) as isize,
+                                                                        )),
+                                                                    in_,
                                                                 )
                                                             });
-                                                            if ( ( code ) < ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) ) { abs_val  = ( ( code ) + ( 1 ) )  ;
- } else { let mut nbits : i32 = ( ( code ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) ) ;
-  ;
- ;
- let mut p_first_extra_bit : *mut brunsli_Prob = ( & mut ( &mut ( * c  ) ) . first_extra_bit_prob  [ ( ( nbits as usize ) ) ] as *mut brunsli_Prob ) ;
-  ;
- ;
- let mut first_extra_bit : i32 = ( unsafe { brunsli_BinaryArithmeticDecoder :: ReadBit ( &mut ac  , ( ( unsafe { brunsli_Prob :: get_proba ( & ( * ( p_first_extra_bit ) .cast_const()  )  , ) } )  as i32 ) , in_ , ) } )  ;
-  ;
- ;
- ( unsafe { brunsli_Prob :: Add ( &mut ( * p_first_extra_bit  )  , first_extra_bit , ) } )  ;
- let mut extra_bits_val : i32 = ( ( first_extra_bit ) << ( nbits ) ) ;
-  ;
- ;
- if ( ( nbits ) > ( 0 ) ) { extra_bits_val  |= ( ( unsafe { brunsli_BitSource :: ReadBits ( &mut br  , nbits , in_ , ) } )  as i32 )  ;
- } abs_val  = ( ( ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) - ( 1 ) ) ) + ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ) + ( extra_bits_val ) )  ;
- }
+                                                            if ( ( code ) < ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) ) { abs_val = ( ( code ) + ( 1 ) ) ;
+} else { let mut nbits : i32 = ( ( code ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) ) ;
+;
+;
+let mut p_first_extra_bit : *mut brunsli_Prob = ( & mut ( &mut ( * c ) ) . first_extra_bit_prob [ ( ( nbits as usize ) ) ] as *mut brunsli_Prob ) ;
+;
+;
+let mut first_extra_bit : i32 = ( unsafe { brunsli_BinaryArithmeticDecoder :: ReadBit ( &mut ac , ( ( unsafe { brunsli_Prob :: get_proba ( & ( * ( p_first_extra_bit ) .cast_const() ) , ) } ) as i32 ) , in_ , ) } ) ;
+;
+;
+( unsafe { brunsli_Prob :: Add ( &mut ( * p_first_extra_bit ) , first_extra_bit , ) } ) ;
+let mut extra_bits_val : i32 = ( ( first_extra_bit ) << ( nbits ) ) ;
+;
+;
+if ( ( nbits ) > ( 0 ) ) { extra_bits_val |= ( ( unsafe { brunsli_BitSource :: ReadBits ( &mut br , nbits , in_ , ) } ) as i32 ) ;
+} abs_val = ( ( ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)) ) - ( 1 ) ) ) + ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ) + ( extra_bits_val ) ) ;
+}
                                                         }
                                                     }
                                                     (*prev_abs.offset((x) as isize)) = abs_val;
@@ -6208,10 +6204,7 @@ pub unsafe fn DecodeAcBlock_159(cookie: *const brunsli_AcBlockCookie) -> usize {
                             in_,
                         )
                     });
-                    (unsafe {
-                        let _val: i32 = is_zero;
-                        brunsli_Prob::Add(&mut (*p), _val)
-                    });
+                    (unsafe { brunsli_Prob::Add(&mut (*p), is_zero) });
                 }
                 let mut abs_val: i32 = 0;
                 let mut sign: i32 = 1;
@@ -6280,10 +6273,7 @@ pub unsafe fn DecodeAcBlock_159(cookie: *const brunsli_AcBlockCookie) -> usize {
                             in_,
                         )
                     });
-                    (unsafe {
-                        let _val: i32 = sign;
-                        brunsli_Prob::Add(&mut (*sign_p), _val)
-                    });
+                    (unsafe { brunsli_Prob::Add(&mut (*sign_p), sign) });
                     (*c.prev_sgn.offset((k) as isize)) = ((sign) + (1));
                     sign = ((1) - ((2) * (sign)));
                     let z_dens_ctx: usize =
@@ -6296,10 +6286,11 @@ pub unsafe fn DecodeAcBlock_159(cookie: *const brunsli_AcBlockCookie) -> usize {
                     let mut entropy_ix: usize =
                         ((*c.context_map.offset((histo_ix) as isize)) as usize);
                     let mut code: i32 = (unsafe {
-                        let _code: *const brunsli_ANSDecodingData =
-                            &(*c.entropy_codes.offset((entropy_ix) as isize));
-                        let _in_: *mut brunsli_WordSource = in_;
-                        brunsli_ANSDecoder::ReadSymbol(&mut ans, _code, _in_)
+                        brunsli_ANSDecoder::ReadSymbol(
+                            &mut ans,
+                            &(*c.entropy_codes.offset((entropy_ix) as isize)),
+                            in_,
+                        )
                     });
                     if ((code)
                         < (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_135)))
@@ -6320,10 +6311,7 @@ pub unsafe fn DecodeAcBlock_159(cookie: *const brunsli_AcBlockCookie) -> usize {
                                 in_,
                             )
                         });
-                        (unsafe {
-                            let _val: i32 = first_extra_bit;
-                            brunsli_Prob::Add(&mut (*p), _val)
-                        });
+                        (unsafe { brunsli_Prob::Add(&mut (*p), first_extra_bit) });
                         let mut extra_bits_val: i32 = ((first_extra_bit) << (nbits));
                         if ((nbits) > (0)) {
                             extra_bits_val = ((extra_bits_val as u32)
@@ -6540,7 +6528,7 @@ pub unsafe fn DecodeAC_160(
                                                         (*ac_dc_state).next_component = i;
                                                         (*ac_dc_state).next_iy = iy;
                                                         (*ac_dc_state).next_x = c.x;
-                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA  ;
+                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
                                                     }
                                                     let mut num_nonzeros: usize =
                                                         (unsafe { DecodeAcBlock_159(&c) });
@@ -9504,13 +9492,8 @@ impl brunsli_BrunsliDecoder {
             });
             'loop_: while true {}
         };
-        let mut serialization_status: brunsli_internal_dec_SerializationStatus = (unsafe {
-            let _state: *mut brunsli_internal_dec_State = state;
-            let _jpg: *const brunsli_JPEGData = &(*jpg);
-            let _available_out: *mut usize = available_out;
-            let _next_out: *mut *mut u8 = next_out;
-            SerializeJpeg_206(_state, _jpg, _available_out, _next_out)
-        });
+        let mut serialization_status: brunsli_internal_dec_SerializationStatus =
+            (unsafe { SerializeJpeg_206(state, &(*jpg), available_out, next_out) });
         if ((serialization_status) == (brunsli_internal_dec_SerializationStatus_ERROR)) {
             return brunsli_BrunsliDecoder_Status_ERROR;
         }
@@ -9640,10 +9623,8 @@ pub unsafe fn DecodeContextMap_188(
         }) {
             return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
         }
-        let mut code: u32 = ((unsafe {
-            let _br: *mut brunsli_BrunsliBitReader = br;
-            brunsli_HuffmanDecodingData::ReadSymbol(&(*entropy), _br)
-        }) as u32);
+        let mut code: u32 =
+            ((unsafe { brunsli_HuffmanDecodingData::ReadSymbol(&(*entropy), br) }) as u32);
         if ((code) == (0_u32)) {
             (*map.offset((*i) as isize)) = 0_u8;
             (*i).prefix_inc();
@@ -10584,10 +10565,12 @@ pub unsafe fn BuildHuffmanTable_218(
             'for_body: {
                 code.value = (*sorted.offset((symbol.postfix_inc()) as isize));
                 (unsafe {
-                    let _table: *mut brunsli_HuffmanCode =
-                        (&mut (*table.offset((key) as isize)) as *mut brunsli_HuffmanCode);
-                    let _code: brunsli_HuffmanCode = code;
-                    ReplicateValue_222(_table, step, table_size, _code)
+                    ReplicateValue_222(
+                        (&mut (*table.offset((key) as isize)) as *mut brunsli_HuffmanCode),
+                        step,
+                        table_size,
+                        code,
+                    )
                 });
                 key = (unsafe { GetNextKey_221(key, (code.bits as usize)) });
             }
@@ -10644,11 +10627,13 @@ pub unsafe fn BuildHuffmanTable_218(
                     code.bits = (((len).wrapping_sub(root_bits)) as u8);
                     code.value = (*sorted.offset((symbol.postfix_inc()) as isize));
                     (unsafe {
-                        let _table: *mut brunsli_HuffmanCode = (&mut (*table
-                            .offset(((key) >> (root_bits)) as isize))
-                            as *mut brunsli_HuffmanCode);
-                        let _code: brunsli_HuffmanCode = code;
-                        ReplicateValue_222(_table, step, table_size, _code)
+                        ReplicateValue_222(
+                            (&mut (*table.offset(((key) >> (root_bits)) as isize))
+                                as *mut brunsli_HuffmanCode),
+                            step,
+                            table_size,
+                            code,
+                        )
                     });
                     key = (unsafe { GetNextKey_221(key, len) });
                 }
@@ -11283,11 +11268,7 @@ pub unsafe fn EncodeDHT_245(
             huff_table =
                 (&mut (&mut (*state)).dc_huff_table[(index)] as *mut brunsli_HuffmanCodeTable);
         }
-        if !(unsafe {
-            let _huff: *const brunsli_JPEGHuffmanCode = huff;
-            let _table: *mut brunsli_HuffmanCodeTable = huff_table;
-            BuildHuffmanCodeTable_240(_huff, _table)
-        }) {
+        if !(unsafe { BuildHuffmanCodeTable_240(huff, huff_table) }) {
             return false;
         }
         let mut total_count: usize = 0_usize;
@@ -11903,12 +11884,7 @@ pub unsafe fn DoEncodeScan_255(
         }
     );
     if (((*ss).stage as i32) == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32)) {
-        if !(unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _scan_info: *const brunsli_JPEGScanInfo = scan_info;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !(unsafe { EncodeSOS_244(jpg, scan_info, state) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         (unsafe {
@@ -12103,7 +12079,7 @@ pub unsafe fn DoEncodeScan_255(
                                                                 (*ss)
                                                                     .extra_zero_runs_pos
                                                                     .prefix_inc();
-                                                                ( * ss ) . next_extra_zero_run_index   = (( unsafe { get_next_extra_zero_run_index  .call ( ) } ) ).clone() ;
+                                                                ( * ss ) . next_extra_zero_run_index = (( unsafe { get_next_extra_zero_run_index .call ( ) } ) ).clone() ;
                                                             }
                                                             let mut coeffs: *const i16 = (&(&(*c))
                                                                 .coeffs
@@ -12112,13 +12088,11 @@ pub unsafe fn DoEncodeScan_255(
                                                             let mut ok: bool = false;
                                                             {
                                                                 ok = (unsafe {
-                                                                    let _coeffs: *const i16 =
-                                                                        coeffs;
-                                                                    let _dc_huff: *const brunsli_HuffmanCodeTable  = dc_huff ;
-                                                                    let _ac_huff: *const brunsli_HuffmanCodeTable  = ac_huff ;
-                                                                    let _num_zero_runs: i32 =
-                                                                        num_zero_runs;
-                                                                    let _last_dc_coeff: *mut i16 =
+                                                                    EncodeDCTBlockSequential_252(
+                                                                        coeffs,
+                                                                        dc_huff,
+                                                                        ac_huff,
+                                                                        num_zero_runs,
                                                                         (*ss)
                                                                             .last_dc_coeff
                                                                             .as_mut_ptr()
@@ -12126,20 +12100,13 @@ pub unsafe fn DoEncodeScan_255(
                                                                                 ((*si).comp_idx
                                                                                     as i32)
                                                                                     as isize,
-                                                                            );
-                                                                    let _bw: *mut brunsli_internal_dec_BitWriter  = bw ;
-                                                                    EncodeDCTBlockSequential_252(
-                                                                        _coeffs,
-                                                                        _dc_huff,
-                                                                        _ac_huff,
-                                                                        _num_zero_runs,
-                                                                        _last_dc_coeff,
-                                                                        _bw,
+                                                                            ),
+                                                                        bw,
                                                                     )
                                                                 });
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR  ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             (*ss).block_scan_index.prefix_inc();
                                                         }
@@ -12226,12 +12193,7 @@ pub unsafe fn DoEncodeScan_256(
         }
     );
     if (((*ss).stage as i32) == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32)) {
-        if !(unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _scan_info: *const brunsli_JPEGScanInfo = scan_info;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !(unsafe { EncodeSOS_244(jpg, scan_info, state) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         (unsafe {
@@ -12426,7 +12388,7 @@ pub unsafe fn DoEncodeScan_256(
                                                                 (*ss)
                                                                     .extra_zero_runs_pos
                                                                     .prefix_inc();
-                                                                ( * ss ) . next_extra_zero_run_index   = (( unsafe { get_next_extra_zero_run_index  .call ( ) } ) ).clone() ;
+                                                                ( * ss ) . next_extra_zero_run_index = (( unsafe { get_next_extra_zero_run_index .call ( ) } ) ).clone() ;
                                                             }
                                                             let mut coeffs: *const i16 = (&(&(*c))
                                                                 .coeffs
@@ -12436,24 +12398,12 @@ pub unsafe fn DoEncodeScan_256(
                                                             {
                                                                 {
                                                                     ok = (unsafe {
-                                                                        let _coeffs: *const i16 =
-                                                                            coeffs;
-                                                                        let _dc_huff: *const brunsli_HuffmanCodeTable  = dc_huff ;
-                                                                        let _ac_huff: *const brunsli_HuffmanCodeTable  = ac_huff ;
-                                                                        let _Ss: i32 = Ss;
-                                                                        let _Se: i32 = Se;
-                                                                        let _Al: i32 = Al;
-                                                                        let _num_zero_runs: i32 =
-                                                                            num_zero_runs;
-                                                                        let _coding_state: *mut brunsli_internal_dec_DCTCodingState  = coding_state ;
-                                                                        let _last_dc_coeff: *mut i16  = ( * ss ) . last_dc_coeff  .as_mut_ptr() . offset ( ( ( ( * si ) . comp_idx  as i32 ) ) as isize ) ;
-                                                                        let _bw: *mut brunsli_internal_dec_BitWriter  = bw ;
-                                                                        EncodeDCTBlockProgressive_253 ( _coeffs , _dc_huff , _ac_huff , _Ss , _Se , _Al , _num_zero_runs , _coding_state , _last_dc_coeff , _bw , )
+                                                                        EncodeDCTBlockProgressive_253 ( coeffs , dc_huff , ac_huff , Ss , Se , Al , num_zero_runs , coding_state , ( * ss ) . last_dc_coeff .as_mut_ptr() . offset ( ( ( ( * si ) . comp_idx as i32 ) ) as isize ) , bw , )
                                                                     });
                                                                 }
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR  ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             (*ss).block_scan_index.prefix_inc();
                                                         }
@@ -12540,12 +12490,7 @@ pub unsafe fn DoEncodeScan_257(
         }
     );
     if (((*ss).stage as i32) == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32)) {
-        if !(unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _scan_info: *const brunsli_JPEGScanInfo = scan_info;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !(unsafe { EncodeSOS_244(jpg, scan_info, state) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         (unsafe {
@@ -12740,7 +12685,7 @@ pub unsafe fn DoEncodeScan_257(
                                                                 (*ss)
                                                                     .extra_zero_runs_pos
                                                                     .prefix_inc();
-                                                                ( * ss ) . next_extra_zero_run_index   = (( unsafe { get_next_extra_zero_run_index  .call ( ) } ) ).clone() ;
+                                                                ( * ss ) . next_extra_zero_run_index = (( unsafe { get_next_extra_zero_run_index .call ( ) } ) ).clone() ;
                                                             }
                                                             let mut coeffs: *const i16 = (&(&(*c))
                                                                 .coeffs
@@ -12750,28 +12695,20 @@ pub unsafe fn DoEncodeScan_257(
                                                             {
                                                                 {
                                                                     ok = (unsafe {
-                                                                        let _coeffs: *const i16 =
-                                                                            coeffs;
-                                                                        let _ac_huff: *const brunsli_HuffmanCodeTable  = ac_huff ;
-                                                                        let _Ss: i32 = Ss;
-                                                                        let _Se: i32 = Se;
-                                                                        let _Al: i32 = Al;
-                                                                        let _coding_state: *mut brunsli_internal_dec_DCTCodingState  = coding_state ;
-                                                                        let _bw: *mut brunsli_internal_dec_BitWriter  = bw ;
                                                                         EncodeRefinementBits_254(
-                                                                            _coeffs,
-                                                                            _ac_huff,
-                                                                            _Ss,
-                                                                            _Se,
-                                                                            _Al,
-                                                                            _coding_state,
-                                                                            _bw,
+                                                                            coeffs,
+                                                                            ac_huff,
+                                                                            Ss,
+                                                                            Se,
+                                                                            Al,
+                                                                            coding_state,
+                                                                            bw,
                                                                         )
                                                                     });
                                                                 }
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR  ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             (*ss).block_scan_index.prefix_inc();
                                                         }
@@ -12831,26 +12768,11 @@ pub unsafe fn EncodeScan_258(
     let need_sequential: bool = (!(is_progressive))
         || (((((Ah) == (0)) && ((Al) == (0))) && ((Ss) == (0))) && ((Se) == (63)));
     if need_sequential {
-        return (unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _parsing_state: *const brunsli_internal_dec_State = parsing_state;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            DoEncodeScan_255(_jpg, _parsing_state, _state)
-        });
+        return (unsafe { DoEncodeScan_255(jpg, parsing_state, state) });
     } else if ((Ah) == (0)) {
-        return (unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _parsing_state: *const brunsli_internal_dec_State = parsing_state;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            DoEncodeScan_256(_jpg, _parsing_state, _state)
-        });
+        return (unsafe { DoEncodeScan_256(jpg, parsing_state, state) });
     } else {
-        return (unsafe {
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _parsing_state: *const brunsli_internal_dec_State = parsing_state;
-            let _state: *mut brunsli_internal_dec_SerializationState = state;
-            DoEncodeScan_257(_jpg, _parsing_state, _state)
-        });
+        return (unsafe { DoEncodeScan_257(jpg, parsing_state, state) });
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -12875,27 +12797,10 @@ pub unsafe fn SerializeSection_259(
     'switch: {
         match { (marker as i32) } {
             __v if __v == 192 || __v == 193 || __v == 194 || __v == 201 || __v == 202 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _marker: u8 = marker;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeSOF_243(_jpg, _marker, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeSOF_243(jpg, marker, state) })) });
             }
             __v if __v == 196 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeDHT_245(_jpg, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeDHT_245(jpg, state) })) });
             }
             __v if __v == 208
                 || __v == 209
@@ -12909,45 +12814,16 @@ pub unsafe fn SerializeSection_259(
                 return (unsafe { to_status.call((unsafe { EncodeRestart_248(marker, state) })) });
             }
             __v if __v == 217 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeEOI_242(_jpg, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeEOI_242(jpg, state) })) });
             }
             __v if __v == 218 => {
-                return (unsafe {
-                    let _jpg: *const brunsli_JPEGData = jpg;
-                    let _parsing_state: *const brunsli_internal_dec_State = parsing_state;
-                    let _state: *mut brunsli_internal_dec_SerializationState = state;
-                    EncodeScan_258(_jpg, _parsing_state, _state)
-                });
+                return (unsafe { EncodeScan_258(jpg, parsing_state, state) });
             }
             __v if __v == 219 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeDQT_246(_jpg, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeDQT_246(jpg, state) })) });
             }
             __v if __v == 221 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeDRI_247(_jpg, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeDRI_247(jpg, state) })) });
             }
             __v if __v == 224
                 || __v == 225
@@ -12966,37 +12842,14 @@ pub unsafe fn SerializeSection_259(
                 || __v == 238
                 || __v == 239 =>
             {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _marker: u8 = marker;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeAPP_249(_jpg, _marker, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeAPP_249(jpg, marker, state) })) });
             }
             __v if __v == 254 => {
-                return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeCOM_250(_jpg, _state)
-                        }),
-                    )
-                });
+                return (unsafe { to_status.call((unsafe { EncodeCOM_250(jpg, state) })) });
             }
             __v if __v == 255 => {
                 return (unsafe {
-                    to_status.call(
-                        (unsafe {
-                            let _jpg: *const brunsli_JPEGData = jpg;
-                            let _state: *mut brunsli_internal_dec_SerializationState = state;
-                            EncodeInterMarkerData_251(_jpg, _state)
-                        }),
-                    )
+                    to_status.call((unsafe { EncodeInterMarkerData_251(jpg, state) }))
                 });
             }
             _ => {
@@ -13052,12 +12905,12 @@ pub unsafe fn WriteJpeg_261(jpg: *const brunsli_JPEGData, mut out: brunsli_JPEGO
         let mut next_out: *mut u8 = buffer.as_mut_ptr();
         let mut available_out: usize = buffer.len();
         let mut status: brunsli_internal_dec_SerializationStatus = (unsafe {
-            let _state: *mut brunsli_internal_dec_State =
-                (&mut state as *mut brunsli_internal_dec_State);
-            let _jpg: *const brunsli_JPEGData = jpg;
-            let _available_out: *mut usize = (&mut available_out as *mut usize);
-            let _next_out: *mut *mut u8 = (&mut next_out as *mut *mut u8);
-            SerializeJpeg_206(_state, _jpg, _available_out, _next_out)
+            SerializeJpeg_206(
+                (&mut state as *mut brunsli_internal_dec_State),
+                jpg,
+                (&mut available_out as *mut usize),
+                (&mut next_out as *mut *mut u8),
+            )
         });
         if ((status) != (brunsli_internal_dec_SerializationStatus_DONE))
             && ((status) != (brunsli_internal_dec_SerializationStatus_NEEDS_MORE_OUTPUT))
@@ -13192,13 +13045,8 @@ pub unsafe fn SerializeJpeg_206(
                         break;
                     }
                     let mut marker: u8 = (&(*jpg)).marker_order[((*ss).section_index)];
-                    let mut status: brunsli_internal_dec_SerializationStatus = (unsafe {
-                        let _marker: u8 = marker;
-                        let _parsing_state: *const brunsli_internal_dec_State = &(*state);
-                        let _state: *mut brunsli_internal_dec_SerializationState = (ss);
-                        let _jpg: *const brunsli_JPEGData = jpg;
-                        SerializeSection_259(_marker, _parsing_state, _state, _jpg)
-                    });
+                    let mut status: brunsli_internal_dec_SerializationStatus =
+                        (unsafe { SerializeSection_259(marker, &(*state), (ss), jpg) });
                     if ((status) == (brunsli_internal_dec_SerializationStatus_ERROR)) {
                         {}
                         (*ss).stage = brunsli_internal_dec_SerializationState_Stage_ERROR;
@@ -13452,11 +13300,7 @@ pub unsafe fn WriteFile_266(
         });
         return false;
     }
-    let mut ok: bool = (unsafe {
-        let _file: *mut ::libc::FILE = file;
-        let _content: *const Vec<libc::c_char> = content;
-        WriteFileInternal_265(_file, _content)
-    });
+    let mut ok: bool = (unsafe { WriteFileInternal_265(file, content) });
     if ((libc::fclose(file)) != (0)) {
         if ok {
             (unsafe {
@@ -13475,11 +13319,7 @@ pub unsafe fn ProcessFile_267(
     outfile_name: *const Vec<libc::c_char>,
 ) -> bool {
     let mut input: Vec<libc::c_char> = vec![0];
-    let mut ok: bool = (unsafe {
-        let _file_name: *const Vec<libc::c_char> = file_name;
-        let _content: *mut Vec<libc::c_char> = (&mut input as *mut Vec<libc::c_char>);
-        ReadFile_264(_file_name, _content)
-    });
+    let mut ok: bool = (unsafe { ReadFile_264(file_name, (&mut input as *mut Vec<libc::c_char>)) });
     if !(ok) {
         return false;
     }
@@ -13525,11 +13365,7 @@ pub unsafe fn ProcessFile_267(
             return false;
         }
     }
-    ok = (unsafe {
-        let _file_name: *const Vec<libc::c_char> = outfile_name;
-        let _content: *const Vec<libc::c_char> = &output;
-        WriteFile_266(_file_name, _content)
-    });
+    ok = (unsafe { WriteFile_266(outfile_name, &output) });
     return ok;
 }
 pub fn main() {

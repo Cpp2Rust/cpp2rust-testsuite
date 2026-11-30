@@ -1117,13 +1117,7 @@ pub unsafe fn FontCollectionFileSize_39(font_collection: *const woff2_FontCollec
 }
 pub unsafe fn WriteFont_40(font: *const woff2_Font, mut dst: *mut u8, mut dst_size: usize) -> bool {
     let mut offset: usize = 0_usize;
-    return (unsafe {
-        let _font: *const woff2_Font = font;
-        let _offset: *mut usize = (&mut offset as *mut usize);
-        let _dst: *mut u8 = dst;
-        let _dst_size: usize = dst_size;
-        WriteFont_41(_font, _offset, _dst, _dst_size)
-    });
+    return (unsafe { WriteFont_41(font, (&mut offset as *mut usize), dst, dst_size) });
 }
 pub unsafe fn WriteTableRecord_42(
     mut table: *const woff2_Font_Table,
@@ -1152,11 +1146,7 @@ pub unsafe fn WriteTable_43(
     mut dst: *mut u8,
     mut dst_size: usize,
 ) -> bool {
-    if !(unsafe {
-        let _offset: *mut usize = offset;
-        let _dst_size: usize = dst_size;
-        WriteTableRecord_42((table), _offset, dst, _dst_size)
-    }) {
+    if !(unsafe { WriteTableRecord_42((table), offset, dst, dst_size) }) {
         return false;
     }
     if !(unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
@@ -1229,11 +1219,7 @@ pub unsafe fn WriteFont_41(
     (unsafe { Store16_31((range_shift as i32), offset, dst) });
     'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
         let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-        if !(unsafe {
-            let _offset: *mut usize = offset;
-            let _dst_size: usize = dst_size;
-            WriteTable_43(&(*i).1, _offset, dst, _dst_size)
-        }) {
+        if !(unsafe { WriteTable_43(&(*i).1, offset, dst, dst_size) }) {
             return false;
         }
     }
@@ -1299,13 +1285,7 @@ pub unsafe fn WriteFontCollection_44(
             'for_body: {
                 let font: *const woff2_Font = &(&(*font_collection)).fonts[(i)];
                 (unsafe { StoreU32_30((offset as u32), (&mut offset_table as *mut usize), dst) });
-                if !(unsafe {
-                    let _font: *const woff2_Font = font;
-                    let _offset: *mut usize = (&mut offset as *mut usize);
-                    let _dst: *mut u8 = dst;
-                    let _dst_size: usize = dst_size;
-                    WriteFont_41(_font, _offset, _dst, _dst_size)
-                }) {
+                if !(unsafe { WriteFont_41(font, (&mut offset as *mut usize), dst, dst_size) }) {
                     return false;
                 }
             }
@@ -1316,12 +1296,16 @@ pub unsafe fn WriteFontCollection_44(
 }
 pub unsafe fn NumGlyphs_45(font: *const woff2_Font) -> i32 {
     let mut head_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+        )
     });
     let mut loca_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+        )
     });
     if (((head_table).is_null()) || ((loca_table).is_null())) || (((*head_table).length) < (52_u32))
     {
@@ -1337,8 +1321,10 @@ pub unsafe fn NumGlyphs_45(font: *const woff2_Font) -> i32 {
 }
 pub unsafe fn IndexFormat_46(font: *const woff2_Font) -> i32 {
     let mut head_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+        )
     });
     if (head_table).is_null() {
         return 0;
@@ -1360,16 +1346,22 @@ pub unsafe fn GetGlyphData_47(
         return false;
     }
     let mut head_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+        )
     });
     let mut loca_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+        )
     });
     let mut glyf_table: *const woff2_Font_Table = (unsafe {
-        let _tag: u32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0));
-        woff2_Font::FindTable_3(&(*font), _tag)
+        woff2_Font::FindTable_3(
+            &(*font),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+        )
     });
     if ((((head_table).is_null()) || ((loca_table).is_null())) || ((glyf_table).is_null()))
         || (((*head_table).length) < (52_u32))

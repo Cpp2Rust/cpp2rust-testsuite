@@ -65,11 +65,7 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((i) < (N)) {
                         'for_body: {
                             let mut p: *mut i32 = (&mut grid[(i as usize)][(0_usize)] as *mut i32);
-                            (unsafe {
-                                let _p: *mut i32 = p;
-                                let _n: i32 = N;
-                                smooth_0(_p, _n)
-                            });
+                            (unsafe { smooth_0(p, N) });
                             out += (unsafe {
                                 let _p: *const i32 = (p).cast_const();
                                 let _end: *const i32 = (p.offset((N) as isize)).cast_const();

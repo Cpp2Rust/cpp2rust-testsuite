@@ -11,8 +11,7 @@ pub fn initialize_0(array: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32) {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                let __rhs = i;
-                ({ (*array.upgrade().deref()).decay().offset((i as usize)) }).write(__rhs);
+                ({ (*array.upgrade().deref()).decay().offset((i as usize)) }).write(i);
             }
             i.prefix_inc();
         }

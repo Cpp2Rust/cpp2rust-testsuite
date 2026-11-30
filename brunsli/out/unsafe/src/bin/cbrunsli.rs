@@ -1249,7 +1249,7 @@ pub static mut kInitProb_80: std::cell::LazyCell<u8> =
 pub static mut kInitProbCount_81: std::cell::LazyCell<u8> =
     std::cell::LazyCell::new(|| unsafe { 3_u8 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, DestructibleUnsafe)]
 pub struct brunsli_Prob {
     prob8: u8,
     total: u8,
@@ -1674,7 +1674,7 @@ pub unsafe fn IsEmptyBlockContext_106(mut prev: *const i32, mut x: i32) -> i32 {
     return ((*prev.offset(((x) - (1)) as isize)) + (*prev.offset((x) as isize)));
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructibleUnsafe)]
 pub struct brunsli_ComponentStateDC {
     pub width: i32,
     pub is_zero_prob: brunsli_Prob,
@@ -1753,7 +1753,7 @@ impl brunsli_ComponentStateDC {
 }
 impl brunsli_ComponentStateDC {
     pub unsafe fn destructor(&mut self) {
-        brunsli_Prob::destructor(&mut self.is_zero_prob);
+        DestructibleUnsafe::destroy(&raw mut self.is_zero_prob);
     }
 }
 impl Default for brunsli_ComponentStateDC {
@@ -1762,7 +1762,7 @@ impl Default for brunsli_ComponentStateDC {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructorUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, MoveCtorUnsafe, MoveAssignUnsafe, DestructibleUnsafe)]
 pub struct brunsli_ComponentState {
     pub width: i32,
     pub context_offset: i32,
@@ -1956,9 +1956,7 @@ impl brunsli_ComponentState {
 }
 impl brunsli_ComponentState {
     pub unsafe fn destructor(&mut self) {
-        for __e in self.num_nonzero_prob.iter_mut() {
-            brunsli_Prob::destructor(__e);
-        }
+        DestructibleUnsafe::destroy(&raw mut self.num_nonzero_prob);
     }
 }
 impl Default for brunsli_ComponentState {
@@ -3371,8 +3369,10 @@ pub unsafe fn CompareAndPushToQueue_132(
         };
         let mut combo: brunsli_internal_enc_Histogram = (*out.offset((idx1) as isize));
         (unsafe {
-            let _other: *const brunsli_internal_enc_Histogram = &(*out.offset((idx2) as isize));
-            brunsli_internal_enc_Histogram::AddHistogram(&mut combo, _other)
+            brunsli_internal_enc_Histogram::AddHistogram(
+                &mut combo,
+                &(*out.offset((idx2) as isize)),
+            )
         });
         let mut cost_combo: f64 = (unsafe { PopulationCost_130(&combo) });
         if ((cost_combo) < ((threshold) - (p.cost_diff))) {
@@ -3477,12 +3477,11 @@ pub unsafe fn HistogramCombine_133(
                     'loop_: while ((idx2) < (clusters.len())) {
                         'for_body: {
                             (unsafe {
-                                let _cluster_size: *const i32 = (cluster_size).cast_const();
                                 let _idx1: i32 = (clusters[(idx1)] as i32);
                                 let _idx2: i32 = (clusters[(idx2)] as i32);
                                 CompareAndPushToQueue_132(
                                     (out).cast_const(),
-                                    _cluster_size,
+                                    (cluster_size).cast_const(),
                                     _idx1,
                                     _idx2,
                                     (&mut pairs as *mut Vec<brunsli_HistogramPair>),
@@ -3559,8 +3558,7 @@ pub unsafe fn HistogramCombine_133(
             }
             if (unsafe {
                 let _p1: *const brunsli_HistogramPair = &raw mut pairs[0];
-                let _p2: *const brunsli_HistogramPair = p;
-                operator_lt_128(_p1, _p2)
+                operator_lt_128(_p1, p)
             }) {
                 let mut front: brunsli_HistogramPair = pairs[0];
                 pairs[0] = (*p);
@@ -3580,14 +3578,11 @@ pub unsafe fn HistogramCombine_133(
             'loop_: while ((i) < (clusters.len())) {
                 'for_body: {
                     (unsafe {
-                        let _cluster_size: *const i32 = (cluster_size).cast_const();
-                        let _idx1: i32 = (best_idx1 as i32);
-                        let _idx2: i32 = (clusters[(i)] as i32);
                         CompareAndPushToQueue_132(
                             (out).cast_const(),
-                            _cluster_size,
-                            _idx1,
-                            _idx2,
+                            (cluster_size).cast_const(),
+                            (best_idx1 as i32),
+                            (clusters[(i)] as i32),
                             (&mut pairs as *mut Vec<brunsli_HistogramPair>),
                         )
                     });
@@ -3606,10 +3601,7 @@ pub unsafe fn HistogramBitCostDistance_134(
         return 0_f64;
     }
     let mut tmp: brunsli_internal_enc_Histogram = (*histogram);
-    (unsafe {
-        let _other: *const brunsli_internal_enc_Histogram = candidate;
-        brunsli_internal_enc_Histogram::AddHistogram(&mut tmp, _other)
-    });
+    (unsafe { brunsli_internal_enc_Histogram::AddHistogram(&mut tmp, candidate) });
     return ((unsafe { PopulationCost_130(&tmp) }) - ((*candidate).bit_cost_));
 }
 pub unsafe fn HistogramRemap_135(
@@ -3675,20 +3667,18 @@ pub unsafe fn HistogramRemap_135(
                     (*symbols.offset(((i).wrapping_sub(1_usize)) as isize))
                 } as i32);
                 let mut best_bits: f64 = (unsafe {
-                    let _histogram: *const brunsli_internal_enc_Histogram =
-                        &(*in_.offset((i) as isize));
-                    let _candidate: *const brunsli_internal_enc_Histogram =
-                        &(*out.offset((best_out) as isize));
-                    HistogramBitCostDistance_134(_histogram, _candidate)
+                    HistogramBitCostDistance_134(
+                        &(*in_.offset((i) as isize)),
+                        &(*out.offset((best_out) as isize)),
+                    )
                 });
                 'loop_: for k in IterRange::new(all_symbols.begin(), all_symbols.end()) {
                     let mut k: i32 = (*k.iter_deref());
                     let cur_bits: f64 = (unsafe {
-                        let _histogram: *const brunsli_internal_enc_Histogram =
-                            &(*in_.offset((i) as isize));
-                        let _candidate: *const brunsli_internal_enc_Histogram =
-                            &(*out.offset((k) as isize));
-                        HistogramBitCostDistance_134(_histogram, _candidate)
+                        HistogramBitCostDistance_134(
+                            &(*in_.offset((i) as isize)),
+                            &(*out.offset((k) as isize)),
+                        )
                     });
                     if ((cur_bits) < (best_bits)) {
                         best_bits = cur_bits;
@@ -3980,22 +3970,15 @@ impl brunsli_internal_enc_EntropyCodes {
             ans_tables_: Vec::new(),
         };
         (unsafe {
-            let _in_: *const Vec<brunsli_internal_enc_Histogram> = histograms;
-            let _num_contexts: usize =
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumAvrgContexts_83));
-            let _num_blocks: usize = num_bands;
-            let _block_group_offsets: Vec<u64> = (*offsets).clone();
-            let _max_histograms: usize =
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kMaxNumberOfHistograms_139));
             let _out: *mut Vec<brunsli_internal_enc_Histogram> =
                 (&mut this.clustered_ as *mut Vec<brunsli_internal_enc_Histogram>);
             let _histogram_symbols: *mut Vec<u32> = (&mut this.context_map_ as *mut Vec<u32>);
             ClusterHistograms_137(
-                _in_,
-                _num_contexts,
-                _num_blocks,
-                _block_group_offsets,
-                _max_histograms,
+                histograms,
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumAvrgContexts_83)),
+                num_bands,
+                (*offsets).clone(),
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kMaxNumberOfHistograms_139)),
                 _out,
                 _histogram_symbols,
             )
@@ -4552,35 +4535,19 @@ pub unsafe fn TransformAppMarker_153(
     mut transformed_marker_count: *mut usize,
 ) -> Vec<u8> {
     let mut out: Vec<u8> = Vec::new();
-    if (unsafe {
-        let _s: *const Vec<u8> = s;
-        let _out: *mut Vec<u8> = (&mut out as *mut Vec<u8>);
-        TransformApp0Marker_149(_s, _out)
-    }) {
+    if (unsafe { TransformApp0Marker_149(s, (&mut out as *mut Vec<u8>)) }) {
         (*transformed_marker_count).postfix_inc();
         return std::mem::take(&mut out);
     }
-    if (unsafe {
-        let _s: *const Vec<u8> = s;
-        let _out: *mut Vec<u8> = (&mut out as *mut Vec<u8>);
-        TransformApp2Marker_150(_s, _out)
-    }) {
+    if (unsafe { TransformApp2Marker_150(s, (&mut out as *mut Vec<u8>)) }) {
         (*transformed_marker_count).postfix_inc();
         return std::mem::take(&mut out);
     }
-    if (unsafe {
-        let _s: *const Vec<u8> = s;
-        let _out: *mut Vec<u8> = (&mut out as *mut Vec<u8>);
-        TransformApp12Marker_151(_s, _out)
-    }) {
+    if (unsafe { TransformApp12Marker_151(s, (&mut out as *mut Vec<u8>)) }) {
         (*transformed_marker_count).postfix_inc();
         return std::mem::take(&mut out);
     }
-    if (unsafe {
-        let _s: *const Vec<u8> = s;
-        let _out: *mut Vec<u8> = (&mut out as *mut Vec<u8>);
-        TransformApp14Marker_152(_s, _out)
-    }) {
+    if (unsafe { TransformApp14Marker_152(s, (&mut out as *mut Vec<u8>)) }) {
         (*transformed_marker_count).postfix_inc();
         return std::mem::take(&mut out);
     }
@@ -4712,10 +4679,7 @@ pub unsafe fn EncodeQuantTables_157(
                 }
                 let mut quant_approx: [u8; 64] = [0_u8; 64];
                 let code: i32 = (unsafe {
-                    let _q: *const brunsli_JPEGQuantTable = q;
-                    let _is_chroma: bool = ((i) > (0_usize));
-                    let _dst: *mut u8 = quant_approx.as_mut_ptr();
-                    GetQuantTableId_154(_q, _is_chroma, _dst)
+                    GetQuantTableId_154(q, ((i) > (0_usize)), quant_approx.as_mut_ptr())
                 });
                 (unsafe {
                     WriteBits_120(
@@ -5140,11 +5104,7 @@ pub unsafe fn EncodeScanInfo_159(
             });
             'loop_: while true {}
         };
-        (unsafe {
-            let _n: i32 = (((*block_idx) - (last_block_idx)) - (1));
-            let _storage: *mut brunsli_Storage = storage;
-            EncodeVarint_155(_n, 28, _storage)
-        });
+        (unsafe { EncodeVarint_155((((*block_idx) - (last_block_idx)) - (1)), 28, storage) });
         last_block_idx = (*block_idx);
     }
     (unsafe { WriteBits_120(1_usize, 0_u64, storage) });
@@ -5746,14 +5706,13 @@ impl brunsli_internal_enc_DataStream {
         let mut out: *mut u16 = ((*storage).data as *mut u16);
         let mut out_start: *const u16 = (out).cast_const();
         (unsafe {
-            let _p: *mut ::libc::c_void = (out.postfix_inc() as *mut ::libc::c_void);
-            let _v: u16 = (((state) >> (16)) as u16);
-            BrunsliUnalignedWrite16_67(_p, _v)
+            BrunsliUnalignedWrite16_67(
+                (out.postfix_inc() as *mut ::libc::c_void),
+                (((state) >> (16)) as u16),
+            )
         });
         (unsafe {
-            let _p: *mut ::libc::c_void = (out.postfix_inc() as *mut ::libc::c_void);
-            let _v: u16 = (state as u16);
-            BrunsliUnalignedWrite16_67(_p, _v)
+            BrunsliUnalignedWrite16_67((out.postfix_inc() as *mut ::libc::c_void), (state as u16))
         });
         {
             let mut i: i32 = 0;
@@ -5763,10 +5722,10 @@ impl brunsli_internal_enc_DataStream {
                         &self.code_words_[(i as usize)];
                     if ((*word).nbits != 0) {
                         (unsafe {
-                            let _p: *mut ::libc::c_void =
-                                (out.postfix_inc() as *mut ::libc::c_void);
-                            let _v: u16 = (*word).value;
-                            BrunsliUnalignedWrite16_67(_p, _v)
+                            BrunsliUnalignedWrite16_67(
+                                (out.postfix_inc() as *mut ::libc::c_void),
+                                (*word).value,
+                            )
                         });
                     }
                 }
@@ -5993,13 +5952,10 @@ pub unsafe fn EncodeValue_172(
     mut pos: *mut usize,
 ) {
     (*data.offset(((*pos).postfix_inc()) as isize)) = (unsafe { ValueMarker_28(tag) });
-    (*pos) = (*pos).wrapping_add(
-        (unsafe {
-            let _val: usize = value;
-            let _data: *mut u8 = data.offset((*pos) as isize);
-            EncodeBase128_147(_val, _data)
-        }),
-    );
+    {
+        let __tmp_20 = (unsafe { EncodeBase128_147(value, data.offset((*pos) as isize)) });
+        (*pos) = (*pos).wrapping_add(__tmp_20)
+    };
 }
 pub unsafe fn EncodeHeader_173(
     jpg: *const brunsli_JPEGData,
@@ -6031,36 +5987,36 @@ pub unsafe fn EncodeHeader_173(
     let mut subsampling: usize = ((unsafe { FrameTypeCode_170(jpg) }) as usize);
     let mut pos: usize = 0_usize;
     (unsafe {
-        let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderWidthTag_39));
-        let _data: *mut u8 = data;
         EncodeValue_172(
-            _tag,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderWidthTag_39)),
             ((*jpg).width as usize),
-            _data,
+            data,
             (&mut pos as *mut usize),
         )
     });
     (unsafe {
-        let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderHeightTag_40));
-        let _data: *mut u8 = data;
         EncodeValue_172(
-            _tag,
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderHeightTag_40)),
             ((*jpg).height as usize),
-            _data,
+            data,
             (&mut pos as *mut usize),
         )
     });
     (unsafe {
-        let _tag: u8 =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderVersionCompTag_41));
-        let _data: *mut u8 = data;
-        EncodeValue_172(_tag, version_comp, _data, (&mut pos as *mut usize))
+        EncodeValue_172(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderVersionCompTag_41)),
+            version_comp,
+            data,
+            (&mut pos as *mut usize),
+        )
     });
     (unsafe {
-        let _tag: u8 =
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderSubsamplingTag_42));
-        let _data: *mut u8 = data;
-        EncodeValue_172(_tag, subsampling, _data, (&mut pos as *mut usize))
+        EncodeValue_172(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderSubsamplingTag_42)),
+            subsampling,
+            data,
+            (&mut pos as *mut usize),
+        )
     });
     (*len) = pos;
     return true;
@@ -6079,14 +6035,10 @@ pub unsafe fn EncodeMetaData_174(
             'for_body: {
                 let s: *const Vec<u8> = &(&(*jpg)).app_data[(i)];
                 (unsafe {
-                    let _dst: *mut Vec<u8> = (&mut metadata as *mut Vec<u8>);
                     let mut _src: Vec<u8> = (unsafe {
-                        let _s: *const Vec<u8> = s;
-                        let _transformed_marker_count: *mut usize =
-                            (&mut transformed_marker_count as *mut usize);
-                        TransformAppMarker_153(_s, _transformed_marker_count)
+                        TransformAppMarker_153(s, (&mut transformed_marker_count as *mut usize))
                     });
-                    Append_73(_dst, &mut _src)
+                    Append_73((&mut metadata as *mut Vec<u8>), &mut _src)
                 });
             }
             i.prefix_inc();
@@ -6129,11 +6081,7 @@ pub unsafe fn EncodeMetaData_174(
     };
     'loop_: for s in IterRange::new((*jpg).com_data.begin(), (*jpg).com_data.end()) {
         let s: *const Vec<u8> = &(*s.iter_deref());
-        (unsafe {
-            let _dst: *mut Vec<u8> = (&mut metadata as *mut Vec<u8>);
-            let _src: *const Vec<u8> = s;
-            Append_73(_dst, _src)
-        });
+        (unsafe { Append_73((&mut metadata as *mut Vec<u8>), s) });
     }
     if !((*jpg).tail_data.is_empty()) {
         let marker: [u8; 1] = [217_u8];
@@ -6153,7 +6101,7 @@ pub unsafe fn EncodeMetaData_174(
     if !(BrotliEncoderCompress_unsafe(
         (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrotliQuality_142)),
         (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrotliWindowBits_143)),
-        ((BROTLI_MODE_GENERIC) as BrotliEncoderMode),
+        (BROTLI_MODE_GENERIC),
         metadata.len(),
         (metadata.as_mut_ptr()).cast_const(),
         (&mut compressed_size as *mut usize),
@@ -6180,11 +6128,7 @@ pub unsafe fn EncodeJPEGInternals_175(
     mut len: *mut usize,
 ) -> bool {
     let mut storage: brunsli_Storage = brunsli_Storage::new({ data }, { (*len) });
-    if !(unsafe {
-        let _jpg: *const brunsli_JPEGData = jpg;
-        let _storage: *mut brunsli_Storage = (&mut storage as *mut brunsli_Storage);
-        EncodeAuxData_162(_jpg, _storage)
-    }) {
+    if !(unsafe { EncodeAuxData_162(jpg, (&mut storage as *mut brunsli_Storage)) }) {
         return false;
     }
     (*len) = (unsafe { brunsli_Storage::GetBytesUsed(&storage) });
@@ -6197,11 +6141,7 @@ pub unsafe fn EncodeQuantData_176(
     mut len: *mut usize,
 ) -> bool {
     let mut storage: brunsli_Storage = brunsli_Storage::new({ data }, { (*len) });
-    if !(unsafe {
-        let _jpg: *const brunsli_JPEGData = jpg;
-        let _storage: *mut brunsli_Storage = (&mut storage as *mut brunsli_Storage);
-        EncodeQuantTables_157(_jpg, _storage)
-    }) {
+    if !(unsafe { EncodeQuantTables_157(jpg, (&mut storage as *mut brunsli_Storage)) }) {
         return false;
     }
     (*len) = (unsafe { brunsli_Storage::GetBytesUsed(&storage) });
@@ -6303,11 +6243,12 @@ pub unsafe fn EncodeSection_180(
     (*pos) = (*pos).wrapping_add(section_size_bytes);
     let mut section_size: usize = (len).wrapping_sub((*pos));
     if !(unsafe {
-        let _arg0: *const brunsli_JPEGData = jpg;
-        let _arg1: *mut brunsli_internal_enc_State = s;
-        let _arg2: *mut u8 = (&mut (*data.offset((*pos) as isize)) as *mut u8);
-        let _arg3: *mut usize = (&mut section_size as *mut usize);
-        (write_section).unwrap()(_arg0, _arg1, _arg2, _arg3)
+        (write_section).unwrap()(
+            jpg,
+            s,
+            (&mut (*data.offset((*pos) as isize)) as *mut u8),
+            (&mut section_size as *mut usize),
+        )
     }) {
         return false;
     }
@@ -6505,22 +6446,22 @@ pub unsafe fn CalculateMeta_186(
                 (*m).dc_stride = (*m).width_in_blocks;
                 (*m).b_stride = (*m).width_in_blocks;
                 {
-                    let mut __tmp_20 = { ((*m).quant.as_mut_ptr() as *mut ::libc::c_void) };
-                    let mut __tmp_21 =
+                    let mut __tmp_21 = { ((*m).quant.as_mut_ptr() as *mut ::libc::c_void) };
+                    let mut __tmp_22 =
                         { ((&(&(*q)).values[(0_usize)] as *const i32) as *const ::libc::c_void) };
                     if ((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize)
                         .wrapping_mul((::std::mem::size_of::<i32>() as usize))
                         != 0
                     {
                         ::std::ptr::copy_nonoverlapping(
+                            __tmp_22,
                             __tmp_21,
-                            __tmp_20,
                             ((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3))
                                 as usize)
                                 .wrapping_mul((::std::mem::size_of::<i32>() as usize)),
                         )
                     }
-                    __tmp_20
+                    __tmp_21
                 };
             }
             i.prefix_inc();
@@ -6551,14 +6492,12 @@ pub unsafe fn EncodeDC_187(mut state: *mut brunsli_internal_enc_State) {
             i.prefix_inc();
         }
     }
+    (unsafe { brunsli_internal_enc_EntropySource::Resize(&mut (*entropy_source), num_components) });
     (unsafe {
-        let _num_bands: usize = num_components;
-        brunsli_internal_enc_EntropySource::Resize(&mut (*entropy_source), _num_bands)
-    });
-    (unsafe {
-        let _max_num_code_words: usize =
-            ((3_usize).wrapping_mul(total_num_blocks)).wrapping_add(128_usize);
-        brunsli_internal_enc_DataStream::Resize(&mut (*data_stream), _max_num_code_words)
+        brunsli_internal_enc_DataStream::Resize(
+            &mut (*data_stream),
+            ((3_usize).wrapping_mul(total_num_blocks)).wrapping_add(128_usize),
+        )
     });
     {
         let mut mcu_y: i32 = 0;
@@ -6597,7 +6536,7 @@ pub unsafe fn EncodeDC_187(mut state: *mut brunsli_internal_enc_State) {
                                             'loop_: while ((x) < (width)) {
                                                 'for_body: {
                                                     (unsafe {
-                                                        brunsli_internal_enc_DataStream :: ResizeForBlock ( &mut ( * data_stream )  , )
+                                                        brunsli_internal_enc_DataStream :: ResizeForBlock ( &mut ( * data_stream ) , )
                                                     });
                                                     let coeff: i16 =
                                                         (*dc_coeffs_in.offset((0) as isize));
@@ -6629,15 +6568,12 @@ pub unsafe fn EncodeDC_187(mut state: *mut brunsli_internal_enc_State) {
                                                         )
                                                     });
                                                     (unsafe {
-                                                        let _p: *mut brunsli_Prob =
-                                                            (&mut (&mut (*c)).is_empty_block_prob
-                                                                [(is_empty_ctx as usize)]
-                                                                as *mut brunsli_Prob);
-                                                        let _bit: i32 = (!(is_empty_block) as i32);
                                                         brunsli_internal_enc_DataStream::AddBit(
                                                             &mut (*data_stream),
-                                                            _p,
-                                                            _bit,
+                                                            (&mut (&mut (*c)).is_empty_block_prob
+                                                                [(is_empty_ctx as usize)]
+                                                                as *mut brunsli_Prob),
+                                                            (!(is_empty_block) as i32),
                                                         )
                                                     });
                                                     (&mut (*c)).prev_is_nonempty
@@ -6648,23 +6584,18 @@ pub unsafe fn EncodeDC_187(mut state: *mut brunsli_internal_enc_State) {
                                                         let is_zero: i32 =
                                                             (((coeff as i32) == (0)) as i32);
                                                         (unsafe {
-                                                            let _p: *mut brunsli_Prob = (&mut (*c)
-                                                                .is_zero_prob
-                                                                as *mut brunsli_Prob);
-                                                            let _bit: i32 = is_zero;
                                                             brunsli_internal_enc_DataStream::AddBit(
                                                                 &mut (*data_stream),
-                                                                _p,
-                                                                _bit,
+                                                                (&mut (*c).is_zero_prob
+                                                                    as *mut brunsli_Prob),
+                                                                is_zero,
                                                             )
                                                         });
                                                         if !(is_zero != 0) {
                                                             let avrg_ctx: i32 = (unsafe {
-                                                                let _vals: *const i32 =
-                                                                    (prev_abs).cast_const();
-                                                                let _x: i32 = x;
                                                                 WeightedAverageContextDC_97(
-                                                                    _vals, _x,
+                                                                    (prev_abs).cast_const(),
+                                                                    x,
                                                                 )
                                                             });
                                                             let sign_ctx: i32 = (((*prev_sgn
@@ -6673,29 +6604,24 @@ pub unsafe fn EncodeDC_187(mut state: *mut brunsli_internal_enc_State) {
                                                                 + (*prev_sgn
                                                                     .offset(((x) - (1)) as isize)));
                                                             (unsafe {
-                                                                let _p: *mut brunsli_Prob =
-                                                                    (&mut (&mut (*c)).sign_prob
-                                                                        [(sign_ctx as usize)]
-                                                                        as *mut brunsli_Prob);
-                                                                let _bit: i32 = ((sign) - (1));
-                                                                brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream )  , _p , _bit , )
+                                                                brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream ) , ( & mut ( &mut ( * c ) ) . sign_prob [ ( ( sign_ctx as usize ) ) ] as *mut brunsli_Prob ) , ( ( sign ) - ( 1 ) ) , )
                                                             });
                                                             let zdens_ctx: usize = i;
-                                                            if ( ( absval ) <= ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) { ( unsafe { let _code: usize  = ( ( ( ( absval ) - ( 1 ) ) ) as usize ) ; let _band: usize  = zdens_ctx ; let _context: usize  = ( ( avrg_ctx as u32 ) as usize ) ; let _s: *mut brunsli_internal_enc_EntropySource  = ( entropy_source ) ; brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream )  , _code , _band , _context , _s , ) } )  ;
- } else { let mut nbits : i32 = ( ( ( unsafe { Log2FloorNonZero_74 ( ( ( ( ( ( ( absval ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) ) + ( 1 ) ) ) as u32 ) , ) } )  ) - ( 1 ) ) ;
-  ;
- ;
- ( unsafe { let _code: usize  = ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) + ( nbits ) ) ) as usize ) ; let _band: usize  = zdens_ctx ; let _context: usize  = ( avrg_ctx as usize ) ; let _s: *mut brunsli_internal_enc_EntropySource  = ( entropy_source ) ; brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream )  , _code , _band , _context , _s , ) } )  ;
- let mut extra_bits : i32 = ( ( absval ) - ( ( ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) - ( 1 ) ) ) + ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ) ) ) ;
-  ;
- ;
- let mut first_extra_bit : i32 = ( ( ( ( ( extra_bits ) >> ( nbits ) ) ) ) & ( 1 ) ) ;
-  ;
- ;
- ( unsafe { let _p: *mut brunsli_Prob  = ( & mut ( &mut ( * c  ) ) . first_extra_bit_prob  [ ( ( nbits as usize ) ) ] as *mut brunsli_Prob ) ; let _bit: i32  = first_extra_bit ; brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream )  , _p , _bit , ) } )  ;
- if ( ( nbits ) > ( 0 ) ) { extra_bits  &= ( ( ( ( ( 1 ) << ( nbits ) ) ) ) - ( 1 ) )  ;
- ( unsafe { let _nbits: i32  = nbits ; let _bits: i32  = extra_bits ; brunsli_internal_enc_DataStream :: AddBits ( &mut ( * data_stream )  , _nbits , _bits , ) } )  ;
- } }
+                                                            if ( ( absval ) <= ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) { ( unsafe { brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream ) , ( ( ( ( absval ) - ( 1 ) ) ) as usize ) , zdens_ctx , ( ( avrg_ctx as u32 ) as usize ) , ( entropy_source ) , ) } ) ;
+} else { let mut nbits : i32 = ( ( ( unsafe { Log2FloorNonZero_74 ( ( ( ( ( ( ( absval ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) ) + ( 1 ) ) ) as u32 ) , ) } ) ) - ( 1 ) ) ;
+;
+;
+( unsafe { brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream ) , ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) + ( nbits ) ) ) as usize ) , zdens_ctx , ( avrg_ctx as usize ) , ( entropy_source ) , ) } ) ;
+let mut extra_bits : i32 = ( ( absval ) - ( ( ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) - ( 1 ) ) ) + ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ) ) ) ;
+;
+;
+let mut first_extra_bit : i32 = ( ( ( ( ( extra_bits ) >> ( nbits ) ) ) ) & ( 1 ) ) ;
+;
+;
+( unsafe { brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream ) , ( & mut ( &mut ( * c ) ) . first_extra_bit_prob [ ( ( nbits as usize ) ) ] as *mut brunsli_Prob ) , first_extra_bit , ) } ) ;
+if ( ( nbits ) > ( 0 ) ) { extra_bits &= ( ( ( ( ( 1 ) << ( nbits ) ) ) ) - ( 1 ) ) ;
+( unsafe { brunsli_internal_enc_DataStream :: AddBits ( &mut ( * data_stream ) , nbits , extra_bits , ) } ) ;
+} }
                                                         }
                                                     }
                                                     (*prev_sgn.offset((x) as isize)) = sign;
@@ -6777,13 +6703,9 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
         }
     }
     (unsafe {
-        let _num_bands: usize = (*state).num_contexts;
-        brunsli_internal_enc_EntropySource::Resize(&mut (*entropy_source), _num_bands)
+        brunsli_internal_enc_EntropySource::Resize(&mut (*entropy_source), (*state).num_contexts)
     });
-    (unsafe {
-        let _max_num_code_words: usize = num_code_words;
-        brunsli_internal_enc_DataStream::Resize(&mut (*data_stream), _max_num_code_words)
-    });
+    (unsafe { brunsli_internal_enc_DataStream::Resize(&mut (*data_stream), num_code_words) });
     {
         let mut i: usize = 0_usize;
         'loop_: while ((i) < (num_components)) {
@@ -6856,7 +6778,7 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
                                             'loop_: while ((x) < (width)) {
                                                 'for_body: {
                                                     (unsafe {
-                                                        brunsli_internal_enc_DataStream :: ResizeForBlock ( &mut ( * data_stream )  , )
+                                                        brunsli_internal_enc_DataStream :: ResizeForBlock ( &mut ( * data_stream ) , )
                                                     });
                                                     let mut coeffs: [i16; 64] = [0_i16; 64];
                                                     let mut last_nz: i32 = 0;
@@ -6896,7 +6818,7 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
                                                             )
                                                         });
                                                         (unsafe {
-                                                            EncodeNumNonzeros_166 ( ( last_nz as usize ) , ( * c  ) . num_nonzero_prob  .as_mut_ptr() . offset ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumNonZeroTreeSize_85)) ) . wrapping_mul ( ( nzero_context as usize ) ) ) as isize ) , ( data_stream ) , )
+                                                            EncodeNumNonzeros_166 ( ( last_nz as usize ) , ( * c ) . num_nonzero_prob .as_mut_ptr() . offset ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumNonZeroTreeSize_85)) ) . wrapping_mul ( ( nzero_context as usize ) ) ) as isize ) , ( data_stream ) , )
                                                         });
                                                     }
                                                     {
@@ -6934,10 +6856,7 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
                                                                             [(is_zero_ctx as usize)]
                                                                             as *mut brunsli_Prob);
                                                                     (unsafe {
-                                                                        let _p: *mut brunsli_Prob =
-                                                                            p;
-                                                                        let _bit: i32 = is_zero;
-                                                                        brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream )  , _p , _bit , )
+                                                                        brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream ) , p , is_zero , )
                                                                     });
                                                                 }
                                                                 if !(is_zero != 0) {
@@ -6978,7 +6897,7 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
                                                                             (unsafe {
                                                                                 let _prev: *const i16  = prev_row_coeffs . offset ( ( offset ) as isize ) ;
                                                                                 let _cur: *const i16  = ( encoded_coeffs .as_mut_ptr() . offset ( ( offset ) as isize ) ) .cast_const() ;
-                                                                                let _mult: *const i32  = ( ( & mut ( * c  ) . mult_col  [ ( ( offset ) . wrapping_mul ( 8_usize ) ) ] as *mut i32 ) ) .cast_const() ;
+                                                                                let _mult: *const i32  = ( ( & mut ( * c ) . mult_col [ ( ( offset ) . wrapping_mul ( 8_usize ) ) ] as *mut i32 ) ) .cast_const() ;
                                                                                 ACPredictContextRow_103 ( _prev , _cur , _mult , ( & mut avg_ctx as *mut usize ) , ( & mut sign_ctx as *mut usize ) , )
                                                                             });
                                                                         }
@@ -6994,61 +6913,52 @@ pub unsafe fn EncodeAC_188(mut state: *mut brunsli_internal_enc_State) {
                                                                             (unsafe {
                                                                                 let _prev: *const i16  = prev_col_coeffs . offset ( ( offset ) as isize ) ;
                                                                                 let _cur: *const i16  = ( encoded_coeffs .as_mut_ptr() . offset ( ( offset ) as isize ) ) .cast_const() ;
-                                                                                let _mult: *const i32  = ( ( & mut ( * c  ) . mult_row  [ ( offset ) ] as *mut i32 ) ) .cast_const() ;
+                                                                                let _mult: *const i32  = ( ( & mut ( * c ) . mult_row [ ( offset ) ] as *mut i32 ) ) .cast_const() ;
                                                                                 ACPredictContextCol_102 ( _prev , _cur , _mult , ( & mut avg_ctx as *mut usize ) , ( & mut sign_ctx as *mut usize ) , )
                                                                             });
                                                                         }
                                                                     } else if !(context_type != 0) {
                                                                         avg_ctx = ((unsafe {
-                                                                            let _vals: *const i32 =
-                                                                                (prev_abs.offset(
-                                                                                    (k) as isize,
-                                                                                ))
-                                                                                .cast_const();
-                                                                            let _prev_row_delta: i32  = prev_row_delta ;
-                                                                            WeightedAverageContext_98 ( _vals , _prev_row_delta , )
+                                                                            WeightedAverageContext_98 ( ( prev_abs . offset ( ( k ) as isize ) ) .cast_const() , prev_row_delta , )
                                                                         })
                                                                             as usize);
-                                                                        sign_ctx  = ( ( ( ( ( ( ( * prev_sgn . offset ( ( k ) as isize ) ) ) * ( 3 ) ) ) + ( ( * prev_sgn . offset ( ( ( ( k ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) ) ) ) as isize ) ) ) ) ) as usize )  ;
+                                                                        sign_ctx = ( ( ( ( ( ( ( * prev_sgn . offset ( ( k ) as isize ) ) ) * ( 3 ) ) ) + ( ( * prev_sgn . offset ( ( ( ( k ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) ) ) ) as isize ) ) ) ) ) as usize ) ;
                                                                     }
-                                                                    sign_ctx  = ( ( sign_ctx ) . wrapping_mul ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize ) ) ) . wrapping_add ( ( k as usize ) )  ;
+                                                                    sign_ctx = ( ( sign_ctx ) . wrapping_mul ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize ) ) ) . wrapping_add ( ( k as usize ) ) ;
                                                                     let sign_p: *mut brunsli_Prob =
                                                                         (&mut (&mut (*c)).sign_prob
                                                                             [(sign_ctx)]
                                                                             as *mut brunsli_Prob);
                                                                     (unsafe {
-                                                                        let _p: *mut brunsli_Prob =
-                                                                            sign_p;
-                                                                        let _bit: i32 = sign;
-                                                                        brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream )  , _p , _bit , )
+                                                                        brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream ) , sign_p , sign , )
                                                                     });
                                                                     (*prev_sgn
                                                                         .offset((k) as isize)) =
                                                                         ((sign) + (1));
-                                                                    let zdens_ctx : usize = ( ( * m ) . context_offset  ) . wrapping_add ( ( ( unsafe { ZeroDensityContext_96 ( num_nzeros , ( k as usize ) , ( cur_ctx_bits as usize ) , ) } )  as usize ) ) ;
-                                                                    if ( ( absval ) <= ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) { ( unsafe { let _code: usize  = ( ( ( ( absval ) - ( 1 ) ) ) as usize ) ; let _band: usize  = zdens_ctx ; let _context: usize  = avg_ctx ; let _s: *mut brunsli_internal_enc_EntropySource  = ( entropy_source ) ; brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream )  , _code , _band , _context , _s , ) } )  ;
- } else { let base_code : i32 = ( ( ( ( absval ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) ) + ( 1 ) ) ;
-  ;
- ;
- let nbits : i32 = ( ( ( unsafe { Log2FloorNonZero_74 ( ( base_code as u32 ) , ) } )  ) - ( 1 ) ) ;
-  ;
- ;
- ( unsafe { let _code: usize  = ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) + ( nbits ) ) ) as usize ) ; let _band: usize  = zdens_ctx ; let _context: usize  = ( ( avg_ctx as u32 ) as usize ) ; let _s: *mut brunsli_internal_enc_EntropySource  = ( entropy_source ) ; brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream )  , _code , _band , _context , _s , ) } )  ;
- let extra_bits : i32 = ( ( base_code ) - ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ;
-  ;
- ;
- let first_extra_bit : i32 = ( ( ( ( ( extra_bits ) >> ( nbits ) ) ) ) & ( 1 ) ) ;
-  ;
- ;
- let p : *mut brunsli_Prob = ( & mut ( &mut ( * c  ) ) . first_extra_bit_prob  [ ( ( ( ( ( ( ( k ) * ( 10 ) ) ) + ( nbits ) ) ) as usize ) ) ] as *mut brunsli_Prob ) ;
-  ;
- ;
- ( unsafe { let _p: *mut brunsli_Prob  = p ; let _bit: i32  = first_extra_bit ; brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream )  , _p , _bit , ) } )  ;
- if ( ( nbits ) > ( 0 ) ) { let left_over_bits : i32 = ( ( extra_bits ) & ( ( ( ( ( ( ( 1 ) << ( nbits ) ) ) ) - ( 1 ) ) ) ) ) ;
-  ;
- ;
- ( unsafe { let _nbits: i32  = nbits ; let _bits: i32  = left_over_bits ; brunsli_internal_enc_DataStream :: AddBits ( &mut ( * data_stream )  , _nbits , _bits , ) } )  ;
- } }
+                                                                    let zdens_ctx : usize = ( ( * m ) . context_offset ) . wrapping_add ( ( ( unsafe { ZeroDensityContext_96 ( num_nzeros , ( k as usize ) , ( cur_ctx_bits as usize ) , ) } ) as usize ) ) ;
+                                                                    if ( ( absval ) <= ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) { ( unsafe { brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream ) , ( ( ( ( absval ) - ( 1 ) ) ) as usize ) , zdens_ctx , avg_ctx , ( entropy_source ) , ) } ) ;
+} else { let base_code : i32 = ( ( ( ( absval ) - ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) ) ) + ( 1 ) ) ;
+;
+;
+let nbits : i32 = ( ( ( unsafe { Log2FloorNonZero_74 ( ( base_code as u32 ) , ) } ) ) - ( 1 ) ) ;
+;
+;
+( unsafe { brunsli_internal_enc_DataStream :: AddCode ( &mut ( * data_stream ) , ( ( ( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kNumDirectCodes_141)) ) + ( nbits ) ) ) as usize ) , zdens_ctx , ( ( avg_ctx as u32 ) as usize ) , ( entropy_source ) , ) } ) ;
+let extra_bits : i32 = ( ( base_code ) - ( ( ( ( 2 ) << ( nbits ) ) ) ) ) ;
+;
+;
+let first_extra_bit : i32 = ( ( ( ( ( extra_bits ) >> ( nbits ) ) ) ) & ( 1 ) ) ;
+;
+;
+let p : *mut brunsli_Prob = ( & mut ( &mut ( * c ) ) . first_extra_bit_prob [ ( ( ( ( ( ( ( k ) * ( 10 ) ) ) + ( nbits ) ) ) as usize ) ) ] as *mut brunsli_Prob ) ;
+;
+;
+( unsafe { brunsli_internal_enc_DataStream :: AddBit ( &mut ( * data_stream ) , p , first_extra_bit , ) } ) ;
+if ( ( nbits ) > ( 0 ) ) { let left_over_bits : i32 = ( ( extra_bits ) & ( ( ( ( ( ( ( 1 ) << ( nbits ) ) ) ) - ( 1 ) ) ) ) ) ;
+;
+;
+( unsafe { brunsli_internal_enc_DataStream :: AddBits ( &mut ( * data_stream ) , nbits , left_over_bits , ) } ) ;
+} }
                                                                     num_nzeros.prefix_inc();
                                                                     encoded_coeffs
                                                                         [(k_nat) as usize] = coeff;
@@ -7201,31 +7111,7 @@ pub unsafe fn BrunsliSerialize_190(
          mut size: usize|
          -> bool {
             return (unsafe {
-                let _jpg: *const brunsli_JPEGData = jpg;
-                let _s: *mut brunsli_internal_enc_State = (*state);
-                let _tag: u8 = tag;
-                let _write_section: Option<
-                    unsafe fn(
-                        *const brunsli_JPEGData,
-                        *mut brunsli_internal_enc_State,
-                        *mut u8,
-                        *mut usize,
-                    ) -> bool,
-                > = fn_;
-                let _section_size_bytes: usize = size;
-                let _len: usize = (*(*len));
-                let _data: *mut u8 = (*data);
-                let _pos: *mut usize = (pos);
-                EncodeSection_180(
-                    _jpg,
-                    _s,
-                    _tag,
-                    _write_section,
-                    _section_size_bytes,
-                    _len,
-                    _data,
-                    _pos,
-                )
+                EncodeSection_180(jpg, (*state), tag, fn_, size, (*(*len)), (*data), (pos))
             });
         }
     );
@@ -7234,12 +7120,7 @@ pub unsafe fn BrunsliSerialize_190(
             << ((*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliSignatureTag_30)) as i32)))
         != 0)
     {
-        ok = (unsafe {
-            let _len: usize = (*len);
-            let _data: *mut u8 = data;
-            let _pos: *mut usize = (&mut pos as *mut usize);
-            EncodeSignature_171(_len, _data, _pos)
-        });
+        ok = (unsafe { EncodeSignature_171((*len), data, (&mut pos as *mut usize)) });
         if !(ok) {
             return false;
         }
@@ -7283,19 +7164,12 @@ pub unsafe fn BrunsliSerialize_190(
         != 0)
     {
         ok = (unsafe {
-            let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliMetaDataTag_32));
-            let _fn_: Option<
-                unsafe fn(
-                    *const brunsli_JPEGData,
-                    *mut brunsli_internal_enc_State,
-                    *mut u8,
-                    *mut usize,
-                ) -> bool,
-            > = Some(EncodeMetaData_174);
-            let _size: usize = (unsafe { Base128Size_146((*len).wrapping_sub(pos)) });
-            encode_section.call(_tag, _fn_, _size)
-        })
-        .clone();
+            encode_section.call(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliMetaDataTag_32)),
+                Some(EncodeMetaData_174),
+                (unsafe { Base128Size_146((*len).wrapping_sub(pos)) }),
+            )
+        });
         if !(ok) {
             return false;
         }
@@ -7323,20 +7197,12 @@ pub unsafe fn BrunsliSerialize_190(
         != 0)
     {
         ok = (unsafe {
-            let _tag: u8 =
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHistogramDataTag_35));
-            let _fn_: Option<
-                unsafe fn(
-                    *const brunsli_JPEGData,
-                    *mut brunsli_internal_enc_State,
-                    *mut u8,
-                    *mut usize,
-                ) -> bool,
-            > = Some(EncodeHistogramData_177);
-            let _size: usize = (unsafe { Base128Size_146((*len).wrapping_sub(pos)) });
-            encode_section.call(_tag, _fn_, _size)
-        })
-        .clone();
+            encode_section.call(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHistogramDataTag_35)),
+                Some(EncodeHistogramData_177),
+                (unsafe { Base128Size_146((*len).wrapping_sub(pos)) }),
+            )
+        });
         if !(ok) {
             return false;
         }
@@ -7347,19 +7213,12 @@ pub unsafe fn BrunsliSerialize_190(
         != 0)
     {
         ok = (unsafe {
-            let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliDCDataTag_36));
-            let _fn_: Option<
-                unsafe fn(
-                    *const brunsli_JPEGData,
-                    *mut brunsli_internal_enc_State,
-                    *mut u8,
-                    *mut usize,
-                ) -> bool,
-            > = Some(EncodeDCData_178);
-            let _size: usize = (unsafe { Base128Size_146((*len).wrapping_sub(pos)) });
-            encode_section.call(_tag, _fn_, _size)
-        })
-        .clone();
+            encode_section.call(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliDCDataTag_36)),
+                Some(EncodeDCData_178),
+                (unsafe { Base128Size_146((*len).wrapping_sub(pos)) }),
+            )
+        });
         if !(ok) {
             return false;
         }
@@ -7370,19 +7229,12 @@ pub unsafe fn BrunsliSerialize_190(
         != 0)
     {
         ok = (unsafe {
-            let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliACDataTag_37));
-            let _fn_: Option<
-                unsafe fn(
-                    *const brunsli_JPEGData,
-                    *mut brunsli_internal_enc_State,
-                    *mut u8,
-                    *mut usize,
-                ) -> bool,
-            > = Some(EncodeACData_179);
-            let _size: usize = (unsafe { Base128Size_146((*len).wrapping_sub(pos)) });
-            encode_section.call(_tag, _fn_, _size)
-        })
-        .clone();
+            encode_section.call(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliACDataTag_37)),
+                Some(EncodeACData_179),
+                (unsafe { Base128Size_146((*len).wrapping_sub(pos)) }),
+            )
+        });
         if !(ok) {
             return false;
         }
@@ -7399,12 +7251,7 @@ pub unsafe fn BrunsliEncodeJpeg_191(
     let meta: *mut Vec<brunsli_internal_enc_ComponentMeta> = &mut state.meta;
     let mut num_components: usize = (*jpg).components.len();
     state.use_legacy_context_model = !((((*jpg).version) & (2)) != 0);
-    if !(unsafe {
-        let _jpg: *const brunsli_JPEGData = jpg;
-        let _state: *mut brunsli_internal_enc_State =
-            (&mut state as *mut brunsli_internal_enc_State);
-        CalculateMeta_186(_jpg, _state)
-    }) {
+    if !(unsafe { CalculateMeta_186(jpg, (&mut state as *mut brunsli_internal_enc_State)) }) {
         return false;
     }
     {
@@ -7493,12 +7340,13 @@ pub unsafe fn BrunsliEncodeJpeg_191(
             v as *mut brunsli_internal_enc_EntropyCodes
         });
     return (unsafe {
-        let _state: *mut brunsli_internal_enc_State =
-            (&mut state as *mut brunsli_internal_enc_State);
-        let _jpg: *const brunsli_JPEGData = jpg;
-        let _data: *mut u8 = data;
-        let _len: *mut usize = len;
-        BrunsliSerialize_190(_state, _jpg, 0_u32, _data, _len)
+        BrunsliSerialize_190(
+            (&mut state as *mut brunsli_internal_enc_State),
+            jpg,
+            0_u32,
+            data,
+            len,
+        )
     });
 }
 pub static mut kMaxBypassHeaderSize_192: std::cell::LazyCell<usize> =
@@ -7518,13 +7366,13 @@ pub unsafe fn EncodeOriginalJpg_194(
         return false;
     }
     {
-        let mut __tmp_22 = { (data as *mut ::libc::c_void) };
-        let mut __tmp_23 = { ((*jpg).original_jpg as *const ::libc::c_void) };
-        let mut __tmp_24 = { (*jpg).original_jpg_size };
-        if __tmp_24 != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_23, __tmp_22, __tmp_24)
+        let mut __tmp_23 = { (data as *mut ::libc::c_void) };
+        let mut __tmp_24 = { ((*jpg).original_jpg as *const ::libc::c_void) };
+        let mut __tmp_25 = { (*jpg).original_jpg_size };
+        if __tmp_25 != 0 {
+            ::std::ptr::copy_nonoverlapping(__tmp_24, __tmp_23, __tmp_25)
         }
-        __tmp_22
+        __tmp_23
     };
     (*len) = (*jpg).original_jpg_size;
     return true;
@@ -7536,12 +7384,7 @@ pub unsafe fn BrunsliEncodeJpegBypass_195(
     mut len: *mut usize,
 ) -> bool {
     let mut pos: usize = 0_usize;
-    if !(unsafe {
-        let _len: usize = (*len);
-        let _data: *mut u8 = data;
-        let _pos: *mut usize = (&mut pos as *mut usize);
-        EncodeSignature_171(_len, _data, _pos)
-    }) {
+    if !(unsafe { EncodeSignature_171((*len), data, (&mut pos as *mut usize)) }) {
         return false;
     }
     let mut jpg: brunsli_JPEGData = brunsli_JPEGData::new();
@@ -7565,49 +7408,29 @@ pub unsafe fn BrunsliEncodeJpegBypass_195(
     jpg.original_jpg_size = jpg_data_len;
     let mut state: brunsli_internal_enc_State = <brunsli_internal_enc_State>::default();
     if !(unsafe {
-        let _jpg: *const brunsli_JPEGData = &jpg;
-        let _s: *mut brunsli_internal_enc_State = (&mut state as *mut brunsli_internal_enc_State);
-        let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderTag_31));
-        let _write_section: Option<
-            unsafe fn(
-                *const brunsli_JPEGData,
-                *mut brunsli_internal_enc_State,
-                *mut u8,
-                *mut usize,
-            ) -> bool,
-        > = Some(EncodeHeader_173);
-        let _len: usize = (*len);
-        let _data: *mut u8 = data;
-        let _pos: *mut usize = (&mut pos as *mut usize);
-        EncodeSection_180(_jpg, _s, _tag, _write_section, 1_usize, _len, _data, _pos)
+        EncodeSection_180(
+            &jpg,
+            (&mut state as *mut brunsli_internal_enc_State),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliHeaderTag_31)),
+            Some(EncodeHeader_173),
+            1_usize,
+            (*len),
+            data,
+            (&mut pos as *mut usize),
+        )
     }) {
         return false;
     }
     if !(unsafe {
-        let _jpg: *const brunsli_JPEGData = &jpg;
-        let _s: *mut brunsli_internal_enc_State = (&mut state as *mut brunsli_internal_enc_State);
-        let _tag: u8 = (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliOriginalJpgTag_38));
-        let _write_section: Option<
-            unsafe fn(
-                *const brunsli_JPEGData,
-                *mut brunsli_internal_enc_State,
-                *mut u8,
-                *mut usize,
-            ) -> bool,
-        > = Some(EncodeOriginalJpg_194);
-        let _section_size_bytes: usize = (unsafe { Base128Size_146(jpg_data_len) });
-        let _len: usize = (*len);
-        let _data: *mut u8 = data;
-        let _pos: *mut usize = (&mut pos as *mut usize);
         EncodeSection_180(
-            _jpg,
-            _s,
-            _tag,
-            _write_section,
-            _section_size_bytes,
-            _len,
-            _data,
-            _pos,
+            &jpg,
+            (&mut state as *mut brunsli_internal_enc_State),
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kBrunsliOriginalJpgTag_38)),
+            Some(EncodeOriginalJpg_194),
+            (unsafe { Base128Size_146(jpg_data_len) }),
+            (*len),
+            data,
+            (&mut pos as *mut usize),
         )
     }) {
         return false;
@@ -7717,11 +7540,7 @@ pub unsafe fn MoveToFrontTransform_200(v: *const Vec<u32>) -> Vec<u32> {
         let mut i: usize = 0_usize;
         'loop_: while ((i) < ((*v).len())) {
             'for_body: {
-                let mut index: usize = (unsafe {
-                    let _v: *const Vec<u32> = &mtf;
-                    let _value: u32 = (&(*v))[(i)];
-                    IndexOf_198(_v, _value)
-                });
+                let mut index: usize = (unsafe { IndexOf_198(&mtf, (&(*v))[(i)]) });
                 if !((index) < (mtf.len())) {
                     (unsafe {
                         BrunsliDumpAndAbort_79(
@@ -8204,29 +8023,21 @@ pub unsafe fn NormalizeCounts_124(
         }
     }
     if !(unsafe {
-        let _max_symbol: i32 = max_symbol;
-        let _table_size: i32 = table_size;
-        let _omit_pos: *mut i32 = omit_pos;
-        let _counts: *mut i32 = counts;
         RebalanceHistogram_209(
             (targets.as_mut_ptr()).cast_const(),
-            _max_symbol,
-            _table_size,
-            _omit_pos,
-            _counts,
+            max_symbol,
+            table_size,
+            omit_pos,
+            counts,
         )
     }) {
         if !(unsafe {
-            let _max_symbol: i32 = max_symbol;
-            let _table_size: i32 = table_size;
-            let _omit_pos: *mut i32 = omit_pos;
-            let _counts: *mut i32 = counts;
             RebalanceHistogram_210(
                 (targets.as_mut_ptr()).cast_const(),
-                _max_symbol,
-                _table_size,
-                _omit_pos,
-                _counts,
+                max_symbol,
+                table_size,
+                omit_pos,
+                counts,
             )
         }) {
             (unsafe {
@@ -8732,71 +8543,27 @@ pub unsafe fn StoreSimpleHuffmanTree_217(
         }
     }
     if ((num_symbols) == (2_usize)) {
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((0) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((1) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((0) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((1) as isize)) as u64), storage) });
     } else if ((num_symbols) == (3_usize)) {
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((0) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((1) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((2) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((0) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((1) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((2) as isize)) as u64), storage) });
     } else {
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((0) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((1) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((2) as isize)) as u64), storage) });
+        (unsafe { WriteBits_120(max_bits, ((*symbols.offset((3) as isize)) as u64), storage) });
         (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((0) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((1) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((2) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _n_bits: usize = max_bits;
-            let _bits: u64 = ((*symbols.offset((3) as isize)) as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(_n_bits, _bits, _storage)
-        });
-        (unsafe {
-            let _bits: u64 =
+            WriteBits_120(
+                1_usize,
                 (if (((*depths.offset((*symbols.offset((0) as isize)) as isize)) as i32) == (1)) {
                     1
                 } else {
                     0
-                } as u64);
-            let _storage: *mut brunsli_Storage = storage;
-            WriteBits_120(1_usize, _bits, _storage)
+                } as u64),
+                storage,
+            )
         });
     }
 }
@@ -8968,17 +8735,13 @@ pub unsafe fn SetDepth_222(
         (unsafe {
             let _p: *const brunsli_HuffmanTree = &(*pool.offset(((*p).index_left) as isize));
             let _pool: *mut brunsli_HuffmanTree = pool;
-            let _depth: *mut u8 = depth;
-            let _level: u8 = level;
-            SetDepth_222(_p, _pool, _depth, _level)
+            SetDepth_222(_p, _pool, depth, level)
         });
         (unsafe {
             let _p: *const brunsli_HuffmanTree =
                 &(*pool.offset(((*p).index_right_or_value) as isize));
             let _pool: *mut brunsli_HuffmanTree = pool;
-            let _depth: *mut u8 = depth;
-            let _level: u8 = level;
-            SetDepth_222(_p, _pool, _depth, _level)
+            SetDepth_222(_p, _pool, depth, level)
         });
     } else {
         (*depth.offset(((*p).index_right_or_value) as isize)) = level;
@@ -9130,8 +8893,7 @@ pub unsafe fn CreateHuffmanTree_220(
                         &tree[(((2_usize).wrapping_mul(n)).wrapping_sub(1_usize))];
                     let _pool: *mut brunsli_HuffmanTree =
                         (&mut tree[(0_usize)] as *mut brunsli_HuffmanTree);
-                    let _depth: *mut u8 = depth;
-                    SetDepth_222(_p, _pool, _depth, 0_u8)
+                    SetDepth_222(_p, _pool, depth, 0_u8)
                 });
                 if (((*{
                     let mut __tmp_3 = { (&mut (*depth.offset((0) as isize)) as *mut u8) };
@@ -9223,18 +8985,8 @@ pub unsafe fn WriteHuffmanTreeRepetitions_225(
             }
             repetitions.prefix_dec();
         }
-        (unsafe {
-            let _v: *mut u8 = tree;
-            let _start: usize = start;
-            let _end: usize = (*tree_size);
-            Reverse_224(_v, _start, _end)
-        });
-        (unsafe {
-            let _v: *mut u8 = extra_bits_data;
-            let _start: usize = start;
-            let _end: usize = (*tree_size);
-            Reverse_224(_v, _start, _end)
-        });
+        (unsafe { Reverse_224(tree, start, (*tree_size)) });
+        (unsafe { Reverse_224(extra_bits_data, start, (*tree_size)) });
     }
 }
 pub unsafe fn WriteHuffmanTreeRepetitionsZeros_226(
@@ -9274,18 +9026,8 @@ pub unsafe fn WriteHuffmanTreeRepetitionsZeros_226(
             }
             repetitions.prefix_dec();
         }
-        (unsafe {
-            let _v: *mut u8 = tree;
-            let _start: usize = start;
-            let _end: usize = (*tree_size);
-            Reverse_224(_v, _start, _end)
-        });
-        (unsafe {
-            let _v: *mut u8 = extra_bits_data;
-            let _start: usize = start;
-            let _end: usize = (*tree_size);
-            Reverse_224(_v, _start, _end)
-        });
+        (unsafe { Reverse_224(tree, start, (*tree_size)) });
+        (unsafe { Reverse_224(extra_bits_data, start, (*tree_size)) });
     }
 }
 pub unsafe fn DecideOverRleUse_227(
@@ -9388,30 +9130,17 @@ pub unsafe fn WriteHuffmanTree_219(
             }
             if ((value as i32) == (0)) {
                 (unsafe {
-                    let _repetitions: usize = reps;
-                    let _tree_size: *mut usize = tree_size;
-                    WriteHuffmanTreeRepetitionsZeros_226(
-                        _repetitions,
-                        _tree_size,
-                        tree,
-                        extra_bits_data,
-                    )
+                    WriteHuffmanTreeRepetitionsZeros_226(reps, tree_size, tree, extra_bits_data)
                 });
             } else {
                 (unsafe {
-                    let _previous_value: u8 = previous_value;
-                    let _value: u8 = value;
-                    let _repetitions: usize = reps;
-                    let _tree_size: *mut usize = tree_size;
-                    let _tree: *mut u8 = tree;
-                    let _extra_bits_data: *mut u8 = extra_bits_data;
                     WriteHuffmanTreeRepetitions_225(
-                        _previous_value,
-                        _value,
-                        _repetitions,
-                        _tree_size,
-                        _tree,
-                        _extra_bits_data,
+                        previous_value,
+                        value,
+                        reps,
+                        tree_size,
+                        tree,
+                        extra_bits_data,
                     )
                 });
                 previous_value = value;
@@ -10994,11 +10723,7 @@ pub unsafe fn ProcessScan_249(
     mut pos: *mut usize,
     mut jpg: *mut brunsli_JPEGData,
 ) -> bool {
-    if !(unsafe {
-        let _len: usize = len;
-        let _pos: *mut usize = pos;
-        ProcessSOS_236(data, _len, _pos, jpg)
-    }) {
+    if !(unsafe { ProcessSOS_236(data, len, pos, jpg) }) {
         return false;
     }
     let mut scan_info: *mut brunsli_JPEGScanInfo = ({
@@ -11211,10 +10936,10 @@ pub unsafe fn ProcessScan_249(
                                                                         as i32);
                                                                 let mut reset_state: bool = false;
                                                                 let mut num_zero_runs: i32 = 0;
-                                                                let mut coeffs : *mut i16 = ( & mut ( &mut ( * c  ) ) . coeffs  [ ( ( ( ( ( block_idx ) * ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) ) ) ) as usize ) ) ] as *mut i16 ) ;
+                                                                let mut coeffs : *mut i16 = ( & mut ( &mut ( * c ) ) . coeffs [ ( ( ( ( ( block_idx ) * ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) ) ) ) as usize ) ) ] as *mut i16 ) ;
                                                                 if ((Ah) == (0)) {
                                                                     if !(unsafe {
-                                                                        DecodeDCTBlock_246 ( dc_lut , ac_lut , Ss , Se , Al , ( & mut eobrun as *mut i32 ) , ( & mut reset_state as *mut bool ) , ( & mut num_zero_runs as *mut i32 ) , ( & mut br as *mut BitReaderState_243 ) , jpg , ( & mut last_dc_coeff [ ( ( * si  ) . comp_idx  ) as usize ] as *mut i16 ) , coeffs , )
+                                                                        DecodeDCTBlock_246 ( dc_lut , ac_lut , Ss , Se , Al , ( & mut eobrun as *mut i32 ) , ( & mut reset_state as *mut bool ) , ( & mut num_zero_runs as *mut i32 ) , ( & mut br as *mut BitReaderState_243 ) , jpg , ( & mut last_dc_coeff [ ( ( * si ) . comp_idx ) as usize ] as *mut i16 ) , coeffs , )
                                                                     }) {
                                                                         return false;
                                                                     }
@@ -11919,11 +11644,7 @@ pub unsafe fn WriteFile_257(
         });
         return false;
     }
-    let mut ok: bool = (unsafe {
-        let _file: *mut ::libc::FILE = file;
-        let _content: *const Vec<libc::c_char> = content;
-        WriteFileInternal_256(_file, _content)
-    });
+    let mut ok: bool = (unsafe { WriteFileInternal_256(file, content) });
     if ((libc::fclose(file)) != (0)) {
         if ok {
             (unsafe {
@@ -11942,11 +11663,7 @@ pub unsafe fn ProcessFile_258(
     outfile_name: *const Vec<libc::c_char>,
 ) -> bool {
     let mut input: Vec<libc::c_char> = vec![0];
-    let mut ok: bool = (unsafe {
-        let _file_name: *const Vec<libc::c_char> = file_name;
-        let _content: *mut Vec<libc::c_char> = (&mut input as *mut Vec<libc::c_char>);
-        ReadFile_255(_file_name, _content)
-    });
+    let mut ok: bool = (unsafe { ReadFile_255(file_name, (&mut input as *mut Vec<libc::c_char>)) });
     if !(ok) {
         return false;
     }
@@ -12001,11 +11718,7 @@ pub unsafe fn ProcessFile_258(
             output.push(0)
         };
     }
-    ok = (unsafe {
-        let _file_name: *const Vec<libc::c_char> = outfile_name;
-        let _content: *const Vec<libc::c_char> = &output;
-        WriteFile_257(_file_name, _content)
-    });
+    ok = (unsafe { WriteFile_257(outfile_name, &output) });
     return ok;
 }
 pub fn main() {

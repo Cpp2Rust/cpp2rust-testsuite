@@ -1181,16 +1181,18 @@ pub fn Append_71(mut dst: Ptr<Vec<u8>>, mut begin: Ptr<u8>, mut end: Ptr<u8>) {
 }
 pub fn Append_72(mut dst: Ptr<Vec<u8>>, mut begin: Ptr<u8>, mut length: usize) {
     ({
-        let _begin: Ptr<u8> = (begin).clone();
-        let _end: Ptr<u8> = begin.offset((length) as isize);
-        Append_71((dst).clone(), _begin, _end)
+        Append_71(
+            (dst).clone(),
+            (begin).clone(),
+            begin.offset((length) as isize),
+        )
     });
 }
 pub fn Append_73(mut dst: Ptr<Vec<u8>>, src: Ptr<Vec<u8>>) {
     ({
-        let _begin: Ptr<u8> = src.decay();
-        let _length: usize = (*src.upgrade().deref()).len();
-        Append_72((dst).clone(), _begin, _length)
+        Append_72((dst).clone(), src.decay(), {
+            (*src.upgrade().deref()).len()
+        })
     });
 }
 pub fn Log2FloorNonZero_74(mut n: u32) -> i32 {
@@ -1257,7 +1259,7 @@ thread_local!(
 thread_local!(
     pub static kInitProbCount_81: Value<u8> = Rc::new(RefCell::new(3_u8));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructor)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible)]
 #[byte_size(4)]
 pub struct brunsli_Prob {
     #[offset(0)]
@@ -1518,7 +1520,7 @@ pub fn ACPredictContext_101(mut p: i64, mut avg_ctx: Ptr<usize>, mut sgn: Ptr<us
         multiplier = 1;
     } else {
         multiplier = -1_i32;
-        p = { -p };
+        p = -p;
     }
     let mut ctx: usize = 0_usize;
     if (p >= ((1_u32 << kMaxAverageContext_82.with(|rc| *rc.borrow())) as i64)) {
@@ -1527,11 +1529,11 @@ pub fn ACPredictContext_101(mut p: i64, mut avg_ctx: Ptr<usize>, mut sgn: Ptr<us
         ctx = (({ Log2FloorNonZero_74(((2_u32).wrapping_mul((p as u32))).wrapping_add(1_u32)) })
             as usize);
     }
-    avg_ctx.write({ ctx });
-    sgn.write({
+    avg_ctx.write(ctx);
+    sgn.write(
         (kMaxAverageContext_82.with(|rc| *rc.borrow()))
-            .wrapping_add((multiplier as usize).wrapping_mul(ctx))
-    });
+            .wrapping_add((multiplier as usize).wrapping_mul(ctx)),
+    );
 }
 pub fn ACPredictContextCol_102(
     mut prev: Ptr<i16>,
@@ -1543,19 +1545,19 @@ pub fn ACPredictContextCol_102(
     let mut terms: [i16; 8] = [0_i16; 8];
     terms[(0) as usize] = 0_i16;
     terms[(1) as usize] =
-        { (({ ((elem!(cur, 1).read()) as i32) } + { ((elem!(prev, 1).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 1).read()) as i32) } + { ((elem!(prev, 1).read()) as i32) }) as i16);
     terms[(2) as usize] =
-        { (({ ((elem!(cur, 2).read()) as i32) } - { ((elem!(prev, 2).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 2).read()) as i32) } - { ((elem!(prev, 2).read()) as i32) }) as i16);
     terms[(3) as usize] =
-        { (({ ((elem!(cur, 3).read()) as i32) } + { ((elem!(prev, 3).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 3).read()) as i32) } + { ((elem!(prev, 3).read()) as i32) }) as i16);
     terms[(4) as usize] =
-        { (({ ((elem!(cur, 4).read()) as i32) } - { ((elem!(prev, 4).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 4).read()) as i32) } - { ((elem!(prev, 4).read()) as i32) }) as i16);
     terms[(5) as usize] =
-        { (({ ((elem!(cur, 5).read()) as i32) } + { ((elem!(prev, 5).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 5).read()) as i32) } + { ((elem!(prev, 5).read()) as i32) }) as i16);
     terms[(6) as usize] =
-        { (({ ((elem!(cur, 6).read()) as i32) } - { ((elem!(prev, 6).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 6).read()) as i32) } - { ((elem!(prev, 6).read()) as i32) }) as i16);
     terms[(7) as usize] =
-        { (({ ((elem!(cur, 7).read()) as i32) } + { ((elem!(prev, 7).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 7).read()) as i32) } + { ((elem!(prev, 7).read()) as i32) }) as i16);
     let mut delta: i64 =
         (((((((({ (terms[(0) as usize] as i64) } * { ((elem!(mult, 0).read()) as i64) })
             + ({ (terms[(1) as usize] as i64) } * { ((elem!(mult, 1).read()) as i64) }))
@@ -1585,19 +1587,19 @@ pub fn ACPredictContextRow_103(
     let mut terms: [i16; 8] = [0_i16; 8];
     terms[(0) as usize] = 0_i16;
     terms[(1) as usize] =
-        { (({ ((elem!(cur, 8).read()) as i32) } + { ((elem!(prev, 8).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 8).read()) as i32) } + { ((elem!(prev, 8).read()) as i32) }) as i16);
     terms[(2) as usize] =
-        { (({ ((elem!(cur, 16).read()) as i32) } - { ((elem!(prev, 16).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 16).read()) as i32) } - { ((elem!(prev, 16).read()) as i32) }) as i16);
     terms[(3) as usize] =
-        { (({ ((elem!(cur, 24).read()) as i32) } + { ((elem!(prev, 24).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 24).read()) as i32) } + { ((elem!(prev, 24).read()) as i32) }) as i16);
     terms[(4) as usize] =
-        { (({ ((elem!(cur, 32).read()) as i32) } - { ((elem!(prev, 32).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 32).read()) as i32) } - { ((elem!(prev, 32).read()) as i32) }) as i16);
     terms[(5) as usize] =
-        { (({ ((elem!(cur, 40).read()) as i32) } + { ((elem!(prev, 40).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 40).read()) as i32) } + { ((elem!(prev, 40).read()) as i32) }) as i16);
     terms[(6) as usize] =
-        { (({ ((elem!(cur, 48).read()) as i32) } - { ((elem!(prev, 48).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 48).read()) as i32) } - { ((elem!(prev, 48).read()) as i32) }) as i16);
     terms[(7) as usize] =
-        { (({ ((elem!(cur, 56).read()) as i32) } + { ((elem!(prev, 56).read()) as i32) }) as i16) };
+        (({ ((elem!(cur, 56).read()) as i32) } + { ((elem!(prev, 56).read()) as i32) }) as i16);
     let mut delta: i64 =
         (((((((({ (terms[(0) as usize] as i64) } * { ((elem!(mult, 0).read()) as i64) })
             + ({ (terms[(1) as usize] as i64) } * { ((elem!(mult, 1).read()) as i64) }))
@@ -1651,7 +1653,7 @@ thread_local!(
 pub fn IsEmptyBlockContext_106(mut prev: Ptr<i32>, mut x: i32) -> i32 {
     return ((elem!(prev, (x - 1)).read()) + (elem!(prev, x).read()));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructor)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible)]
 #[byte_size(152)]
 pub struct brunsli_ComponentStateDC {
     #[offset(0)]
@@ -1715,7 +1717,7 @@ impl Default for brunsli_ComponentStateDC {
         { brunsli_ComponentStateDC::new() }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructor)]
+#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible)]
 #[byte_size(9008)]
 pub struct brunsli_ComponentState {
     #[offset(0)]
@@ -1862,22 +1864,22 @@ pub fn ComputeACPredictMultipliers_109(
                     let mut x: usize = 0_usize;
                     'loop_: while (x < 8_usize) {
                         'for_body: {
-                            elem!(mult_row, (x).wrapping_add((8_usize).wrapping_mul(y))).write({
+                            elem!(mult_row, (x).wrapping_add((8_usize).wrapping_mul(y))).write(
                                 ({
                                     ({
                                         (elem!(quant, (x).wrapping_add((8_usize).wrapping_mul(y)))
                                             .read())
                                     } * { kSqrt2FixedPoint_108.with(|rc| *rc.borrow()) })
-                                } / { (elem!(quant, (y).wrapping_mul(8_usize)).read()) })
-                            });
-                            elem!(mult_col, ((x).wrapping_mul(8_usize)).wrapping_add(y)).write({
+                                } / { (elem!(quant, (y).wrapping_mul(8_usize)).read()) }),
+                            );
+                            elem!(mult_col, ((x).wrapping_mul(8_usize)).wrapping_add(y)).write(
                                 ({
                                     ({
                                         (elem!(quant, (x).wrapping_add((8_usize).wrapping_mul(y)))
                                             .read())
                                     } * { kSqrt2FixedPoint_108.with(|rc| *rc.borrow()) })
-                                } / { (elem!(quant, x).read()) })
-                            });
+                                } / { (elem!(quant, x).read()) }),
+                            );
                         }
                         x.prefix_inc();
                     }
@@ -2187,8 +2189,7 @@ pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<
         let mut i: usize = 0_usize;
         'loop_: while (i < len) {
             'for_body: {
-                let __rhs = (i as u32);
-                (*items.borrow_mut())[i] = __rhs;
+                (*items.borrow_mut())[i] = (i as u32);
             }
             i.prefix_inc();
         }
@@ -2239,8 +2240,7 @@ pub fn DecodeLehmerCode_113(mut code: Ptr<u32>, mut len: usize, mut sigma: Ptr<u
         let mut i: usize = 0_usize;
         'loop_: while (i < len) {
             'for_body: {
-                let __rhs = (i as u32);
-                (*items.borrow_mut())[i] = __rhs;
+                (*items.borrow_mut())[i] = (i as u32);
             }
             i.prefix_inc();
         }
@@ -2265,7 +2265,7 @@ pub fn DecodeLehmerCode_113(mut code: Ptr<u32>, mut len: usize, mut sigma: Ptr<u
                         .with_mut(|__v: &mut Vec<u32>| __v.remove(__tmp_7.index()));
                     (__tmp_7).clone()
                 };
-                elem!(sigma, i).write({ value });
+                elem!(sigma, i).write(value);
             }
             i.prefix_inc();
         }
@@ -2307,10 +2307,11 @@ pub fn PredictWithAdaptiveMedian_115(
     if (y != 0) {
         if (x != 0) {
             return ({
-                let _w: i32 = ((elem!(coeffs, offset1).read()) as i32);
-                let _n: i32 = ((elem!(coeffs, offset2).read()) as i32);
-                let _nw: i32 = ((elem!(coeffs, offset3).read()) as i32);
-                AdaptiveMedian_114(_w, _n, _nw)
+                AdaptiveMedian_114(
+                    ((elem!(coeffs, offset1).read()) as i32),
+                    ((elem!(coeffs, offset2).read()) as i32),
+                    ((elem!(coeffs, offset3).read()) as i32),
+                )
             });
         } else {
             return ((elem!(coeffs, offset2).read()) as i32);
@@ -2353,13 +2354,13 @@ pub fn FillQuantMatrix_118(mut is_chroma: bool, mut q: u32, mut dst: Ptr<u8>) {
             'for_body: {
                 let mut v: u32 =
                     (((((elem!(in_, i).read()) as u32).wrapping_mul(q)).wrapping_add(32_u32)) >> 6);
-                elem!(dst, i).write({
+                elem!(dst, i).write(
                     (if (v < 1_u32) {
                         1_u32
                     } else {
                         if (v > 255_u32) { 255_u32 } else { v }
-                    } as u8)
-                });
+                    } as u8),
+                );
             }
             i.prefix_inc();
         }
@@ -2393,7 +2394,7 @@ pub fn FindBestMatrix_119(mut src: Ptr<i32>, mut is_chroma: bool, mut dst: Ptr<u
                             if (diff != 0) {
                                 len = { (len).wrapping_add(1_usize) };
                                 if (diff < 0) {
-                                    diff = { -diff };
+                                    diff = -diff;
                                 }
                                 diff -= 1;
                                 if (diff == 0) {
@@ -2564,11 +2565,9 @@ pub fn BrunsliBitReaderMaybeFetchByte_123(mut br: Ptr<brunsli_BrunsliBitReader>,
             ({ BrunsliBitReaderOweByte_122((br).clone()) });
         } else {
             {
-                let __rhs = {
-                    ({ ((br.with(|__s| __s.next_.clone()).read()) as u32) } << {
-                        br.with(|__s| __s.num_bits_)
-                    })
-                };
+                let __rhs = ({ ((br.with(|__s| __s.next_.clone()).read()) as u32) } << {
+                    br.with(|__s| __s.num_bits_)
+                });
                 field!(br, bits_).with_mut(|__v| *__v = *__v | __rhs)
             };
             field!(br, num_bits_).write({ (br.with(|__s| __s.num_bits_)).wrapping_add(8_u32) });
@@ -2608,8 +2607,7 @@ pub fn BrunsliBitReaderDrop_125(mut br: Ptr<brunsli_BrunsliBitReader>, mut n_bit
         'loop_: while true {}
     };
     {
-        let __rhs = n_bits;
-        field!(br, bits_).with_mut(|__v| *__v = *__v >> __rhs)
+        field!(br, bits_).with_mut(|__v| *__v = *__v >> n_bits)
     };
     field!(br, num_bits_).write({ (br.with(|__s| __s.num_bits_)).wrapping_sub(n_bits) });
 }
@@ -2713,7 +2711,7 @@ pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_INPUT: brunsli_BrunsliDecoder
 pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT: brunsli_BrunsliDecoder_Status = 1;
 pub const brunsli_BrunsliDecoder_Status_ERROR: brunsli_BrunsliDecoder_Status = 2;
 pub const brunsli_BrunsliDecoder_Status_DONE: brunsli_BrunsliDecoder_Status = 3;
-#[derive(Record, ByteRepr, FnPtrArg, Destructor)]
+#[derive(Record, ByteRepr, FnPtrArg, Destructible)]
 #[byte_size(16)]
 pub struct brunsli_BrunsliDecoder {
     #[offset(0)]
@@ -2959,7 +2957,7 @@ impl brunsli_HuffmanDecodingData {
     }
 }
 #[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
-#[cpp_from(Vec<u8  >  , new_1, value)]
+#[cpp_from(Vec<u8 > , new_1, value)]
 #[byte_size(24)]
 pub struct brunsli_internal_dec_OutputChunk {
     #[offset(0)]
@@ -2990,7 +2988,8 @@ impl brunsli_internal_dec_OutputChunk {
             let _p: Ptr<_> = Ptr::alloc(Vec::from_fn(size, |_| 0_u8));
             field_ptr!(this, buffer).write(_p.to_owned_opt())
         };
-        field!(this, next).write(this.with(|__s| __s.buffer.clone()).as_pointer().decay());
+        let __rhs = this.with(|__s| __s.buffer.clone()).as_pointer().decay();
+        field!(this, next).write(__rhs);
         field!(this, len).write(size);
         Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
@@ -3006,8 +3005,9 @@ impl brunsli_internal_dec_OutputChunk {
             let _p: Ptr<_> = Ptr::alloc(({ (*bytes.borrow()).clone() }));
             field_ptr!(this, buffer).write(_p.to_owned_opt())
         };
-        field!(this, next).write(this.with(|__s| __s.buffer.clone()).as_pointer().decay());
-        field!(this, len).write((*bytes.borrow()).len());
+        let __rhs = this.with(|__s| __s.buffer.clone()).as_pointer().decay();
+        field!(this, next).write(__rhs);
+        field!(this, len).write({ (*bytes.borrow()).len() });
         Rc::try_unwrap(__this).ok().unwrap().into_inner()
     }
     pub fn move_from(_a0: Ptr<brunsli_internal_dec_OutputChunk>) -> Self {
@@ -4146,7 +4146,7 @@ pub fn DecodeVarint_144(
                     let mut next_bit: usize =
                         (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize);
                     {
-                        let __rhs = { ({ next_bit } << { s.with(|__s| __s.i) }) };
+                        let __rhs = ({ next_bit } << { s.with(|__s| __s.i) });
                         field!(s, value).with_mut(|__v| *__v = *__v | __rhs)
                     };
                     field!(s, i).with_mut(|__v| {
@@ -4208,11 +4208,9 @@ pub fn DecodeLimitedVarint_145(
                     let mut next_bits: usize =
                         (({ BrunsliBitReaderRead_126((br).clone(), (2_u64 as u32)) }) as usize);
                     {
-                        let __rhs = {
-                            ({ next_bits } << {
-                                ((s.with(|__s| __s.i) as u64).wrapping_mul((2_u64 as u64)))
-                            })
-                        };
+                        let __rhs = ({ next_bits } << {
+                            ((s.with(|__s| __s.i) as u64).wrapping_mul((2_u64 as u64)))
+                        });
                         field!(s, value).with_mut(|__v| *__v = *__v | __rhs)
                     };
                     field!(s, i).with_mut(|__v| {
@@ -4274,11 +4272,9 @@ pub fn DecodeLimitedVarint_146(
                     let mut next_bits: usize =
                         (({ BrunsliBitReaderRead_126((br).clone(), (8_u64 as u32)) }) as usize);
                     {
-                        let __rhs = {
-                            ({ next_bits } << {
-                                ((s.with(|__s| __s.i) as u64).wrapping_mul((8_u64 as u64)))
-                            })
-                        };
+                        let __rhs = ({ next_bits } << {
+                            ((s.with(|__s| __s.i) as u64).wrapping_mul((8_u64 as u64)))
+                        });
                         field!(s, value).with_mut(|__v| *__v = *__v | __rhs)
                     };
                     field!(s, i).with_mut(|__v| {
@@ -4405,8 +4401,7 @@ pub fn ProcessMetaData_149(
         'switch: {
             match { state.with(|__s| __s.stage) } {
                 __v if __v == (brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize) => {
-                    let __rhs = (elem!(data, pos.postfix_inc()).read());
-                    field!(state, marker).write(__rhs);
+                    field!(state, marker).write((elem!(data, pos.postfix_inc()).read()));
                     if ((state.with(|__s| __s.marker) as i32) == 217) {
                         field!(jpg, tail_data).with_mut(|__b0| {
                             (*__b0) = Vec::new();
@@ -4450,9 +4445,11 @@ pub fn ProcessMetaData_149(
                 }
                 __v if __v == (brunsli_internal_dec_MetadataState_Stage_READ_TAIL as usize) => {
                     ({
-                        let _begin: Ptr<u8> = data.offset((pos) as isize);
-                        let _end: Ptr<u8> = data.offset((len) as isize);
-                        Append_71((field_ref!(jpg, tail_data).as_pointer()), _begin, _end)
+                        Append_71(
+                            (field_ref!(jpg, tail_data).as_pointer()),
+                            data.offset((pos) as isize),
+                            data.offset((len) as isize),
+                        )
                     });
                     pos = len;
                     continue 'loop_;
@@ -4470,8 +4467,7 @@ pub fn ProcessMetaData_149(
                 __v if __v
                     == (brunsli_internal_dec_MetadataState_Stage_READ_LENGTH_HI as usize) =>
                 {
-                    let __rhs = (elem!(data, pos.postfix_inc()).read());
-                    field!(state, length_hi).write(__rhs);
+                    field!(state, length_hi).write((elem!(data, pos.postfix_inc()).read()));
                     field!(state, stage)
                         .write((brunsli_internal_dec_MetadataState_Stage_READ_LENGTH_LO as usize));
                     continue 'loop_;
@@ -4521,18 +4517,19 @@ pub fn ProcessMetaData_149(
                             __v
                         })
                     });
-                    let __rhs = ({
-                        let __n = (*dest.upgrade().deref()).len() - 1;
-                        dest.decay().offset((__n) as isize)
-                    });
-                    field!(state, multibyte_sink).write(__rhs);
-                    field!(state, stage).write({
+                    field!(state, multibyte_sink).write(
+                        ({
+                            let __n = (*dest.upgrade().deref()).len() - 1;
+                            dest.decay().offset((__n) as isize)
+                        }),
+                    );
+                    field!(state, stage).write(
                         (if (state.with(|__s| __s.remaining_multibyte_length) > 0_usize) {
                             brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE
                         } else {
                             brunsli_internal_dec_MetadataState_Stage_READ_MARKER
-                        } as usize)
-                    });
+                        } as usize),
+                    );
                     continue 'loop_;
                 }
                 __v if __v
@@ -4593,8 +4590,8 @@ pub fn DecodeHuffmanCode_150(
                     if !({ BrunsliBitReaderCanRead_134((br).clone(), 1_usize) }) {
                         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
                     }
-                    field!(js, is_known_last_huffman_code)
-                        .write((({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize));
+                    let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize);
+                    field!(js, is_known_last_huffman_code).write(__rhs);
                     field!(jpg, huffman_code).with_mut(|__v: &mut Vec<brunsli_JPEGHuffmanCode>| {
                         __v.push(<brunsli_JPEGHuffmanCode>::default())
                     });
@@ -4621,8 +4618,8 @@ pub fn DecodeHuffmanCode_150(
                     });
                     let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 2_u32) }) as i32);
                     field!(huff, slot_id).write(__rhs);
-                    field!(js, is_dc_table)
-                        .write((({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) == 0_u32));
+                    let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) == 0_u32);
+                    field!(js, is_dc_table).write(__rhs);
                     {
                         let __rhs = if js.with(|__s| __s.is_dc_table) {
                             0
@@ -4701,32 +4698,34 @@ pub fn DecodeHuffmanCode_150(
                             .write(brunsli_internal_dec_JpegInternalsState_Stage_HUFFMAN_UPDATE);
                     } else {
                         ({
-                            let _values: Vec<u8> = if js.with(|__s| __s.is_dc_table) {
-                                {
-                                    let mut __tmp_8 =
-                                        { kDefaultDCValues_60.with(|v| v.decay()).to_end() };
-                                    let mut __v = Vec::new();
-                                    let mut __it = kDefaultDCValues_60.with(|v| v.decay());
-                                    while __it != __tmp_8 {
-                                        __v.push((__it.iter_deref().read()));
-                                        __it.iter_inc();
+                            brunsli_PermutationCoderImpl::Init(
+                                &field_ptr!(js, p),
+                                if js.with(|__s| __s.is_dc_table) {
+                                    {
+                                        let mut __tmp_8 =
+                                            { kDefaultDCValues_60.with(|v| v.decay()).to_end() };
+                                        let mut __v = Vec::new();
+                                        let mut __it = kDefaultDCValues_60.with(|v| v.decay());
+                                        while __it != __tmp_8 {
+                                            __v.push((__it.iter_deref().read()));
+                                            __it.iter_inc();
+                                        }
+                                        __v
                                     }
-                                    __v
-                                }
-                            } else {
-                                {
-                                    let mut __tmp_9 =
-                                        { kDefaultACValues_61.with(|v| v.decay()).to_end() };
-                                    let mut __v = Vec::new();
-                                    let mut __it = kDefaultACValues_61.with(|v| v.decay());
-                                    while __it != __tmp_9 {
-                                        __v.push((__it.iter_deref().read()));
-                                        __it.iter_inc();
+                                } else {
+                                    {
+                                        let mut __tmp_9 =
+                                            { kDefaultACValues_61.with(|v| v.decay()).to_end() };
+                                        let mut __v = Vec::new();
+                                        let mut __it = kDefaultACValues_61.with(|v| v.decay());
+                                        while __it != __tmp_9 {
+                                            __v.push((__it.iter_deref().read()));
+                                            __it.iter_inc();
+                                        }
+                                        __v
                                     }
-                                    __v
-                                }
-                            };
-                            brunsli_PermutationCoderImpl::Init(&field_ptr!(js, p), _values)
+                                },
+                            )
                         });
                         field!(js, stage).write(
                             brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_MAX_LEN,
@@ -4741,27 +4740,26 @@ pub fn DecodeHuffmanCode_150(
                     if !({ BrunsliBitReaderCanRead_134((br).clone(), 4_usize) }) {
                         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
                     }
-                    field!(js, max_len).write(
-                        ((({ BrunsliBitReaderRead_126((br).clone(), 4_u32) }).wrapping_add(1_u32))
-                            as usize),
-                    );
+                    let __rhs = ((({ BrunsliBitReaderRead_126((br).clone(), 4_u32) })
+                        .wrapping_add(1_u32)) as usize);
+                    field!(js, max_len).write(__rhs);
                     field!(js, total_count).write(0_usize);
-                    field!(js, max_count).write({
+                    field!(js, max_count).write(
                         (if js.with(|__s| __s.is_dc_table) {
                             kJpegDCAlphabetSize_9.with(|rc| *rc.borrow())
                         } else {
                             kJpegHuffmanAlphabetSize_8.with(|rc| *rc.borrow())
-                        } as usize)
-                    });
-                    field!(js, space).write({
+                        } as usize),
+                    );
+                    field!(js, space).write(
                         ((((1_u32 << kJpegHuffmanMaxBitLength_7.with(|rc| *rc.borrow())) as u32)
                             .wrapping_sub(
                                 (1_u32
                                     << ((kJpegHuffmanMaxBitLength_7.with(|rc| *rc.borrow())
                                         as usize)
                                         .wrapping_sub(js.with(|__s| __s.max_len)))),
-                            )) as usize)
-                    });
+                            )) as usize),
+                    );
                     field!(js, i).write(1_usize);
                     field!(js, stage)
                         .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_COUNT);
@@ -4854,17 +4852,16 @@ pub fn DecodeHuffmanCode_150(
                         }
                         let value: Value<u8> = Rc::new(RefCell::new(0_u8));
                         if !({
-                            let _code: usize = js.with(|__s| __s.varint.value);
                             brunsli_PermutationCoderImpl::Remove(
                                 &field_ptr!(js, p),
-                                _code,
+                                js.with(|__s| __s.varint.value),
                                 (value.as_pointer()),
                             )
                         }) {
                             return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
                         }
                         elem!(field_ref!(huff, values).decay(), js.with(|__s| __s.i))
-                            .write(((*value.borrow()) as i32));
+                            .write({ ((*value.borrow()) as i32) });
                         field!(js, i).with_mut(|__v| {
                             __v.prefix_inc();
                         });
@@ -4947,75 +4944,75 @@ pub fn DecodeScanInfo_151(
     )));
     'loop_: while true {
         'switch: {
-            match { ( js.with(|__s| __s . stage ) as i32 )  } { __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  =>  { { let mut si : Ptr< brunsli_JPEGScanInfo  >  = ( field_ref!((*jpg.borrow())  , scan_info).decay()  .offset(js.with(|__s| __s . i ) )  )  ;
-  ;
- ;
- if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 22_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 6_u32  , ) } )  as i32 )  ;
- field!(si , Ss) .write( __rhs ) ;
- let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 6_u32  , ) } )  as i32 )  ;
- field!(si , Se) .write( __rhs ) ;
- let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 4_u32  , ) } )  as i32 )  ;
- field!(si , Ah) .write( __rhs ) ;
- let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 4_u32  , ) } )  as i32 )  ;
- field!(si , Al) .write( __rhs ) ;
- let __rhs = ( ( ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32  , ) } )  ) . wrapping_add ( 1_u32 ) ) as usize )  ;
- field!(si , num_components) .write( __rhs ) ;
- field!(js, j) .write( 0_usize  ) ;
- field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT  ) ;
- continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  =>  { { let mut si : Ptr< brunsli_JPEGScanInfo  >  = ( field_ref!((*jpg.borrow())  , scan_info).decay()  .offset(js.with(|__s| __s . i ) )  )  ;
-  ;
- ;
- if ({ js.with(|__s| __s . j )  } < { si .with(|__s| __s . num_components )  }) { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 6_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32  , ) } )  as u8 )  ;
- field!(elem!(field_ref!(si  , components).decay()  , js.with(|__s| __s . j ) ), comp_idx) .write( __rhs ) ;
- let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32  , ) } )  as i32 )  ;
- field!(elem!(field_ref!(si  , components).decay()  , js.with(|__s| __s . j ) ), dc_tbl_idx) .write( __rhs ) ;
- let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32  , ) } )  as i32 )  ;
- field!(elem!(field_ref!(si  , components).decay()  , js.with(|__s| __s . j ) ), ac_tbl_idx) .write( __rhs ) ;
- field!(js, j) .with_mut(|__v| __v. postfix_inc ()) ;
- } else { field!(js, last_block_idx) .write( - 1_i32  ) ;
- field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION  ) ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION as i32 )  =>  { { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 1_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } if ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 1_u32  , ) } )  != 0 ) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA  ) ;
- } else { field!(js, last_block_idx) .write( 0  ) ;
- field!(js, last_num) .write( 0  ) ;
- field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION  ) ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  =>  { { let mut si : Ptr< brunsli_JPEGScanInfo  >  = ( field_ref!((*jpg.borrow())  , scan_info).decay()  .offset(js.with(|__s| __s . i ) )  )  ;
-  ;
- ;
- if ! ( ( { DecodeVarint_144 ( ( field_ptr!(js , varint)   )  , (br ).clone() , 28_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } let block_idx : Value<i32 > = Rc::new(RefCell::new(( ({ js.with(|__s| __s . last_block_idx )  } + { ( js.with(|__s| __s . varint  . value ) as i32 )  }) + 1 ) )) ;
-  ;
- ;
- field!(si , reset_points).with_mut(|__v: &mut Vec<i32  >| __v.push((*block_idx.borrow()) ))  ;
- field!(js, last_block_idx) .write( (*block_idx.borrow())  ) ;
- if ( js.with(|__s| __s . last_block_idx ) > ( ( 1 << 30 ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN   ;
- } field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION  ) ;
- continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION as i32 )  =>  { { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 1_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } if ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 1_u32  , ) } )  != 0 ) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA  ) ;
- } else { ( { (*maybe_add_zero_run.borrow())  .call ( ) } ) ;
- field!(js, i) .with_mut(|__v| { __v. prefix_inc (); }) ;
- if ({ js.with(|__s| __s . i )  } < { js.with(|__s| __s . num_scans )  }) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON  ) ;
- continue 'loop_ ;
- } return brunsli_BrunsliStatus_BRUNSLI_OK   ;
- } continue 'loop_ ;
- } }, __v if __v ==  ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA as i32 )  =>  { { if ! ( ( { DecodeVarint_144 ( ( field_ptr!(js , varint)   )  , (br ).clone() , 28_usize  , ) } )  ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
- } let mut block_idx : i32  = ({ js.with(|__s| __s . last_block_idx )  } + { ( js.with(|__s| __s . varint  . value ) as i32 )  })  ;
-  ;
- ;
- if ({ block_idx  } > { js.with(|__s| __s . last_block_idx )  }) { ( { (*maybe_add_zero_run.borrow())  .call ( ) } ) ;
- } field!(js, last_num) .with_mut(|__v| { __v. prefix_inc (); }) ;
- field!(js, last_block_idx) .write( block_idx  ) ;
- if ( js.with(|__s| __s . last_block_idx ) > ( ( 1 << 30 ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN   ;
- } field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION  ) ;
- continue 'loop_ ;
- } }, _ =>  { return brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR   ;
- }, }
+            match { ( js.with(|__s| __s . stage ) as i32 )  } { __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+;
+;
+if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 22_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 6_u32 , ) } ) as i32 ) ;
+field!(si , Ss) .write( __rhs ) ;
+let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 6_u32 , ) } ) as i32 ) ;
+field!(si , Se) .write( __rhs ) ;
+let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 4_u32 , ) } ) as i32 ) ;
+field!(si , Ah) .write( __rhs ) ;
+let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 4_u32 , ) } ) as i32 ) ;
+field!(si , Al) .write( __rhs ) ;
+let __rhs = ( ( ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32 , ) } ) ) . wrapping_add ( 1_u32 ) ) as usize ) ;
+field!(si , num_components) .write( __rhs ) ;
+field!(js, j) .write( 0_usize ) ;
+field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT ) ;
+continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+;
+;
+if ({ js.with(|__s| __s . j )  } < { si .with(|__s| __s . num_components )  }) { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 6_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32 , ) } ) as u8 ) ;
+field!(elem!(field_ref!(si , components).decay() , js.with(|__s| __s . j ) ), comp_idx) .write( __rhs ) ;
+let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32 , ) } ) as i32 ) ;
+field!(elem!(field_ref!(si , components).decay() , js.with(|__s| __s . j ) ), dc_tbl_idx) .write( __rhs ) ;
+let __rhs = ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 2_u32 , ) } ) as i32 ) ;
+field!(elem!(field_ref!(si , components).decay() , js.with(|__s| __s . j ) ), ac_tbl_idx) .write( __rhs ) ;
+field!(js, j) .with_mut(|__v| __v. postfix_inc ()) ;
+} else { field!(js, last_block_idx) .write( - 1_i32 ) ;
+field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ) ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION as i32 )  => { { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 1_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} if ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 1_u32 , ) } ) != 0 ) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA ) ;
+} else { field!(js, last_block_idx) .write( 0 ) ;
+field!(js, last_num) .write( 0 ) ;
+field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION ) ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+;
+;
+if ! ( ( { DecodeVarint_144 ( ( field_ptr!(js , varint) ) , (br ).clone() , 28_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let block_idx : Value<i32 > = Rc::new(RefCell::new(( ({ js.with(|__s| __s . last_block_idx )  } + { ( js.with(|__s| __s . varint . value ) as i32 )  }) + 1 ) )) ;
+;
+;
+field!(si , reset_points).with_mut(|__v: &mut Vec<i32 >| __v.push((*block_idx.borrow()) )) ;
+field!(js, last_block_idx) .write( { (*block_idx.borrow())  } ) ;
+if ( js.with(|__s| __s . last_block_idx ) > ( ( 1 << 30 ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
+} field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ) ;
+continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION as i32 )  => { { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 1_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} if ( ( { BrunsliBitReaderRead_126 ( (br ).clone() , 1_u32 , ) } ) != 0 ) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA ) ;
+} else { ( { (*maybe_add_zero_run.borrow()) .call ( ) } ) ;
+field!(js, i) .with_mut(|__v| { __v. prefix_inc (); }) ;
+if ({ js.with(|__s| __s . i )  } < { js.with(|__s| __s . num_scans )  }) { field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON ) ;
+continue 'loop_ ;
+} return brunsli_BrunsliStatus_BRUNSLI_OK ;
+} continue 'loop_ ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_DATA as i32 )  => { { if ! ( ( { DecodeVarint_144 ( ( field_ptr!(js , varint) ) , (br ).clone() , 28_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
+} let mut block_idx : i32 = ({ js.with(|__s| __s . last_block_idx )  } + { ( js.with(|__s| __s . varint . value ) as i32 )  }) ;
+;
+;
+if ({ block_idx  } > { js.with(|__s| __s . last_block_idx )  }) { ( { (*maybe_add_zero_run.borrow()) .call ( ) } ) ;
+} field!(js, last_num) .with_mut(|__v| { __v. prefix_inc (); }) ;
+field!(js, last_block_idx) .write( block_idx ) ;
+if ( js.with(|__s| __s . last_block_idx ) > ( ( 1 << 30 ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
+} field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION ) ;
+continue 'loop_ ;
+} }, _ => { return brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR ;
+}, }
         };
     }
     panic!("ub: non-void function does not return a value")
@@ -5092,12 +5089,12 @@ pub fn DecodeCoeffOrder_152(
         let mut k: i32 = 0;
         'loop_: while (k < kDCTBlockSize_3.with(|rc| *rc.borrow())) {
             'for_body: {
-                elem!(order, k).write({
+                elem!(order, k).write(
                     ({
                         let __idx0 = (elem!(order, k).read()) as usize;
                         kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
-                    })
-                });
+                    }),
+                );
             }
             k.prefix_inc();
         }
@@ -5122,11 +5119,8 @@ pub fn DecodeNumNonzeros_154(
                         (in_).clone(),
                     )
                 });
-                ({
-                    let _val: i32 = bit;
-                    brunsli_ProbImpl::Add(&bst.offset((ctx) as isize), _val)
-                });
-                ctx = { ((2_usize).wrapping_mul(ctx)).wrapping_add((bit as usize)) };
+                ({ brunsli_ProbImpl::Add(&bst.offset((ctx) as isize), bit) });
+                ctx = ((2_usize).wrapping_mul(ctx)).wrapping_add((bit as usize));
             }
             b.prefix_inc();
         }
@@ -5194,8 +5188,10 @@ pub fn DecodeDC_157(
             'loop_: while (c < num_components) {
                 'for_body: {
                     ({
-                        let _w: i32 = index!(meta, c).with(|__s| __s.width_in_blocks);
-                        brunsli_ComponentStateDCImpl::SetWidth(&comps.decay().offset(c), _w)
+                        brunsli_ComponentStateDCImpl::SetWidth(
+                            &comps.decay().offset(c),
+                            index!(meta, c).with(|__s| __s.width_in_blocks),
+                        )
                     });
                 }
                 c.prefix_inc();
@@ -5271,11 +5267,12 @@ pub fn DecodeDC_157(
                                                         field!(ac_dc_state, next_iy).write(iy);
                                                         field!(ac_dc_state, next_x).write(x);
                                                         field!(s, ans_decoder)
-                                                            .write((*ans.borrow()));
-                                                        field!(s, bit_reader).write((*br.borrow()));
+                                                            .write({ (*ans.borrow()) });
+                                                        field!(s, bit_reader)
+                                                            .write({ (*br.borrow()) });
                                                         field!(s, arith_decoder)
-                                                            .write((*ac.borrow()));
-                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
+                                                            .write({ (*ac.borrow()) });
+                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
                                                     }
                                                     let mut is_empty_ctx: i32 = ({
                                                         IsEmptyBlockContext_106(
@@ -5313,14 +5310,14 @@ pub fn DecodeDC_157(
                                                         ((x + 1) as usize)
                                                     )
                                                     .write((!(is_empty_block) as i32));
-                                                    block_state.write({ (is_empty_block as u8) });
+                                                    block_state.write((is_empty_block as u8));
                                                     let mut abs_val: i32 = 0;
                                                     let mut sign: i32 = 0;
                                                     if !(is_empty_block) {
                                                         let mut p_is_zero: Ptr<brunsli_Prob> =
                                                             (field_ptr!(c, is_zero_prob));
                                                         let mut is_zero: i32 = ({
-                                                            brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer()  , ( ( { brunsli_ProbImpl :: get_proba ( &p_is_zero  , ) } )  as i32 )  , (in_ ).clone() , )
+                                                            brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &p_is_zero , ) } ) as i32 ) , (in_ ).clone() , )
                                                         });
                                                         ({
                                                             brunsli_ProbImpl::Add(
@@ -5329,11 +5326,9 @@ pub fn DecodeDC_157(
                                                         });
                                                         if !(is_zero != 0) {
                                                             let mut avg_ctx: i32 = ({
-                                                                let _vals: Ptr<i32> =
-                                                                    (prev_abs).clone();
-                                                                let _x: i32 = x;
                                                                 WeightedAverageContextDC_97(
-                                                                    _vals, _x,
+                                                                    (prev_abs).clone(),
+                                                                    x,
                                                                 )
                                                             });
                                                             let mut sign_ctx: i32 =
@@ -5345,7 +5340,7 @@ pub fn DecodeDC_157(
                                                                     .decay()
                                                                     .offset((sign_ctx as usize)));
                                                             sign = ({
-                                                                brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer()  , ( ( { brunsli_ProbImpl :: get_proba ( &sign_p  , ) } )  as i32 )  , (in_ ).clone() , )
+                                                                brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &sign_p , ) } ) as i32 ) , (in_ ).clone() , )
                                                             });
                                                             ({
                                                                 brunsli_ProbImpl::Add(&sign_p, sign)
@@ -5355,19 +5350,17 @@ pub fn DecodeDC_157(
                                                                     .read())
                                                                     as i32);
                                                             let mut code: i32 = ({
-                                                                let _code: Ptr<
-                                                                    brunsli_ANSDecodingData,
-                                                                > = state
-                                                                    .with(|__s| {
-                                                                        __s.entropy_codes.clone()
-                                                                    })
-                                                                    .offset((entropy_ix) as isize);
-                                                                let _in_: Ptr<brunsli_WordSource> =
-                                                                    (in_).clone();
                                                                 brunsli_ANSDecoderImpl::ReadSymbol(
                                                                     &ans.as_pointer(),
-                                                                    _code,
-                                                                    _in_,
+                                                                    state
+                                                                        .with(|__s| {
+                                                                            __s.entropy_codes
+                                                                                .clone()
+                                                                        })
+                                                                        .offset(
+                                                                            (entropy_ix) as isize,
+                                                                        ),
+                                                                    (in_).clone(),
                                                                 )
                                                             });
                                                             if (code
@@ -5388,7 +5381,7 @@ pub fn DecodeDC_157(
                                                                 .decay()
                                                                 .offset((nbits as usize)));
                                                                 let mut first_extra_bit: i32 = ({
-                                                                    brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer()  , ( ( { brunsli_ProbImpl :: get_proba ( &p_first_extra_bit  , ) } )  as i32 )  , (in_ ).clone() , )
+                                                                    brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &p_first_extra_bit , ) } ) as i32 ) , (in_ ).clone() , )
                                                                 });
                                                                 ({
                                                                     brunsli_ProbImpl::Add(
@@ -5400,7 +5393,7 @@ pub fn DecodeDC_157(
                                                                     (first_extra_bit << nbits);
                                                                 if (nbits > 0) {
                                                                     extra_bits_val |= (({
-                                                                        brunsli_BitSourceImpl :: ReadBits ( &br .as_pointer()  , nbits  , (in_ ).clone() , )
+                                                                        brunsli_BitSourceImpl :: ReadBits ( &br .as_pointer() , nbits , (in_ ).clone() , )
                                                                     })
                                                                         as i32);
                                                                 }
@@ -5412,9 +5405,11 @@ pub fn DecodeDC_157(
                                                             }
                                                         }
                                                     }
-                                                    elem!(prev_abs, x).write({ abs_val });
-                                                    elem!(prev_sgn, x).write({
-                                                        if (abs_val != 0) { (sign + 1) } else { 0 }
+                                                    elem!(prev_abs, x).write(abs_val);
+                                                    elem!(prev_sgn, x).write(if (abs_val != 0) {
+                                                        (sign + 1)
+                                                    } else {
+                                                        0
                                                     });
                                                     let __rhs = (({ ((1 - (2 * sign)) * abs_val) }
                                                         + {
@@ -5460,9 +5455,9 @@ pub fn DecodeDC_157(
     field!(ac_dc_state, next_x).write(0);
     comps.with_mut(|__v: &mut Vec<brunsli_ComponentStateDC>| __v.clear());
     comps.with_mut(|__v: &mut Vec<brunsli_ComponentStateDC>| __v.shrink_to_fit());
-    field!(s, ans_decoder).write((*ans.borrow()));
-    field!(s, bit_reader).write((*br.borrow()));
-    field!(s, arith_decoder).write((*ac.borrow()));
+    field!(s, ans_decoder).write({ (*ans.borrow()) });
+    field!(s, bit_reader).write({ (*br.borrow()) });
+    field!(s, arith_decoder).write({ (*ac.borrow()) });
     if !({ FinalizeSubdecoders_156((state).clone()) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
@@ -5560,12 +5555,7 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
     let ans: Value<brunsli_ANSDecoder> = Rc::new(RefCell::new((*c.ans.upgrade().deref())));
     let br: Value<brunsli_BitSource> = Rc::new(RefCell::new((*c.br.upgrade().deref())));
     let mut num_nonzeros: usize = 0_usize;
-    let mut nonzero_ctx: u8 = ({
-        let _prev: Ptr<u8> = (c.prev_num_nonzeros).clone();
-        let _x: i32 = c.x;
-        let _y: i32 = c.y;
-        NumNonzerosContext_104(_prev, _x, _y)
-    });
+    let mut nonzero_ctx: u8 = ({ NumNonzerosContext_104((c.prev_num_nonzeros).clone(), c.x, c.y) });
     let mut last_nz: usize = ({
         DecodeNumNonzeros_154(
             c.num_nonzero_prob.offset(
@@ -5607,10 +5597,7 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                             (in_).clone(),
                         )
                     });
-                    ({
-                        let _val: i32 = is_zero;
-                        brunsli_ProbImpl::Add(&p, _val)
-                    });
+                    ({ brunsli_ProbImpl::Add(&p, is_zero) });
                 }
                 let mut abs_val: i32 = 0;
                 let mut sign: i32 = 1;
@@ -5623,14 +5610,10 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     if ((context_type & 1_usize) != 0) && (c.y > 0) {
                         let mut offset: usize = ((k_nat & 7) as usize);
                         ({
-                            let _prev: Ptr<i16> = c.prev_row_coeffs.offset((offset) as isize);
-                            let _cur: Ptr<i16> = c.coeffs.offset((offset) as isize);
-                            let _mult: Ptr<i32> =
-                                c.mult_col.offset(((offset).wrapping_mul(8_usize)) as isize);
                             ACPredictContextRow_103(
-                                _prev,
-                                _cur,
-                                _mult,
+                                c.prev_row_coeffs.offset((offset) as isize),
+                                c.coeffs.offset((offset) as isize),
+                                c.mult_col.offset(((offset).wrapping_mul(8_usize)) as isize),
                                 (avg_ctx.as_pointer()),
                                 (sign_ctx.as_pointer()),
                             )
@@ -5638,23 +5621,22 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     } else if ((context_type & 2_usize) != 0) && (c.x > 0) {
                         let mut offset: usize = ((k_nat & !7) as usize);
                         ({
-                            let _prev: Ptr<i16> = c.prev_col_coeffs.offset((offset) as isize);
-                            let _cur: Ptr<i16> = c.coeffs.offset((offset) as isize);
-                            let _mult: Ptr<i32> = c.mult_row.offset((offset) as isize);
                             ACPredictContextCol_102(
-                                _prev,
-                                _cur,
-                                _mult,
+                                c.prev_col_coeffs.offset((offset) as isize),
+                                c.coeffs.offset((offset) as isize),
+                                c.mult_row.offset((offset) as isize),
                                 (avg_ctx.as_pointer()),
                                 (sign_ctx.as_pointer()),
                             )
                         });
                     } else if !(context_type != 0) {
-                        (*avg_ctx.borrow_mut()) = (({
-                            let _vals: Ptr<i32> = c.prev_abs.offset((k) as isize);
-                            let _prev_row_delta: i32 = c.prev_row_delta;
-                            WeightedAverageContext_98(_vals, _prev_row_delta)
+                        let __rhs = (({
+                            WeightedAverageContext_98(
+                                c.prev_abs.offset((k) as isize),
+                                c.prev_row_delta,
+                            )
                         }) as usize);
+                        (*avg_ctx.borrow_mut()) = __rhs;
                         (*sign_ctx.borrow_mut()) = (({ ((elem!(c.prev_sgn, k).read()) * 3) } + {
                             (elem!(
                                 c.prev_sgn,
@@ -5677,12 +5659,9 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                             (in_).clone(),
                         )
                     });
-                    ({
-                        let _val: i32 = sign;
-                        brunsli_ProbImpl::Add(&sign_p, _val)
-                    });
-                    elem!(c.prev_sgn, k).write({ (sign + 1) });
-                    sign = { (1 - (2 * sign)) };
+                    ({ brunsli_ProbImpl::Add(&sign_p, sign) });
+                    elem!(c.prev_sgn, k).write((sign + 1));
+                    sign = (1 - (2 * sign));
                     let mut z_dens_ctx: usize =
                         (({ ZeroDensityContext_96(num_nonzeros, k, c.context_bits) }) as usize);
                     let mut histo_ix: usize = ((z_dens_ctx)
@@ -5690,10 +5669,11 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     .wrapping_add((*avg_ctx.borrow()));
                     let mut entropy_ix: usize = ((elem!(c.context_map, histo_ix).read()) as usize);
                     let mut code: i32 = ({
-                        let _code: Ptr<brunsli_ANSDecodingData> =
-                            c.entropy_codes.offset((entropy_ix) as isize);
-                        let _in_: Ptr<brunsli_WordSource> = (in_).clone();
-                        brunsli_ANSDecoderImpl::ReadSymbol(&ans.as_pointer(), _code, _in_)
+                        brunsli_ANSDecoderImpl::ReadSymbol(
+                            &ans.as_pointer(),
+                            c.entropy_codes.offset((entropy_ix) as isize),
+                            (in_).clone(),
+                        )
                     });
                     if (code < kNumDirectCodes_135.with(|rc| *rc.borrow())) {
                         abs_val = (code + 1);
@@ -5709,22 +5689,18 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                                 (in_).clone(),
                             )
                         });
-                        ({
-                            let _val: i32 = first_extra_bit;
-                            brunsli_ProbImpl::Add(&p, _val)
-                        });
+                        ({ brunsli_ProbImpl::Add(&p, first_extra_bit) });
                         let mut extra_bits_val: i32 = (first_extra_bit << nbits);
                         if (nbits > 0) {
-                            {
-                                let rhs_0 = ((extra_bits_val as u32)
+                            extra_bits_val = {
+                                ((extra_bits_val as u32)
                                     | ({
                                         brunsli_BitSourceImpl::ReadBits(
                                             &br.as_pointer(),
                                             nbits,
                                             (in_).clone(),
                                         )
-                                    })) as i32;
-                                extra_bits_val = rhs_0
+                                    })) as i32
                             };
                         }
                         abs_val = (((((kNumDirectCodes_135.with(|rc| *rc.borrow()) - 1) as u32)
@@ -5737,8 +5713,8 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     elem!(c.prev_sgn, k).write(0);
                 }
                 let mut coeff: i32 = (sign * abs_val);
-                elem!(c.coeffs, k_nat).write({ (coeff as i16) });
-                elem!(c.prev_abs, k).write({ abs_val });
+                elem!(c.coeffs, k_nat).write((coeff as i16));
+                elem!(c.prev_abs, k).write(abs_val);
             }
             k.prefix_dec();
         }
@@ -5770,18 +5746,19 @@ pub fn DecodeAC_160(
             'loop_: while (c < num_components) {
                 'for_body: {
                     ({
-                        let _w: i32 = index!(meta, c).with(|__s| __s.width_in_blocks);
-                        brunsli_ComponentStateImpl::SetWidth(&comps.decay().offset(c), _w)
+                        brunsli_ComponentStateImpl::SetWidth(
+                            &comps.decay().offset(c),
+                            index!(meta, c).with(|__s| __s.width_in_blocks),
+                        )
                     });
                     ({
-                        let _quant: Ptr<i32> = (field_ref!(meta.decay().offset(c), quant)
-                            .decay()
-                            .offset(0_usize));
-                        let _mult_row: Ptr<i32> =
-                            array_field_ptr!(comps.decay().offset(c), mult_row);
-                        let _mult_col: Ptr<i32> =
-                            array_field_ptr!(comps.decay().offset(c), mult_col);
-                        ComputeACPredictMultipliers_109(_quant, _mult_row, _mult_col)
+                        ComputeACPredictMultipliers_109(
+                            (field_ref!(meta.decay().offset(c), quant)
+                                .decay()
+                                .offset(0_usize)),
+                            array_field_ptr!(comps.decay().offset(c), mult_row),
+                            array_field_ptr!(comps.decay().offset(c), mult_col),
+                        )
                     });
                 }
                 c.prefix_inc();
@@ -5838,17 +5815,19 @@ pub fn DecodeAC_160(
                     'loop_: while (i < num_components) {
                         'for_body: {
                             let cst: Ptr<brunsli_ComponentState> = comps.decay().offset(i);
-                            (*c.borrow_mut()).prev_num_nonzeros =
-                                field_ref!(cst, prev_num_nonzeros).decay();
+                            let __rhs = field_ref!(cst, prev_num_nonzeros).decay();
+                            (*c.borrow_mut()).prev_num_nonzeros = __rhs;
                             (*c.borrow_mut()).num_nonzero_prob =
                                 array_field_ptr!(cst, num_nonzero_prob);
-                            (*c.borrow_mut()).is_zero_prob = field_ref!(cst, is_zero_prob).decay();
+                            let __rhs = field_ref!(cst, is_zero_prob).decay();
+                            (*c.borrow_mut()).is_zero_prob = __rhs;
                             (*c.borrow_mut()).order = array_field_ptr!(cst, order);
                             (*c.borrow_mut()).mult_col = array_field_ptr!(cst, mult_col);
                             (*c.borrow_mut()).mult_row = array_field_ptr!(cst, mult_row);
-                            (*c.borrow_mut()).sign_prob = field_ref!(cst, sign_prob).decay();
-                            (*c.borrow_mut()).first_extra_bit_prob =
-                                field_ref!(cst, first_extra_bit_prob).decay();
+                            let __rhs = field_ref!(cst, sign_prob).decay();
+                            (*c.borrow_mut()).sign_prob = __rhs;
+                            let __rhs = field_ref!(cst, first_extra_bit_prob).decay();
+                            (*c.borrow_mut()).first_extra_bit_prob = __rhs;
                             let m: Ptr<brunsli_internal_dec_ComponentMeta> = meta.decay().offset(i);
                             (*c.borrow_mut()).context_map =
                                 state.with(|__s| __s.context_map.clone()).offset(
@@ -5863,14 +5842,12 @@ pub fn DecodeAC_160(
                             let mut next_iy: i32 = ac_dc_state.with(|__s| __s.next_iy);
                             (*c.borrow_mut()).y =
                                 ({ ({ mcu_y } * { m.with(|__s| __s.v_samp) }) } + { next_iy });
-                            (*c.borrow_mut()).prev_row_delta = {
-                                (((((1_u32).wrapping_sub(
-                                    (2_u32).wrapping_mul((({ (*c.borrow()).y } as u32) & 1_u32)),
-                                ))
-                                .wrapping_mul(((width + 3) as u32)))
-                                .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as u32)))
-                                    as i32)
-                            };
+                            (*c.borrow_mut()).prev_row_delta = (((((1_u32).wrapping_sub(
+                                (2_u32).wrapping_mul((({ (*c.borrow()).y } as u32) & 1_u32)),
+                            ))
+                            .wrapping_mul(((width + 3) as u32)))
+                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as u32)))
+                                as i32);
                             {
                                 let mut iy: i32 = next_iy;
                                 'loop_: while ({ iy } < { m.with(|__s| __s.v_samp) }) {
@@ -5879,25 +5856,22 @@ pub fn DecodeAC_160(
                                         let mut block_offset: usize = ((next_x
                                             * kDCTBlockSize_3.with(|rc| *rc.borrow()))
                                             as usize);
-                                        (*c.borrow_mut()).coeffs = {
-                                            m.with(|__s| __s.ac_coeffs.clone())
-                                                .offset(
-                                                    (({ (*c.borrow()).y } as usize)
-                                                        .wrapping_mul(ac_stride))
-                                                        as isize,
-                                                )
-                                                .offset((block_offset) as isize)
-                                        };
-                                        (*c.borrow_mut()).prev_row_coeffs = {
+                                        (*c.borrow_mut()).coeffs = m
+                                            .with(|__s| __s.ac_coeffs.clone())
+                                            .offset(
+                                                (({ (*c.borrow()).y } as usize)
+                                                    .wrapping_mul(ac_stride))
+                                                    as isize,
+                                            )
+                                            .offset((block_offset) as isize);
+                                        (*c.borrow_mut()).prev_row_coeffs =
                                             { (*c.borrow()).coeffs.clone() }
-                                                .offset(-((ac_stride) as isize))
-                                        };
-                                        (*c.borrow_mut()).prev_col_coeffs = {
+                                                .offset(-((ac_stride) as isize));
+                                        (*c.borrow_mut()).prev_col_coeffs =
                                             { (*c.borrow()).coeffs.clone() }.offset(
                                                 -((kDCTBlockSize_3.with(|rc| *rc.borrow()))
                                                     as isize),
-                                            )
-                                        };
+                                            );
                                         let mut block_state: Ptr<u8> = m
                                             .with(|__s| __s.block_state.clone())
                                             .offset(
@@ -5911,7 +5885,7 @@ pub fn DecodeAC_160(
                                                 (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize),
                                             ))
                                             .offset((block_offset) as isize);
-                                        let __rhs =
+                                        (*c.borrow_mut()).prev_abs =
                                             (field_ref!(cst, prev_abs_coeff).decay().offset(
                                                 (((((({ (*c.borrow()).y } as u32) & 1_u32)
                                                     .wrapping_mul(((width + 3) as u32)))
@@ -5923,7 +5897,6 @@ pub fn DecodeAC_160(
                                                     as usize),
                                             ))
                                             .offset((block_offset) as isize);
-                                        (*c.borrow_mut()).prev_abs = __rhs;
                                         (*c.borrow_mut()).x = next_x;
                                         'loop_: while ({ (*c.borrow()).x } < width) {
                                             'for_body: {
@@ -5945,7 +5918,7 @@ pub fn DecodeAC_160(
                                                         field!(ac_dc_state, next_iy).write(iy);
                                                         field!(ac_dc_state, next_x)
                                                             .write({ (*c.borrow()).x });
-                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA   ;
+                                                        return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
                                                     }
                                                     let mut num_nonzeros: usize =
                                                         ({ DecodeAcBlock_159(c.as_pointer()) });
@@ -5970,14 +5943,13 @@ pub fn DecodeAC_160(
                                                         { (*c.borrow()).prev_num_nonzeros.clone() },
                                                         { (*c.borrow()).x }
                                                     )
-                                                    .write({ (num_nonzeros as u8) });
+                                                    .write((num_nonzeros as u8));
                                                 } else {
                                                     ({
-                                                        let _prev_sgn: Ptr<i32> =
-                                                            { (*c.borrow()).prev_sgn.clone() };
-                                                        let _prev_abs: Ptr<i32> =
-                                                            { (*c.borrow()).prev_abs.clone() };
-                                                        DecodeEmptyAcBlock_158(_prev_sgn, _prev_abs)
+                                                        DecodeEmptyAcBlock_158(
+                                                            { (*c.borrow()).prev_sgn.clone() },
+                                                            { (*c.borrow()).prev_abs.clone() },
+                                                        )
                                                     });
                                                     elem!(
                                                         { (*c.borrow()).prev_num_nonzeros.clone() },
@@ -6129,8 +6101,7 @@ pub fn ReadTag_170(
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
     {
-        let __rhs = tag_bit;
-        field!(section, tags_met).with_mut(|__v| *__v = *__v | __rhs)
+        field!(section, tags_met).with_mut(|__v| *__v = *__v | tag_bit)
     };
     return brunsli_BrunsliStatus_BRUNSLI_OK;
 }
@@ -6145,10 +6116,10 @@ pub fn EnterSection_171(
         return status;
     }
     field!(section, is_active).write(true);
-    field!(section, remaining).write((*section_size.borrow()));
+    field!(section, remaining).write({ (*section_size.borrow()) });
     field!(section, milestone).write(state.with(|__s| __s.pos));
     field!(section, projected_end)
-        .write({ (state.with(|__s| __s.pos)).wrapping_add(section.with(|__s| __s.remaining)) });
+        .write((state.with(|__s| __s.pos)).wrapping_add(section.with(|__s| __s.remaining)));
     return brunsli_BrunsliStatus_BRUNSLI_OK;
 }
 pub fn LeaveSection_172(mut section: Ptr<brunsli_internal_dec_SectionState>) {
@@ -6205,9 +6176,8 @@ pub fn VerifySignature_176(
         (state.with(|__s| __s.pos)).wrapping_add(kBrunsliSignatureSize_43.with(|rc| *rc.borrow()))
     });
     {
-        field!(field!(s, section), tags_met).with_mut(|__v| {
-            *__v = *__v | (1_u32 << (kBrunsliSignatureTag_30.with(|rc| *rc.borrow()) as i32))
-        })
+        let __rhs = (1_u32 << (kBrunsliSignatureTag_30.with(|rc| *rc.borrow()) as i32));
+        field!(field!(s, section), tags_met).with_mut(|__v| *__v = *__v | __rhs)
     };
     if is_signature_ok {
         return ({ Fail_169(state, brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN) });
@@ -6325,7 +6295,7 @@ pub fn DecodeHeader_177(
                         field_ref!(hs, varint_values).decay(),
                         hs.with(|__s| __s.section.tag)
                     )
-                    .write(((*value.borrow()) as u64));
+                    .write({ ((*value.borrow()) as u64) });
                     field!(hs, stage)
                         .write((brunsli_internal_dec_HeaderState_Stage_ITEM_READ_TAG as usize));
                     break 'switch;
@@ -6359,11 +6329,9 @@ pub fn DecodeHeader_177(
                     }
                     field!(state, use_legacy_context_model).write(!((version & 2_usize) != 0));
                     {
-                        field!(field!(s, section), tags_met).with_mut(|__v| {
-                            *__v = *__v
-                                | (1_u32
-                                    << (kBrunsliOriginalJpgTag_38.with(|rc| *rc.borrow()) as i32))
-                        })
+                        let __rhs =
+                            (1_u32 << (kBrunsliOriginalJpgTag_38.with(|rc| *rc.borrow()) as i32));
+                        field!(field!(s, section), tags_met).with_mut(|__v| *__v = *__v | __rhs)
                     };
                     let mut has_width: bool = (({ hs.with(|__s| __s.section.tags_met) } & {
                         (1_u32 << (kBrunsliHeaderWidthTag_39.with(|rc| *rc.borrow()) as i32))
@@ -6493,7 +6461,8 @@ pub fn DecodeMetaDataSection_180(
             }
             let data: Value<Box<[u8]>> =
                 Rc::new(RefCell::new((0..1).map(|_| 0_u8).collect::<Box<[u8]>>()));
-            (*data.borrow_mut())[(0) as usize] = ({ ReadByte_163((state).clone()) });
+            let __rhs = ({ ReadByte_163((state).clone()) });
+            (*data.borrow_mut())[(0) as usize] = __rhs;
             let mut ok: bool =
                 ({ ProcessMetaData_149(data.decay(), 1_usize, (ms).clone(), (jpg).clone()) })
                     && ({ brunsli_internal_dec_MetadataStateImpl::CanFinish(&ms) });
@@ -6522,7 +6491,8 @@ pub fn DecodeMetaDataSection_180(
         if (({ RemainingSectionLength_174((state).clone()) }) == 0_usize) {
             return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
         }
-        field!(ms, brotli).write(Ptr::alloc(BrotliDecoderState::default()));
+        let __rhs = Ptr::alloc(BrotliDecoderState::default());
+        field!(ms, brotli).write(__rhs);
         if (ms.with(|__s| __s.brotli.clone())).is_null() {
             return brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR;
         }
@@ -6614,7 +6584,7 @@ pub fn DecodeMetaDataSection_180(
             let mut chunk_ok: bool = ({
                 ProcessMetaData_149(
                     (chunk_data).clone(),
-                    (*chunk_size.borrow()),
+                    { (*chunk_size.borrow()) },
                     (ms).clone(),
                     (jpg).clone(),
                 )
@@ -6770,8 +6740,7 @@ pub fn SuspendBitReader_183(
     let mut unused_bytes: usize = ({ BrunsliBitReaderSuspend_130((br).clone()) });
     let mut consumed_bytes: usize = (chunk_len).wrapping_sub(unused_bytes);
     ({ SkipBytes_165((state).clone(), consumed_bytes) });
-    let __rhs = ({ CheckBoundary_181((state).clone(), result) });
-    result = __rhs;
+    result = ({ CheckBoundary_181((state).clone(), result) });
     if !(({ BrunsliBitReaderIsHealthy_132((br).clone()) })
         || (((result as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32))
             && ((result as i32) != (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))))
@@ -6799,10 +6768,10 @@ pub fn DecodeJPEGInternalsSection_184(
     if ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_INIT as i32))
     {
-        ({ BrunsliBitReaderInit_127((*br.borrow()).clone()) });
+        ({ BrunsliBitReaderInit_127({ (*br.borrow()).clone() }) });
         field!(js, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_READ_MARKERS);
     }
-    ({ PrepareBitReader_182((*br.borrow()).clone(), (*state.borrow()).clone()) });
+    ({ PrepareBitReader_182({ (*br.borrow()).clone() }, { (*state.borrow()).clone() }) });
     let suspend_bit_reader: Value<FnPtr<fn(brunsli_BrunsliStatus) -> brunsli_BrunsliStatus>> =
         Rc::new(RefCell::new(lambda!(
             {
@@ -6817,14 +6786,14 @@ pub fn DecodeJPEGInternalsSection_184(
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_MARKERS as i32))
     {
         'loop_: while true {
-            if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 6_usize) }) {
+            if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 6_usize) }) {
                 return ({
                     (*suspend_bit_reader.borrow())
                         .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                 });
             }
             let mut marker: u8 = (((192_u32)
-                .wrapping_add(({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 6_u32) })))
+                .wrapping_add(({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 6_u32) })))
                 as u8);
             {
                 let a0_clone = marker.clone();
@@ -6853,13 +6822,13 @@ pub fn DecodeJPEGInternalsSection_184(
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_DRI as i32))
     {
         if js.with(|__s| __s.have_dri) {
-            if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 16_usize) }) {
+            if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 16_usize) }) {
                 return ({
                     (*suspend_bit_reader.borrow())
                         .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                 });
             }
-            let __rhs = (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 16_u32) }) as i32);
+            let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 16_u32) }) as i32);
             field!(jpg, restart_interval).write(__rhs);
         }
         field!(js, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_LAST);
@@ -6869,7 +6838,7 @@ pub fn DecodeJPEGInternalsSection_184(
         != 0)
     {
         let mut status: brunsli_BrunsliStatus =
-            ({ DecodeHuffmanCode_150((*state.borrow()).clone(), (jpg).clone()) });
+            ({ DecodeHuffmanCode_150({ (*state.borrow()).clone() }, (jpg).clone()) });
         if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
             return ({ (*suspend_bit_reader.borrow()).call(status) });
         }
@@ -6903,7 +6872,7 @@ pub fn DecodeJPEGInternalsSection_184(
         != 0)
     {
         let mut status: brunsli_BrunsliStatus =
-            ({ DecodeScanInfo_151((*state.borrow()).clone(), (jpg).clone()) });
+            ({ DecodeScanInfo_151({ (*state.borrow()).clone() }, (jpg).clone()) });
         if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
             return ({ (*suspend_bit_reader.borrow()).call(status) });
         }
@@ -6912,14 +6881,15 @@ pub fn DecodeJPEGInternalsSection_184(
     if ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_NUM_QUANT as i32))
     {
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 2_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 2_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        let mut num_quant_tables: i32 =
-            ((({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 2_u32) }).wrapping_add(1_u32))
-                as i32);
+        let mut num_quant_tables: i32 = ((({
+            BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32)
+        })
+        .wrapping_add(1_u32)) as i32);
         field!(jpg, quant).with_mut(|__v: &mut Vec<brunsli_JPEGQuantTable>| {
             __v.resize_with((num_quant_tables as usize), || {
                 <brunsli_JPEGQuantTable>::default()
@@ -6936,20 +6906,20 @@ pub fn DecodeJPEGInternalsSection_184(
                 .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_COMP_ID_SCHEME);
             break;
         }
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 7_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 7_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
         let mut q: Ptr<brunsli_JPEGQuantTable> =
             (field_ref!(jpg, quant).decay().offset(js.with(|__s| __s.i)));
-        let __rhs = (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 2_u32) }) as i32);
+        let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as i32);
         field!(q, index).write(__rhs);
         let __rhs = ({ js.with(|__s| __s.i) } == {
             ((*jpg.upgrade().deref()).quant.len()).wrapping_sub(1_usize)
-        }) || (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) != 0);
+        }) || (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0);
         field!(q, is_last).write(__rhs);
-        let __rhs = (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 4_u32) }) as i32);
+        let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 4_u32) }) as i32);
         field!(q, precision).write(__rhs);
         if (q.with(|__s| __s.precision) > 1) {
             write!(
@@ -6968,13 +6938,13 @@ pub fn DecodeJPEGInternalsSection_184(
     if ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_COMP_ID_SCHEME as i32))
     {
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 2_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 2_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
         let mut comp_ids: i32 =
-            (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 2_u32) }) as i32);
+            (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as i32);
         if ({ (*jpg.upgrade().deref()).components.len() } < {
             ({
                 let __idx0 = (comp_ids) as usize;
@@ -7021,13 +6991,13 @@ pub fn DecodeJPEGInternalsSection_184(
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_COMP_ID as i32))
     {
         'loop_: while ({ js.with(|__s| __s.i) } < { (*jpg.upgrade().deref()).components.len() }) {
-            if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 8_usize) }) {
+            if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 8_usize) }) {
                 return ({
                     (*suspend_bit_reader.borrow())
                         .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                 });
             }
-            let __rhs = (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 8_u32) }) as i32);
+            let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 8_u32) }) as i32);
             field!(vec_elem!(jpg, components, js.with(|__s| __s.i)), id).write(__rhs);
             field!(js, i).with_mut(|__v| {
                 __v.prefix_inc();
@@ -7039,13 +7009,18 @@ pub fn DecodeJPEGInternalsSection_184(
     if ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_NUM_PADDING_BITS as i32))
     {
-        if !({ DecodeLimitedVarint_146((field_ptr!(js, varint)), (*br.borrow()).clone(), 4_usize) })
-        {
+        if !({
+            DecodeLimitedVarint_146(
+                (field_ptr!(js, varint)),
+                { (*br.borrow()).clone() },
+                4_usize,
+            )
+        }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        field!(js, num_padding_bits).write({ js.with(|__s| __s.varint.value) });
+        field!(js, num_padding_bits).write(js.with(|__s| __s.varint.value));
         field!(jpg, has_zero_padding_bit).write((js.with(|__s| __s.num_padding_bits) > 0_usize));
         if ({ js.with(|__s| __s.num_padding_bits) } > {
             (({ PaddingBitsLimit_17((jpg).clone()) }) as usize)
@@ -7066,7 +7041,7 @@ pub fn DecodeJPEGInternalsSection_184(
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_PADDING_BITS as i32))
     {
         'loop_: while ({ js.with(|__s| __s.i) } < { js.with(|__s| __s.num_padding_bits) }) {
-            if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 1_usize) }) {
+            if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 1_usize) }) {
                 return ({
                     (*suspend_bit_reader.borrow())
                         .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
@@ -7074,7 +7049,7 @@ pub fn DecodeJPEGInternalsSection_184(
             }
             {
                 let mut __tmp_21 =
-                    { (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) as i32) };
+                    { (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) as i32) };
                 field!(jpg, padding_bits).with_mut(|__v: &mut Vec<i32>| __v.push(__tmp_21))
             };
             field!(js, i).with_mut(|__v| {
@@ -7082,8 +7057,8 @@ pub fn DecodeJPEGInternalsSection_184(
             });
         }
         ({ (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_OK) });
-        ({ BrunsliBitReaderFinish_131((*br.borrow()).clone()) });
-        if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+        ({ BrunsliBitReaderFinish_131({ (*br.borrow()).clone() }) });
+        if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
             return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
         }
         field!(js, i).write(0_usize);
@@ -7121,15 +7096,15 @@ pub fn DecodeJPEGInternalsSection_184(
                 {
                     let mut status: brunsli_BrunsliStatus = ({
                         DecodeBase128_168(
-                            (*state.borrow()).clone(),
+                            { (*state.borrow()).clone() },
                             (field_ptr!(js, intermarker_length)),
                         )
                     });
                     if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
-                        return ({ CheckBoundary_181((*state.borrow()).clone(), status) });
+                        return ({ CheckBoundary_181({ (*state.borrow()).clone() }, status) });
                     }
                     if ({ js.with(|__s| __s.intermarker_length) } > {
-                        ({ RemainingSectionLength_174((*state.borrow()).clone()) })
+                        ({ RemainingSectionLength_174({ (*state.borrow()).clone() }) })
                     }) {
                         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
                     }
@@ -7156,7 +7131,7 @@ pub fn DecodeJPEGInternalsSection_184(
                     let mut piece_size: usize = (({
                         let __tmp_23: Value<u64> = Rc::new(RefCell::new((piece_limit as u64)));
                         (match (Rc::new(RefCell::new(
-                            (({ GetBytesAvailable_166((*state.borrow()).clone()) }) as u64),
+                            (({ GetBytesAvailable_166({ (*state.borrow()).clone() }) }) as u64),
                         ))
                         .as_pointer(),)
                         {
@@ -7173,17 +7148,20 @@ pub fn DecodeJPEGInternalsSection_184(
                     ({
                         Append_72(
                             (dest).clone(),
-                            (*state.borrow())
-                                .with(|__s| __s.data.clone())
-                                .offset(((*state.borrow()).with(|__s| __s.pos)) as isize),
+                            {
+                                (*state.borrow())
+                                    .with(|__s| __s.data.clone())
+                                    .offset(((*state.borrow()).with(|__s| __s.pos)) as isize)
+                            },
                             piece_size,
                         )
                     });
-                    ({ SkipBytes_165((*state.borrow()).clone(), piece_size) });
+                    ({ SkipBytes_165({ (*state.borrow()).clone() }, piece_size) });
                     if ({ (*dest.upgrade().deref()).len() } < {
                         js.with(|__s| __s.intermarker_length)
                     }) {
-                        if !(({ GetBytesAvailable_166((*state.borrow()).clone()) }) == 0_usize) {
+                        if !(({ GetBytesAvailable_166({ (*state.borrow()).clone() }) }) == 0_usize)
+                        {
                             ({
                                 BrunsliDumpAndAbort_79(
                                     Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
@@ -7193,7 +7171,8 @@ pub fn DecodeJPEGInternalsSection_184(
                             });
                             'loop_: while true {}
                         };
-                        if !(({ RemainingSectionLength_174((*state.borrow()).clone()) }) > 0_usize)
+                        if !(({ RemainingSectionLength_174({ (*state.borrow()).clone() }) })
+                            > 0_usize)
                         {
                             ({
                                 BrunsliDumpAndAbort_79(
@@ -7220,7 +7199,7 @@ pub fn DecodeJPEGInternalsSection_184(
         });
         break;
     }
-    if !({ IsAtSectionBoundary_175((*state.borrow()).clone()) }) {
+    if !({ IsAtSectionBoundary_175({ (*state.borrow()).clone() }) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
     return brunsli_BrunsliStatus_BRUNSLI_OK;
@@ -7237,10 +7216,10 @@ pub fn DecodeQuantDataSection_186(
     if ((qs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_QuantDataState_Stage_INIT as i32))
     {
-        ({ BrunsliBitReaderInit_127((*br.borrow()).clone()) });
+        ({ BrunsliBitReaderInit_127({ (*br.borrow()).clone() }) });
         field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_READ_NUM_QUANT);
     }
-    ({ PrepareBitReader_182((*br.borrow()).clone(), (*state.borrow()).clone()) });
+    ({ PrepareBitReader_182({ (*br.borrow()).clone() }, { (*state.borrow()).clone() }) });
     let suspend_bit_reader: Value<FnPtr<fn(brunsli_BrunsliStatus) -> brunsli_BrunsliStatus>> =
         Rc::new(RefCell::new(lambda!(
             {
@@ -7254,14 +7233,15 @@ pub fn DecodeQuantDataSection_186(
     if ((qs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_QuantDataState_Stage_READ_NUM_QUANT as i32))
     {
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 2_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 2_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        let mut num_quant_tables: usize =
-            ((({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 2_u32) }).wrapping_add(1_u32))
-                as usize);
+        let mut num_quant_tables: usize = ((({
+            BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32)
+        })
+        .wrapping_add(1_u32)) as usize);
         if ({ (*jpg.upgrade().deref()).quant.len() } != { num_quant_tables }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
@@ -7288,7 +7268,7 @@ pub fn DecodeQuantDataSection_186(
                             .write(brunsli_internal_dec_QuantDataState_Stage_READ_QUANT_IDX);
                         continue 'loop_;
                     }
-                    if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 4_usize) }) {
+                    if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 4_usize) }) {
                         return ({
                             (*suspend_bit_reader.borrow())
                                 .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
@@ -7296,10 +7276,10 @@ pub fn DecodeQuantDataSection_186(
                     }
                     field!(qs, data_precision).write(0_u8);
                     let mut is_short: bool =
-                        !(({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) != 0);
+                        !(({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0);
                     if is_short {
                         let mut short_code: usize =
-                            (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 3_u32) })
+                            (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 3_u32) })
                                 as usize);
                         let mut table: Ptr<i32> = field_ref!(
                             field_ref!(jpg, quant).decay().offset(qs.with(|__s| __s.i)),
@@ -7315,15 +7295,15 @@ pub fn DecodeQuantDataSection_186(
                             let mut k: usize = 0_usize;
                             'loop_: while (k < (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)) {
                                 'for_body: {
-                                    elem!(table, k).write({
+                                    elem!(table, k).write(
                                         (({
                                             let __idx0 = (selector) as usize;
                                             let __idx1 = (short_code) as usize;
                                             let __idx2 = (k) as usize;
                                             kStockQuantizationTables_48
                                                 .with(|rc| rc.borrow()[__idx0][__idx1][__idx2])
-                                        }) as i32)
-                                    });
+                                        }) as i32),
+                                    );
                                 }
                                 k.prefix_inc();
                             }
@@ -7338,18 +7318,20 @@ pub fn DecodeQuantDataSection_186(
             }
             __v if __v == (brunsli_internal_dec_QuantDataState_Stage_READ_Q_FACTOR as i32) => {
                 {
-                    if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 6_usize) }) {
+                    if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 6_usize) }) {
                         return ({
                             (*suspend_bit_reader.borrow())
                                 .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                         });
                     }
                     let mut q_factor: u32 =
-                        ({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 6_u32) });
+                        ({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 6_u32) });
                     ({
-                        let _is_chroma: bool = (qs.with(|__s| __s.i) > 0_usize);
-                        let _dst: Ptr<u8> = field_ref!(qs, predictor).decay();
-                        FillQuantMatrix_118(_is_chroma, q_factor, _dst)
+                        FillQuantMatrix_118(
+                            (qs.with(|__s| __s.i) > 0_usize),
+                            q_factor,
+                            field_ref!(qs, predictor).decay(),
+                        )
                     });
                     field!(qs, j).write(0_usize);
                     field!(qs, delta).write(0);
@@ -7366,13 +7348,13 @@ pub fn DecodeQuantDataSection_186(
                         field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_UPDATE);
                         continue 'loop_;
                     }
-                    if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 1_usize) }) {
+                    if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 1_usize) }) {
                         return ({
                             (*suspend_bit_reader.borrow())
                                 .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                         });
                     }
-                    if (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) != 0) {
+                    if (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0) {
                         field!(qs, stage)
                             .write(brunsli_internal_dec_QuantDataState_Stage_READ_DIFF_SIGN);
                     } else {
@@ -7384,19 +7366,20 @@ pub fn DecodeQuantDataSection_186(
             }
             __v if __v == (brunsli_internal_dec_QuantDataState_Stage_READ_DIFF_SIGN as i32) => {
                 {
-                    if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 1_usize) }) {
+                    if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 1_usize) }) {
                         return ({
                             (*suspend_bit_reader.borrow())
                                 .call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
                         });
                     }
-                    field!(qs, sign).write(
-                        if (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) != 0) {
+                    let __rhs =
+                        if (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0)
+                        {
                             -1_i32
                         } else {
                             1
-                        },
-                    );
+                        };
+                    field!(qs, sign).write(__rhs);
                     field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_READ_DIFF);
                     continue 'loop_;
                 }
@@ -7404,7 +7387,7 @@ pub fn DecodeQuantDataSection_186(
             __v if __v == (brunsli_internal_dec_QuantDataState_Stage_READ_DIFF as i32) => {
                 {
                     if !({
-                        DecodeVarint_144((field_ptr!(qs, vs)), (*br.borrow()).clone(), 16_usize)
+                        DecodeVarint_144((field_ptr!(qs, vs)), { (*br.borrow()).clone() }, 16_usize)
                     }) {
                         return ({
                             (*suspend_bit_reader.borrow())
@@ -7413,7 +7396,7 @@ pub fn DecodeQuantDataSection_186(
                     }
                     let mut diff: i32 = ((qs.with(|__s| __s.vs.value) as i32) + 1);
                     {
-                        let __rhs = { ({ qs.with(|__s| __s.sign) } * { diff }) };
+                        let __rhs = ({ qs.with(|__s| __s.sign) } * { diff });
                         field!(qs, delta).with_mut(|__v| *__v = *__v + __rhs)
                     };
                     field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_APPLY_DIFF);
@@ -7494,12 +7477,12 @@ pub fn DecodeQuantDataSection_186(
         let mut c: Ptr<brunsli_JPEGComponent> = (field_ref!(jpg, components)
             .decay()
             .offset(qs.with(|__s| __s.i)));
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 2_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 2_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        let __rhs = (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 2_u32) }) as u8);
+        let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as u8);
         field!(c, quant_idx).write(__rhs);
         if ({ (c.with(|__s| __s.quant_idx) as usize) } >= { (*jpg.upgrade().deref()).quant.len() })
         {
@@ -7524,11 +7507,11 @@ pub fn DecodeQuantDataSection_186(
         'loop_: while true {}
     };
     ({ (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_OK) });
-    ({ BrunsliBitReaderFinish_131((*br.borrow()).clone()) });
-    if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+    ({ BrunsliBitReaderFinish_131({ (*br.borrow()).clone() }) });
+    if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
-    if !({ IsAtSectionBoundary_175((*state.borrow()).clone()) }) {
+    if !({ IsAtSectionBoundary_175({ (*state.borrow()).clone() }) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
     return brunsli_BrunsliStatus_BRUNSLI_OK;
@@ -7545,7 +7528,7 @@ pub fn DecodeHistogramDataSection_187(
     if ((hs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_HistogramDataState_Stage_INIT as i32))
     {
-        ({ BrunsliBitReaderInit_127((*br.borrow()).clone()) });
+        ({ BrunsliBitReaderInit_127({ (*br.borrow()).clone() }) });
         if !(!((*jpg.upgrade().deref()).components.is_empty())) {
             ({
                 BrunsliDumpAndAbort_79(
@@ -7556,15 +7539,15 @@ pub fn DecodeHistogramDataSection_187(
             });
             'loop_: while true {}
         };
-        field!(s, num_contexts).write((*jpg.upgrade().deref()).components.len());
+        field!(s, num_contexts).write({ (*jpg.upgrade().deref()).components.len() });
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_READ_SCHEME);
         ({ brunsli_Arena_brunsli_HuffmanCode_Impl::reserve(&field_ptr!(hs, arena), 648_usize) });
     }
-    ({ PrepareBitReader_182((*br.borrow()).clone(), (*state.borrow()).clone()) });
-    if ({ ({ RemainingSectionLength_174((*state.borrow()).clone()) }) } <= {
-        ({ GetBytesAvailable_166((*state.borrow()).clone()) })
+    ({ PrepareBitReader_182({ (*br.borrow()).clone() }, { (*state.borrow()).clone() }) });
+    if ({ ({ RemainingSectionLength_174({ (*state.borrow()).clone() }) }) } <= {
+        ({ GetBytesAvailable_166({ (*state.borrow()).clone() }) })
     }) {
-        ({ BrunsliBitReaderSetOptimistic_133((*br.borrow()).clone()) });
+        ({ BrunsliBitReaderSetOptimistic_133({ (*br.borrow()).clone() }) });
     }
     let suspend_bit_reader: Value<FnPtr<fn(brunsli_BrunsliStatus) -> brunsli_BrunsliStatus>> =
         Rc::new(RefCell::new(lambda!(
@@ -7592,7 +7575,7 @@ pub fn DecodeHistogramDataSection_187(
         };
         if !({
             BrunsliBitReaderCanRead_134(
-                (*br.borrow()).clone(),
+                { (*br.borrow()).clone() },
                 (3_usize).wrapping_mul(num_components),
             )
         }) {
@@ -7605,7 +7588,8 @@ pub fn DecodeHistogramDataSection_187(
             'loop_: while (i < num_components) {
                 'for_body: {
                     let mut scheme: usize =
-                        (({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 3_u32) }) as usize);
+                        (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 3_u32) })
+                            as usize);
                     if (scheme >= (kNumSchemes_91.with(|rc| *rc.borrow()) as usize)) {
                         return ({
                             (*suspend_bit_reader.borrow())
@@ -7628,7 +7612,7 @@ pub fn DecodeHistogramDataSection_187(
                 i.prefix_inc();
             }
         }
-        if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+        if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
             });
@@ -7638,15 +7622,15 @@ pub fn DecodeHistogramDataSection_187(
     if ((hs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_HistogramDataState_Stage_READ_NUM_HISTOGRAMS as i32))
     {
-        if !({ BrunsliBitReaderCanRead_134((*br.borrow()).clone(), 11_usize) }) {
+        if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 11_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        field!(s, num_histograms).write(
-            ((({ DecodeVarLenUint8_143((*br.borrow()).clone()) }).wrapping_add(1_u32)) as usize),
-        );
-        if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+        let __rhs = ((({ DecodeVarLenUint8_143({ (*br.borrow()).clone() }) }).wrapping_add(1_u32))
+            as usize);
+        field!(s, num_histograms).write(__rhs);
+        if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
             });
@@ -7692,17 +7676,18 @@ pub fn DecodeHistogramDataSection_187(
         == (brunsli_internal_dec_HistogramDataState_Stage_SKIP_CONTENT as i32))
     {
         ({ (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_OK) });
-        if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+        if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
             });
         }
         ({
-            let _state: Ptr<brunsli_internal_dec_State> = (*state.borrow()).clone();
-            let _len: usize = ({ RemainingSectionLength_174((*state.borrow()).clone()) });
-            SkipAvailableBytes_167(_state, _len)
+            SkipAvailableBytes_167(
+                { (*state.borrow()).clone() },
+                ({ RemainingSectionLength_174({ (*state.borrow()).clone() }) }),
+            )
         });
-        if !({ IsAtSectionBoundary_175((*state.borrow()).clone()) }) {
+        if !({ IsAtSectionBoundary_175({ (*state.borrow()).clone() }) }) {
             return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
         }
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_DONE);
@@ -7712,7 +7697,7 @@ pub fn DecodeHistogramDataSection_187(
     {
         if !({
             BrunsliBitReaderCanRead_134(
-                (*br.borrow()).clone(),
+                { (*br.borrow()).clone() },
                 (207_usize).wrapping_add((s.with(|__s| __s.num_histograms)).wrapping_mul(8_usize)),
             )
         }) {
@@ -7722,12 +7707,11 @@ pub fn DecodeHistogramDataSection_187(
         }
         field!(hs, max_run_length_prefix).write(0_usize);
         let mut use_rle_for_zeros: bool =
-            !(!(({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 1_u32) }) != 0));
+            !(!(({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0));
         if use_rle_for_zeros {
-            field!(hs, max_run_length_prefix).write(
-                ((({ BrunsliBitReaderRead_126((*br.borrow()).clone(), 4_u32) }).wrapping_add(1_u32))
-                    as usize),
-            );
+            let __rhs = ((({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 4_u32) })
+                .wrapping_add(1_u32)) as usize);
+            field!(hs, max_run_length_prefix).write(__rhs);
         }
         let mut alphabet_size: usize = (s.with(|__s| __s.num_histograms))
             .wrapping_add(hs.with(|__s| __s.max_run_length_prefix));
@@ -7736,12 +7720,11 @@ pub fn DecodeHistogramDataSection_187(
             field_ptr!(hs, entropy).write(_p.to_owned_opt())
         };
         if !({
-            let _arena: Ptr<brunsli_Arena_brunsli_HuffmanCode_> = (field_ptr!(hs, arena));
             brunsli_HuffmanDecodingDataImpl::ReadFromBitStream(
                 &hs.with(|__s| __s.entropy.clone()).as_pointer(),
                 alphabet_size,
-                (*br.borrow()).clone(),
-                _arena,
+                { (*br.borrow()).clone() },
+                (field_ptr!(hs, arena)),
             )
         }) {
             return ({
@@ -7755,16 +7738,12 @@ pub fn DecodeHistogramDataSection_187(
         == (brunsli_internal_dec_HistogramDataState_Stage_READ_CONTEXT_MAP as i32))
     {
         let mut status: brunsli_BrunsliStatus = ({
-            let _entropy: Ptr<brunsli_HuffmanDecodingData> =
-                hs.with(|__s| __s.entropy.clone()).as_pointer();
-            let _max_run_length_prefix: usize = hs.with(|__s| __s.max_run_length_prefix);
-            let _index: Ptr<usize> = (field_ptr!(hs, i));
             DecodeContextMap_188(
-                _entropy,
-                _max_run_length_prefix,
-                _index,
+                hs.with(|__s| __s.entropy.clone()).as_pointer(),
+                hs.with(|__s| __s.max_run_length_prefix),
+                (field_ptr!(hs, i)),
                 (field_ref!(s, context_map_).as_pointer()),
-                (*br.borrow()).clone(),
+                { (*br.borrow()).clone() },
             )
         });
         if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
@@ -7785,7 +7764,7 @@ pub fn DecodeHistogramDataSection_187(
         'loop_: while ({ hs.with(|__s| __s.i) } < { s.with(|__s| __s.num_histograms) }) {
             if !({
                 BrunsliBitReaderCanRead_134(
-                    (*br.borrow()).clone(),
+                    { (*br.borrow()).clone() },
                     ((9 + (kCoeffAlphabetSize_136.with(|rc| *rc.borrow()) * 11)) as usize),
                 )
             }) {
@@ -7798,7 +7777,7 @@ pub fn DecodeHistogramDataSection_187(
                 ReadHistogram_189(
                     (BRUNSLI_ANS_LOG_TAB_SIZE_0.with(|rc| *rc.borrow()) as u32),
                     (field_ref!(hs, counts).as_pointer()),
-                    (*br.borrow()).clone(),
+                    { (*br.borrow()).clone() },
                 )
             }) {
                 return ({
@@ -7806,12 +7785,11 @@ pub fn DecodeHistogramDataSection_187(
                 });
             }
             if !({
-                let _counts: Ptr<Vec<u32>> = field_ref!(hs, counts).as_pointer();
                 brunsli_ANSDecodingDataImpl::Init(
                     &field_ref!(s, entropy_codes_)
                         .decay()
                         .offset(hs.with(|__s| __s.i)),
-                    _counts,
+                    field_ref!(hs, counts).as_pointer(),
                 )
             }) {
                 return ({
@@ -7829,11 +7807,11 @@ pub fn DecodeHistogramDataSection_187(
                 __v.with_mut(std::mem::take)
             });
         ({ (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_OK) });
-        ({ BrunsliBitReaderFinish_131((*br.borrow()).clone()) });
-        if !({ BrunsliBitReaderIsHealthy_132((*br.borrow()).clone()) }) {
+        ({ BrunsliBitReaderFinish_131({ (*br.borrow()).clone() }) });
+        if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
             return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
         }
-        if !({ IsAtSectionBoundary_175((*state.borrow()).clone()) }) {
+        if !({ IsAtSectionBoundary_175({ (*state.borrow()).clone() }) }) {
             return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
         }
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_DONE);
@@ -8411,15 +8389,17 @@ pub fn UpdateSubsamplingDerivatives_178(mut jpg: Ptr<brunsli_JPEGData>) -> bool 
         }
     }
     let __rhs = ({
-        let _a: i32 = jpg.with(|__s| __s.height);
-        let _b: i32 = (jpg.with(|__s| __s.max_v_samp_factor) * 8);
-        DivCeil_142(_a, _b)
+        DivCeil_142(
+            jpg.with(|__s| __s.height),
+            (jpg.with(|__s| __s.max_v_samp_factor) * 8),
+        )
     });
     field!(jpg, MCU_rows).write(__rhs);
     let __rhs = ({
-        let _a: i32 = jpg.with(|__s| __s.width);
-        let _b: i32 = (jpg.with(|__s| __s.max_h_samp_factor) * 8);
-        DivCeil_142(_a, _b)
+        DivCeil_142(
+            jpg.with(|__s| __s.width),
+            (jpg.with(|__s| __s.max_h_samp_factor) * 8),
+        )
     });
     field!(jpg, MCU_cols).write(__rhs);
     {
@@ -8428,14 +8408,14 @@ pub fn UpdateSubsamplingDerivatives_178(mut jpg: Ptr<brunsli_JPEGData>) -> bool 
             'for_body: {
                 let mut c: Ptr<brunsli_JPEGComponent> =
                     (field_ref!(jpg, components).decay().offset(i));
-                field!(c, width_in_blocks).write({
+                field!(c, width_in_blocks).write(
                     (({ jpg.with(|__s| __s.MCU_cols) } * { c.with(|__s| __s.h_samp_factor) })
-                        as u32)
-                });
-                field!(c, height_in_blocks).write({
+                        as u32),
+                );
+                field!(c, height_in_blocks).write(
                     (({ jpg.with(|__s| __s.MCU_rows) } * { c.with(|__s| __s.v_samp_factor) })
-                        as u32)
-                });
+                        as u32),
+                );
                 if !(c.with(|__s| __s.width_in_blocks) <= 8205_u32) {
                     ({
                         BrunsliDumpAndAbort_79(
@@ -8489,9 +8469,9 @@ pub fn PrepareMeta_179(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_in
                 field!(m, h_samp).write(c.with(|__s| __s.h_samp_factor));
                 field!(m, v_samp).write(c.with(|__s| __s.v_samp_factor));
                 field!(m, width_in_blocks)
-                    .write({ ({ jpg.with(|__s| __s.MCU_cols) } * { m.with(|__s| __s.h_samp) }) });
+                    .write(({ jpg.with(|__s| __s.MCU_cols) } * { m.with(|__s| __s.h_samp) }));
                 field!(m, height_in_blocks)
-                    .write({ ({ jpg.with(|__s| __s.MCU_rows) } * { m.with(|__s| __s.v_samp) }) });
+                    .write(({ jpg.with(|__s| __s.MCU_rows) } * { m.with(|__s| __s.v_samp) }));
             }
             i.prefix_inc();
         }
@@ -8538,15 +8518,15 @@ pub fn WarmupMeta_196(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_int
                     let q: Ptr<brunsli_JPEGQuantTable> = field_ref!(jpg, quant)
                         .decay()
                         .offset((vec_elem!(jpg, components, c).with(|__s| __s.quant_idx) as usize));
-                    field!(m, ac_coeffs).write(
-                        field_ref!(field_ref!(jpg, components).decay().offset(c), coeffs).decay(),
-                    );
-                    field!(m, ac_stride).write({
+                    let __rhs =
+                        field_ref!(field_ref!(jpg, components).decay().offset(c), coeffs).decay();
+                    field!(m, ac_coeffs).write(__rhs);
+                    field!(m, ac_stride).write(
                         ({ m.with(|__s| __s.width_in_blocks) } * {
                             kDCTBlockSize_3.with(|rc| *rc.borrow())
-                        })
-                    });
-                    field!(m, b_stride).write({ m.with(|__s| __s.width_in_blocks) });
+                        }),
+                    );
+                    field!(m, b_stride).write(m.with(|__s| __s.width_in_blocks));
                     {
                         let mut __tmp_36 = { (field_ref!(m, quant).decay()).to_any() };
                         __tmp_36.memcpy(
@@ -8659,20 +8639,19 @@ pub fn LoadInput_200(mut state: Ptr<brunsli_internal_dec_State>) {
     };
     let mut available: usize =
         (b.with(|__s| __s.external_len)).wrapping_sub(b.with(|__s| __s.external_pos));
-    field!(b, borrowed_len).write(
-        (({
-            let __tmp_37: Value<u64> = Rc::new(RefCell::new((available as u64)));
-            let __tmp_38: Value<u64> = Rc::new(RefCell::new(
-                (kBufferMaxReadAhead_199.with(|rc| *rc.borrow()) as u64),
-            ));
-            (if CppLess::less(&__tmp_37.as_pointer(), &__tmp_38.as_pointer()) {
-                __tmp_37.as_pointer()
-            } else {
-                __tmp_38.as_pointer()
-            }
-            .read())
-        }) as usize),
-    );
+    let __rhs = (({
+        let __tmp_37: Value<u64> = Rc::new(RefCell::new((available as u64)));
+        let __tmp_38: Value<u64> = Rc::new(RefCell::new(
+            (kBufferMaxReadAhead_199.with(|rc| *rc.borrow()) as u64),
+        ));
+        (if CppLess::less(&__tmp_37.as_pointer(), &__tmp_38.as_pointer()) {
+            __tmp_37.as_pointer()
+        } else {
+            __tmp_38.as_pointer()
+        }
+        .read())
+    }) as usize);
+    field!(b, borrowed_len).write(__rhs);
     {
         let mut __tmp_39 = {
             (field_ref!(b, data)
@@ -8869,10 +8848,10 @@ pub fn ProcessJpeg_203(
         ({ LoadInput_200((state).clone()) });
         if s.with(|__s| __s.section.is_active) {
             field!(field!(s, section), milestone).write(state.with(|__s| __s.pos));
-            field!(field!(s, section), projected_end).write({
+            field!(field!(s, section), projected_end).write(
                 (s.with(|__s| __s.section.milestone))
-                    .wrapping_add(s.with(|__s| __s.section.remaining))
-            });
+                    .wrapping_add(s.with(|__s| __s.section.remaining)),
+            );
         }
         {
             let __rhs = state.with(|__s| __s.tags_met);
@@ -8917,7 +8896,7 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
     (*state.borrow_mut()).skip_tags =
         !(1_u32 << (kBrunsliHistogramDataTag_35.with(|rc| *rc.borrow()) as i32));
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        ({ { (*state.borrow()).internal.clone() } }).as_pointer();
+        { (*state.borrow()).internal.clone() }.as_pointer();
     field!(s, shallow_histograms).write(true);
     let jpg: Value<brunsli_JPEGData> = Rc::new(RefCell::new(brunsli_JPEGData::new()));
     let mut status: brunsli_BrunsliStatus =
@@ -8936,15 +8915,14 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
                     field_ref!(jpg.as_pointer(), components).decay().offset(i);
                 total_num_blocks =
                     { (total_num_blocks).wrapping_add((c.with(|__s| __s.num_blocks) as usize)) };
-                {
-                    let rhs_0 = (component_state_size).wrapping_add(
+                component_state_size = {
+                    (component_state_size).wrapping_add(
                         ({
                             brunsli_ComponentState::SizeInBytes(
                                 (c.with(|__s| __s.width_in_blocks) as i32),
                             )
                         }),
-                    );
-                    component_state_size = rhs_0
+                    )
                 };
             }
             i.prefix_inc();
@@ -9000,11 +8978,11 @@ pub fn MoveToFront_207(mut v: Ptr<u8>, mut index: u8) {
     let mut i: u8 = index;
     'loop_: while (i != 0) {
         'for_body: {
-            elem!(v, i).write({ (elem!(v, ((i as i32) - 1)).read()) });
+            elem!(v, i).write((elem!(v, ((i as i32) - 1)).read()));
         }
         i.prefix_dec();
     }
-    elem!(v, 0).write({ value });
+    elem!(v, 0).write(value);
 }
 pub fn InverseMoveToFrontTransform_208(mut v: Ptr<u8>, mut v_len: usize) {
     let mtf: Value<Box<[u8]>> =
@@ -9013,7 +8991,7 @@ pub fn InverseMoveToFrontTransform_208(mut v: Ptr<u8>, mut v_len: usize) {
         let mut i: usize = 0_usize;
         'loop_: while (i < 256_usize) {
             'for_body: {
-                (*mtf.borrow_mut())[(i) as usize] = { (i as u8) };
+                (*mtf.borrow_mut())[(i) as usize] = (i as u8);
             }
             i.prefix_inc();
         }
@@ -9051,10 +9029,8 @@ pub fn DecodeContextMap_188(
         }) {
             return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
         }
-        let mut code: u32 = (({
-            let _br: Ptr<brunsli_BrunsliBitReader> = (br).clone();
-            brunsli_HuffmanDecodingDataImpl::ReadSymbol(&entropy, _br)
-        }) as u32);
+        let mut code: u32 =
+            (({ brunsli_HuffmanDecodingDataImpl::ReadSymbol(&entropy, (br).clone()) }) as u32);
         if (code == 0_u32) {
             elem!(map, (i.read())).write(0_u8);
             i.with_mut(|__v| {
@@ -9075,7 +9051,7 @@ pub fn DecodeContextMap_188(
             }
         } else {
             elem!(map, (i.read()))
-                .write({ (((code as usize).wrapping_sub(max_run_length_prefix)) as u8) });
+                .write((((code as usize).wrapping_sub(max_run_length_prefix)) as u8));
             i.with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -9157,14 +9133,13 @@ pub fn ReadShortHuffmanCode_212(mut br: Ptr<brunsli_BrunsliBitReader>, mut tree:
     let mut pos: usize = 0_usize;
     let mut delta: i8 = 1_i8;
     'loop_: while ((delta as i32) > 0) {
-        {
-            let rhs_0 = (pos).wrapping_add(
+        pos = {
+            (pos).wrapping_add(
                 (((delta as u32).wrapping_add(({ BrunsliBitReaderRead_126((br).clone(), 1_u32) })))
                     as usize),
-            );
-            pos = rhs_0
+            )
         };
-        delta = { (elem!(tree, pos).read()) };
+        delta = (elem!(tree, pos).read());
     }
     return (-(delta as i32) as usize);
 }
@@ -9210,22 +9185,22 @@ pub fn ReadHistogram_189(
             let mut i: usize = 0_usize;
             'loop_: while (i < num_symbols) {
                 'for_body: {
-                    let __rhs = (((({ BrunsliBitReaderRead_126((br).clone(), max_bits) }) as usize)
-                        .wrapping_rem(length)) as i32);
-                    symbols[(i) as usize] = __rhs;
+                    symbols[(i) as usize] =
+                        (((({ BrunsliBitReaderRead_126((br).clone(), max_bits) }) as usize)
+                            .wrapping_rem(length)) as i32);
                 }
                 i.prefix_inc();
             }
         }
         if (num_symbols == 1_usize) {
-            elem!(histogram, symbols[(0) as usize]).write({ space });
+            elem!(histogram, symbols[(0) as usize]).write(space);
         } else {
             if (symbols[(0) as usize] == symbols[(1) as usize]) {
                 return false;
             }
             let mut value: u32 = ({ BrunsliBitReaderRead_126((br).clone(), precision_bits) });
-            elem!(histogram, symbols[(0) as usize]).write({ value });
-            elem!(histogram, symbols[(1) as usize]).write({ (space).wrapping_sub(value) });
+            elem!(histogram, symbols[(0) as usize]).write(value);
+            elem!(histogram, symbols[(1) as usize]).write((space).wrapping_sub(value));
         }
     } else {
         let mut real_length: usize =
@@ -9247,13 +9222,12 @@ pub fn ReadHistogram_189(
             let mut i: usize = 0_usize;
             'loop_: while (i < real_length) {
                 'for_body: {
-                    let __rhs = (({
+                    log_counts[(i) as usize] = (({
                         ReadShortHuffmanCode_212(
                             (br).clone(),
                             kLogCountTree_211.with(|v| v.decay()),
                         )
                     }) as u32);
-                    log_counts[(i) as usize] = __rhs;
                     if (log_counts[(i) as usize] > log_counts[(omit_pos) as usize]) {
                         omit_pos = i;
                     }
@@ -9300,7 +9274,7 @@ pub fn ReadHistogram_189(
         if (total_count >= space) {
             return false;
         }
-        elem!(histogram, omit_pos).write({ (space).wrapping_sub(total_count) });
+        elem!(histogram, omit_pos).write((space).wrapping_sub(total_count));
     }
     return ({ BrunsliBitReaderIsHealthy_132(br) });
 }
@@ -9367,8 +9341,7 @@ pub fn ReadHuffmanCodeLengths_217(
         code_len = (p.with(|__s| __s.value) as u8);
         if ((code_len as i32) < (kCodeLengthRepeatCode_216.with(|rc| *rc.borrow()) as i32)) {
             repeat = 0_usize;
-            let __rhs = code_len;
-            elem!(code_lengths, symbol.postfix_inc()).write(__rhs);
+            elem!(code_lengths, symbol.postfix_inc()).write(code_len);
             if ((code_len as i32) != 0) {
                 prev_code_len = code_len;
                 space -= (kFullSpace >> (code_len as i32));
@@ -9390,12 +9363,11 @@ pub fn ReadHuffmanCodeLengths_217(
                 repeat = { (repeat).wrapping_sub(2_usize) };
                 repeat <<= extra_bits;
             }
-            {
-                let rhs_0 = (repeat).wrapping_add(
+            repeat = {
+                (repeat).wrapping_add(
                     ((({ BrunsliBitReaderRead_126((br).clone(), extra_bits) })
                         .wrapping_add((3_u32 as u32))) as usize),
-                );
-                repeat = rhs_0
+                )
             };
             repeat_delta = (repeat).wrapping_sub(old_repeat);
             if ((symbol).wrapping_add(repeat_delta) > num_symbols) {
@@ -9472,10 +9444,9 @@ pub fn ReadSimpleCode_219(
         }
     }
     if (num_symbols == 4_usize) {
-        {
-            let rhs_0 = (num_symbols)
-                .wrapping_add((({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize));
-            num_symbols = rhs_0
+        num_symbols = {
+            (num_symbols)
+                .wrapping_add((({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize))
         };
     }
     let swap_symbols: Value<FnPtr<fn(usize, usize)>> = Rc::new(RefCell::new(lambda!(
@@ -9484,7 +9455,7 @@ pub fn ReadSimpleCode_219(
         },
         |mut i: usize, mut j: usize| {
             let mut t: u16 = (elem!(symbols, j).read());
-            elem!(symbols, j).write({ (elem!(symbols, i).read()) });
+            elem!(symbols, j).write((elem!(symbols, i).read()));
             elem!(symbols, i).write(t);
         }
     )));
@@ -9764,7 +9735,7 @@ pub fn ReplicateValue_222(
     'loop_: while __do_while || (end > 0) {
         __do_while = false;
         end -= step;
-        elem!(table, end).write({ code });
+        elem!(table, end).write(code);
     }
 }
 pub fn NextTableBitSize_223(mut count: Ptr<u16>, mut len: usize, mut root_bits: usize) -> usize {
@@ -9812,7 +9783,7 @@ pub fn BuildHuffmanTable_218(
             'for_body: {
                 offset[(len) as usize] = sum;
                 if ((elem!(count, len).read()) != 0) {
-                    sum = { (({ (sum as i32) } + { ((elem!(count, len).read()) as i32) }) as u16) };
+                    sum = (({ (sum as i32) } + { ((elem!(count, len).read()) as i32) }) as u16);
                     max_length = len;
                 }
             }
@@ -9823,12 +9794,11 @@ pub fn BuildHuffmanTable_218(
     'loop_: while (symbol < code_lengths_size) {
         'for_body: {
             if (((elem!(code_lengths, symbol).read()) as i32) != 0) {
-                let __rhs = (symbol as u16);
                 elem!(
                     sorted,
                     offset[(elem!(code_lengths, symbol).read()) as usize].postfix_inc()
                 )
-                .write(__rhs);
+                .write((symbol as u16));
             }
         }
         symbol.postfix_inc();
@@ -9839,11 +9809,11 @@ pub fn BuildHuffmanTable_218(
     total_size = table_size;
     if ((offset[(kMaxHuffmanBits_22.with(|rc| *rc.borrow())) as usize] as i32) == 1) {
         code.bits = 0_u8;
-        code.value = { (elem!(sorted, 0).read()) };
+        code.value = (elem!(sorted, 0).read());
         key = 0;
         'loop_: while (key < total_size) {
             'for_body: {
-                elem!(table, key).write({ code });
+                elem!(table, key).write(code);
             }
             key.prefix_inc();
         }
@@ -9862,15 +9832,9 @@ pub fn BuildHuffmanTable_218(
         __do_while = false;
         'loop_: while (((elem!(count, code.bits).read()) as i32) != 0) {
             'for_body: {
-                let __rhs = (elem!(sorted, symbol.postfix_inc()).read());
-                code.value = __rhs;
-                ({
-                    let _table: Ptr<brunsli_HuffmanCode> = (table.offset((key) as isize));
-                    let _code: brunsli_HuffmanCode = code;
-                    ReplicateValue_222(_table, step, table_size, _code)
-                });
-                let __rhs = ({ GetNextKey_221(key, (code.bits as usize)) });
-                key = __rhs;
+                code.value = (elem!(sorted, symbol.postfix_inc()).read());
+                ({ ReplicateValue_222((table.offset((key) as isize)), step, table_size, code) });
+                key = ({ GetNextKey_221(key, (code.bits as usize)) });
             }
             elem!(count, code.bits).with_mut(|__v| {
                 __v.prefix_dec();
@@ -9907,23 +9871,23 @@ pub fn BuildHuffmanTable_218(
                         low = (key & mask);
                         field!(elem!(root_table, low), bits)
                             .write((((table_bits).wrapping_add(root_bits)) as u8));
-                        field!(elem!(root_table, low), value).write({
+                        field!(elem!(root_table, low), value).write(
                             (({ (((table).clone() - (root_table).clone()) as i64) } - {
                                 (low as i64)
-                            }) as u16)
-                        });
+                            }) as u16),
+                        );
                     }
                     code.bits = (((len).wrapping_sub(root_bits)) as u8);
-                    let __rhs = (elem!(sorted, symbol.postfix_inc()).read());
-                    code.value = __rhs;
+                    code.value = (elem!(sorted, symbol.postfix_inc()).read());
                     ({
-                        let _table: Ptr<brunsli_HuffmanCode> =
-                            (table.offset((key >> root_bits) as isize));
-                        let _code: brunsli_HuffmanCode = code;
-                        ReplicateValue_222(_table, step, table_size, _code)
+                        ReplicateValue_222(
+                            (table.offset((key >> root_bits) as isize)),
+                            step,
+                            table_size,
+                            code,
+                        )
                     });
-                    let __rhs = ({ GetNextKey_221(key, len) });
-                    key = __rhs;
+                    key = ({ GetNextKey_221(key, len) });
                 }
                 elem!(count, len).with_mut(|__v| {
                     __v.prefix_dec();
@@ -9985,7 +9949,7 @@ pub fn BitWriterInit_228(
     field!(bw, data).write(__rhs);
 }
 pub fn SwapBuffer_229(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
-    field!(field!(bw, chunk), len).write({ bw.with(|__s| __s.pos) });
+    field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
         let mut __tmp_0 =
             { brunsli_internal_dec_OutputChunk::move_from({ field_ptr!(bw, chunk) }) };
@@ -10016,12 +9980,11 @@ pub fn Reserve_230(mut bw: Ptr<brunsli_internal_dec_BitWriter>, mut n_bytes: usi
     }
 }
 pub fn EmitByte_231(mut bw: Ptr<brunsli_internal_dec_BitWriter>, mut byte: i32) {
-    let __rhs = (byte as u8);
     elem!(
         bw.with(|__s| __s.data.clone()),
         field!(bw, pos).with_mut(|__v| __v.postfix_inc())
     )
-    .write(__rhs);
+    .write((byte as u8));
     if (byte == 255) {
         elem!(
             bw.with(|__s| __s.data.clone()),
@@ -10034,63 +9997,69 @@ pub fn DischargeBitBuffer_232(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     ({ Reserve_230((bw).clone(), 12_usize) });
     if (({ HasZeroByte_227((!bw.with(|__s| __s.put_buffer) | 65535_u64)) }) != 0) {
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 56) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 56) & 255_u64) as i32),
+            )
         });
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 48) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 48) & 255_u64) as i32),
+            )
         });
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 40) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 40) & 255_u64) as i32),
+            )
         });
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 32) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 32) & 255_u64) as i32),
+            )
         });
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 24) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 24) & 255_u64) as i32),
+            )
         });
         ({
-            let _bw: Ptr<brunsli_internal_dec_BitWriter> = (bw).clone();
-            let _byte: i32 = (((bw.with(|__s| __s.put_buffer) >> 16) & 255_u64) as i32);
-            EmitByte_231(_bw, _byte)
+            EmitByte_231(
+                (bw).clone(),
+                (((bw.with(|__s| __s.put_buffer) >> 16) & 255_u64) as i32),
+            )
         });
     } else {
         elem!(bw.with(|__s| __s.data.clone()), bw.with(|__s| __s.pos))
-            .write({ (((bw.with(|__s| __s.put_buffer) >> 56) & 255_u64) as u8) });
+            .write((((bw.with(|__s| __s.put_buffer) >> 56) & 255_u64) as u8));
         elem!(
             bw.with(|__s| __s.data.clone()),
             (bw.with(|__s| __s.pos)).wrapping_add(1_usize)
         )
-        .write({ (((bw.with(|__s| __s.put_buffer) >> 48) & 255_u64) as u8) });
+        .write((((bw.with(|__s| __s.put_buffer) >> 48) & 255_u64) as u8));
         elem!(
             bw.with(|__s| __s.data.clone()),
             (bw.with(|__s| __s.pos)).wrapping_add(2_usize)
         )
-        .write({ (((bw.with(|__s| __s.put_buffer) >> 40) & 255_u64) as u8) });
+        .write((((bw.with(|__s| __s.put_buffer) >> 40) & 255_u64) as u8));
         elem!(
             bw.with(|__s| __s.data.clone()),
             (bw.with(|__s| __s.pos)).wrapping_add(3_usize)
         )
-        .write({ (((bw.with(|__s| __s.put_buffer) >> 32) & 255_u64) as u8) });
+        .write((((bw.with(|__s| __s.put_buffer) >> 32) & 255_u64) as u8));
         elem!(
             bw.with(|__s| __s.data.clone()),
             (bw.with(|__s| __s.pos)).wrapping_add(4_usize)
         )
-        .write({ (((bw.with(|__s| __s.put_buffer) >> 24) & 255_u64) as u8) });
+        .write((((bw.with(|__s| __s.put_buffer) >> 24) & 255_u64) as u8));
         elem!(
             bw.with(|__s| __s.data.clone()),
             (bw.with(|__s| __s.pos)).wrapping_add(5_usize)
         )
-        .write({ (((bw.with(|__s| __s.put_buffer) >> 16) & 255_u64) as u8) });
+        .write((((bw.with(|__s| __s.put_buffer) >> 16) & 255_u64) as u8));
         field!(bw, pos).write({ (bw.with(|__s| __s.pos)).wrapping_add(6_usize) });
     }
     {
@@ -10106,11 +10075,10 @@ pub fn WriteBits_233(mut bw: Ptr<brunsli_internal_dec_BitWriter>, mut nbits: i32
         return;
     }
     {
-        let __rhs = nbits;
-        field!(bw, put_bits).with_mut(|__v| *__v = *__v - __rhs)
+        field!(bw, put_bits).with_mut(|__v| *__v = *__v - nbits)
     };
     {
-        let __rhs = { ({ bits } << { bw.with(|__s| __s.put_bits) }) };
+        let __rhs = ({ bits } << { bw.with(|__s| __s.put_bits) });
         field!(bw, put_buffer).with_mut(|__v| *__v = *__v | __rhs)
     };
     if (bw.with(|__s| __s.put_bits) <= 16) {
@@ -10134,12 +10102,11 @@ pub fn EmitMarker_234(mut bw: Ptr<brunsli_internal_dec_BitWriter>, mut marker: i
         field!(bw, pos).with_mut(|__v| __v.postfix_inc())
     )
     .write(255_u8);
-    let __rhs = (marker as u8);
     elem!(
         bw.with(|__s| __s.data.clone()),
         field!(bw, pos).with_mut(|__v| __v.postfix_inc())
     )
-    .write(__rhs);
+    .write((marker as u8));
 }
 pub fn JumpToByteBoundary_235(
     mut bw: Ptr<brunsli_internal_dec_BitWriter>,
@@ -10158,13 +10125,10 @@ pub fn JumpToByteBoundary_235(
             if ({ (src).clone() } >= { (pad_bits_end).clone() }) {
                 return false;
             }
-            {
-                let rhs_0 =
-                    ((pad_pattern as i32) | (!(!(((src.postfix_inc()).read()) != 0)) as i32)) as u8;
-                pad_pattern = rhs_0
-            };
+            pad_pattern =
+                { ((pad_pattern as i32) | (!(!(((src.postfix_inc()).read()) != 0)) as i32)) as u8 };
         }
-        pad_bits.write({ (src).clone() });
+        pad_bits.write((src).clone());
     }
     ({ Reserve_230((bw).clone(), 16_usize) });
     'loop_: while (bw.with(|__s| __s.put_bits) <= 56) {
@@ -10191,7 +10155,7 @@ pub fn BitWriterFinish_236(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     if (bw.with(|__s| __s.pos) == 0_usize) {
         return;
     }
-    field!(field!(bw, chunk), len).write({ bw.with(|__s| __s.pos) });
+    field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
         let mut __tmp_1 =
             { brunsli_internal_dec_OutputChunk::move_from({ field_ptr!(bw, chunk) }) };
@@ -10230,17 +10194,19 @@ pub fn Flush_238(
         let mut nbits: i32 = ({ Log2FloorNonZero_74((s.with(|__s| __s.eob_run_) as u32)) });
         let mut symbol: i32 = (nbits << 4_u32);
         ({
-            let _nbits: i32 =
-                (array_elem!(s.with(|__s| __s.cur_ac_huff_.clone()), depth, symbol).read());
-            let _bits: u64 =
-                ((array_elem!(s.with(|__s| __s.cur_ac_huff_.clone()), code, symbol).read()) as u64);
-            WriteBits_233((bw).clone(), _nbits, _bits)
+            WriteBits_233(
+                (bw).clone(),
+                (array_elem!(s.with(|__s| __s.cur_ac_huff_.clone()), depth, symbol).read()),
+                ((array_elem!(s.with(|__s| __s.cur_ac_huff_.clone()), code, symbol).read()) as u64),
+            )
         });
         if (nbits > 0) {
             ({
-                let _nbits: i32 = nbits;
-                let _bits: u64 = (({ s.with(|__s| __s.eob_run_) } & { ((1 << nbits) - 1) }) as u64);
-                WriteBits_233((bw).clone(), _nbits, _bits)
+                WriteBits_233(
+                    (bw).clone(),
+                    nbits,
+                    (({ s.with(|__s| __s.eob_run_) } & { ((1 << nbits) - 1) }) as u64),
+                )
             });
         }
         field!(s, eob_run_).write(0);
@@ -10264,17 +10230,15 @@ pub fn Flush_238(
     let mut tail: usize = (s.with(|__s| __s.refinement_bits_count_) & 15_usize);
     if (tail != 0) {
         ({
-            WriteBits_233(
-                (bw).clone(),
-                (tail as i32),
+            WriteBits_233((bw).clone(), (tail as i32), {
                 (({
                     let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
                     field_ref!(s, refinement_bits_)
                         .decay()
                         .offset((__n) as isize)
                 }
-                .read()) as u64),
-            )
+                .read()) as u64)
+            })
         });
     }
     field!(s, refinement_bits_).with_mut(|__v: &mut Vec<u16>| __v.clear());
@@ -10300,7 +10264,7 @@ pub fn BufferEndOfBand_239(
             'loop_: while (i < new_bits_count) {
                 'for_body: {
                     new_bits =
-                        { ({ (new_bits << 1) } | { ((elem!(new_bits_array, i).read()) as u64) }) };
+                        ({ (new_bits << 1) } | { ((elem!(new_bits_array, i).read()) as u64) });
                 }
                 i.prefix_inc();
             }
@@ -10323,24 +10287,25 @@ pub fn BufferEndOfBand_239(
             stuff_bits = {
                 ((stuff_bits as u32) & ((1_u32 << stuff_bits_count).wrapping_sub(1_u32))) as u16
             };
-            let __rhs = (({
-                ({
-                    (({
-                        let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
-                        field_ref!(s, refinement_bits_)
-                            .decay()
-                            .offset((__n) as isize)
-                    }
-                    .read()) as i32)
-                } << { stuff_bits_count })
-            } | { (stuff_bits as i32) }) as u16);
             {
                 let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
                 field_ref!(s, refinement_bits_)
                     .decay()
                     .offset((__n) as isize)
             }
-            .write(__rhs);
+            .write({
+                (({
+                    ({
+                        (({
+                            let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
+                            field_ref!(s, refinement_bits_)
+                                .decay()
+                                .offset((__n) as isize)
+                        }
+                        .read()) as i32)
+                    } << { stuff_bits_count })
+                } | { (stuff_bits as i32) }) as u16)
+            });
             new_bits_count = { (new_bits_count).wrapping_sub(stuff_bits_count) };
             field!(s, refinement_bits_count_).write({
                 (s.with(|__s| __s.refinement_bits_count_)).wrapping_add(stuff_bits_count)
@@ -10479,42 +10444,33 @@ pub fn EncodeSOF_243(
     .decay();
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
-    let __rhs = marker;
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = ((marker_len >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (marker_len as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (kJpegPrecision_224.with(|rc| *rc.borrow()) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = ((jpg.with(|__s| __s.height) >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (((jpg.with(|__s| __s.height) as u32) & 255_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = ((jpg.with(|__s| __s.width) >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (((jpg.with(|__s| __s.width) as u32) & 255_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (n_comps as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
+    elem!(data, pos.postfix_inc()).write(marker);
+    elem!(data, pos.postfix_inc()).write(((marker_len >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((marker_len as u8));
+    elem!(data, pos.postfix_inc()).write((kJpegPrecision_224.with(|rc| *rc.borrow()) as u8));
+    elem!(data, pos.postfix_inc()).write(((jpg.with(|__s| __s.height) >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((((jpg.with(|__s| __s.height) as u32) & 255_u32) as u8));
+    elem!(data, pos.postfix_inc()).write(((jpg.with(|__s| __s.width) >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((((jpg.with(|__s| __s.width) as u32) & 255_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((n_comps as u8));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < n_comps) {
             'for_body: {
-                let __rhs = (vec_elem!(jpg, components, i).with(|__s| __s.id) as u8);
-                elem!(data, pos.postfix_inc()).write(__rhs);
-                let __rhs =
+                elem!(data, pos.postfix_inc())
+                    .write((vec_elem!(jpg, components, i).with(|__s| __s.id) as u8));
+                elem!(data, pos.postfix_inc()).write(
                     (({ (vec_elem!(jpg, components, i).with(|__s| __s.h_samp_factor) << 4_u32) }
                         | { (vec_elem!(jpg, components, i).with(|__s| __s.v_samp_factor)) })
-                        as u8);
-                elem!(data, pos.postfix_inc()).write(__rhs);
+                        as u8),
+                );
                 let mut quant_idx: usize =
                     (vec_elem!(jpg, components, i).with(|__s| __s.quant_idx) as usize);
                 if ({ quant_idx } >= { (*jpg.upgrade().deref()).quant.len() }) {
                     return false;
                 }
-                let __rhs = (vec_elem!(jpg, quant, quant_idx).with(|__s| __s.index) as u8);
-                elem!(data, pos.postfix_inc()).write(__rhs);
+                elem!(data, pos.postfix_inc())
+                    .write((vec_elem!(jpg, quant, quant_idx).with(|__s| __s.index) as u8));
             }
             i.prefix_inc();
         }
@@ -10548,12 +10504,9 @@ pub fn EncodeSOS_244(
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(218_u8);
-    let __rhs = ((marker_len >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (marker_len as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (n_scans as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
+    elem!(data, pos.postfix_inc()).write(((marker_len >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((marker_len as u8));
+    elem!(data, pos.postfix_inc()).write((n_scans as u8));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < n_scans) {
@@ -10565,24 +10518,24 @@ pub fn EncodeSOS_244(
                 }) {
                     return false;
                 }
-                let __rhs = (vec_elem!(jpg, components, (si.with(|__s| __s.comp_idx) as usize))
-                    .with(|__s| __s.id) as u8);
-                elem!(data, pos.postfix_inc()).write(__rhs);
-                let __rhs = (({ (si.with(|__s| __s.dc_tbl_idx) << 4_u32) } + {
-                    si.with(|__s| __s.ac_tbl_idx)
-                }) as u8);
-                elem!(data, pos.postfix_inc()).write(__rhs);
+                elem!(data, pos.postfix_inc()).write(
+                    (vec_elem!(jpg, components, (si.with(|__s| __s.comp_idx) as usize))
+                        .with(|__s| __s.id) as u8),
+                );
+                elem!(data, pos.postfix_inc()).write(
+                    (({ (si.with(|__s| __s.dc_tbl_idx) << 4_u32) } + {
+                        si.with(|__s| __s.ac_tbl_idx)
+                    }) as u8),
+                );
             }
             i.prefix_inc();
         }
     }
-    let __rhs = (scan_info.with(|__s| __s.Ss) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (scan_info.with(|__s| __s.Se) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs =
-        (({ (scan_info.with(|__s| __s.Ah) << 4_u32) } | { (scan_info.with(|__s| __s.Al)) }) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
+    elem!(data, pos.postfix_inc()).write((scan_info.with(|__s| __s.Ss) as u8));
+    elem!(data, pos.postfix_inc()).write((scan_info.with(|__s| __s.Se) as u8));
+    elem!(data, pos.postfix_inc()).write(
+        (({ (scan_info.with(|__s| __s.Ah) << 4_u32) } | { (scan_info.with(|__s| __s.Al)) }) as u8),
+    );
     return true;
 }
 pub fn EncodeDHT_245(
@@ -10605,11 +10558,10 @@ pub fn EncodeDHT_245(
                     let mut j: usize = 0_usize;
                     'loop_: while ({ j } < { 17 }) {
                         'for_body: {
-                            {
-                                let rhs_0 = (marker_len).wrapping_add(
+                            marker_len = {
+                                (marker_len).wrapping_add(
                                     ((elem!(field_ref!(huff, counts).decay(), j).read()) as usize),
-                                );
-                                marker_len = rhs_0
+                                )
                             };
                         }
                         j.prefix_inc();
@@ -10642,10 +10594,8 @@ pub fn EncodeDHT_245(
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(196_u8);
-    let __rhs = ((marker_len >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (marker_len as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
+    elem!(data, pos.postfix_inc()).write(((marker_len >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((marker_len as u8));
     'loop_: while true {
         let mut huffman_code_index: usize =
             (field!(state, dht_index).with_mut(|__v| __v.postfix_inc()) as usize);
@@ -10661,11 +10611,7 @@ pub fn EncodeDHT_245(
         } else {
             huff_table = (field_ref!(state, dc_huff_table).decay().offset(index));
         }
-        if !({
-            let _huff: Ptr<brunsli_JPEGHuffmanCode> = (huff).clone();
-            let _table: Ptr<brunsli_HuffmanCodeTable> = (huff_table).clone();
-            BuildHuffmanCodeTable_240(_huff, _table)
-        }) {
+        if !({ BuildHuffmanCodeTable_240((huff).clone(), (huff_table).clone()) }) {
             return false;
         }
         let mut total_count: usize = 0_usize;
@@ -10677,29 +10623,28 @@ pub fn EncodeDHT_245(
                     if ((elem!(field_ref!(huff, counts).decay(), i).read()) != 0) {
                         max_length = i;
                     }
-                    {
-                        let rhs_0 = (total_count).wrapping_add(
+                    total_count = {
+                        (total_count).wrapping_add(
                             ((elem!(field_ref!(huff, counts).decay(), i).read()) as usize),
-                        );
-                        total_count = rhs_0
+                        )
                     };
                 }
                 i.prefix_inc();
             }
         }
         total_count.prefix_dec();
-        let __rhs = (huff.with(|__s| __s.slot_id) as u8);
-        elem!(data, pos.postfix_inc()).write(__rhs);
+        elem!(data, pos.postfix_inc()).write((huff.with(|__s| __s.slot_id) as u8));
         {
             let mut i: usize = 1_usize;
             'loop_: while (i <= (kJpegHuffmanMaxBitLength_7.with(|rc| *rc.borrow()) as usize)) {
                 'for_body: {
-                    let __rhs = ((if (i == max_length) {
-                        ((elem!(field_ref!(huff, counts).decay(), i).read()) - 1)
-                    } else {
-                        (elem!(field_ref!(huff, counts).decay(), i).read())
-                    }) as u8);
-                    elem!(data, pos.postfix_inc()).write(__rhs);
+                    elem!(data, pos.postfix_inc()).write(
+                        ((if (i == max_length) {
+                            ((elem!(field_ref!(huff, counts).decay(), i).read()) - 1)
+                        } else {
+                            (elem!(field_ref!(huff, counts).decay(), i).read())
+                        }) as u8),
+                    );
                 }
                 i.prefix_inc();
             }
@@ -10708,8 +10653,8 @@ pub fn EncodeDHT_245(
             let mut i: usize = 0_usize;
             'loop_: while (i < total_count) {
                 'for_body: {
-                    let __rhs = ((elem!(field_ref!(huff, values).decay(), i).read()) as u8);
-                    elem!(data, pos.postfix_inc()).write(__rhs);
+                    elem!(data, pos.postfix_inc())
+                        .write(((elem!(field_ref!(huff, values).decay(), i).read()) as u8));
                 }
                 i.prefix_inc();
             }
@@ -10765,20 +10710,18 @@ pub fn EncodeDQT_246(
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(219_u8);
-    let __rhs = ((marker_len >> 8_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
-    let __rhs = (((marker_len as u32) & 255_u32) as u8);
-    elem!(data, pos.postfix_inc()).write(__rhs);
+    elem!(data, pos.postfix_inc()).write(((marker_len >> 8_u32) as u8));
+    elem!(data, pos.postfix_inc()).write((((marker_len as u32) & 255_u32) as u8));
     'loop_: while true {
         let mut idx: usize = (field!(state, dqt_index).with_mut(|__v| __v.postfix_inc()) as usize);
         if ({ idx } >= { (*jpg.upgrade().deref()).quant.len() }) {
             return false;
         }
         let table: Ptr<brunsli_JPEGQuantTable> = field_ref!(jpg, quant).decay().offset(idx);
-        let __rhs =
+        elem!(data, pos.postfix_inc()).write(
             (({ (table.with(|__s| __s.precision) << 4_u32) } + { table.with(|__s| __s.index) })
-                as u8);
-        elem!(data, pos.postfix_inc()).write(__rhs);
+                as u8),
+        );
         {
             let mut i: usize = 0_usize;
             'loop_: while (i < (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)) {
@@ -10790,11 +10733,9 @@ pub fn EncodeDQT_246(
                     let mut val: i32 =
                         (elem!(field_ref!(table, values).decay(), (val_idx as usize)).read());
                     if (table.with(|__s| __s.precision) != 0) {
-                        let __rhs = ((val >> 8_u32) as u8);
-                        elem!(data, pos.postfix_inc()).write(__rhs);
+                        elem!(data, pos.postfix_inc()).write(((val >> 8_u32) as u8));
                     }
-                    let __rhs = (((val as u32) & 255_u32) as u8);
-                    elem!(data, pos.postfix_inc()).write(__rhs);
+                    elem!(data, pos.postfix_inc()).write((((val as u32) & 255_u32) as u8));
                 }
                 i.prefix_inc();
             }
@@ -10919,12 +10860,12 @@ pub fn EncodeDCTBlockSequential_252(
 ) -> bool {
     let mut temp2: i16 = 0_i16;
     let mut temp: i16 = 0_i16;
-    temp2 = { (elem!(coeffs, 0).read()) };
-    temp = { (({ (temp2 as i32) } - { ((last_dc_coeff.read()) as i32) }) as i16) };
-    last_dc_coeff.write({ temp2 });
+    temp2 = (elem!(coeffs, 0).read());
+    temp = (({ (temp2 as i32) } - { ((last_dc_coeff.read()) as i32) }) as i16);
+    last_dc_coeff.write(temp2);
     temp2 = temp;
     if ((temp as i32) < 0) {
-        temp = { (-(temp as i32) as i16) };
+        temp = (-(temp as i32) as i16);
         temp2.postfix_dec();
     }
     let mut dc_nbits: i32 = if ((temp as i32) == 0) {
@@ -10933,15 +10874,19 @@ pub fn EncodeDCTBlockSequential_252(
         (({ Log2FloorNonZero_74((temp as u32)) }) + 1)
     };
     ({
-        let _nbits: i32 = (array_elem!(dc_huff, depth, dc_nbits).read());
-        let _bits: u64 = ((array_elem!(dc_huff, code, dc_nbits).read()) as u64);
-        WriteBits_233((bw).clone(), _nbits, _bits)
+        WriteBits_233(
+            (bw).clone(),
+            (array_elem!(dc_huff, depth, dc_nbits).read()),
+            ((array_elem!(dc_huff, code, dc_nbits).read()) as u64),
+        )
     });
     if (dc_nbits > 0) {
         ({
-            let _nbits: i32 = dc_nbits;
-            let _bits: u64 = (((temp2 as u32) & ((1_u32 << dc_nbits).wrapping_sub(1_u32))) as u64);
-            WriteBits_233((bw).clone(), _nbits, _bits)
+            WriteBits_233(
+                (bw).clone(),
+                dc_nbits,
+                (((temp2 as u32) & ((1_u32 << dc_nbits).wrapping_sub(1_u32))) as u64),
+            )
         });
     }
     let mut r: i32 = 0;
@@ -10950,16 +10895,14 @@ pub fn EncodeDCTBlockSequential_252(
         'loop_: while (k < 64) {
             'for_body: {
                 if ((({
-                    temp = {
-                        (elem!(
-                            coeffs,
-                            ({
-                                let __idx0 = (k) as usize;
-                                kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
-                            })
-                        )
-                        .read())
-                    };
+                    temp = (elem!(
+                        coeffs,
+                        ({
+                            let __idx0 = (k) as usize;
+                            kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
+                        })
+                    )
+                    .read());
                     temp
                 }) as i32)
                     == 0)
@@ -10968,30 +10911,36 @@ pub fn EncodeDCTBlockSequential_252(
                     break 'for_body;
                 }
                 if ((temp as i32) < 0) {
-                    temp = { (-(temp as i32) as i16) };
+                    temp = (-(temp as i32) as i16);
                     temp2 = (!(temp as i32) as i16);
                 } else {
                     temp2 = temp;
                 }
                 'loop_: while (r > 15) {
                     ({
-                        let _nbits: i32 = (array_elem!(ac_huff, depth, 240).read());
-                        let _bits: u64 = ((array_elem!(ac_huff, code, 240).read()) as u64);
-                        WriteBits_233((bw).clone(), _nbits, _bits)
+                        WriteBits_233(
+                            (bw).clone(),
+                            (array_elem!(ac_huff, depth, 240).read()),
+                            ((array_elem!(ac_huff, code, 240).read()) as u64),
+                        )
                     });
                     r -= 16;
                 }
                 let mut ac_nbits: i32 = (({ Log2FloorNonZero_74((temp as u32)) }) + 1);
                 let mut symbol: i32 = ((r << 4_u32) + ac_nbits);
                 ({
-                    let _nbits: i32 = (array_elem!(ac_huff, depth, symbol).read());
-                    let _bits: u64 = ((array_elem!(ac_huff, code, symbol).read()) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        (array_elem!(ac_huff, depth, symbol).read()),
+                        ((array_elem!(ac_huff, code, symbol).read()) as u64),
+                    )
                 });
                 ({
-                    let _nbits: i32 = ac_nbits;
-                    let _bits: u64 = (((temp2 as i32) & ((1 << ac_nbits) - 1)) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        ac_nbits,
+                        (((temp2 as i32) & ((1 << ac_nbits) - 1)) as u64),
+                    )
                 });
                 r = 0;
             }
@@ -11003,9 +10952,11 @@ pub fn EncodeDCTBlockSequential_252(
         'loop_: while (i < num_zero_runs) {
             'for_body: {
                 ({
-                    let _nbits: i32 = (array_elem!(ac_huff, depth, 240).read());
-                    let _bits: u64 = ((array_elem!(ac_huff, code, 240).read()) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        (array_elem!(ac_huff, depth, 240).read()),
+                        ((array_elem!(ac_huff, code, 240).read()) as u64),
+                    )
                 });
                 r -= 16;
             }
@@ -11014,9 +10965,11 @@ pub fn EncodeDCTBlockSequential_252(
     }
     if (r > 0) {
         ({
-            let _nbits: i32 = (array_elem!(ac_huff, depth, 0).read());
-            let _bits: u64 = ((array_elem!(ac_huff, code, 0).read()) as u64);
-            WriteBits_233((bw).clone(), _nbits, _bits)
+            WriteBits_233(
+                (bw).clone(),
+                (array_elem!(ac_huff, depth, 0).read()),
+                ((array_elem!(ac_huff, code, 0).read()) as u64),
+            )
         });
     }
     return true;
@@ -11037,12 +10990,12 @@ pub fn EncodeDCTBlockProgressive_253(
     let mut temp2: i16 = 0_i16;
     let mut temp: i16 = 0_i16;
     if (Ss == 0) {
-        temp2 = { (({ ((elem!(coeffs, 0).read()) as i32) } >> { Al }) as i16) };
-        temp = { (({ (temp2 as i32) } - { ((last_dc_coeff.read()) as i32) }) as i16) };
-        last_dc_coeff.write({ temp2 });
+        temp2 = (({ ((elem!(coeffs, 0).read()) as i32) } >> { Al }) as i16);
+        temp = (({ (temp2 as i32) } - { ((last_dc_coeff.read()) as i32) }) as i16);
+        last_dc_coeff.write(temp2);
         temp2 = temp;
         if ((temp as i32) < 0) {
-            temp = { (-(temp as i32) as i16) };
+            temp = (-(temp as i32) as i16);
             temp2.postfix_dec();
         }
         let mut nbits: i32 = if ((temp as i32) == 0) {
@@ -11051,15 +11004,19 @@ pub fn EncodeDCTBlockProgressive_253(
             (({ Log2FloorNonZero_74((temp as u32)) }) + 1)
         };
         ({
-            let _nbits: i32 = (array_elem!(dc_huff, depth, nbits).read());
-            let _bits: u64 = ((array_elem!(dc_huff, code, nbits).read()) as u64);
-            WriteBits_233((bw).clone(), _nbits, _bits)
+            WriteBits_233(
+                (bw).clone(),
+                (array_elem!(dc_huff, depth, nbits).read()),
+                ((array_elem!(dc_huff, code, nbits).read()) as u64),
+            )
         });
         if (nbits > 0) {
             ({
-                let _nbits: i32 = nbits;
-                let _bits: u64 = (((temp2 as i32) & ((1 << nbits) - 1)) as u64);
-                WriteBits_233((bw).clone(), _nbits, _bits)
+                WriteBits_233(
+                    (bw).clone(),
+                    nbits,
+                    (((temp2 as i32) & ((1 << nbits) - 1)) as u64),
+                )
             });
         }
         Ss.prefix_inc();
@@ -11073,16 +11030,14 @@ pub fn EncodeDCTBlockProgressive_253(
         'loop_: while (k <= Se) {
             'for_body: {
                 if ((({
-                    temp = {
-                        (elem!(
-                            coeffs,
-                            ({
-                                let __idx0 = (k) as usize;
-                                kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
-                            })
-                        )
-                        .read())
-                    };
+                    temp = (elem!(
+                        coeffs,
+                        ({
+                            let __idx0 = (k) as usize;
+                            kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
+                        })
+                    )
+                    .read());
                     temp
                 }) as i32)
                     == 0)
@@ -11091,7 +11046,7 @@ pub fn EncodeDCTBlockProgressive_253(
                     break 'for_body;
                 }
                 if ((temp as i32) < 0) {
-                    temp = { (-(temp as i32) as i16) };
+                    temp = (-(temp as i32) as i16);
                     temp = { ((temp as i32) >> Al) as i16 };
                     temp2 = (!(temp as i32) as i16);
                 } else {
@@ -11105,23 +11060,29 @@ pub fn EncodeDCTBlockProgressive_253(
                 ({ Flush_238((coding_state).clone(), (bw).clone()) });
                 'loop_: while (r > 15) {
                     ({
-                        let _nbits: i32 = (array_elem!(ac_huff, depth, 240).read());
-                        let _bits: u64 = ((array_elem!(ac_huff, code, 240).read()) as u64);
-                        WriteBits_233((bw).clone(), _nbits, _bits)
+                        WriteBits_233(
+                            (bw).clone(),
+                            (array_elem!(ac_huff, depth, 240).read()),
+                            ((array_elem!(ac_huff, code, 240).read()) as u64),
+                        )
                     });
                     r -= 16;
                 }
                 let mut nbits: i32 = (({ Log2FloorNonZero_74((temp as u32)) }) + 1);
                 let mut symbol: i32 = ((r << 4_u32) + nbits);
                 ({
-                    let _nbits: i32 = (array_elem!(ac_huff, depth, symbol).read());
-                    let _bits: u64 = ((array_elem!(ac_huff, code, symbol).read()) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        (array_elem!(ac_huff, depth, symbol).read()),
+                        ((array_elem!(ac_huff, code, symbol).read()) as u64),
+                    )
                 });
                 ({
-                    let _nbits: i32 = nbits;
-                    let _bits: u64 = (((temp2 as i32) & ((1 << nbits) - 1)) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        nbits,
+                        (((temp2 as i32) & ((1 << nbits) - 1)) as u64),
+                    )
                 });
                 r = 0;
             }
@@ -11135,9 +11096,11 @@ pub fn EncodeDCTBlockProgressive_253(
             'loop_: while (i < num_zero_runs) {
                 'for_body: {
                     ({
-                        let _nbits: i32 = (array_elem!(ac_huff, depth, 240).read());
-                        let _bits: u64 = ((array_elem!(ac_huff, code, 240).read()) as u64);
-                        WriteBits_233((bw).clone(), _nbits, _bits)
+                        WriteBits_233(
+                            (bw).clone(),
+                            (array_elem!(ac_huff, depth, 240).read()),
+                            ((array_elem!(ac_huff, code, 240).read()) as u64),
+                        )
                     });
                     r -= 16;
                 }
@@ -11222,9 +11185,11 @@ pub fn EncodeRefinementBits_254(
                 'loop_: while (r > 15) && (k <= eob) {
                     ({ Flush_238((coding_state).clone(), (bw).clone()) });
                     ({
-                        let _nbits: i32 = (array_elem!(ac_huff, depth, 240).read());
-                        let _bits: u64 = ((array_elem!(ac_huff, code, 240).read()) as u64);
-                        WriteBits_233((bw).clone(), _nbits, _bits)
+                        WriteBits_233(
+                            (bw).clone(),
+                            (array_elem!(ac_huff, depth, 240).read()),
+                            ((array_elem!(ac_huff, code, 240).read()) as u64),
+                        )
                     });
                     r -= 16;
                     {
@@ -11232,11 +11197,9 @@ pub fn EncodeRefinementBits_254(
                         'loop_: while (i < refinement_bits_count) {
                             'for_body: {
                                 ({
-                                    WriteBits_233(
-                                        (bw).clone(),
-                                        1,
-                                        ((*refinement_bits.borrow())[(i) as usize] as u64),
-                                    )
+                                    WriteBits_233((bw).clone(), 1, {
+                                        ((*refinement_bits.borrow())[(i) as usize] as u64)
+                                    })
                                 });
                             }
                             i.prefix_inc();
@@ -11267,9 +11230,11 @@ pub fn EncodeRefinementBits_254(
                     1
                 };
                 ({
-                    let _nbits: i32 = (array_elem!(ac_huff, depth, symbol).read());
-                    let _bits: u64 = ((array_elem!(ac_huff, code, symbol).read()) as u64);
-                    WriteBits_233((bw).clone(), _nbits, _bits)
+                    WriteBits_233(
+                        (bw).clone(),
+                        (array_elem!(ac_huff, depth, symbol).read()),
+                        ((array_elem!(ac_huff, code, symbol).read()) as u64),
+                    )
                 });
                 ({ WriteBits_233((bw).clone(), 1, (new_non_zero_bit as u64)) });
                 {
@@ -11277,11 +11242,9 @@ pub fn EncodeRefinementBits_254(
                     'loop_: while (i < refinement_bits_count) {
                         'for_body: {
                             ({
-                                WriteBits_233(
-                                    (bw).clone(),
-                                    1,
-                                    ((*refinement_bits.borrow())[(i) as usize] as u64),
-                                )
+                                WriteBits_233((bw).clone(), 1, {
+                                    ((*refinement_bits.borrow())[(i) as usize] as u64)
+                                })
                             });
                         }
                         i.prefix_inc();
@@ -11370,12 +11333,7 @@ pub fn DoEncodeScan_255(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _scan_info: Ptr<brunsli_JPEGScanInfo> = (scan_info).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = (state).clone();
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -11389,10 +11347,11 @@ pub fn DoEncodeScan_255(
         field!(ss, next_restart_marker).write(0);
         field!(ss, block_scan_index).write(0);
         field!(ss, extra_zero_runs_pos).write(0_usize);
-        field!(ss, next_extra_zero_run_index)
-            .write(({ (*get_next_extra_zero_run_index.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_extra_zero_run_index.borrow()).call() }).clone();
+        field!(ss, next_extra_zero_run_index).write(__rhs);
         field!(ss, next_reset_point_pos).write(0_usize);
-        field!(ss, next_reset_point).write(({ (*get_next_reset_point.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_reset_point.borrow()).call() }).clone();
+        field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
             let mut __tmp_12 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
@@ -11431,14 +11390,16 @@ pub fn DoEncodeScan_255(
         base_component.with(|__s| __s.v_samp_factor)
     };
     let mut MCUs_per_row: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.width) } * { h_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_h_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.width) } * { h_group }),
+            (8 * jpg.with(|__s| __s.max_h_samp_factor)),
+        )
     });
     let mut MCU_rows: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.height) } * { v_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_v_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.height) } * { v_group }),
+            (8 * jpg.with(|__s| __s.max_v_samp_factor)),
+        )
     });
     let mut is_progressive: bool = state.with(|__s| __s.is_progressive);
     let mut Al: i32 = if is_progressive {
@@ -11490,10 +11451,11 @@ pub fn DoEncodeScan_255(
                         if (restart_interval > 0) && (ss.with(|__s| __s.restarts_to_go) == 0) {
                             ({ Flush_238((coding_state).clone(), (bw).clone()) });
                             if !({
-                                let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-                                let _pad_bits_end: Ptr<i32> =
-                                    state.with(|__s| __s.pad_bits_end.clone());
-                                JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+                                JumpToByteBoundary_235(
+                                    (bw).clone(),
+                                    (field_ptr!(state, pad_bits)),
+                                    state.with(|__s| __s.pad_bits_end.clone()),
+                                )
                             }) {
                                 return brunsli_internal_dec_SerializationStatus_ERROR;
                             }
@@ -11577,14 +11539,13 @@ pub fn DoEncodeScan_255(
                                                                         (bw).clone(),
                                                                     )
                                                                 });
-                                                                field!(ss, next_reset_point).write(
-                                                                    ({
-                                                                        (*get_next_reset_point
-                                                                            .borrow())
+                                                                let __rhs = ({
+                                                                    (*get_next_reset_point.borrow())
                                                                         .call()
-                                                                    })
-                                                                    .clone(),
-                                                                );
+                                                                })
+                                                                .clone();
+                                                                field!(ss, next_reset_point)
+                                                                    .write(__rhs);
                                                             }
                                                             let mut num_zero_runs: i32 = 0;
                                                             if ({
@@ -11608,7 +11569,17 @@ pub fn DoEncodeScan_255(
                                                                     .with_mut(|__v| {
                                                                         __v.prefix_inc();
                                                                     });
-                                                                field!(ss, next_extra_zero_run_index) .write( (( { (*get_next_extra_zero_run_index.borrow())  .call ( ) } ) ).clone() ) ;
+                                                                let __rhs = ({
+                                                                    (*get_next_extra_zero_run_index
+                                                                        .borrow())
+                                                                    .call()
+                                                                })
+                                                                .clone();
+                                                                field!(
+                                                                    ss,
+                                                                    next_extra_zero_run_index
+                                                                )
+                                                                .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
                                                                 (field_ref!(c, coeffs)
@@ -11619,17 +11590,11 @@ pub fn DoEncodeScan_255(
                                                             let mut ok: bool = false;
                                                             {
                                                                 ok = ({
-                                                                    let _coeffs: Ptr<i16> =
-                                                                        (coeffs).clone();
-                                                                    let _dc_huff: Ptr<
-                                                                        brunsli_HuffmanCodeTable,
-                                                                    > = (dc_huff).clone();
-                                                                    let _ac_huff: Ptr<
-                                                                        brunsli_HuffmanCodeTable,
-                                                                    > = (ac_huff).clone();
-                                                                    let _num_zero_runs: i32 =
-                                                                        num_zero_runs;
-                                                                    let _last_dc_coeff: Ptr<i16> =
+                                                                    EncodeDCTBlockSequential_252(
+                                                                        (coeffs).clone(),
+                                                                        (dc_huff).clone(),
+                                                                        (ac_huff).clone(),
+                                                                        num_zero_runs,
                                                                         array_field_ptr!(
                                                                             ss,
                                                                             last_dc_coeff
@@ -11640,20 +11605,13 @@ pub fn DoEncodeScan_255(
                                                                             })
                                                                                 as i32)
                                                                                 as isize,
-                                                                        );
-                                                                    let _bw: Ptr< brunsli_internal_dec_BitWriter  >   = (bw ).clone() ;
-                                                                    EncodeDCTBlockSequential_252(
-                                                                        _coeffs,
-                                                                        _dc_huff,
-                                                                        _ac_huff,
-                                                                        _num_zero_runs,
-                                                                        _last_dc_coeff,
-                                                                        _bw,
+                                                                        ),
+                                                                        (bw).clone(),
                                                                     )
                                                                 });
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR   ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             field!(ss, block_scan_index).with_mut(
                                                                 |__v| {
@@ -11692,9 +11650,11 @@ pub fn DoEncodeScan_255(
     }
     ({ Flush_238((coding_state).clone(), (bw).clone()) });
     if !({
-        let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-        let _pad_bits_end: Ptr<i32> = state.with(|__s| __s.pad_bits_end.clone());
-        JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+        JumpToByteBoundary_235(
+            (bw).clone(),
+            (field_ptr!(state, pad_bits)),
+            state.with(|__s| __s.pad_bits_end.clone()),
+        )
     }) {
         return brunsli_internal_dec_SerializationStatus_ERROR;
     }
@@ -11765,12 +11725,7 @@ pub fn DoEncodeScan_256(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _scan_info: Ptr<brunsli_JPEGScanInfo> = (scan_info).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = (state).clone();
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -11784,10 +11739,11 @@ pub fn DoEncodeScan_256(
         field!(ss, next_restart_marker).write(0);
         field!(ss, block_scan_index).write(0);
         field!(ss, extra_zero_runs_pos).write(0_usize);
-        field!(ss, next_extra_zero_run_index)
-            .write(({ (*get_next_extra_zero_run_index.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_extra_zero_run_index.borrow()).call() }).clone();
+        field!(ss, next_extra_zero_run_index).write(__rhs);
         field!(ss, next_reset_point_pos).write(0_usize);
-        field!(ss, next_reset_point).write(({ (*get_next_reset_point.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_reset_point.borrow()).call() }).clone();
+        field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
             let mut __tmp_14 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
@@ -11826,14 +11782,16 @@ pub fn DoEncodeScan_256(
         base_component.with(|__s| __s.v_samp_factor)
     };
     let mut MCUs_per_row: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.width) } * { h_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_h_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.width) } * { h_group }),
+            (8 * jpg.with(|__s| __s.max_h_samp_factor)),
+        )
     });
     let mut MCU_rows: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.height) } * { v_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_v_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.height) } * { v_group }),
+            (8 * jpg.with(|__s| __s.max_v_samp_factor)),
+        )
     });
     let mut is_progressive: bool = state.with(|__s| __s.is_progressive);
     let mut Al: i32 = if is_progressive {
@@ -11885,10 +11843,11 @@ pub fn DoEncodeScan_256(
                         if (restart_interval > 0) && (ss.with(|__s| __s.restarts_to_go) == 0) {
                             ({ Flush_238((coding_state).clone(), (bw).clone()) });
                             if !({
-                                let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-                                let _pad_bits_end: Ptr<i32> =
-                                    state.with(|__s| __s.pad_bits_end.clone());
-                                JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+                                JumpToByteBoundary_235(
+                                    (bw).clone(),
+                                    (field_ptr!(state, pad_bits)),
+                                    state.with(|__s| __s.pad_bits_end.clone()),
+                                )
                             }) {
                                 return brunsli_internal_dec_SerializationStatus_ERROR;
                             }
@@ -11972,14 +11931,13 @@ pub fn DoEncodeScan_256(
                                                                         (bw).clone(),
                                                                     )
                                                                 });
-                                                                field!(ss, next_reset_point).write(
-                                                                    ({
-                                                                        (*get_next_reset_point
-                                                                            .borrow())
+                                                                let __rhs = ({
+                                                                    (*get_next_reset_point.borrow())
                                                                         .call()
-                                                                    })
-                                                                    .clone(),
-                                                                );
+                                                                })
+                                                                .clone();
+                                                                field!(ss, next_reset_point)
+                                                                    .write(__rhs);
                                                             }
                                                             let mut num_zero_runs: i32 = 0;
                                                             if ({
@@ -12003,7 +11961,17 @@ pub fn DoEncodeScan_256(
                                                                     .with_mut(|__v| {
                                                                         __v.prefix_inc();
                                                                     });
-                                                                field!(ss, next_extra_zero_run_index) .write( (( { (*get_next_extra_zero_run_index.borrow())  .call ( ) } ) ).clone() ) ;
+                                                                let __rhs = ({
+                                                                    (*get_next_extra_zero_run_index
+                                                                        .borrow())
+                                                                    .call()
+                                                                })
+                                                                .clone();
+                                                                field!(
+                                                                    ss,
+                                                                    next_extra_zero_run_index
+                                                                )
+                                                                .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
                                                                 (field_ref!(c, coeffs)
@@ -12015,36 +11983,12 @@ pub fn DoEncodeScan_256(
                                                             {
                                                                 {
                                                                     ok = ({
-                                                                        let _coeffs: Ptr<i16> =
-                                                                            (coeffs).clone();
-                                                                        let _dc_huff: Ptr< brunsli_HuffmanCodeTable  >  = (dc_huff ).clone() ;
-                                                                        let _ac_huff: Ptr< brunsli_HuffmanCodeTable  >  = (ac_huff ).clone() ;
-                                                                        let _Ss: i32 = Ss;
-                                                                        let _Se: i32 = Se;
-                                                                        let _Al: i32 = Al;
-                                                                        let _num_zero_runs: i32 =
-                                                                            num_zero_runs;
-                                                                        let _coding_state: Ptr< brunsli_internal_dec_DCTCodingState  >   = (coding_state ).clone() ;
-                                                                        let _last_dc_coeff: Ptr<
-                                                                            i16,
-                                                                        > = array_field_ptr!(
-                                                                            ss,
-                                                                            last_dc_coeff
-                                                                        )
-                                                                        .offset(
-                                                                            (si.with(|__s| {
-                                                                                __s.comp_idx
-                                                                            })
-                                                                                as i32)
-                                                                                as isize,
-                                                                        );
-                                                                        let _bw: Ptr< brunsli_internal_dec_BitWriter  >   = (bw ).clone() ;
-                                                                        EncodeDCTBlockProgressive_253 ( _coeffs , _dc_huff , _ac_huff , _Ss , _Se , _Al , _num_zero_runs , _coding_state , _last_dc_coeff , _bw , )
+                                                                        EncodeDCTBlockProgressive_253 ( (coeffs ).clone() , (dc_huff ).clone() , (ac_huff ).clone() , Ss , Se , Al , num_zero_runs , (coding_state ).clone() , array_field_ptr!(ss , last_dc_coeff) . offset ( ( ( si.with(|__s| __s . comp_idx ) as i32 ) ) as isize ) , (bw ).clone() , )
                                                                     });
                                                                 }
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR   ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             field!(ss, block_scan_index).with_mut(
                                                                 |__v| {
@@ -12083,9 +12027,11 @@ pub fn DoEncodeScan_256(
     }
     ({ Flush_238((coding_state).clone(), (bw).clone()) });
     if !({
-        let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-        let _pad_bits_end: Ptr<i32> = state.with(|__s| __s.pad_bits_end.clone());
-        JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+        JumpToByteBoundary_235(
+            (bw).clone(),
+            (field_ptr!(state, pad_bits)),
+            state.with(|__s| __s.pad_bits_end.clone()),
+        )
     }) {
         return brunsli_internal_dec_SerializationStatus_ERROR;
     }
@@ -12156,12 +12102,7 @@ pub fn DoEncodeScan_257(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _scan_info: Ptr<brunsli_JPEGScanInfo> = (scan_info).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = (state).clone();
-            EncodeSOS_244(_jpg, _scan_info, _state)
-        }) {
+        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -12175,10 +12116,11 @@ pub fn DoEncodeScan_257(
         field!(ss, next_restart_marker).write(0);
         field!(ss, block_scan_index).write(0);
         field!(ss, extra_zero_runs_pos).write(0_usize);
-        field!(ss, next_extra_zero_run_index)
-            .write(({ (*get_next_extra_zero_run_index.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_extra_zero_run_index.borrow()).call() }).clone();
+        field!(ss, next_extra_zero_run_index).write(__rhs);
         field!(ss, next_reset_point_pos).write(0_usize);
-        field!(ss, next_reset_point).write(({ (*get_next_reset_point.borrow()).call() }).clone());
+        let __rhs = ({ (*get_next_reset_point.borrow()).call() }).clone();
+        field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
             let mut __tmp_16 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
@@ -12217,14 +12159,16 @@ pub fn DoEncodeScan_257(
         base_component.with(|__s| __s.v_samp_factor)
     };
     let mut MCUs_per_row: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.width) } * { h_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_h_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.width) } * { h_group }),
+            (8 * jpg.with(|__s| __s.max_h_samp_factor)),
+        )
     });
     let mut MCU_rows: i32 = ({
-        let _a: i32 = ({ jpg.with(|__s| __s.height) } * { v_group });
-        let _b: i32 = (8 * jpg.with(|__s| __s.max_v_samp_factor));
-        DivCeil_226(_a, _b)
+        DivCeil_226(
+            ({ jpg.with(|__s| __s.height) } * { v_group }),
+            (8 * jpg.with(|__s| __s.max_v_samp_factor)),
+        )
     });
     let mut is_progressive: bool = state.with(|__s| __s.is_progressive);
     let mut Al: i32 = if is_progressive {
@@ -12276,10 +12220,11 @@ pub fn DoEncodeScan_257(
                         if (restart_interval > 0) && (ss.with(|__s| __s.restarts_to_go) == 0) {
                             ({ Flush_238((coding_state).clone(), (bw).clone()) });
                             if !({
-                                let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-                                let _pad_bits_end: Ptr<i32> =
-                                    state.with(|__s| __s.pad_bits_end.clone());
-                                JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+                                JumpToByteBoundary_235(
+                                    (bw).clone(),
+                                    (field_ptr!(state, pad_bits)),
+                                    state.with(|__s| __s.pad_bits_end.clone()),
+                                )
                             }) {
                                 return brunsli_internal_dec_SerializationStatus_ERROR;
                             }
@@ -12363,14 +12308,13 @@ pub fn DoEncodeScan_257(
                                                                         (bw).clone(),
                                                                     )
                                                                 });
-                                                                field!(ss, next_reset_point).write(
-                                                                    ({
-                                                                        (*get_next_reset_point
-                                                                            .borrow())
+                                                                let __rhs = ({
+                                                                    (*get_next_reset_point.borrow())
                                                                         .call()
-                                                                    })
-                                                                    .clone(),
-                                                                );
+                                                                })
+                                                                .clone();
+                                                                field!(ss, next_reset_point)
+                                                                    .write(__rhs);
                                                             }
                                                             let mut num_zero_runs: i32 = 0;
                                                             if ({
@@ -12394,7 +12338,17 @@ pub fn DoEncodeScan_257(
                                                                     .with_mut(|__v| {
                                                                         __v.prefix_inc();
                                                                     });
-                                                                field!(ss, next_extra_zero_run_index) .write( (( { (*get_next_extra_zero_run_index.borrow())  .call ( ) } ) ).clone() ) ;
+                                                                let __rhs = ({
+                                                                    (*get_next_extra_zero_run_index
+                                                                        .borrow())
+                                                                    .call()
+                                                                })
+                                                                .clone();
+                                                                field!(
+                                                                    ss,
+                                                                    next_extra_zero_run_index
+                                                                )
+                                                                .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
                                                                 (field_ref!(c, coeffs)
@@ -12406,28 +12360,20 @@ pub fn DoEncodeScan_257(
                                                             {
                                                                 {
                                                                     ok = ({
-                                                                        let _coeffs: Ptr<i16> =
-                                                                            (coeffs).clone();
-                                                                        let _ac_huff: Ptr< brunsli_HuffmanCodeTable  >  = (ac_huff ).clone() ;
-                                                                        let _Ss: i32 = Ss;
-                                                                        let _Se: i32 = Se;
-                                                                        let _Al: i32 = Al;
-                                                                        let _coding_state: Ptr< brunsli_internal_dec_DCTCodingState  >   = (coding_state ).clone() ;
-                                                                        let _bw: Ptr< brunsli_internal_dec_BitWriter  >   = (bw ).clone() ;
                                                                         EncodeRefinementBits_254(
-                                                                            _coeffs,
-                                                                            _ac_huff,
-                                                                            _Ss,
-                                                                            _Se,
-                                                                            _Al,
-                                                                            _coding_state,
-                                                                            _bw,
+                                                                            (coeffs).clone(),
+                                                                            (ac_huff).clone(),
+                                                                            Ss,
+                                                                            Se,
+                                                                            Al,
+                                                                            (coding_state).clone(),
+                                                                            (bw).clone(),
                                                                         )
                                                                     });
                                                                 }
                                                             }
                                                             if !(ok) {
-                                                                return brunsli_internal_dec_SerializationStatus_ERROR   ;
+                                                                return brunsli_internal_dec_SerializationStatus_ERROR ;
                                                             }
                                                             field!(ss, block_scan_index).with_mut(
                                                                 |__v| {
@@ -12466,9 +12412,11 @@ pub fn DoEncodeScan_257(
     }
     ({ Flush_238((coding_state).clone(), (bw).clone()) });
     if !({
-        let _pad_bits: Ptr<Ptr<i32>> = (field_ptr!(state, pad_bits));
-        let _pad_bits_end: Ptr<i32> = state.with(|__s| __s.pad_bits_end.clone());
-        JumpToByteBoundary_235((bw).clone(), _pad_bits, _pad_bits_end)
+        JumpToByteBoundary_235(
+            (bw).clone(),
+            (field_ptr!(state, pad_bits)),
+            state.with(|__s| __s.pad_bits_end.clone()),
+        )
     }) {
         return brunsli_internal_dec_SerializationStatus_ERROR;
     }
@@ -12512,26 +12460,11 @@ pub fn EncodeScan_258(
     let mut need_sequential: bool =
         (!(is_progressive)) || ((((Ah == 0) && (Al == 0)) && (Ss == 0)) && (Se == 63));
     if need_sequential {
-        return ({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _parsing_state: Ptr<brunsli_internal_dec_State> = (parsing_state).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-            DoEncodeScan_255(_jpg, _parsing_state, _state)
-        });
+        return ({ DoEncodeScan_255((jpg).clone(), (parsing_state).clone(), state) });
     } else if (Ah == 0) {
-        return ({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _parsing_state: Ptr<brunsli_internal_dec_State> = (parsing_state).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-            DoEncodeScan_256(_jpg, _parsing_state, _state)
-        });
+        return ({ DoEncodeScan_256((jpg).clone(), (parsing_state).clone(), state) });
     } else {
-        return ({
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _parsing_state: Ptr<brunsli_internal_dec_State> = (parsing_state).clone();
-            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-            DoEncodeScan_257(_jpg, _parsing_state, _state)
-        });
+        return ({ DoEncodeScan_257((jpg).clone(), (parsing_state).clone(), state) });
     }
     panic!("ub: non-void function does not return a value")
 }
@@ -12559,26 +12492,11 @@ pub fn SerializeSection_259(
         match { (marker as i32) } {
             __v if __v == 192 || __v == 193 || __v == 194 || __v == 201 || __v == 202 => {
                 return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _marker: u8 = marker;
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeSOF_243(_jpg, _marker, _state)
-                        }),
-                    )
+                    (*to_status.borrow()).call(({ EncodeSOF_243((jpg).clone(), marker, state) }))
                 });
             }
             __v if __v == 196 => {
-                return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeDHT_245(_jpg, _state)
-                        }),
-                    )
-                });
+                return ({ (*to_status.borrow()).call(({ EncodeDHT_245((jpg).clone(), state) })) });
             }
             __v if __v == 208
                 || __v == 209
@@ -12592,45 +12510,16 @@ pub fn SerializeSection_259(
                 return ({ (*to_status.borrow()).call(({ EncodeRestart_248(marker, state) })) });
             }
             __v if __v == 217 => {
-                return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeEOI_242(_jpg, _state)
-                        }),
-                    )
-                });
+                return ({ (*to_status.borrow()).call(({ EncodeEOI_242((jpg).clone(), state) })) });
             }
             __v if __v == 218 => {
-                return ({
-                    let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                    let _parsing_state: Ptr<brunsli_internal_dec_State> = (parsing_state).clone();
-                    let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                    EncodeScan_258(_jpg, _parsing_state, _state)
-                });
+                return ({ EncodeScan_258((jpg).clone(), (parsing_state).clone(), state) });
             }
             __v if __v == 219 => {
-                return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeDQT_246(_jpg, _state)
-                        }),
-                    )
-                });
+                return ({ (*to_status.borrow()).call(({ EncodeDQT_246((jpg).clone(), state) })) });
             }
             __v if __v == 221 => {
-                return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeDRI_247(_jpg, _state)
-                        }),
-                    )
-                });
+                return ({ (*to_status.borrow()).call(({ EncodeDRI_247((jpg).clone(), state) })) });
             }
             __v if __v == 224
                 || __v == 225
@@ -12650,36 +12539,16 @@ pub fn SerializeSection_259(
                 || __v == 239 =>
             {
                 return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _marker: u8 = marker;
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeAPP_249(_jpg, _marker, _state)
-                        }),
-                    )
+                    (*to_status.borrow()).call(({ EncodeAPP_249((jpg).clone(), marker, state) }))
                 });
             }
             __v if __v == 254 => {
-                return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeCOM_250(_jpg, _state)
-                        }),
-                    )
-                });
+                return ({ (*to_status.borrow()).call(({ EncodeCOM_250((jpg).clone(), state) })) });
             }
             __v if __v == 255 => {
                 return ({
-                    (*to_status.borrow()).call(
-                        ({
-                            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                            let _state: Ptr<brunsli_internal_dec_SerializationState> = state;
-                            EncodeInterMarkerData_251(_jpg, _state)
-                        }),
-                    )
+                    (*to_status.borrow())
+                        .call(({ EncodeInterMarkerData_251((jpg).clone(), state) }))
                 });
             }
             _ => {
@@ -12715,10 +12584,9 @@ pub fn PushOutput_260(
                 __tmp_20.memcpy(&(chunk.with(|__s| __s.next.clone())).to_any(), to_copy);
                 (__tmp_20).clone()
             };
-            let __rhs = to_copy;
             {
                 let _ptr = next_out.clone();
-                _ptr.write(_ptr.read() + __rhs)
+                _ptr.write(_ptr.read() + to_copy)
             };
             available_out.write({ (available_out.read()).wrapping_sub(to_copy) });
             {
@@ -12742,11 +12610,12 @@ pub fn WriteJpeg_261(jpg: Ptr<brunsli_JPEGData>, out: brunsli_JPEGOutput) -> boo
         let next_out: Value<Ptr<u8>> = Rc::new(RefCell::new(buffer.decay()));
         let available_out: Value<usize> = Rc::new(RefCell::new((*buffer.borrow()).len()));
         let mut status: brunsli_internal_dec_SerializationStatus = ({
-            let _state: Ptr<brunsli_internal_dec_State> = (state.as_pointer());
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _available_out: Ptr<usize> = (available_out.as_pointer());
-            let _next_out: Ptr<Ptr<u8>> = (next_out.as_pointer());
-            SerializeJpeg_206(_state, _jpg, _available_out, _next_out)
+            SerializeJpeg_206(
+                (state.as_pointer()),
+                (jpg).clone(),
+                (available_out.as_pointer()),
+                (next_out.as_pointer()),
+            )
         });
         if (status != brunsli_internal_dec_SerializationStatus_DONE)
             && (status != brunsli_internal_dec_SerializationStatus_NEEDS_MORE_OUTPUT)
@@ -12874,10 +12743,10 @@ pub fn SerializeJpeg_206(
                     );
                     if jpg.with(|__s| __s.has_zero_padding_bit) {
                         field!(ss, pad_bits).write(field_ref!(jpg, padding_bits).decay());
-                        let __rhs = ss
-                            .with(|__s| __s.pad_bits.clone())
-                            .offset(((*jpg.upgrade().deref()).padding_bits.len()) as isize);
-                        field!(ss, pad_bits_end).write(__rhs);
+                        field!(ss, pad_bits_end).write({
+                            ss.with(|__s| __s.pad_bits.clone())
+                                .offset(((*jpg.upgrade().deref()).padding_bits.len()) as isize)
+                        });
                     }
                     ({ EncodeSOI_241((ss).clone()) });
                     ({ (*maybe_push_output.borrow()).call() });
@@ -12899,11 +12768,7 @@ pub fn SerializeJpeg_206(
                     let mut marker: u8 =
                         (vec_elem!(jpg, marker_order, ss.with(|__s| __s.section_index)).read());
                     let mut status: brunsli_internal_dec_SerializationStatus = ({
-                        let _marker: u8 = marker;
-                        let _parsing_state: Ptr<brunsli_internal_dec_State> = (state).clone();
-                        let _state: Ptr<brunsli_internal_dec_SerializationState> = (ss).clone();
-                        let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-                        SerializeSection_259(_marker, _parsing_state, _state, _jpg)
+                        SerializeSection_259(marker, (state).clone(), (ss).clone(), (jpg).clone())
                     });
                     if (status == brunsli_internal_dec_SerializationStatus_ERROR) {
                         {}
@@ -13122,11 +12987,7 @@ pub fn WriteFile_266(file_name: Ptr<Vec<i8>>, content: Ptr<Vec<i8>>) -> bool {
         fprintf!(libcc2rs::c_stderr(), b"Failed to open file for writing.\n");
         return false;
     }
-    let mut ok: bool = ({
-        let _file: Ptr<CFile> = (file).clone();
-        let _content: Ptr<Vec<i8>> = (content).clone();
-        WriteFileInternal_265(_file, _content)
-    });
+    let mut ok: bool = ({ WriteFileInternal_265((file).clone(), (content).clone()) });
     if ({
         let __r = file.with(|__f| __f.close());
         file.delete();
@@ -13142,11 +13003,7 @@ pub fn WriteFile_266(file_name: Ptr<Vec<i8>>, content: Ptr<Vec<i8>>) -> bool {
 }
 pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> bool {
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let mut ok: bool = ({
-        let _file_name: Ptr<Vec<i8>> = (file_name).clone();
-        let _content: Ptr<Vec<i8>> = (input.as_pointer());
-        ReadFile_264(_file_name, _content)
-    });
+    let mut ok: bool = ({ ReadFile_264((file_name).clone(), (input.as_pointer())) });
     if !(ok) {
         return false;
     }
@@ -13157,7 +13014,7 @@ pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> b
         let mut status: brunsli_BrunsliStatus = ({
             BrunsliDecodeJpeg_204(
                 (input_data).clone(),
-                ((*input.borrow()).len() - 1),
+                { ((*input.borrow()).len() - 1) },
                 (jpg.as_pointer()),
             )
         });
@@ -13183,11 +13040,7 @@ pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> b
             return false;
         }
     }
-    ok = ({
-        let _file_name: Ptr<Vec<i8>> = (outfile_name).clone();
-        let _content: Ptr<Vec<i8>> = output.as_pointer();
-        WriteFile_266(_file_name, _content)
-    });
+    ok = ({ WriteFile_266((outfile_name).clone(), output.as_pointer()) });
     return ok;
 }
 pub fn main() {
@@ -13251,7 +13104,8 @@ pub trait brunsli_ANSDecoderImpl {
 }
 impl brunsli_ANSDecoderImpl for Ptr<brunsli_ANSDecoder> {
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
-        field!((*self), state_).write((({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32));
+        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
+        field!((*self), state_).write(__rhs);
         let __rhs = ({ ((*self).with(|__s| __s.state_) << 16_u32) } | {
             (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
         });
@@ -13265,13 +13119,13 @@ impl brunsli_ANSDecoderImpl for Ptr<brunsli_ANSDecoder> {
         let mut res: u32 = ((*self).with(|__s| __s.state_)
             & ((BRUNSLI_ANS_TAB_SIZE_1.with(|rc| *rc.borrow()) - 1) as u32));
         let s: Ptr<brunsli_ANSSymbolInfo> = array_field_ptr!(code, map_).offset((res) as isize);
-        field!((*self), state_).write({
+        field!((*self), state_).write(
             ((s.with(|__s| __s.freq_) as u32).wrapping_mul(
                 ((*self).with(|__s| __s.state_)
                     >> BRUNSLI_ANS_LOG_TAB_SIZE_0.with(|rc| *rc.borrow())),
             ))
-            .wrapping_add((s.with(|__s| __s.offset_) as u32))
-        });
+            .wrapping_add((s.with(|__s| __s.offset_) as u32)),
+        );
         if ((*self).with(|__s| __s.state_) < (1_u32 << 16_u32)) {
             let __rhs = ({ ((*self).with(|__s| __s.state_) << 16_u32) } | {
                 (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
@@ -13299,8 +13153,8 @@ impl brunsli_ANSDecodingDataImpl for Ptr<brunsli_ANSDecodingData> {
                         'loop_: while ({ j } < { ((index!(counts, i).read()) as usize) }) {
                             'for_body: {
                                 field!(array_elem!((*self), map_, pos), symbol_).write((i as u8));
-                                let __rhs = ((index!(counts, i).read()) as u16);
-                                field!(array_elem!((*self), map_, pos), freq_).write(__rhs);
+                                field!(array_elem!((*self), map_, pos), freq_)
+                                    .write(((index!(counts, i).read()) as u16));
                                 field!(array_elem!((*self), map_, pos), offset_).write((j as u16));
                             }
                             {
@@ -13349,7 +13203,7 @@ impl brunsli_Arena_brunsli_HuffmanCode_Impl for Ptr<brunsli_Arena_brunsli_Huffma
         &self,
         _a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
     ) -> Ptr<brunsli_Arena_brunsli_HuffmanCode_> {
-        field!((*self), capacity).write({ { (*_a0.upgrade().deref()).capacity } });
+        field!((*self), capacity).write({ (*_a0.upgrade().deref()).capacity });
         field!((*self), storage).with_mut(|__b0| {
             (*__b0) = field!(_a0, storage)
                 .with_mut(|__v: &mut Option<Value<Box<[brunsli_HuffmanCode]>>>| __v.take());
@@ -13368,7 +13222,8 @@ impl brunsli_BinaryArithmeticDecoderImpl for Ptr<brunsli_BinaryArithmeticDecoder
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
         field!((*self), low_).write(0_u32);
         field!((*self), high_).write(!0_u32);
-        field!((*self), value_).write((({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32));
+        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
+        field!((*self), value_).write(__rhs);
         let __rhs = ({ ((*self).with(|__s| __s.value_) << 16_u32) } | {
             (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
         });
@@ -13413,15 +13268,15 @@ pub trait brunsli_BitSourceImpl {
 }
 impl brunsli_BitSourceImpl for Ptr<brunsli_BitSource> {
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
-        field!((*self), val_).write((({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32));
+        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
+        field!((*self), val_).write(__rhs);
         field!((*self), bit_pos_).write(0);
     }
     fn ReadBits(&self, mut nbits: i32, mut in_: Ptr<brunsli_WordSource>) -> u32 {
         if (((*self).with(|__s| __s.bit_pos_) + nbits) > 16) {
             let mut new_bits: u32 = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
             {
-                let __rhs = (new_bits << 16);
-                field!((*self), val_).with_mut(|__v| *__v = *__v | __rhs)
+                field!((*self), val_).with_mut(|__v| *__v = *__v | (new_bits << 16))
             };
         }
         let mut result: u32 = (((*self).with(|__s| __s.val_) >> (*self).with(|__s| __s.bit_pos_))
@@ -13430,8 +13285,7 @@ impl brunsli_BitSourceImpl for Ptr<brunsli_BitSource> {
                 kBitMask_120.with(|rc| rc.borrow()[__idx0])
             }) as u32));
         {
-            let __rhs = nbits;
-            field!((*self), bit_pos_).with_mut(|__v| *__v = *__v + __rhs)
+            field!((*self), bit_pos_).with_mut(|__v| *__v = *__v + nbits)
         };
         if ((*self).with(|__s| __s.bit_pos_) > 16) {
             {
@@ -13501,17 +13355,16 @@ impl brunsli_BrunsliDecoderImpl for Ptr<brunsli_BrunsliDecoder> {
             });
             'loop_: while true {}
         };
-        field!(state, data).write({ (next_in.read()) });
+        field!(state, data).write((next_in.read()));
         field!(state, pos).write(0_usize);
-        field!(state, len).write({ (available_in.read()) });
+        field!(state, len).write((available_in.read()));
         let mut parse_status: brunsli_BrunsliStatus =
             ({ ProcessJpeg_203((state).clone(), (jpg).clone()) });
         let mut consumed_bytes: usize = state.with(|__s| __s.pos);
         available_in.write({ (available_in.read()).wrapping_sub(consumed_bytes) });
-        let __rhs = consumed_bytes;
         {
             let _ptr = next_in.clone();
-            _ptr.write(_ptr.read() + __rhs)
+            _ptr.write(_ptr.read() + consumed_bytes)
         };
         if ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32))
             && ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))
@@ -13529,11 +13382,12 @@ impl brunsli_BrunsliDecoderImpl for Ptr<brunsli_BrunsliDecoder> {
             'loop_: while true {}
         };
         let mut serialization_status: brunsli_internal_dec_SerializationStatus = ({
-            let _state: Ptr<brunsli_internal_dec_State> = (state).clone();
-            let _jpg: Ptr<brunsli_JPEGData> = (jpg).clone();
-            let _available_out: Ptr<usize> = (available_out).clone();
-            let _next_out: Ptr<Ptr<u8>> = (next_out).clone();
-            SerializeJpeg_206(_state, _jpg, _available_out, _next_out)
+            SerializeJpeg_206(
+                (state).clone(),
+                (jpg).clone(),
+                (available_out).clone(),
+                (next_out).clone(),
+            )
         });
         if (serialization_status == brunsli_internal_dec_SerializationStatus_ERROR) {
             return brunsli_BrunsliDecoder_Status_ERROR;
@@ -13629,8 +13483,8 @@ impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
         });
     }
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentState>) -> Ptr<brunsli_ComponentState> {
-        field!((*self), width).write({ { (*_a0.upgrade().deref()).width } });
-        field!((*self), context_offset).write({ { (*_a0.upgrade().deref()).context_offset } });
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), context_offset).write({ (*_a0.upgrade().deref()).context_offset });
         {
             let mut __tmp_4 = { (array_field_ptr!((*self), order)).to_any() };
             __tmp_4.memcpy(&(array_field_ptr!(_a0, order)).to_any(), 256_usize);
@@ -13678,12 +13532,7 @@ impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
         return (*self).clone();
     }
     fn destructor(&self) {
-        {
-            let __p = array_field_ptr!(self, num_nonzero_prob);
-            for __i in 0..__p.len() {
-                brunsli_ProbImpl::destructor(&__p.offset(__i as isize));
-            }
-        }
+        Destructible::destroy(field_ptr!(self, num_nonzero_prob));
     }
     fn InitAll(&self) {
         {
@@ -13791,14 +13640,14 @@ impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
                         'loop_: while (j < kNumNonZeroTreeSize_85.with(|rc| *rc.borrow())) {
                             'for_body: {
                                 ({
-                                    let _probability: u8 = ({
-                                        let __idx0 = (i) as usize;
-                                        let __idx1 = (j) as usize;
-                                        kInitProbNonzero_111.with(|rc| rc.borrow()[__idx0][__idx1])
-                                    });
                                     brunsli_ProbImpl::Init(
                                         &non_zero_probs.offset((j) as isize),
-                                        _probability,
+                                        ({
+                                            let __idx0 = (i) as usize;
+                                            let __idx1 = (j) as usize;
+                                            kInitProbNonzero_111
+                                                .with(|rc| rc.borrow()[__idx0][__idx1])
+                                        }),
                                     )
                                 });
                             }
@@ -13828,8 +13677,8 @@ impl brunsli_ComponentStateDCImpl for Ptr<brunsli_ComponentStateDC> {
             .with_mut(|__v: &mut Vec<i32>| __v.resize_with(((w + 1) as usize), || 0_i32));
     }
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentStateDC>) -> Ptr<brunsli_ComponentStateDC> {
-        field!((*self), width).write({ { (*_a0.upgrade().deref()).width } });
-        field!((*self), is_zero_prob).write({ { (*_a0.upgrade().deref()).is_zero_prob.clone() } });
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), is_zero_prob).write({ (*_a0.upgrade().deref()).is_zero_prob.clone() });
         field!((*self), is_empty_block_prob).with_mut(|__b0| {
             (*__b0) = field!(_a0, is_empty_block_prob).with_mut(std::mem::take);
         });
@@ -13851,7 +13700,7 @@ impl brunsli_ComponentStateDCImpl for Ptr<brunsli_ComponentStateDC> {
         return (*self).clone();
     }
     fn destructor(&self) {
-        field_ptr!(self, is_zero_prob).destructor();
+        Destructible::destroy(field_ptr!(self, is_zero_prob));
     }
     fn InitAll(&self) {
         ({ brunsli_ProbImpl::Init(&field_ptr!((*self), is_zero_prob), 135_u8) });
@@ -14056,8 +13905,7 @@ impl brunsli_HuffmanDecodingDataImpl for Ptr<brunsli_HuffmanDecodingData> {
                 BrunsliBitReaderDrop_125((br).clone(), kHuffmanTableBits_21.with(|rc| *rc.borrow()))
             });
             n_bits = { (n_bits).wrapping_sub(kHuffmanTableBits_21.with(|rc| *rc.borrow())) };
-            let __rhs = (table.with(|__s| __s.value) as i32);
-            table += __rhs;
+            table += (table.with(|__s| __s.value) as i32);
             table += ({ BrunsliBitReaderGet_124((br).clone(), n_bits) });
         }
         ({ BrunsliBitReaderDrop_125((br).clone(), (table.with(|__s| __s.bits) as u32)) });
@@ -14069,13 +13917,13 @@ pub trait brunsli_JPEGComponentImpl {
 }
 impl brunsli_JPEGComponentImpl for Ptr<brunsli_JPEGComponent> {
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGComponent>) -> Ptr<brunsli_JPEGComponent> {
-        field!((*self), id).write({ { (*_a0.upgrade().deref()).id } });
-        field!((*self), h_samp_factor).write({ { (*_a0.upgrade().deref()).h_samp_factor } });
-        field!((*self), v_samp_factor).write({ { (*_a0.upgrade().deref()).v_samp_factor } });
-        field!((*self), quant_idx).write({ { (*_a0.upgrade().deref()).quant_idx } });
-        field!((*self), width_in_blocks).write({ { (*_a0.upgrade().deref()).width_in_blocks } });
-        field!((*self), height_in_blocks).write({ { (*_a0.upgrade().deref()).height_in_blocks } });
-        field!((*self), num_blocks).write({ { (*_a0.upgrade().deref()).num_blocks } });
+        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
+        field!((*self), h_samp_factor).write({ (*_a0.upgrade().deref()).h_samp_factor });
+        field!((*self), v_samp_factor).write({ (*_a0.upgrade().deref()).v_samp_factor });
+        field!((*self), quant_idx).write({ (*_a0.upgrade().deref()).quant_idx });
+        field!((*self), width_in_blocks).write({ (*_a0.upgrade().deref()).width_in_blocks });
+        field!((*self), height_in_blocks).write({ (*_a0.upgrade().deref()).height_in_blocks });
+        field!((*self), num_blocks).write({ (*_a0.upgrade().deref()).num_blocks });
         field!((*self), coeffs).with_mut(|__b0| {
             (*__b0) = field!(_a0, coeffs).with_mut(std::mem::take);
         });
@@ -14087,16 +13935,14 @@ pub trait brunsli_JPEGDataImpl {
 }
 impl brunsli_JPEGDataImpl for Ptr<brunsli_JPEGData> {
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGData>) -> Ptr<brunsli_JPEGData> {
-        field!((*self), width).write({ { (*_a0.upgrade().deref()).width } });
-        field!((*self), height).write({ { (*_a0.upgrade().deref()).height } });
-        field!((*self), version).write({ { (*_a0.upgrade().deref()).version } });
-        field!((*self), max_h_samp_factor)
-            .write({ { (*_a0.upgrade().deref()).max_h_samp_factor } });
-        field!((*self), max_v_samp_factor)
-            .write({ { (*_a0.upgrade().deref()).max_v_samp_factor } });
-        field!((*self), MCU_rows).write({ { (*_a0.upgrade().deref()).MCU_rows } });
-        field!((*self), MCU_cols).write({ { (*_a0.upgrade().deref()).MCU_cols } });
-        field!((*self), restart_interval).write({ { (*_a0.upgrade().deref()).restart_interval } });
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), height).write({ (*_a0.upgrade().deref()).height });
+        field!((*self), version).write({ (*_a0.upgrade().deref()).version });
+        field!((*self), max_h_samp_factor).write({ (*_a0.upgrade().deref()).max_h_samp_factor });
+        field!((*self), max_v_samp_factor).write({ (*_a0.upgrade().deref()).max_v_samp_factor });
+        field!((*self), MCU_rows).write({ (*_a0.upgrade().deref()).MCU_rows });
+        field!((*self), MCU_cols).write({ (*_a0.upgrade().deref()).MCU_cols });
+        field!((*self), restart_interval).write({ (*_a0.upgrade().deref()).restart_interval });
         field!((*self), app_data).with_mut(|__b0| {
             (*__b0) = field!(_a0, app_data).with_mut(std::mem::take);
         });
@@ -14124,12 +13970,11 @@ impl brunsli_JPEGDataImpl for Ptr<brunsli_JPEGData> {
         field!((*self), tail_data).with_mut(|__b0| {
             (*__b0) = field!(_a0, tail_data).with_mut(std::mem::take);
         });
-        field!((*self), original_jpg).write({ { (*_a0.upgrade().deref()).original_jpg.clone() } });
-        field!((*self), original_jpg_size)
-            .write({ { (*_a0.upgrade().deref()).original_jpg_size } });
-        field!((*self), error).write({ { (*_a0.upgrade().deref()).error } });
+        field!((*self), original_jpg).write({ (*_a0.upgrade().deref()).original_jpg.clone() });
+        field!((*self), original_jpg_size).write({ (*_a0.upgrade().deref()).original_jpg_size });
+        field!((*self), error).write({ (*_a0.upgrade().deref()).error });
         field!((*self), has_zero_padding_bit)
-            .write({ { (*_a0.upgrade().deref()).has_zero_padding_bit } });
+            .write({ (*_a0.upgrade().deref()).has_zero_padding_bit });
         field!((*self), padding_bits).with_mut(|__b0| {
             (*__b0) = field!(_a0, padding_bits).with_mut(std::mem::take);
         });
@@ -14145,10 +13990,11 @@ impl brunsli_JPEGOutputImpl for Ptr<brunsli_JPEGOutput> {
             return true;
         }
         let mut bytes_written: usize = ({
-            let _arg0: AnyPtr = (*self).with(|__s| __s.data.clone());
-            (*self)
-                .with(|__s| __s.cb.clone())
-                .call(_arg0, (buf).clone(), len)
+            (*self).with(|__s| __s.cb.clone()).call(
+                (*self).with(|__s| __s.data.clone()),
+                (buf).clone(),
+                len,
+            )
         });
         return (bytes_written == len);
     }
@@ -14158,11 +14004,11 @@ pub trait brunsli_JPEGScanInfoImpl {
 }
 impl brunsli_JPEGScanInfoImpl for Ptr<brunsli_JPEGScanInfo> {
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGScanInfo>) -> Ptr<brunsli_JPEGScanInfo> {
-        field!((*self), Ss).write({ { (*_a0.upgrade().deref()).Ss } });
-        field!((*self), Se).write({ { (*_a0.upgrade().deref()).Se } });
-        field!((*self), Ah).write({ { (*_a0.upgrade().deref()).Ah } });
-        field!((*self), Al).write({ { (*_a0.upgrade().deref()).Al } });
-        field!((*self), num_components).write({ { (*_a0.upgrade().deref()).num_components } });
+        field!((*self), Ss).write({ (*_a0.upgrade().deref()).Ss });
+        field!((*self), Se).write({ (*_a0.upgrade().deref()).Se });
+        field!((*self), Ah).write({ (*_a0.upgrade().deref()).Ah });
+        field!((*self), Al).write({ (*_a0.upgrade().deref()).Al });
+        field!((*self), num_components).write({ (*_a0.upgrade().deref()).num_components });
         {
             for __i in 0..4 {
                 &field_ref!((*self), components)
@@ -14224,8 +14070,7 @@ impl brunsli_PermutationCoderImpl for Ptr<brunsli_PermutationCoder> {
         if (code >= (*(*self).upgrade().deref()).values_.len()) {
             return false;
         }
-        let __rhs = (vec_elem!((*self), values_, code).read());
-        value.write(__rhs);
+        value.write((vec_elem!((*self), values_, code).read()));
         {
             let mut __tmp_0 = {
                 <RandomAccessIterator<u8>>::from(
@@ -14303,13 +14148,13 @@ impl brunsli_ProbImpl for Ptr<brunsli_Prob> {
                 __v.prefix_inc();
             });
         }
-        field!((*self), prob8).write(
-            ({
-                let _numerator: u32 = ((*self).with(|__s| __s.count) as u32);
-                let _denominator: u8 = (*self).with(|__s| __s.total);
-                FastDivide_78(_numerator, _denominator)
-            }),
-        );
+        let __rhs = ({
+            FastDivide_78(
+                ((*self).with(|__s| __s.count) as u32),
+                (*self).with(|__s| __s.total),
+            )
+        });
+        field!((*self), prob8).write(__rhs);
         if (((*self).with(|__s| __s.total) as i32)
             == (kNormalizeThreshold_76.with(|rc| *rc.borrow()) as i32))
         {
@@ -14367,12 +14212,12 @@ impl brunsli_internal_dec_AcDcStateImpl for Ptr<brunsli_internal_dec_AcDcState> 
         &self,
         _a0: Ptr<brunsli_internal_dec_AcDcState>,
     ) -> Ptr<brunsli_internal_dec_AcDcState> {
-        field!((*self), next_mcu_y).write({ { (*_a0.upgrade().deref()).next_mcu_y } });
-        field!((*self), next_component).write({ { (*_a0.upgrade().deref()).next_component } });
-        field!((*self), next_iy).write({ { (*_a0.upgrade().deref()).next_iy } });
-        field!((*self), next_x).write({ { (*_a0.upgrade().deref()).next_x } });
+        field!((*self), next_mcu_y).write({ (*_a0.upgrade().deref()).next_mcu_y });
+        field!((*self), next_component).write({ (*_a0.upgrade().deref()).next_component });
+        field!((*self), next_iy).write({ (*_a0.upgrade().deref()).next_iy });
+        field!((*self), next_x).write({ (*_a0.upgrade().deref()).next_x });
         field!((*self), ac_coeffs_order_decoded)
-            .write({ { (*_a0.upgrade().deref()).ac_coeffs_order_decoded } });
+            .write({ (*_a0.upgrade().deref()).ac_coeffs_order_decoded });
         field!((*self), ac).with_mut(|__b0| {
             (*__b0) = field!(_a0, ac).with_mut(std::mem::take);
         });
@@ -14393,16 +14238,18 @@ impl brunsli_internal_dec_BitWriterImpl for Ptr<brunsli_internal_dec_BitWriter> 
         &self,
         _a0: Ptr<brunsli_internal_dec_BitWriter>,
     ) -> Ptr<brunsli_internal_dec_BitWriter> {
-        field!((*self), healthy).write({ { (*_a0.upgrade().deref()).healthy } });
-        field!((*self), output).write({ { (*_a0.upgrade().deref()).output.clone() } });
+        field!((*self), healthy).write({ (*_a0.upgrade().deref()).healthy });
+        field!((*self), output).write({ (*_a0.upgrade().deref()).output.clone() });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_OutputChunk> = field_ptr!(_a0, chunk);
-            brunsli_internal_dec_OutputChunkImpl::move_assign(&field_ptr!((*self), chunk), _arg0)
+            brunsli_internal_dec_OutputChunkImpl::move_assign(
+                &field_ptr!((*self), chunk),
+                field_ptr!(_a0, chunk),
+            )
         });
-        field!((*self), data).write({ { (*_a0.upgrade().deref()).data.clone() } });
-        field!((*self), pos).write({ { (*_a0.upgrade().deref()).pos } });
-        field!((*self), put_buffer).write({ { (*_a0.upgrade().deref()).put_buffer } });
-        field!((*self), put_bits).write({ { (*_a0.upgrade().deref()).put_bits } });
+        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
+        field!((*self), pos).write({ (*_a0.upgrade().deref()).pos });
+        field!((*self), put_buffer).write({ (*_a0.upgrade().deref()).put_buffer });
+        field!((*self), put_bits).write({ (*_a0.upgrade().deref()).put_bits });
         return (*self).clone();
     }
 }
@@ -14417,15 +14264,14 @@ impl brunsli_internal_dec_BufferImpl for Ptr<brunsli_internal_dec_Buffer> {
         &self,
         _a0: Ptr<brunsli_internal_dec_Buffer>,
     ) -> Ptr<brunsli_internal_dec_Buffer> {
-        field!((*self), data_len).write({ { (*_a0.upgrade().deref()).data_len } });
-        field!((*self), borrowed_len).write({ { (*_a0.upgrade().deref()).borrowed_len } });
+        field!((*self), data_len).write({ (*_a0.upgrade().deref()).data_len });
+        field!((*self), borrowed_len).write({ (*_a0.upgrade().deref()).borrowed_len });
         field!((*self), data).with_mut(|__b0| {
             (*__b0) = field!(_a0, data).with_mut(std::mem::take);
         });
-        field!((*self), external_data)
-            .write({ { (*_a0.upgrade().deref()).external_data.clone() } });
-        field!((*self), external_pos).write({ { (*_a0.upgrade().deref()).external_pos } });
-        field!((*self), external_len).write({ { (*_a0.upgrade().deref()).external_len } });
+        field!((*self), external_data).write({ (*_a0.upgrade().deref()).external_data.clone() });
+        field!((*self), external_pos).write({ (*_a0.upgrade().deref()).external_pos });
+        field!((*self), external_len).write({ (*_a0.upgrade().deref()).external_len });
         return (*self).clone();
     }
 }
@@ -14440,13 +14286,13 @@ impl brunsli_internal_dec_DCTCodingStateImpl for Ptr<brunsli_internal_dec_DCTCod
         &self,
         _a0: Ptr<brunsli_internal_dec_DCTCodingState>,
     ) -> Ptr<brunsli_internal_dec_DCTCodingState> {
-        field!((*self), eob_run_).write({ { (*_a0.upgrade().deref()).eob_run_ } });
-        field!((*self), cur_ac_huff_).write({ { (*_a0.upgrade().deref()).cur_ac_huff_.clone() } });
+        field!((*self), eob_run_).write({ (*_a0.upgrade().deref()).eob_run_ });
+        field!((*self), cur_ac_huff_).write({ (*_a0.upgrade().deref()).cur_ac_huff_.clone() });
         field!((*self), refinement_bits_).with_mut(|__b0| {
             (*__b0) = field!(_a0, refinement_bits_).with_mut(std::mem::take);
         });
         field!((*self), refinement_bits_count_)
-            .write({ { (*_a0.upgrade().deref()).refinement_bits_count_ } });
+            .write({ (*_a0.upgrade().deref()).refinement_bits_count_ });
         return (*self).clone();
     }
 }
@@ -14461,35 +14307,36 @@ impl brunsli_internal_dec_EncodeScanStateImpl for Ptr<brunsli_internal_dec_Encod
         &self,
         _a0: Ptr<brunsli_internal_dec_EncodeScanState>,
     ) -> Ptr<brunsli_internal_dec_EncodeScanState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
-        field!((*self), mcu_y).write({ { (*_a0.upgrade().deref()).mcu_y } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), mcu_y).write({ (*_a0.upgrade().deref()).mcu_y });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_BitWriter> = field_ptr!(_a0, bw);
-            brunsli_internal_dec_BitWriterImpl::move_assign(&field_ptr!((*self), bw), _arg0)
+            brunsli_internal_dec_BitWriterImpl::move_assign(
+                &field_ptr!((*self), bw),
+                field_ptr!(_a0, bw),
+            )
         });
         {
             let mut __tmp_0 = { (array_field_ptr!((*self), last_dc_coeff)).to_any() };
             __tmp_0.memcpy(&(array_field_ptr!(_a0, last_dc_coeff)).to_any(), 8_usize);
             (__tmp_0).clone()
         };
-        field!((*self), restarts_to_go).write({ { (*_a0.upgrade().deref()).restarts_to_go } });
+        field!((*self), restarts_to_go).write({ (*_a0.upgrade().deref()).restarts_to_go });
         field!((*self), next_restart_marker)
-            .write({ { (*_a0.upgrade().deref()).next_restart_marker } });
-        field!((*self), block_scan_index).write({ { (*_a0.upgrade().deref()).block_scan_index } });
+            .write({ (*_a0.upgrade().deref()).next_restart_marker });
+        field!((*self), block_scan_index).write({ (*_a0.upgrade().deref()).block_scan_index });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_DCTCodingState> = field_ptr!(_a0, coding_state);
             brunsli_internal_dec_DCTCodingStateImpl::move_assign(
                 &field_ptr!((*self), coding_state),
-                _arg0,
+                field_ptr!(_a0, coding_state),
             )
         });
         field!((*self), extra_zero_runs_pos)
-            .write({ { (*_a0.upgrade().deref()).extra_zero_runs_pos } });
+            .write({ (*_a0.upgrade().deref()).extra_zero_runs_pos });
         field!((*self), next_extra_zero_run_index)
-            .write({ { (*_a0.upgrade().deref()).next_extra_zero_run_index } });
+            .write({ (*_a0.upgrade().deref()).next_extra_zero_run_index });
         field!((*self), next_reset_point_pos)
-            .write({ { (*_a0.upgrade().deref()).next_reset_point_pos } });
-        field!((*self), next_reset_point).write({ { (*_a0.upgrade().deref()).next_reset_point } });
+            .write({ (*_a0.upgrade().deref()).next_reset_point_pos });
+        field!((*self), next_reset_point).write({ (*_a0.upgrade().deref()).next_reset_point });
         return (*self).clone();
     }
 }
@@ -14504,7 +14351,7 @@ impl brunsli_internal_dec_FallbackStateImpl for Ptr<brunsli_internal_dec_Fallbac
         &self,
         _a0: Ptr<brunsli_internal_dec_FallbackState>,
     ) -> Ptr<brunsli_internal_dec_FallbackState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
         field!((*self), storage).with_mut(|__b0| {
             (*__b0) = field!(_a0, storage).with_mut(std::mem::take);
         });
@@ -14522,21 +14369,23 @@ impl brunsli_internal_dec_HistogramDataStateImpl for Ptr<brunsli_internal_dec_Hi
         &self,
         _a0: Ptr<brunsli_internal_dec_HistogramDataState>,
     ) -> Ptr<brunsli_internal_dec_HistogramDataState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
-        field!((*self), br).write({ { (*_a0.upgrade().deref()).br.clone() } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
         field!((*self), max_run_length_prefix)
-            .write({ { (*_a0.upgrade().deref()).max_run_length_prefix } });
+            .write({ (*_a0.upgrade().deref()).max_run_length_prefix });
         field!((*self), entropy).with_mut(|__b0| {
             (*__b0) = field!(_a0, entropy)
                 .with_mut(|__v: &mut Option<Value<brunsli_HuffmanDecodingData>>| __v.take());
         });
-        field!((*self), i).write({ { (*_a0.upgrade().deref()).i } });
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
         field!((*self), counts).with_mut(|__b0| {
             (*__b0) = field!(_a0, counts).with_mut(std::mem::take);
         });
         ({
-            let _arg0: Ptr<brunsli_Arena_brunsli_HuffmanCode_> = field_ptr!(_a0, arena);
-            brunsli_Arena_brunsli_HuffmanCode_Impl::move_assign(&field_ptr!((*self), arena), _arg0)
+            brunsli_Arena_brunsli_HuffmanCode_Impl::move_assign(
+                &field_ptr!((*self), arena),
+                field_ptr!(_a0, arena),
+            )
         });
         return (*self).clone();
     }
@@ -14553,36 +14402,37 @@ impl brunsli_internal_dec_InternalStateImpl for Ptr<brunsli_internal_dec_Interna
         _a0: Ptr<brunsli_internal_dec_InternalState>,
     ) -> Ptr<brunsli_internal_dec_InternalState> {
         ({
-            let _arg0: Ptr<brunsli_internal_dec_AcDcState> = field_ptr!(_a0, ac_dc);
-            brunsli_internal_dec_AcDcStateImpl::move_assign(&field_ptr!((*self), ac_dc), _arg0)
+            brunsli_internal_dec_AcDcStateImpl::move_assign(
+                &field_ptr!((*self), ac_dc),
+                field_ptr!(_a0, ac_dc),
+            )
         });
-        field!((*self), section).write({ { (*_a0.upgrade().deref()).section } });
-        field!((*self), header).write({ { (*_a0.upgrade().deref()).header.clone() } });
+        field!((*self), section).write({ (*_a0.upgrade().deref()).section });
+        field!((*self), header).write({ (*_a0.upgrade().deref()).header.clone() });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_FallbackState> = field_ptr!(_a0, fallback);
             brunsli_internal_dec_FallbackStateImpl::move_assign(
                 &field_ptr!((*self), fallback),
-                _arg0,
+                field_ptr!(_a0, fallback),
             )
         });
-        field!((*self), section_header).write({ { (*_a0.upgrade().deref()).section_header } });
-        field!((*self), metadata).write({ { (*_a0.upgrade().deref()).metadata.clone() } });
+        field!((*self), section_header).write({ (*_a0.upgrade().deref()).section_header });
+        field!((*self), metadata).write({ (*_a0.upgrade().deref()).metadata.clone() });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_JpegInternalsState> = field_ptr!(_a0, internals);
             brunsli_internal_dec_JpegInternalsStateImpl::move_assign(
                 &field_ptr!((*self), internals),
-                _arg0,
+                field_ptr!(_a0, internals),
             )
         });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_QuantDataState> = field_ptr!(_a0, quant);
-            brunsli_internal_dec_QuantDataStateImpl::move_assign(&field_ptr!((*self), quant), _arg0)
+            brunsli_internal_dec_QuantDataStateImpl::move_assign(
+                &field_ptr!((*self), quant),
+                field_ptr!(_a0, quant),
+            )
         });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_HistogramDataState> = field_ptr!(_a0, histogram);
             brunsli_internal_dec_HistogramDataStateImpl::move_assign(
                 &field_ptr!((*self), histogram),
-                _arg0,
+                field_ptr!(_a0, histogram),
             )
         });
         field!((*self), context_map_).with_mut(|__b0| {
@@ -14594,28 +14444,27 @@ impl brunsli_internal_dec_InternalStateImpl for Ptr<brunsli_internal_dec_Interna
         field!((*self), block_state_).with_mut(|__b0| {
             (*__b0) = field!(_a0, block_state_).with_mut(std::mem::take);
         });
-        field!((*self), is_meta_warm).write({ { (*_a0.upgrade().deref()).is_meta_warm } });
-        field!((*self), shallow_histograms)
-            .write({ { (*_a0.upgrade().deref()).shallow_histograms } });
-        field!((*self), num_contexts).write({ { (*_a0.upgrade().deref()).num_contexts } });
-        field!((*self), num_histograms).write({ { (*_a0.upgrade().deref()).num_histograms } });
+        field!((*self), is_meta_warm).write({ (*_a0.upgrade().deref()).is_meta_warm });
+        field!((*self), shallow_histograms).write({ (*_a0.upgrade().deref()).shallow_histograms });
+        field!((*self), num_contexts).write({ (*_a0.upgrade().deref()).num_contexts });
+        field!((*self), num_histograms).write({ (*_a0.upgrade().deref()).num_histograms });
         field!((*self), subdecoders_initialized)
-            .write({ { (*_a0.upgrade().deref()).subdecoders_initialized } });
-        field!((*self), ans_decoder).write({ { (*_a0.upgrade().deref()).ans_decoder } });
-        field!((*self), bit_reader).write({ { (*_a0.upgrade().deref()).bit_reader } });
-        field!((*self), arith_decoder).write({ { (*_a0.upgrade().deref()).arith_decoder } });
-        field!((*self), result).write({ { (*_a0.upgrade().deref()).result } });
-        field!((*self), last_stage).write({ { (*_a0.upgrade().deref()).last_stage } });
+            .write({ (*_a0.upgrade().deref()).subdecoders_initialized });
+        field!((*self), ans_decoder).write({ (*_a0.upgrade().deref()).ans_decoder });
+        field!((*self), bit_reader).write({ (*_a0.upgrade().deref()).bit_reader });
+        field!((*self), arith_decoder).write({ (*_a0.upgrade().deref()).arith_decoder });
+        field!((*self), result).write({ (*_a0.upgrade().deref()).result });
+        field!((*self), last_stage).write({ (*_a0.upgrade().deref()).last_stage });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_Buffer> = field_ptr!(_a0, buffer);
-            brunsli_internal_dec_BufferImpl::move_assign(&field_ptr!((*self), buffer), _arg0)
+            brunsli_internal_dec_BufferImpl::move_assign(
+                &field_ptr!((*self), buffer),
+                field_ptr!(_a0, buffer),
+            )
         });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_SerializationState> =
-                field_ptr!(_a0, serialization);
             brunsli_internal_dec_SerializationStateImpl::move_assign(
                 &field_ptr!((*self), serialization),
-                _arg0,
+                field_ptr!(_a0, serialization),
             )
         });
         return (*self).clone();
@@ -14632,32 +14481,30 @@ impl brunsli_internal_dec_JpegInternalsStateImpl for Ptr<brunsli_internal_dec_Jp
         &self,
         _a0: Ptr<brunsli_internal_dec_JpegInternalsState>,
     ) -> Ptr<brunsli_internal_dec_JpegInternalsState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
-        field!((*self), have_dri).write({ { (*_a0.upgrade().deref()).have_dri } });
-        field!((*self), num_scans).write({ { (*_a0.upgrade().deref()).num_scans } });
-        field!((*self), dht_count).write({ { (*_a0.upgrade().deref()).dht_count } });
-        field!((*self), br).write({ { (*_a0.upgrade().deref()).br.clone() } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), have_dri).write({ (*_a0.upgrade().deref()).have_dri });
+        field!((*self), num_scans).write({ (*_a0.upgrade().deref()).num_scans });
+        field!((*self), dht_count).write({ (*_a0.upgrade().deref()).dht_count });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
         field!((*self), is_known_last_huffman_code)
-            .write({ { (*_a0.upgrade().deref()).is_known_last_huffman_code } });
+            .write({ (*_a0.upgrade().deref()).is_known_last_huffman_code });
         field!((*self), terminal_huffman_code_count)
-            .write({ { (*_a0.upgrade().deref()).terminal_huffman_code_count } });
-        field!((*self), is_dc_table).write({ { (*_a0.upgrade().deref()).is_dc_table } });
-        field!((*self), total_count).write({ { (*_a0.upgrade().deref()).total_count } });
-        field!((*self), space).write({ { (*_a0.upgrade().deref()).space } });
-        field!((*self), max_len).write({ { (*_a0.upgrade().deref()).max_len } });
-        field!((*self), max_count).write({ { (*_a0.upgrade().deref()).max_count } });
-        field!((*self), i).write({ { (*_a0.upgrade().deref()).i } });
+            .write({ (*_a0.upgrade().deref()).terminal_huffman_code_count });
+        field!((*self), is_dc_table).write({ (*_a0.upgrade().deref()).is_dc_table });
+        field!((*self), total_count).write({ (*_a0.upgrade().deref()).total_count });
+        field!((*self), space).write({ (*_a0.upgrade().deref()).space });
+        field!((*self), max_len).write({ (*_a0.upgrade().deref()).max_len });
+        field!((*self), max_count).write({ (*_a0.upgrade().deref()).max_count });
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
         ({
-            let _arg0: Ptr<brunsli_PermutationCoder> = field_ptr!(_a0, p);
-            brunsli_PermutationCoderImpl::move_assign(&field_ptr!((*self), p), _arg0)
+            brunsli_PermutationCoderImpl::move_assign(&field_ptr!((*self), p), field_ptr!(_a0, p))
         });
-        field!((*self), varint).write({ { (*_a0.upgrade().deref()).varint } });
-        field!((*self), j).write({ { (*_a0.upgrade().deref()).j } });
-        field!((*self), last_block_idx).write({ { (*_a0.upgrade().deref()).last_block_idx } });
-        field!((*self), last_num).write({ { (*_a0.upgrade().deref()).last_num } });
-        field!((*self), num_padding_bits).write({ { (*_a0.upgrade().deref()).num_padding_bits } });
-        field!((*self), intermarker_length)
-            .write({ { (*_a0.upgrade().deref()).intermarker_length } });
+        field!((*self), varint).write({ (*_a0.upgrade().deref()).varint });
+        field!((*self), j).write({ (*_a0.upgrade().deref()).j });
+        field!((*self), last_block_idx).write({ (*_a0.upgrade().deref()).last_block_idx });
+        field!((*self), last_num).write({ (*_a0.upgrade().deref()).last_num });
+        field!((*self), num_padding_bits).write({ (*_a0.upgrade().deref()).num_padding_bits });
+        field!((*self), intermarker_length).write({ (*_a0.upgrade().deref()).intermarker_length });
         return (*self).clone();
     }
 }
@@ -14692,8 +14539,8 @@ impl brunsli_internal_dec_OutputChunkImpl for Ptr<brunsli_internal_dec_OutputChu
         &self,
         _a0: Ptr<brunsli_internal_dec_OutputChunk>,
     ) -> Ptr<brunsli_internal_dec_OutputChunk> {
-        field!((*self), next).write({ { (*_a0.upgrade().deref()).next.clone() } });
-        field!((*self), len).write({ { (*_a0.upgrade().deref()).len } });
+        field!((*self), next).write({ (*_a0.upgrade().deref()).next.clone() });
+        field!((*self), len).write({ (*_a0.upgrade().deref()).len });
         field!((*self), buffer).with_mut(|__b0| {
             (*__b0) = field!(_a0, buffer).with_mut(|__v: &mut Option<Value<Vec<u8>>>| __v.take());
         });
@@ -14711,14 +14558,14 @@ impl brunsli_internal_dec_QuantDataStateImpl for Ptr<brunsli_internal_dec_QuantD
         &self,
         _a0: Ptr<brunsli_internal_dec_QuantDataState>,
     ) -> Ptr<brunsli_internal_dec_QuantDataState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
-        field!((*self), br).write({ { (*_a0.upgrade().deref()).br.clone() } });
-        field!((*self), i).write({ { (*_a0.upgrade().deref()).i } });
-        field!((*self), j).write({ { (*_a0.upgrade().deref()).j } });
-        field!((*self), data_precision).write({ { (*_a0.upgrade().deref()).data_precision } });
-        field!((*self), vs).write({ { (*_a0.upgrade().deref()).vs } });
-        field!((*self), delta).write({ { (*_a0.upgrade().deref()).delta } });
-        field!((*self), sign).write({ { (*_a0.upgrade().deref()).sign } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
+        field!((*self), j).write({ (*_a0.upgrade().deref()).j });
+        field!((*self), data_precision).write({ (*_a0.upgrade().deref()).data_precision });
+        field!((*self), vs).write({ (*_a0.upgrade().deref()).vs });
+        field!((*self), delta).write({ (*_a0.upgrade().deref()).delta });
+        field!((*self), sign).write({ (*_a0.upgrade().deref()).sign });
         field!((*self), predictor).with_mut(|__b0| {
             (*__b0) = field!(_a0, predictor).with_mut(std::mem::take);
         });
@@ -14736,32 +14583,31 @@ impl brunsli_internal_dec_SerializationStateImpl for Ptr<brunsli_internal_dec_Se
         &self,
         _a0: Ptr<brunsli_internal_dec_SerializationState>,
     ) -> Ptr<brunsli_internal_dec_SerializationState> {
-        field!((*self), stage).write({ { (*_a0.upgrade().deref()).stage } });
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
         field!((*self), output_queue).with_mut(|__b0| {
             (*__b0) = field!(_a0, output_queue).with_mut(std::mem::take);
         });
-        field!((*self), section_index).write({ { (*_a0.upgrade().deref()).section_index } });
-        field!((*self), dht_index).write({ { (*_a0.upgrade().deref()).dht_index } });
-        field!((*self), dqt_index).write({ { (*_a0.upgrade().deref()).dqt_index } });
-        field!((*self), app_index).write({ { (*_a0.upgrade().deref()).app_index } });
-        field!((*self), com_index).write({ { (*_a0.upgrade().deref()).com_index } });
-        field!((*self), data_index).write({ { (*_a0.upgrade().deref()).data_index } });
-        field!((*self), scan_index).write({ { (*_a0.upgrade().deref()).scan_index } });
+        field!((*self), section_index).write({ (*_a0.upgrade().deref()).section_index });
+        field!((*self), dht_index).write({ (*_a0.upgrade().deref()).dht_index });
+        field!((*self), dqt_index).write({ (*_a0.upgrade().deref()).dqt_index });
+        field!((*self), app_index).write({ (*_a0.upgrade().deref()).app_index });
+        field!((*self), com_index).write({ (*_a0.upgrade().deref()).com_index });
+        field!((*self), data_index).write({ (*_a0.upgrade().deref()).data_index });
+        field!((*self), scan_index).write({ (*_a0.upgrade().deref()).scan_index });
         field!((*self), dc_huff_table).with_mut(|__b0| {
             (*__b0) = field!(_a0, dc_huff_table).with_mut(std::mem::take);
         });
         field!((*self), ac_huff_table).with_mut(|__b0| {
             (*__b0) = field!(_a0, ac_huff_table).with_mut(std::mem::take);
         });
-        field!((*self), pad_bits).write({ { (*_a0.upgrade().deref()).pad_bits.clone() } });
-        field!((*self), pad_bits_end).write({ { (*_a0.upgrade().deref()).pad_bits_end.clone() } });
-        field!((*self), seen_dri_marker).write({ { (*_a0.upgrade().deref()).seen_dri_marker } });
-        field!((*self), is_progressive).write({ { (*_a0.upgrade().deref()).is_progressive } });
+        field!((*self), pad_bits).write({ (*_a0.upgrade().deref()).pad_bits.clone() });
+        field!((*self), pad_bits_end).write({ (*_a0.upgrade().deref()).pad_bits_end.clone() });
+        field!((*self), seen_dri_marker).write({ (*_a0.upgrade().deref()).seen_dri_marker });
+        field!((*self), is_progressive).write({ (*_a0.upgrade().deref()).is_progressive });
         ({
-            let _arg0: Ptr<brunsli_internal_dec_EncodeScanState> = field_ptr!(_a0, scan_state);
             brunsli_internal_dec_EncodeScanStateImpl::move_assign(
                 &field_ptr!((*self), scan_state),
-                _arg0,
+                field_ptr!(_a0, scan_state),
             )
         });
         return (*self).clone();
