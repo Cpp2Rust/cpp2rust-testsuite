@@ -130,11 +130,12 @@ pub const brunsli_JPEGReadError_OUT_OF_BAND_COEFF: brunsli_JPEGReadError = 39;
 pub const brunsli_JPEGReadError_EOB_RUN_TOO_LONG: brunsli_JPEGReadError = 40;
 pub const brunsli_JPEGReadError_IMAGE_TOO_LARGE: brunsli_JPEGReadError = 41;
 pub const brunsli_JPEGReadError_INVALID_QUANT_TBL_PRECISION: brunsli_JPEGReadError = 42;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(268)]
 pub struct brunsli_JPEGQuantTable {
     #[offset(0)]
     #[byte_size(256)]
+    #[array_len(64)]
     pub values: Box<[i32]>,
     #[offset(256)]
     pub precision: i32,
@@ -155,14 +156,16 @@ impl Default for brunsli_JPEGQuantTable {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(1104)]
 pub struct brunsli_JPEGHuffmanCode {
     #[offset(0)]
     #[byte_size(68)]
+    #[array_len(17)]
     pub counts: Box<[i32]>,
     #[offset(68)]
     #[byte_size(1028)]
+    #[array_len(257)]
     pub values: Box<[i32]>,
     #[offset(1096)]
     pub slot_id: i32,
@@ -181,7 +184,7 @@ impl Default for brunsli_JPEGHuffmanCode {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(12)]
 pub struct brunsli_JPEGComponentScanInfo {
     #[offset(0)]
@@ -191,7 +194,7 @@ pub struct brunsli_JPEGComponentScanInfo {
     #[offset(8)]
     pub ac_tbl_idx: i32,
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(8)]
 pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     #[offset(0)]
@@ -199,7 +202,7 @@ pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     #[offset(4)]
     pub num_extra_zero_runs: i32,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(120)]
 pub struct brunsli_JPEGScanInfo {
     #[offset(0)]
@@ -214,6 +217,7 @@ pub struct brunsli_JPEGScanInfo {
     pub num_components: usize,
     #[offset(24)]
     #[byte_size(48)]
+    #[array_len(4)]
     pub components: Box<[brunsli_JPEGComponentScanInfo]>,
     #[offset(72)]
     #[byte_size(24)]
@@ -221,22 +225,6 @@ pub struct brunsli_JPEGScanInfo {
     #[offset(96)]
     #[byte_size(24)]
     pub extra_zero_runs: Vec<brunsli_JPEGScanInfo_ExtraZeroRunInfo>,
-}
-impl brunsli_JPEGScanInfo {
-    pub fn move_from(_a0: Ptr<brunsli_JPEGScanInfo>) -> Self {
-        Self {
-            Ss: { (*_a0.upgrade().deref()).Ss },
-            Se: { (*_a0.upgrade().deref()).Se },
-            Ah: { (*_a0.upgrade().deref()).Ah },
-            Al: { (*_a0.upgrade().deref()).Al },
-            num_components: { (*_a0.upgrade().deref()).num_components },
-            components: (0..4)
-                .map(|__i| field_ref!(_a0, components).decay().offset(__i).read())
-                .collect(),
-            reset_points: field!(_a0, reset_points).with_mut(std::mem::take),
-            extra_zero_runs: field!(_a0, extra_zero_runs).with_mut(std::mem::take),
-        }
-    }
 }
 impl Default for brunsli_JPEGScanInfo {
     fn default() -> Self {
@@ -260,7 +248,7 @@ impl Default for brunsli_JPEGScanInfo {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(56)]
 pub struct brunsli_JPEGComponent {
     #[offset(0)]
@@ -281,38 +269,19 @@ pub struct brunsli_JPEGComponent {
     #[byte_size(24)]
     pub coeffs: Vec<i16>,
 }
-impl brunsli_JPEGComponent {
-    pub fn new() -> Self {
-        Self {
-            id: 0,
-            h_samp_factor: 1,
-            v_samp_factor: 1,
-            quant_idx: 0_u8,
-            width_in_blocks: 0_u32,
-            height_in_blocks: 0_u32,
-            num_blocks: 0_u32,
-            coeffs: Vec::new(),
-        }
-    }
-    pub fn move_from(_a0: Ptr<brunsli_JPEGComponent>) -> Self {
-        Self {
-            id: { (*_a0.upgrade().deref()).id },
-            h_samp_factor: { (*_a0.upgrade().deref()).h_samp_factor },
-            v_samp_factor: { (*_a0.upgrade().deref()).v_samp_factor },
-            quant_idx: { (*_a0.upgrade().deref()).quant_idx },
-            width_in_blocks: { (*_a0.upgrade().deref()).width_in_blocks },
-            height_in_blocks: { (*_a0.upgrade().deref()).height_in_blocks },
-            num_blocks: { (*_a0.upgrade().deref()).num_blocks },
-            coeffs: field!(_a0, coeffs).with_mut(std::mem::take),
-        }
-    }
-}
 impl Default for brunsli_JPEGComponent {
     fn default() -> Self {
-        { brunsli_JPEGComponent::new() }
+        {
+            {
+                let __v: Value<brunsli_JPEGComponent> =
+                    Rc::new(RefCell::new(<brunsli_JPEGComponent>::zero_init()));
+                brunsli_JPEGComponentImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(296)]
 pub struct brunsli_JPEGData {
     #[offset(0)]
@@ -372,63 +341,16 @@ pub struct brunsli_JPEGData {
     #[byte_size(24)]
     pub padding_bits: Vec<i32>,
 }
-impl brunsli_JPEGData {
-    pub fn new() -> Self {
-        Self {
-            width: 0,
-            height: 0,
-            version: 2,
-            max_h_samp_factor: 1,
-            max_v_samp_factor: 1,
-            MCU_rows: 0,
-            MCU_cols: 0,
-            restart_interval: 0,
-            app_data: Vec::new(),
-            com_data: Vec::new(),
-            quant: Vec::new(),
-            huffman_code: Vec::new(),
-            components: Vec::new(),
-            scan_info: Vec::new(),
-            marker_order: Vec::new(),
-            inter_marker_data: Vec::new(),
-            tail_data: Vec::new(),
-            original_jpg: Ptr::<u8>::null(),
-            original_jpg_size: 0_usize,
-            error: brunsli_JPEGReadError_OK,
-            has_zero_padding_bit: false,
-            padding_bits: Vec::new(),
-        }
-    }
-    pub fn move_from(_a0: Ptr<brunsli_JPEGData>) -> Self {
-        Self {
-            width: { (*_a0.upgrade().deref()).width },
-            height: { (*_a0.upgrade().deref()).height },
-            version: { (*_a0.upgrade().deref()).version },
-            max_h_samp_factor: { (*_a0.upgrade().deref()).max_h_samp_factor },
-            max_v_samp_factor: { (*_a0.upgrade().deref()).max_v_samp_factor },
-            MCU_rows: { (*_a0.upgrade().deref()).MCU_rows },
-            MCU_cols: { (*_a0.upgrade().deref()).MCU_cols },
-            restart_interval: { (*_a0.upgrade().deref()).restart_interval },
-            app_data: field!(_a0, app_data).with_mut(std::mem::take),
-            com_data: field!(_a0, com_data).with_mut(std::mem::take),
-            quant: field!(_a0, quant).with_mut(std::mem::take),
-            huffman_code: field!(_a0, huffman_code).with_mut(std::mem::take),
-            components: field!(_a0, components).with_mut(std::mem::take),
-            scan_info: field!(_a0, scan_info).with_mut(std::mem::take),
-            marker_order: field!(_a0, marker_order).with_mut(std::mem::take),
-            inter_marker_data: field!(_a0, inter_marker_data).with_mut(std::mem::take),
-            tail_data: field!(_a0, tail_data).with_mut(std::mem::take),
-            original_jpg: { (*_a0.upgrade().deref()).original_jpg.clone() },
-            original_jpg_size: { (*_a0.upgrade().deref()).original_jpg_size },
-            error: { (*_a0.upgrade().deref()).error },
-            has_zero_padding_bit: { (*_a0.upgrade().deref()).has_zero_padding_bit },
-            padding_bits: field!(_a0, padding_bits).with_mut(std::mem::take),
-        }
-    }
-}
 impl Default for brunsli_JPEGData {
     fn default() -> Self {
-        { brunsli_JPEGData::new() }
+        {
+            {
+                let __v: Value<brunsli_JPEGData> =
+                    Rc::new(RefCell::new(<brunsli_JPEGData>::zero_init()));
+                brunsli_JPEGDataImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn JPEGDataIs420_15(jpg: Ptr<brunsli_JPEGData>) -> bool {
@@ -1259,7 +1181,7 @@ thread_local!(
 thread_local!(
     pub static kInitProbCount_81: Value<u8> = Rc::new(RefCell::new(3_u8));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Destructible)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible)]
 #[byte_size(4)]
 pub struct brunsli_Prob {
     #[offset(0)]
@@ -1269,19 +1191,15 @@ pub struct brunsli_Prob {
     #[offset(2)]
     count: u16,
 }
-impl brunsli_Prob {
-    pub fn new() -> Self {
-        Self {
-            prob8: kInitProb_80.with(|rc| *rc.borrow()),
-            total: kInitProbCount_81.with(|rc| *rc.borrow()),
-            count: (((kInitProb_80.with(|rc| *rc.borrow()) as i32)
-                * (kInitProbCount_81.with(|rc| *rc.borrow()) as i32)) as u16),
-        }
-    }
-}
 impl Default for brunsli_Prob {
     fn default() -> Self {
-        { brunsli_Prob::new() }
+        {
+            {
+                let __v: Value<brunsli_Prob> = Rc::new(RefCell::new(<brunsli_Prob>::zero_init()));
+                brunsli_ProbImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
@@ -1653,7 +1571,9 @@ thread_local!(
 pub fn IsEmptyBlockContext_106(mut prev: Ptr<i32>, mut x: i32) -> i32 {
     return ((elem!(prev, (x - 1)).read()) + (elem!(prev, x).read()));
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible,
+)]
 #[byte_size(152)]
 pub struct brunsli_ComponentStateDC {
     #[offset(0)]
@@ -1680,44 +1600,21 @@ pub struct brunsli_ComponentStateDC {
     #[byte_size(24)]
     pub prev_sign: Vec<i32>,
 }
-impl brunsli_ComponentStateDC {
-    pub fn new() -> Self {
-        let __this: Value<brunsli_ComponentStateDC> = Rc::new(RefCell::new(Self {
-            width: 0,
-            is_zero_prob: brunsli_Prob::new(),
-            is_empty_block_prob: Vec::from_fn(
-                (kNumIsEmptyBlockContexts_105.with(|rc| *rc.borrow()) as usize),
-                |_| <brunsli_Prob>::default(),
-            ),
-            sign_prob: Vec::from_fn(9_usize, |_| <brunsli_Prob>::default()),
-            first_extra_bit_prob: Vec::from_fn(10_usize, |_| <brunsli_Prob>::default()),
-            prev_is_nonempty: Vec::new(),
-            prev_abs_coeff: Vec::new(),
-            prev_sign: Vec::new(),
-        }));
-        let this: Ptr<brunsli_ComponentStateDC> = __this.as_pointer();
-        ({ brunsli_ComponentStateDCImpl::InitAll(&this) });
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-    pub fn move_from(_a0: Ptr<brunsli_ComponentStateDC>) -> Self {
-        Self {
-            width: { (*_a0.upgrade().deref()).width },
-            is_zero_prob: { (*_a0.upgrade().deref()).is_zero_prob.clone() },
-            is_empty_block_prob: field!(_a0, is_empty_block_prob).with_mut(std::mem::take),
-            sign_prob: field!(_a0, sign_prob).with_mut(std::mem::take),
-            first_extra_bit_prob: field!(_a0, first_extra_bit_prob).with_mut(std::mem::take),
-            prev_is_nonempty: field!(_a0, prev_is_nonempty).with_mut(std::mem::take),
-            prev_abs_coeff: field!(_a0, prev_abs_coeff).with_mut(std::mem::take),
-            prev_sign: field!(_a0, prev_sign).with_mut(std::mem::take),
+impl Default for brunsli_ComponentStateDC {
+    fn default() -> Self {
+        {
+            {
+                let __v: Value<brunsli_ComponentStateDC> =
+                    Rc::new(RefCell::new(<brunsli_ComponentStateDC>::zero_init()));
+                brunsli_ComponentStateDCImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
-impl Default for brunsli_ComponentStateDC {
-    fn default() -> Self {
-        { brunsli_ComponentStateDC::new() }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Destructible,
+)]
 #[byte_size(9008)]
 pub struct brunsli_ComponentState {
     #[offset(0)]
@@ -1726,12 +1623,15 @@ pub struct brunsli_ComponentState {
     pub context_offset: i32,
     #[offset(8)]
     #[byte_size(256)]
+    #[array_len(64)]
     pub order: Box<[u32]>,
     #[offset(264)]
     #[byte_size(256)]
+    #[array_len(64)]
     pub mult_row: Box<[i32]>,
     #[offset(520)]
     #[byte_size(256)]
+    #[array_len(64)]
     pub mult_col: Box<[i32]>,
     #[offset(776)]
     #[byte_size(24)]
@@ -1741,6 +1641,7 @@ pub struct brunsli_ComponentState {
     pub sign_prob: Vec<brunsli_Prob>,
     #[offset(824)]
     #[byte_size(8064)]
+    #[array_len(2016)]
     pub num_nonzero_prob: Box<[brunsli_Prob]>,
     #[offset(8888)]
     #[byte_size(24)]
@@ -1759,38 +1660,6 @@ pub struct brunsli_ComponentState {
     pub prev_sign: Vec<i32>,
 }
 impl brunsli_ComponentState {
-    pub fn new() -> Self {
-        let __this: Value<brunsli_ComponentState> = Rc::new(RefCell::new(Self {
-            width: 0,
-            context_offset: 0_i32,
-            order: (0..64).map(|_| 0_u32).collect::<Box<[u32]>>(),
-            mult_row: (0..64).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            mult_col: (0..64).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            is_zero_prob: Vec::from_fn(
-                (((kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)
-                    * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
-                |_| <brunsli_Prob>::default(),
-            ),
-            sign_prob: Vec::from_fn(
-                ((((2_usize).wrapping_mul(kMaxAverageContext_82.with(|rc| *rc.borrow())) as usize)
-                    .wrapping_add(1_usize)) as usize)
-                    .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)),
-                |_| <brunsli_Prob>::default(),
-            ),
-            num_nonzero_prob: Box::new(std::array::from_fn::<_, 2016, _>(|_| brunsli_Prob::new())),
-            first_extra_bit_prob: Vec::from_fn(
-                ((10 * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
-                |_| <brunsli_Prob>::default(),
-            ),
-            prev_is_nonempty: Vec::new(),
-            prev_num_nonzeros: Vec::new(),
-            prev_abs_coeff: Vec::new(),
-            prev_sign: Vec::new(),
-        }));
-        let this: Ptr<brunsli_ComponentState> = __this.as_pointer();
-        ({ brunsli_ComponentStateImpl::InitAll(&this) });
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
     pub fn SizeInBytes(mut w: i32) -> usize {
         return (((((4 + ((10 + (3 * w)) * kDCTBlockSize_3.with(|rc| *rc.borrow()))) + (2 * w))
             as usize)
@@ -1811,35 +1680,17 @@ impl brunsli_ComponentState {
                     .wrapping_mul((4usize as u64)) as u64),
             ) as usize);
     }
-    pub fn move_from(_a0: Ptr<brunsli_ComponentState>) -> Self {
-        Self {
-            width: { (*_a0.upgrade().deref()).width },
-            context_offset: { (*_a0.upgrade().deref()).context_offset },
-            order: Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).order[(__i) as usize]
-            })),
-            mult_row: Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).mult_row[(__i) as usize]
-            })),
-            mult_col: Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).mult_col[(__i) as usize]
-            })),
-            is_zero_prob: field!(_a0, is_zero_prob).with_mut(std::mem::take),
-            sign_prob: field!(_a0, sign_prob).with_mut(std::mem::take),
-            num_nonzero_prob: Box::new(std::array::from_fn::<_, 2016, _>(|__i: usize| {
-                ((*_a0.upgrade().deref()).num_nonzero_prob[(__i) as usize]).clone()
-            })),
-            first_extra_bit_prob: field!(_a0, first_extra_bit_prob).with_mut(std::mem::take),
-            prev_is_nonempty: field!(_a0, prev_is_nonempty).with_mut(std::mem::take),
-            prev_num_nonzeros: field!(_a0, prev_num_nonzeros).with_mut(std::mem::take),
-            prev_abs_coeff: field!(_a0, prev_abs_coeff).with_mut(std::mem::take),
-            prev_sign: field!(_a0, prev_sign).with_mut(std::mem::take),
-        }
-    }
 }
 impl Default for brunsli_ComponentState {
     fn default() -> Self {
-        { brunsli_ComponentState::new() }
+        {
+            {
+                let __v: Value<brunsli_ComponentState> =
+                    Rc::new(RefCell::new(<brunsli_ComponentState>::zero_init()));
+                brunsli_ComponentStateImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 thread_local!(
@@ -2159,28 +2010,23 @@ thread_local!(
         ]),
     ])));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(24)]
 pub struct brunsli_PermutationCoder {
     #[offset(0)]
     #[byte_size(24)]
     values_: Vec<u8>,
 }
-impl brunsli_PermutationCoder {
-    pub fn new() -> Self {
-        Self {
-            values_: Vec::new(),
-        }
-    }
-    pub fn move_from(_a0: Ptr<brunsli_PermutationCoder>) -> Self {
-        Self {
-            values_: field!(_a0, values_).with_mut(std::mem::take),
-        }
-    }
-}
 impl Default for brunsli_PermutationCoder {
     fn default() -> Self {
-        { brunsli_PermutationCoder::new() }
+        {
+            {
+                let __v: Value<brunsli_PermutationCoder> =
+                    Rc::new(RefCell::new(<brunsli_PermutationCoder>::zero_init()));
+                brunsli_PermutationCoderImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
 pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<u32>) {
@@ -2436,7 +2282,7 @@ thread_local!(
         0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535,
     ])));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(32)]
 pub struct brunsli_WordSource {
     #[offset(0)]
@@ -2451,18 +2297,7 @@ pub struct brunsli_WordSource {
     #[offset(25)]
     pub optimistic_: bool,
 }
-impl brunsli_WordSource {
-    pub fn new(mut data: Ptr<u8>, mut len: usize, mut optimistic: bool) -> Self {
-        Self {
-            data_: (data).clone(),
-            len_: (len & (!1 as usize)),
-            pos_: 0_usize,
-            error_: false,
-            optimistic_: optimistic,
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct brunsli_BitSource {
     #[offset(0)]
@@ -2470,20 +2305,19 @@ pub struct brunsli_BitSource {
     #[offset(4)]
     pub bit_pos_: i32,
 }
-impl brunsli_BitSource {
-    pub fn new() -> Self {
-        Self {
-            val_: 0_u32,
-            bit_pos_: 0_i32,
+impl Default for brunsli_BitSource {
+    fn default() -> Self {
+        {
+            {
+                let __v: Value<brunsli_BitSource> =
+                    Rc::new(RefCell::new(<brunsli_BitSource>::zero_init()));
+                brunsli_BitSourceImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
-impl Default for brunsli_BitSource {
-    fn default() -> Self {
-        { brunsli_BitSource::new() }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(6)]
 pub struct brunsli_ANSSymbolInfo {
     #[offset(0)]
@@ -2493,44 +2327,45 @@ pub struct brunsli_ANSSymbolInfo {
     #[offset(4)]
     pub symbol_: u8,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(6144)]
 pub struct brunsli_ANSDecodingData {
     #[offset(0)]
     #[byte_size(6144)]
+    #[array_len(1024)]
     pub map_: Box<[brunsli_ANSSymbolInfo]>,
-}
-impl brunsli_ANSDecodingData {
-    pub fn new() -> Self {
-        Self {
-            map_: (0..1024)
-                .map(|_| <brunsli_ANSSymbolInfo>::default())
-                .collect::<Box<[brunsli_ANSSymbolInfo]>>(),
-        }
-    }
 }
 impl Default for brunsli_ANSDecodingData {
     fn default() -> Self {
-        { brunsli_ANSDecodingData::new() }
+        {
+            {
+                let __v: Value<brunsli_ANSDecodingData> =
+                    Rc::new(RefCell::new(<brunsli_ANSDecodingData>::zero_init()));
+                brunsli_ANSDecodingDataImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(4)]
 pub struct brunsli_ANSDecoder {
     #[offset(0)]
     state_: u32,
 }
-impl brunsli_ANSDecoder {
-    pub fn new() -> Self {
-        Self { state_: 0_u32 }
-    }
-}
 impl Default for brunsli_ANSDecoder {
     fn default() -> Self {
-        { brunsli_ANSDecoder::new() }
+        {
+            {
+                let __v: Value<brunsli_ANSDecoder> =
+                    Rc::new(RefCell::new(<brunsli_ANSDecoder>::zero_init()));
+                brunsli_ANSDecoderImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(32)]
 pub struct brunsli_BrunsliBitReader {
     #[offset(0)]
@@ -2711,7 +2546,7 @@ pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_INPUT: brunsli_BrunsliDecoder
 pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT: brunsli_BrunsliDecoder_Status = 1;
 pub const brunsli_BrunsliDecoder_Status_ERROR: brunsli_BrunsliDecoder_Status = 2;
 pub const brunsli_BrunsliDecoder_Status_DONE: brunsli_BrunsliDecoder_Status = 3;
-#[derive(Record, ByteRepr, FnPtrArg, Destructible)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible)]
 #[byte_size(16)]
 pub struct brunsli_BrunsliDecoder {
     #[offset(0)]
@@ -2721,30 +2556,19 @@ pub struct brunsli_BrunsliDecoder {
     #[byte_size(8)]
     state_: Option<Value<brunsli_internal_dec_State>>,
 }
-impl brunsli_BrunsliDecoder {
-    pub fn new() -> Self {
-        let __this: Value<brunsli_BrunsliDecoder> = Rc::new(RefCell::new(Self {
-            jpg_: None,
-            state_: None,
-        }));
-        let this: Ptr<brunsli_BrunsliDecoder> = __this.as_pointer();
-        {
-            let _p: Ptr<_> = Ptr::alloc(brunsli_JPEGData::new());
-            field_ptr!(this, jpg_).write(_p.to_owned_opt())
-        };
-        {
-            let _p: Ptr<_> = Ptr::alloc(brunsli_internal_dec_State::new());
-            field_ptr!(this, state_).write(_p.to_owned_opt())
-        };
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-}
 impl Default for brunsli_BrunsliDecoder {
     fn default() -> Self {
-        { brunsli_BrunsliDecoder::new() }
+        {
+            {
+                let __v: Value<brunsli_BrunsliDecoder> =
+                    Rc::new(RefCell::new(<brunsli_BrunsliDecoder>::zero_init()));
+                brunsli_BrunsliDecoderImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(12)]
 pub struct brunsli_BinaryArithmeticDecoder {
     #[offset(0)]
@@ -2754,21 +2578,19 @@ pub struct brunsli_BinaryArithmeticDecoder {
     #[offset(8)]
     value_: u32,
 }
-impl brunsli_BinaryArithmeticDecoder {
-    pub fn new() -> Self {
-        Self {
-            low_: 0_u32,
-            high_: 0_u32,
-            value_: 0_u32,
+impl Default for brunsli_BinaryArithmeticDecoder {
+    fn default() -> Self {
+        {
+            {
+                let __v: Value<brunsli_BinaryArithmeticDecoder> =
+                    Rc::new(RefCell::new(<brunsli_BinaryArithmeticDecoder>::zero_init()));
+                brunsli_BinaryArithmeticDecoderImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         }
     }
 }
-impl Default for brunsli_BinaryArithmeticDecoder {
-    fn default() -> Self {
-        { brunsli_BinaryArithmeticDecoder::new() }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(4)]
 pub struct brunsli_HuffmanCode {
     #[offset(0)]
@@ -2776,7 +2598,7 @@ pub struct brunsli_HuffmanCode {
     #[offset(2)]
     pub value: u16,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(16)]
 pub struct brunsli_JPEGOutput {
     #[offset(0)]
@@ -2786,15 +2608,7 @@ pub struct brunsli_JPEGOutput {
     #[byte_size(8)]
     data: AnyPtr,
 }
-impl brunsli_JPEGOutput {
-    pub fn new(mut cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>, mut data: AnyPtr) -> Self {
-        Self {
-            cb: (cb).clone(),
-            data: (data).clone(),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(312)]
 pub struct brunsli_internal_dec_ComponentMeta {
     #[offset(0)]
@@ -2821,6 +2635,7 @@ pub struct brunsli_internal_dec_ComponentMeta {
     pub block_state: Ptr<u8>,
     #[offset(56)]
     #[byte_size(256)]
+    #[array_len(64)]
     pub quant: Box<[i32]>,
 }
 impl Default for brunsli_internal_dec_ComponentMeta {
@@ -2859,7 +2674,7 @@ pub const brunsli_internal_dec_SerializationStatus_ERROR: brunsli_internal_dec_S
     2;
 pub const brunsli_internal_dec_SerializationStatus_DONE: brunsli_internal_dec_SerializationStatus =
     3;
-#[derive(Record, ByteRepr, FnPtrArg)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
 #[byte_size(96)]
 pub struct brunsli_internal_dec_State {
     #[offset(0)]
@@ -2893,7 +2708,6 @@ pub struct brunsli_internal_dec_State {
     #[byte_size(8)]
     pub internal: Option<Value<brunsli_internal_dec_InternalState>>,
 }
-impl brunsli_internal_dec_State {}
 impl Default for brunsli_internal_dec_State {
     fn default() -> Self {
         {
@@ -2914,7 +2728,7 @@ impl Default for brunsli_internal_dec_State {
         }
     }
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(16)]
 pub struct brunsli_Arena_brunsli_HuffmanCode_ {
     #[offset(0)]
@@ -2922,15 +2736,6 @@ pub struct brunsli_Arena_brunsli_HuffmanCode_ {
     #[offset(8)]
     #[byte_size(8)]
     pub storage: Option<Value<Box<[brunsli_HuffmanCode]>>>,
-}
-impl brunsli_Arena_brunsli_HuffmanCode_ {
-    pub fn move_from(_a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>) -> Self {
-        Self {
-            capacity: { (*_a0.upgrade().deref()).capacity },
-            storage: field!(_a0, storage)
-                .with_mut(|__v: &mut Option<Value<Box<[brunsli_HuffmanCode]>>>| __v.take()),
-        }
-    }
 }
 impl Default for brunsli_Arena_brunsli_HuffmanCode_ {
     fn default() -> Self {
@@ -2942,22 +2747,17 @@ impl Default for brunsli_Arena_brunsli_HuffmanCode_ {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(24)]
 pub struct brunsli_HuffmanDecodingData {
     #[offset(0)]
     #[byte_size(24)]
     pub table_: Vec<brunsli_HuffmanCode>,
 }
-impl brunsli_HuffmanDecodingData {
-    pub fn move_from(_a0: Ptr<brunsli_HuffmanDecodingData>) -> Self {
-        Self {
-            table_: field!(_a0, table_).with_mut(std::mem::take),
-        }
-    }
-}
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
-#[cpp_from(Vec<u8 > , new_1, value)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, CppFrom, MoveAssign)]
+#[cpp_from(Vec<u8 > , construct_1, value)]
 #[byte_size(24)]
 pub struct brunsli_internal_dec_OutputChunk {
     #[offset(0)]
@@ -2969,68 +2769,28 @@ pub struct brunsli_internal_dec_OutputChunk {
     #[byte_size(8)]
     pub buffer: Option<Value<Vec<u8>>>,
 }
-impl brunsli_internal_dec_OutputChunk {
-    pub fn new_2(mut data: Ptr<u8>, mut size: usize) -> Self {
-        Self {
-            next: (data).clone(),
-            len: size,
-            buffer: None,
-        }
-    }
-    pub fn new_3(mut size: usize) -> Self {
-        let __this: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new(Self {
-            next: Ptr::<u8>::null(),
-            len: 0_usize,
-            buffer: None,
-        }));
-        let this: Ptr<brunsli_internal_dec_OutputChunk> = __this.as_pointer();
-        {
-            let _p: Ptr<_> = Ptr::alloc(Vec::from_fn(size, |_| 0_u8));
-            field_ptr!(this, buffer).write(_p.to_owned_opt())
-        };
-        let __rhs = this.with(|__s| __s.buffer.clone()).as_pointer().decay();
-        field!(this, next).write(__rhs);
-        field!(this, len).write(size);
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-    pub fn new_1(bytes: Vec<u8>) -> Self {
-        let bytes: Value<Vec<u8>> = Rc::new(RefCell::new(bytes));
-        let __this: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new(Self {
-            next: Ptr::<u8>::null(),
-            len: 0_usize,
-            buffer: None,
-        }));
-        let this: Ptr<brunsli_internal_dec_OutputChunk> = __this.as_pointer();
-        {
-            let _p: Ptr<_> = Ptr::alloc(({ (*bytes.borrow()).clone() }));
-            field_ptr!(this, buffer).write(_p.to_owned_opt())
-        };
-        let __rhs = this.with(|__s| __s.buffer.clone()).as_pointer().decay();
-        field!(this, next).write(__rhs);
-        field!(this, len).write({ (*bytes.borrow()).len() });
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_OutputChunk>) -> Self {
-        Self {
-            next: { (*_a0.upgrade().deref()).next.clone() },
-            len: { (*_a0.upgrade().deref()).len },
-            buffer: field!(_a0, buffer).with_mut(|__v: &mut Option<Value<Vec<u8>>>| __v.take()),
-        }
-    }
-}
 impl Default for brunsli_internal_dec_OutputChunk {
     fn default() -> Self {
-        { brunsli_internal_dec_OutputChunk::new_3({ 0_usize }) }
+        {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), { 0_usize });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(2048)]
 pub struct brunsli_HuffmanCodeTable {
     #[offset(0)]
     #[byte_size(1024)]
+    #[array_len(256)]
     pub depth: Box<[i32]>,
     #[offset(1024)]
     #[byte_size(1024)]
+    #[array_len(256)]
     pub code: Box<[i32]>,
 }
 impl Default for brunsli_HuffmanCodeTable {
@@ -3043,7 +2803,7 @@ impl Default for brunsli_HuffmanCodeTable {
         }
     }
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign, Default)]
 #[byte_size(72)]
 pub struct brunsli_internal_dec_BitWriter {
     #[offset(0)]
@@ -3064,20 +2824,7 @@ pub struct brunsli_internal_dec_BitWriter {
     #[offset(64)]
     pub put_bits: i32,
 }
-impl brunsli_internal_dec_BitWriter {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_BitWriter>) -> Self {
-        Self {
-            healthy: { (*_a0.upgrade().deref()).healthy },
-            output: { (*_a0.upgrade().deref()).output.clone() },
-            chunk: brunsli_internal_dec_OutputChunk::move_from({ field_ptr!(_a0, chunk) }),
-            data: { (*_a0.upgrade().deref()).data.clone() },
-            pos: { (*_a0.upgrade().deref()).pos },
-            put_buffer: { (*_a0.upgrade().deref()).put_buffer },
-            put_bits: { (*_a0.upgrade().deref()).put_bits },
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(48)]
 pub struct brunsli_internal_dec_DCTCodingState {
     #[offset(0)]
@@ -3090,16 +2837,6 @@ pub struct brunsli_internal_dec_DCTCodingState {
     pub refinement_bits_: Vec<u16>,
     #[offset(40)]
     pub refinement_bits_count_: usize,
-}
-impl brunsli_internal_dec_DCTCodingState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_DCTCodingState>) -> Self {
-        Self {
-            eob_run_: { (*_a0.upgrade().deref()).eob_run_ },
-            cur_ac_huff_: { (*_a0.upgrade().deref()).cur_ac_huff_.clone() },
-            refinement_bits_: field!(_a0, refinement_bits_).with_mut(std::mem::take),
-            refinement_bits_count_: { (*_a0.upgrade().deref()).refinement_bits_count_ },
-        }
-    }
 }
 impl Default for brunsli_internal_dec_DCTCodingState {
     fn default() -> Self {
@@ -3118,7 +2855,7 @@ pub const brunsli_internal_dec_EncodeScanState_Stage_HEAD:
     brunsli_internal_dec_EncodeScanState_Stage = 0;
 pub const brunsli_internal_dec_EncodeScanState_Stage_BODY:
     brunsli_internal_dec_EncodeScanState_Stage = 1;
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(184)]
 pub struct brunsli_internal_dec_EncodeScanState {
     #[offset(0)]
@@ -3130,6 +2867,7 @@ pub struct brunsli_internal_dec_EncodeScanState {
     pub bw: brunsli_internal_dec_BitWriter,
     #[offset(80)]
     #[byte_size(8)]
+    #[array_len(4)]
     pub last_dc_coeff: Box<[i16]>,
     #[offset(88)]
     pub restarts_to_go: i32,
@@ -3148,28 +2886,6 @@ pub struct brunsli_internal_dec_EncodeScanState {
     pub next_reset_point_pos: usize,
     #[offset(176)]
     pub next_reset_point: i32,
-}
-impl brunsli_internal_dec_EncodeScanState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_EncodeScanState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            mcu_y: { (*_a0.upgrade().deref()).mcu_y },
-            bw: brunsli_internal_dec_BitWriter::move_from({ field_ptr!(_a0, bw) }),
-            last_dc_coeff: Box::new(std::array::from_fn::<_, 4, _>(|__i: usize| {
-                (*_a0.upgrade().deref()).last_dc_coeff[(__i) as usize]
-            })),
-            restarts_to_go: { (*_a0.upgrade().deref()).restarts_to_go },
-            next_restart_marker: { (*_a0.upgrade().deref()).next_restart_marker },
-            block_scan_index: { (*_a0.upgrade().deref()).block_scan_index },
-            coding_state: brunsli_internal_dec_DCTCodingState::move_from({
-                field_ptr!(_a0, coding_state)
-            }),
-            extra_zero_runs_pos: { (*_a0.upgrade().deref()).extra_zero_runs_pos },
-            next_extra_zero_run_index: { (*_a0.upgrade().deref()).next_extra_zero_run_index },
-            next_reset_point_pos: { (*_a0.upgrade().deref()).next_reset_point_pos },
-            next_reset_point: { (*_a0.upgrade().deref()).next_reset_point },
-        }
-    }
 }
 impl Default for brunsli_internal_dec_EncodeScanState {
     fn default() -> Self {
@@ -3200,7 +2916,7 @@ pub const brunsli_internal_dec_SerializationState_Stage_DONE:
     brunsli_internal_dec_SerializationState_Stage = 2;
 pub const brunsli_internal_dec_SerializationState_Stage_ERROR:
     brunsli_internal_dec_SerializationState_Stage = 3;
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(376)]
 pub struct brunsli_internal_dec_SerializationState {
     #[offset(0)]
@@ -3242,30 +2958,6 @@ pub struct brunsli_internal_dec_SerializationState {
     #[byte_size(184)]
     pub scan_state: brunsli_internal_dec_EncodeScanState,
 }
-impl brunsli_internal_dec_SerializationState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_SerializationState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            output_queue: field!(_a0, output_queue).with_mut(std::mem::take),
-            section_index: { (*_a0.upgrade().deref()).section_index },
-            dht_index: { (*_a0.upgrade().deref()).dht_index },
-            dqt_index: { (*_a0.upgrade().deref()).dqt_index },
-            app_index: { (*_a0.upgrade().deref()).app_index },
-            com_index: { (*_a0.upgrade().deref()).com_index },
-            data_index: { (*_a0.upgrade().deref()).data_index },
-            scan_index: { (*_a0.upgrade().deref()).scan_index },
-            dc_huff_table: field!(_a0, dc_huff_table).with_mut(std::mem::take),
-            ac_huff_table: field!(_a0, ac_huff_table).with_mut(std::mem::take),
-            pad_bits: { (*_a0.upgrade().deref()).pad_bits.clone() },
-            pad_bits_end: { (*_a0.upgrade().deref()).pad_bits_end.clone() },
-            seen_dri_marker: { (*_a0.upgrade().deref()).seen_dri_marker },
-            is_progressive: { (*_a0.upgrade().deref()).is_progressive },
-            scan_state: brunsli_internal_dec_EncodeScanState::move_from({
-                field_ptr!(_a0, scan_state)
-            }),
-        }
-    }
-}
 impl Default for brunsli_internal_dec_SerializationState {
     fn default() -> Self {
         {
@@ -3290,7 +2982,7 @@ impl Default for brunsli_internal_dec_SerializationState {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(80)]
 pub struct brunsli_internal_dec_AcDcState {
     #[offset(0)]
@@ -3310,19 +3002,6 @@ pub struct brunsli_internal_dec_AcDcState {
     #[byte_size(24)]
     pub dc: Vec<brunsli_ComponentStateDC>,
 }
-impl brunsli_internal_dec_AcDcState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_AcDcState>) -> Self {
-        Self {
-            next_mcu_y: { (*_a0.upgrade().deref()).next_mcu_y },
-            next_component: { (*_a0.upgrade().deref()).next_component },
-            next_iy: { (*_a0.upgrade().deref()).next_iy },
-            next_x: { (*_a0.upgrade().deref()).next_x },
-            ac_coeffs_order_decoded: { (*_a0.upgrade().deref()).ac_coeffs_order_decoded },
-            ac: field!(_a0, ac).with_mut(std::mem::take),
-            dc: field!(_a0, dc).with_mut(std::mem::take),
-        }
-    }
-}
 impl Default for brunsli_internal_dec_AcDcState {
     fn default() -> Self {
         {
@@ -3338,7 +3017,7 @@ impl Default for brunsli_internal_dec_AcDcState {
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(40)]
 pub struct brunsli_internal_dec_SectionState {
     #[offset(0)]
@@ -3386,7 +3065,7 @@ pub const brunsli_internal_dec_HeaderState_Stage_ITEM_READ_VALUE:
     brunsli_internal_dec_HeaderState_Stage = 5;
 pub const brunsli_internal_dec_HeaderState_Stage_FINALE: brunsli_internal_dec_HeaderState_Stage = 6;
 pub const brunsli_internal_dec_HeaderState_Stage_DONE: brunsli_internal_dec_HeaderState_Stage = 7;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(184)]
 pub struct brunsli_internal_dec_HeaderState {
     #[offset(0)]
@@ -3398,6 +3077,7 @@ pub struct brunsli_internal_dec_HeaderState {
     pub remaining_skip_length: usize,
     #[offset(56)]
     #[byte_size(128)]
+    #[array_len(16)]
     pub varint_values: Box<[u64]>,
 }
 impl Default for brunsli_internal_dec_HeaderState {
@@ -3421,7 +3101,7 @@ pub const brunsli_internal_dec_FallbackState_Stage_READ_CONTENTS:
     brunsli_internal_dec_FallbackState_Stage = 2;
 pub const brunsli_internal_dec_FallbackState_Stage_DONE: brunsli_internal_dec_FallbackState_Stage =
     3;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(32)]
 pub struct brunsli_internal_dec_FallbackState {
     #[offset(0)]
@@ -3429,14 +3109,6 @@ pub struct brunsli_internal_dec_FallbackState {
     #[offset(8)]
     #[byte_size(24)]
     pub storage: Vec<u8>,
-}
-impl brunsli_internal_dec_FallbackState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_FallbackState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            storage: field!(_a0, storage).with_mut(std::mem::take),
-        }
-    }
 }
 impl Default for brunsli_internal_dec_FallbackState {
     fn default() -> Self {
@@ -3457,7 +3129,7 @@ pub const brunsli_internal_dec_SectionHeaderState_Stage_ENTER_SECTION:
     brunsli_internal_dec_SectionHeaderState_Stage = 2;
 pub const brunsli_internal_dec_SectionHeaderState_Stage_DONE:
     brunsli_internal_dec_SectionHeaderState_Stage = 3;
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(8)]
 pub struct brunsli_internal_dec_SectionHeaderState {
     #[offset(0)]
@@ -3494,7 +3166,7 @@ pub const brunsli_internal_dec_MetadataState_Stage_READ_LENGTH_LO:
     brunsli_internal_dec_MetadataState_Stage = 4;
 pub const brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE:
     brunsli_internal_dec_MetadataState_Stage = 5;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(72)]
 pub struct brunsli_internal_dec_MetadataState {
     #[offset(0)]
@@ -3548,7 +3220,7 @@ pub const brunsli_internal_dec_VarintState_Stage_READ_CONTINUATION:
     brunsli_internal_dec_VarintState_Stage = 1;
 pub const brunsli_internal_dec_VarintState_Stage_READ_DATA: brunsli_internal_dec_VarintState_Stage =
     2;
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg)]
 #[byte_size(24)]
 pub struct brunsli_internal_dec_VarintState {
     #[offset(0)]
@@ -3626,7 +3298,7 @@ pub const brunsli_internal_dec_JpegInternalsState_Stage_READ_INTERMARKER_DATA:
     brunsli_internal_dec_JpegInternalsState_Stage = 136;
 pub const brunsli_internal_dec_JpegInternalsState_Stage_DONE:
     brunsli_internal_dec_JpegInternalsState_Stage = 137;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(200)]
 pub struct brunsli_internal_dec_JpegInternalsState {
     #[offset(0)]
@@ -3672,32 +3344,6 @@ pub struct brunsli_internal_dec_JpegInternalsState {
     pub num_padding_bits: usize,
     #[offset(192)]
     pub intermarker_length: usize,
-}
-impl brunsli_internal_dec_JpegInternalsState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_JpegInternalsState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            have_dri: { (*_a0.upgrade().deref()).have_dri },
-            num_scans: { (*_a0.upgrade().deref()).num_scans },
-            dht_count: { (*_a0.upgrade().deref()).dht_count },
-            br: { (*_a0.upgrade().deref()).br.clone() },
-            is_known_last_huffman_code: { (*_a0.upgrade().deref()).is_known_last_huffman_code },
-            terminal_huffman_code_count: { (*_a0.upgrade().deref()).terminal_huffman_code_count },
-            is_dc_table: { (*_a0.upgrade().deref()).is_dc_table },
-            total_count: { (*_a0.upgrade().deref()).total_count },
-            space: { (*_a0.upgrade().deref()).space },
-            max_len: { (*_a0.upgrade().deref()).max_len },
-            max_count: { (*_a0.upgrade().deref()).max_count },
-            i: { (*_a0.upgrade().deref()).i },
-            p: brunsli_PermutationCoder::move_from({ field_ptr!(_a0, p) }),
-            varint: { (*_a0.upgrade().deref()).varint },
-            j: { (*_a0.upgrade().deref()).j },
-            last_block_idx: { (*_a0.upgrade().deref()).last_block_idx },
-            last_num: { (*_a0.upgrade().deref()).last_num },
-            num_padding_bits: { (*_a0.upgrade().deref()).num_padding_bits },
-            intermarker_length: { (*_a0.upgrade().deref()).intermarker_length },
-        }
-    }
 }
 impl Default for brunsli_internal_dec_JpegInternalsState {
     fn default() -> Self {
@@ -3750,7 +3396,7 @@ pub const brunsli_internal_dec_QuantDataState_Stage_READ_QUANT_IDX:
     brunsli_internal_dec_QuantDataState_Stage = 9;
 pub const brunsli_internal_dec_QuantDataState_Stage_FINISH:
     brunsli_internal_dec_QuantDataState_Stage = 10;
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(120)]
 pub struct brunsli_internal_dec_QuantDataState {
     #[offset(0)]
@@ -3774,21 +3420,6 @@ pub struct brunsli_internal_dec_QuantDataState {
     #[offset(96)]
     #[byte_size(24)]
     pub predictor: Vec<u8>,
-}
-impl brunsli_internal_dec_QuantDataState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_QuantDataState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            br: { (*_a0.upgrade().deref()).br.clone() },
-            i: { (*_a0.upgrade().deref()).i },
-            j: { (*_a0.upgrade().deref()).j },
-            data_precision: { (*_a0.upgrade().deref()).data_precision },
-            vs: { (*_a0.upgrade().deref()).vs },
-            delta: { (*_a0.upgrade().deref()).delta },
-            sign: { (*_a0.upgrade().deref()).sign },
-            predictor: field!(_a0, predictor).with_mut(std::mem::take),
-        }
-    }
 }
 impl Default for brunsli_internal_dec_QuantDataState {
     fn default() -> Self {
@@ -3824,7 +3455,7 @@ pub const brunsli_internal_dec_HistogramDataState_Stage_SKIP_CONTENT:
     brunsli_internal_dec_HistogramDataState_Stage = 6;
 pub const brunsli_internal_dec_HistogramDataState_Stage_DONE:
     brunsli_internal_dec_HistogramDataState_Stage = 7;
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(104)]
 pub struct brunsli_internal_dec_HistogramDataState {
     #[offset(0)]
@@ -3846,20 +3477,6 @@ pub struct brunsli_internal_dec_HistogramDataState {
     #[byte_size(16)]
     pub arena: brunsli_Arena_brunsli_HuffmanCode_,
 }
-impl brunsli_internal_dec_HistogramDataState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_HistogramDataState>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            br: { (*_a0.upgrade().deref()).br.clone() },
-            max_run_length_prefix: { (*_a0.upgrade().deref()).max_run_length_prefix },
-            entropy: field!(_a0, entropy)
-                .with_mut(|__v: &mut Option<Value<brunsli_HuffmanDecodingData>>| __v.take()),
-            i: { (*_a0.upgrade().deref()).i },
-            counts: field!(_a0, counts).with_mut(std::mem::take),
-            arena: brunsli_Arena_brunsli_HuffmanCode_::move_from({ field_ptr!(_a0, arena) }),
-        }
-    }
-}
 impl Default for brunsli_internal_dec_HistogramDataState {
     fn default() -> Self {
         {
@@ -3875,7 +3492,7 @@ impl Default for brunsli_internal_dec_HistogramDataState {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(64)]
 pub struct brunsli_internal_dec_Buffer {
     #[offset(0)]
@@ -3893,18 +3510,6 @@ pub struct brunsli_internal_dec_Buffer {
     #[offset(56)]
     pub external_len: usize,
 }
-impl brunsli_internal_dec_Buffer {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_Buffer>) -> Self {
-        Self {
-            data_len: { (*_a0.upgrade().deref()).data_len },
-            borrowed_len: { (*_a0.upgrade().deref()).borrowed_len },
-            data: field!(_a0, data).with_mut(std::mem::take),
-            external_data: { (*_a0.upgrade().deref()).external_data.clone() },
-            external_pos: { (*_a0.upgrade().deref()).external_pos },
-            external_len: { (*_a0.upgrade().deref()).external_len },
-        }
-    }
-}
 impl Default for brunsli_internal_dec_Buffer {
     fn default() -> Self {
         {
@@ -3919,7 +3524,7 @@ impl Default for brunsli_internal_dec_Buffer {
         }
     }
 }
-#[derive(Record, ByteRepr, FnPtrArg, MoveCtor, MoveAssign)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor, MoveAssign)]
 #[byte_size(1416)]
 pub struct brunsli_internal_dec_InternalState {
     #[offset(0)]
@@ -3988,42 +3593,6 @@ pub struct brunsli_internal_dec_InternalState {
     #[offset(1040)]
     #[byte_size(376)]
     pub serialization: brunsli_internal_dec_SerializationState,
-}
-impl brunsli_internal_dec_InternalState {
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_InternalState>) -> Self {
-        Self {
-            ac_dc: brunsli_internal_dec_AcDcState::move_from({ field_ptr!(_a0, ac_dc) }),
-            section: { (*_a0.upgrade().deref()).section },
-            header: { (*_a0.upgrade().deref()).header.clone() },
-            fallback: brunsli_internal_dec_FallbackState::move_from({ field_ptr!(_a0, fallback) }),
-            section_header: { (*_a0.upgrade().deref()).section_header },
-            metadata: { (*_a0.upgrade().deref()).metadata.clone() },
-            internals: brunsli_internal_dec_JpegInternalsState::move_from({
-                field_ptr!(_a0, internals)
-            }),
-            quant: brunsli_internal_dec_QuantDataState::move_from({ field_ptr!(_a0, quant) }),
-            histogram: brunsli_internal_dec_HistogramDataState::move_from({
-                field_ptr!(_a0, histogram)
-            }),
-            context_map_: field!(_a0, context_map_).with_mut(std::mem::take),
-            entropy_codes_: field!(_a0, entropy_codes_).with_mut(std::mem::take),
-            block_state_: field!(_a0, block_state_).with_mut(std::mem::take),
-            is_meta_warm: { (*_a0.upgrade().deref()).is_meta_warm },
-            shallow_histograms: { (*_a0.upgrade().deref()).shallow_histograms },
-            num_contexts: { (*_a0.upgrade().deref()).num_contexts },
-            num_histograms: { (*_a0.upgrade().deref()).num_histograms },
-            subdecoders_initialized: { (*_a0.upgrade().deref()).subdecoders_initialized },
-            ans_decoder: { (*_a0.upgrade().deref()).ans_decoder },
-            bit_reader: { (*_a0.upgrade().deref()).bit_reader },
-            arith_decoder: { (*_a0.upgrade().deref()).arith_decoder },
-            result: { (*_a0.upgrade().deref()).result },
-            last_stage: { (*_a0.upgrade().deref()).last_stage },
-            buffer: brunsli_internal_dec_Buffer::move_from({ field_ptr!(_a0, buffer) }),
-            serialization: brunsli_internal_dec_SerializationState::move_from({
-                field_ptr!(_a0, serialization)
-            }),
-        }
-    }
 }
 impl Default for brunsli_internal_dec_InternalState {
     fn default() -> Self {
@@ -5475,7 +5044,7 @@ pub fn DecodeEmptyAcBlock_158(mut prev_sgn: Ptr<i32>, mut prev_abs: Ptr<i32>) {
         }
     }
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(184)]
 pub struct brunsli_AcBlockCookie {
     #[offset(0)]
@@ -7857,15 +7426,21 @@ pub fn DecodeDCDataSection_190(
         .read())
     }) as usize);
     let mut is_last_chunk: bool = (chunk_len == limit);
-    let in_: Value<brunsli_WordSource> = Rc::new(RefCell::new(brunsli_WordSource::new(
-        {
-            state
-                .with(|__s| __s.data.clone())
-                .offset((state.with(|__s| __s.pos)) as isize)
-        },
-        { chunk_len },
-        { is_last_chunk },
-    )));
+    let in_: Value<brunsli_WordSource> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_WordSource> =
+            Rc::new(RefCell::new(<brunsli_WordSource>::zero_init()));
+        brunsli_WordSourceImpl::construct(
+            &__v.as_pointer(),
+            {
+                state
+                    .with(|__s| __s.data.clone())
+                    .offset((state.with(|__s| __s.pos)) as isize)
+            },
+            { chunk_len },
+            { is_last_chunk },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut status: brunsli_BrunsliStatus = ({ DecodeDC_157((state).clone(), (in_.as_pointer())) });
     if !(({ (*in_.borrow()).pos_ } & 1_usize) == 0_usize) {
         ({
@@ -7934,15 +7509,21 @@ pub fn DecodeACDataSection_191(
         .read())
     }) as usize);
     let mut is_last_chunk: bool = (chunk_len == limit);
-    let in_: Value<brunsli_WordSource> = Rc::new(RefCell::new(brunsli_WordSource::new(
-        {
-            state
-                .with(|__s| __s.data.clone())
-                .offset((state.with(|__s| __s.pos)) as isize)
-        },
-        { chunk_len },
-        { is_last_chunk },
-    )));
+    let in_: Value<brunsli_WordSource> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_WordSource> =
+            Rc::new(RefCell::new(<brunsli_WordSource>::zero_init()));
+        brunsli_WordSourceImpl::construct(
+            &__v.as_pointer(),
+            {
+                state
+                    .with(|__s| __s.data.clone())
+                    .offset((state.with(|__s| __s.pos)) as isize)
+            },
+            { chunk_len },
+            { is_last_chunk },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut status: brunsli_BrunsliStatus = ({ DecodeAC_160((state).clone(), (in_.as_pointer())) });
     if !(({ (*in_.borrow()).pos_ } & 1_usize) == 0_usize) {
         ({
@@ -8879,8 +8460,12 @@ pub fn BrunsliDecodeJpeg_204(
     if !(!(data).is_null()) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_PARAM;
     }
-    let state: Value<brunsli_internal_dec_State> =
-        Rc::new(RefCell::new(brunsli_internal_dec_State::new()));
+    let state: Value<brunsli_internal_dec_State> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_internal_dec_State> =
+            Rc::new(RefCell::new(<brunsli_internal_dec_State>::zero_init()));
+        brunsli_internal_dec_StateImpl::construct(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     (*state.borrow_mut()).data = (data).clone();
     (*state.borrow_mut()).len = len;
     return ({ ProcessJpeg_203((state.as_pointer()), jpg) });
@@ -8889,8 +8474,12 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
     if !(!(data).is_null()) {
         return (brunsli_BrunsliStatus_BRUNSLI_INVALID_PARAM as usize);
     }
-    let state: Value<brunsli_internal_dec_State> =
-        Rc::new(RefCell::new(brunsli_internal_dec_State::new()));
+    let state: Value<brunsli_internal_dec_State> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_internal_dec_State> =
+            Rc::new(RefCell::new(<brunsli_internal_dec_State>::zero_init()));
+        brunsli_internal_dec_StateImpl::construct(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     (*state.borrow_mut()).data = (data).clone();
     (*state.borrow_mut()).len = len;
     (*state.borrow_mut()).skip_tags =
@@ -8898,7 +8487,11 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
     let s: Ptr<brunsli_internal_dec_InternalState> =
         { (*state.borrow()).internal.clone() }.as_pointer();
     field!(s, shallow_histograms).write(true);
-    let jpg: Value<brunsli_JPEGData> = Rc::new(RefCell::new(brunsli_JPEGData::new()));
+    let jpg: Value<brunsli_JPEGData> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_JPEGData> = Rc::new(RefCell::new(<brunsli_JPEGData>::zero_init()));
+        brunsli_JPEGDataImpl::construct(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut status: brunsli_BrunsliStatus =
         ({ ProcessJpeg_203((state.as_pointer()), (jpg.as_pointer())) });
     if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
@@ -9901,19 +9494,6 @@ pub fn BuildHuffmanTable_218(
     }
     return (total_size as u32);
 }
-impl brunsli_internal_dec_OutputChunk {
-    pub fn new_4(bytes: Ptr<Vec<u8>>) -> Self {
-        let __this: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new(Self {
-            next: Ptr::<u8>::null(),
-            len: (*bytes.upgrade().deref()).len(),
-            buffer: None,
-        }));
-        let this: Ptr<brunsli_internal_dec_OutputChunk> = __this.as_pointer();
-        let mut src: AnyPtr = (bytes.decay()).to_any();
-        field!(this, next).write(src.reinterpret_cast::<u8>());
-        Rc::try_unwrap(__this).ok().unwrap().into_inner()
-    }
-}
 thread_local!(
     pub static kJpegPrecision_224: Value<i32> = Rc::new(RefCell::new(8));
 );
@@ -9932,10 +9512,14 @@ pub fn BitWriterInit_228(
 ) {
     field!(bw, output).write((output_queue).clone());
     ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> =
-            Rc::new(RefCell::new(brunsli_internal_dec_OutputChunk::new_3({
+        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
                 kBitWriterChunkSize_225.with(|rc| *rc.borrow())
-            })));
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         brunsli_internal_dec_OutputChunkImpl::move_assign(
             &field_ptr!(bw, chunk),
             _arg0.as_pointer(),
@@ -9951,16 +9535,28 @@ pub fn BitWriterInit_228(
 pub fn SwapBuffer_229(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
-        let mut __tmp_0 =
-            { brunsli_internal_dec_OutputChunk::move_from({ field_ptr!(bw, chunk) }) };
+        let mut __tmp_0 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::move_from(&__v.as_pointer(), {
+                    field_ptr!(bw, chunk)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         bw.with(|__s| __s.output.clone())
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_0))
     };
     ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> =
-            Rc::new(RefCell::new(brunsli_internal_dec_OutputChunk::new_3({
+        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
                 kBitWriterChunkSize_225.with(|rc| *rc.borrow())
-            })));
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         brunsli_internal_dec_OutputChunkImpl::move_assign(
             &field_ptr!(bw, chunk),
             _arg0.as_pointer(),
@@ -10157,15 +9753,30 @@ pub fn BitWriterFinish_236(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     }
     field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
-        let mut __tmp_1 =
-            { brunsli_internal_dec_OutputChunk::move_from({ field_ptr!(bw, chunk) }) };
+        let mut __tmp_1 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::move_from(&__v.as_pointer(), {
+                    field_ptr!(bw, chunk)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         bw.with(|__s| __s.output.clone())
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_1))
     };
     ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new(
-            brunsli_internal_dec_OutputChunk::new_2({ Ptr::<u8>::null() }, { 0_usize }),
-        ));
+        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_2(
+                &__v.as_pointer(),
+                { Ptr::<u8>::null() },
+                { 0_usize },
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         brunsli_internal_dec_OutputChunkImpl::move_assign(
             &field_ptr!(bw, chunk),
             _arg0.as_pointer(),
@@ -10391,9 +10002,14 @@ pub fn BuildHuffmanCodeTable_240(
 }
 pub fn EncodeSOI_241(mut state: Ptr<brunsli_internal_dec_SerializationState>) -> bool {
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::new_1({
-            Vec::from([255_u8, 216_u8])
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
+                Vec::from([255_u8, 216_u8])
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     return true;
 }
@@ -10402,13 +10018,25 @@ pub fn EncodeEOI_242(
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::new_1({
-            Vec::from([255_u8, 217_u8])
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
+                Vec::from([255_u8, 217_u8])
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     {
         let mut __tmp_4 = {
-            brunsli_internal_dec_OutputChunk::new_4({ field_ref!(jpg, tail_data).as_pointer() })
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_4(&__v.as_pointer(), {
+                    field_ref!(jpg, tail_data).as_pointer()
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_4))
@@ -10426,8 +10054,16 @@ pub fn EncodeSOF_243(
     let mut n_comps: usize = (*jpg.upgrade().deref()).components.len();
     let mut marker_len: usize = (8_usize).wrapping_add((3_usize).wrapping_mul(n_comps));
     {
-        let mut __tmp_5 =
-            { brunsli_internal_dec_OutputChunk::new_3({ (marker_len).wrapping_add(2_usize) }) };
+        let mut __tmp_5 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
+                    (marker_len).wrapping_add(2_usize)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_5))
     };
@@ -10485,8 +10121,16 @@ pub fn EncodeSOS_244(
     let mut n_scans: usize = scan_info.with(|__s| __s.num_components);
     let mut marker_len: usize = (6_usize).wrapping_add((2_usize).wrapping_mul(n_scans));
     {
-        let mut __tmp_6 =
-            { brunsli_internal_dec_OutputChunk::new_3({ (marker_len).wrapping_add(2_usize) }) };
+        let mut __tmp_6 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
+                    (marker_len).wrapping_add(2_usize)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_6))
     };
@@ -10575,8 +10219,16 @@ pub fn EncodeDHT_245(
         }
     }
     {
-        let mut __tmp_7 =
-            { brunsli_internal_dec_OutputChunk::new_3({ (marker_len).wrapping_add(2_usize) }) };
+        let mut __tmp_7 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
+                    (marker_len).wrapping_add(2_usize)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_7))
     };
@@ -10691,8 +10343,16 @@ pub fn EncodeDQT_246(
         }
     }
     {
-        let mut __tmp_8 =
-            { brunsli_internal_dec_OutputChunk::new_3({ ((marker_len + 2) as usize) }) };
+        let mut __tmp_8 = {
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), {
+                    ((marker_len + 2) as usize)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
+        };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_8))
     };
@@ -10751,8 +10411,10 @@ pub fn EncodeDRI_247(
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
     field!(state, seen_dri_marker).write(true);
-    let dri_marker: Value<brunsli_internal_dec_OutputChunk> =
-        Rc::new(RefCell::new(brunsli_internal_dec_OutputChunk::new_1({
+    let dri_marker: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_internal_dec_OutputChunk> =
+            Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+        brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
             Vec::from([
                 255_u8,
                 221_u8,
@@ -10761,11 +10423,18 @@ pub fn EncodeDRI_247(
                 ((jpg.with(|__s| __s.restart_interval) >> 8) as u8),
                 ((jpg.with(|__s| __s.restart_interval) & 255) as u8),
             ])
-        })));
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::move_from({
-            dri_marker.as_pointer()
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::move_from(&__v.as_pointer(), {
+                dri_marker.as_pointer()
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     return true;
 }
@@ -10774,9 +10443,14 @@ pub fn EncodeRestart_248(
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::new_1({
-            Vec::from([255_u8, marker])
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
+                Vec::from([255_u8, marker])
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     return true;
 }
@@ -10791,15 +10465,25 @@ pub fn EncodeAPP_249(
         return false;
     }
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::new_1({
-            Vec::from([255_u8])
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
+                Vec::from([255_u8])
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     {
         let mut __tmp_9 = {
-            brunsli_internal_dec_OutputChunk::new_4({
-                field_ref!(jpg, app_data).decay().offset(app_index)
-            })
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_4(&__v.as_pointer(), {
+                    field_ref!(jpg, app_data).decay().offset(app_index)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_9))
@@ -10816,15 +10500,25 @@ pub fn EncodeCOM_250(
         return false;
     }
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push(brunsli_internal_dec_OutputChunk::new_1({
-            Vec::from([255_u8])
-        }))
+        __v.push({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::construct_1(&__v.as_pointer(), {
+                Vec::from([255_u8])
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        })
     });
     {
         let mut __tmp_10 = {
-            brunsli_internal_dec_OutputChunk::new_4({
-                field_ref!(jpg, com_data).decay().offset(com_index)
-            })
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_4(&__v.as_pointer(), {
+                    field_ref!(jpg, com_data).decay().offset(com_index)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_10))
@@ -10841,9 +10535,14 @@ pub fn EncodeInterMarkerData_251(
     }
     {
         let mut __tmp_11 = {
-            brunsli_internal_dec_OutputChunk::new_4({
-                field_ref!(jpg, inter_marker_data).decay().offset(index)
-            })
+            {
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+                brunsli_internal_dec_OutputChunkImpl::construct_4(&__v.as_pointer(), {
+                    field_ref!(jpg, inter_marker_data).decay().offset(index)
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
         };
         field!(state, output_queue)
             .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_11))
@@ -12602,8 +12301,12 @@ pub fn PushOutput_260(
 }
 pub fn WriteJpeg_261(jpg: Ptr<brunsli_JPEGData>, out: brunsli_JPEGOutput) -> bool {
     let out: Value<brunsli_JPEGOutput> = Rc::new(RefCell::new(out));
-    let state: Value<brunsli_internal_dec_State> =
-        Rc::new(RefCell::new(brunsli_internal_dec_State::new()));
+    let state: Value<brunsli_internal_dec_State> = Rc::new(RefCell::new({
+        let __v: Value<brunsli_internal_dec_State> =
+            Rc::new(RefCell::new(<brunsli_internal_dec_State>::zero_init()));
+        brunsli_internal_dec_StateImpl::construct(&__v.as_pointer());
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     (*state.borrow_mut()).stage = brunsli_internal_dec_Stage_DONE;
     let buffer: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::from_fn(16384_usize, |_| 0_u8)));
     'loop_: while true {
@@ -12699,10 +12402,18 @@ pub fn SerializeJpeg_206(
                         }
                         {
                             let mut __tmp_21 = {
-                                brunsli_internal_dec_OutputChunk::new_2(
-                                    { jpg.with(|__s| __s.original_jpg.clone()) },
-                                    { jpg.with(|__s| __s.original_jpg_size) },
-                                )
+                                {
+                                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                                        Rc::new(RefCell::new(
+                                            <brunsli_internal_dec_OutputChunk>::zero_init(),
+                                        ));
+                                    brunsli_internal_dec_OutputChunkImpl::construct_2(
+                                        &__v.as_pointer(),
+                                        { jpg.with(|__s| __s.original_jpg.clone()) },
+                                        { jpg.with(|__s| __s.original_jpg_size) },
+                                    );
+                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                                }
                             };
                             field!(ss, output_queue).with_mut(
                                 |__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
@@ -12815,41 +12526,6 @@ pub fn SerializeJpeg_206(
         });
     }
     panic!("ub: non-void function does not return a value")
-}
-impl brunsli_internal_dec_State {
-    pub fn new() -> Self {
-        Self {
-            stage: brunsli_internal_dec_Stage_SIGNATURE,
-            tags_met: 0_u32,
-            skip_tags: 0_u32,
-            data: Ptr::<u8>::null(),
-            len: 0_usize,
-            pos: 0_usize,
-            context_map: Ptr::<u8>::null(),
-            entropy_codes: Ptr::<brunsli_ANSDecodingData>::null(),
-            use_legacy_context_model: false,
-            is_storage_allocated: false,
-            meta: Vec::new(),
-            internal: Ptr::alloc(<brunsli_internal_dec_InternalState>::default()).to_owned_opt(),
-        }
-    }
-    pub fn move_from(_a0: Ptr<brunsli_internal_dec_State>) -> Self {
-        Self {
-            stage: { (*_a0.upgrade().deref()).stage },
-            tags_met: { (*_a0.upgrade().deref()).tags_met },
-            skip_tags: { (*_a0.upgrade().deref()).skip_tags },
-            data: { (*_a0.upgrade().deref()).data.clone() },
-            len: { (*_a0.upgrade().deref()).len },
-            pos: { (*_a0.upgrade().deref()).pos },
-            context_map: { (*_a0.upgrade().deref()).context_map.clone() },
-            entropy_codes: { (*_a0.upgrade().deref()).entropy_codes.clone() },
-            use_legacy_context_model: { (*_a0.upgrade().deref()).use_legacy_context_model },
-            is_storage_allocated: { (*_a0.upgrade().deref()).is_storage_allocated },
-            meta: field!(_a0, meta).with_mut(std::mem::take),
-            internal: field!(_a0, internal)
-                .with_mut(|__v: &mut Option<Value<brunsli_internal_dec_InternalState>>| __v.take()),
-        }
-    }
 }
 impl brunsli_internal_dec_State {}
 impl brunsli_internal_dec_State {}
@@ -13009,7 +12685,12 @@ pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> b
     }
     let output: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     {
-        let jpg: Value<brunsli_JPEGData> = Rc::new(RefCell::new(brunsli_JPEGData::new()));
+        let jpg: Value<brunsli_JPEGData> = Rc::new(RefCell::new({
+            let __v: Value<brunsli_JPEGData> =
+                Rc::new(RefCell::new(<brunsli_JPEGData>::zero_init()));
+            brunsli_JPEGDataImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         let mut input_data: Ptr<u8> = input.decay().reinterpret_cast::<u8>();
         let mut status: brunsli_BrunsliStatus = ({
             BrunsliDecodeJpeg_204(
@@ -13030,10 +12711,16 @@ pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> b
             fprintf!(libcc2rs::c_stderr(), b"Failed to parse Brunsli input.\n");
             return false;
         }
-        let mut writer: brunsli_JPEGOutput = brunsli_JPEGOutput::new(
-            { FnPtr::<fn(AnyPtr, Ptr<u8>, usize) -> usize>::new(StringWriter_262) },
-            { (output.as_pointer()).to_any() },
-        );
+        let mut writer: brunsli_JPEGOutput = {
+            let __v: Value<brunsli_JPEGOutput> =
+                Rc::new(RefCell::new(<brunsli_JPEGOutput>::zero_init()));
+            brunsli_JPEGOutputImpl::construct(
+                &__v.as_pointer(),
+                { FnPtr::<fn(AnyPtr, Ptr<u8>, usize) -> usize>::new(StringWriter_262) },
+                { (output.as_pointer()).to_any() },
+            );
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        };
         ok = ({ WriteJpeg_261(jpg.as_pointer(), (writer).clone()) });
         if !(ok) {
             fprintf!(libcc2rs::c_stderr(), b"Failed to serialize JPEG data.\n");
@@ -13098,11 +12785,15 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     return if ok { 0 } else { 1 };
 }
 pub trait brunsli_ANSDecoderImpl {
+    fn construct(&self);
     fn Init(&self, in_: Ptr<brunsli_WordSource>);
     fn ReadSymbol(&self, code: Ptr<brunsli_ANSDecodingData>, in_: Ptr<brunsli_WordSource>) -> i32;
     fn CheckCRC(&self) -> bool;
 }
 impl brunsli_ANSDecoderImpl for Ptr<brunsli_ANSDecoder> {
+    fn construct(&self) {
+        field!((*self), state_).write(0_u32);
+    }
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
         let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
         field!((*self), state_).write(__rhs);
@@ -13139,9 +12830,17 @@ impl brunsli_ANSDecoderImpl for Ptr<brunsli_ANSDecoder> {
     }
 }
 pub trait brunsli_ANSDecodingDataImpl {
+    fn construct(&self);
     fn Init(&self, counts: Ptr<Vec<u32>>) -> bool;
 }
 impl brunsli_ANSDecodingDataImpl for Ptr<brunsli_ANSDecodingData> {
+    fn construct(&self) {
+        field!((*self), map_).write(
+            (0..1024)
+                .map(|_| <brunsli_ANSSymbolInfo>::default())
+                .collect::<Box<[brunsli_ANSSymbolInfo]>>(),
+        );
+    }
     fn Init(&self, counts: Ptr<Vec<u32>>) -> bool {
         let mut pos: usize = 0_usize;
         {
@@ -13176,6 +12875,7 @@ pub trait brunsli_Arena_brunsli_HuffmanCode_Impl {
         unimplemented!()
     }
     fn reset(&self);
+    fn move_from(&self, _a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
@@ -13199,6 +12899,13 @@ impl brunsli_Arena_brunsli_HuffmanCode_Impl for Ptr<brunsli_Arena_brunsli_Huffma
         field!((*self), capacity).write(0_usize);
         field_ptr!((*self), storage).write(None);
     }
+    fn move_from(&self, _a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>) {
+        field!((*self), capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!((*self), storage).write(
+            field!(_a0, storage)
+                .with_mut(|__v: &mut Option<Value<Box<[brunsli_HuffmanCode]>>>| __v.take()),
+        );
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
@@ -13215,10 +12922,16 @@ impl brunsli_Arena_brunsli_HuffmanCode_Impl for Ptr<brunsli_Arena_brunsli_Huffma
     }
 }
 pub trait brunsli_BinaryArithmeticDecoderImpl {
+    fn construct(&self);
     fn Init(&self, in_: Ptr<brunsli_WordSource>);
     fn ReadBit(&self, prob: i32, in_: Ptr<brunsli_WordSource>) -> i32;
 }
 impl brunsli_BinaryArithmeticDecoderImpl for Ptr<brunsli_BinaryArithmeticDecoder> {
+    fn construct(&self) {
+        field!((*self), low_).write(0_u32);
+        field!((*self), high_).write(0_u32);
+        field!((*self), value_).write(0_u32);
+    }
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
         field!((*self), low_).write(0_u32);
         field!((*self), high_).write(!0_u32);
@@ -13262,11 +12975,16 @@ impl brunsli_BinaryArithmeticDecoderImpl for Ptr<brunsli_BinaryArithmeticDecoder
     }
 }
 pub trait brunsli_BitSourceImpl {
+    fn construct(&self);
     fn Init(&self, in_: Ptr<brunsli_WordSource>);
     fn ReadBits(&self, nbits: i32, in_: Ptr<brunsli_WordSource>) -> u32;
     fn Finish(&self) -> bool;
 }
 impl brunsli_BitSourceImpl for Ptr<brunsli_BitSource> {
+    fn construct(&self) {
+        field!((*self), val_).write(0_u32);
+        field!((*self), bit_pos_).write(0_i32);
+    }
     fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
         let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
         field!((*self), val_).write(__rhs);
@@ -13314,6 +13032,7 @@ impl brunsli_BitSourceImpl for Ptr<brunsli_BitSource> {
     }
 }
 pub trait brunsli_BrunsliDecoderImpl {
+    fn construct(&self);
     fn destructor(&self);
     fn Decode(
         &self,
@@ -13324,6 +13043,28 @@ pub trait brunsli_BrunsliDecoderImpl {
     ) -> brunsli_BrunsliDecoder_Status;
 }
 impl brunsli_BrunsliDecoderImpl for Ptr<brunsli_BrunsliDecoder> {
+    fn construct(&self) {
+        field!((*self), jpg_).write(None);
+        field!((*self), state_).write(None);
+        {
+            let _p: Ptr<_> = Ptr::alloc({
+                let __v: Value<brunsli_JPEGData> =
+                    Rc::new(RefCell::new(<brunsli_JPEGData>::zero_init()));
+                brunsli_JPEGDataImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            });
+            field_ptr!((*self), jpg_).write(_p.to_owned_opt())
+        };
+        {
+            let _p: Ptr<_> = Ptr::alloc({
+                let __v: Value<brunsli_internal_dec_State> =
+                    Rc::new(RefCell::new(<brunsli_internal_dec_State>::zero_init()));
+                brunsli_internal_dec_StateImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            });
+            field_ptr!((*self), state_).write(_p.to_owned_opt())
+        };
+    }
     fn destructor(&self) {}
     fn Decode(
         &self,
@@ -13457,12 +13198,48 @@ impl brunsli_BrunsliDecoderImpl for Ptr<brunsli_BrunsliDecoder> {
     }
 }
 pub trait brunsli_ComponentStateImpl {
+    fn construct(&self);
     fn SetWidth(&self, w: i32);
     fn InitAll(&self);
+    fn move_from(&self, _a0: Ptr<brunsli_ComponentState>);
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentState>) -> Ptr<brunsli_ComponentState>;
     fn destructor(&self);
 }
 impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
+    fn construct(&self) {
+        field!((*self), width).write(0);
+        field!((*self), context_offset).write(0_i32);
+        field!((*self), order).write((0..64).map(|_| 0_u32).collect::<Box<[u32]>>());
+        field!((*self), mult_row).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*self), mult_col).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!((*self), is_zero_prob).write(Vec::from_fn(
+            (((kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)
+                * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
+            |_| <brunsli_Prob>::default(),
+        ));
+        field!((*self), sign_prob).write(Vec::from_fn(
+            ((((2_usize).wrapping_mul(kMaxAverageContext_82.with(|rc| *rc.borrow())) as usize)
+                .wrapping_add(1_usize)) as usize)
+                .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)),
+            |_| <brunsli_Prob>::default(),
+        ));
+        field!((*self), num_nonzero_prob).write(Box::new(std::array::from_fn::<_, 2016, _>(
+            |_| {
+                let __v: Value<brunsli_Prob> = Rc::new(RefCell::new(<brunsli_Prob>::zero_init()));
+                brunsli_ProbImpl::construct(&__v.as_pointer());
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            },
+        )));
+        field!((*self), first_extra_bit_prob).write(Vec::from_fn(
+            ((10 * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
+            |_| <brunsli_Prob>::default(),
+        ));
+        field!((*self), prev_is_nonempty).write(Vec::new());
+        field!((*self), prev_num_nonzeros).write(Vec::new());
+        field!((*self), prev_abs_coeff).write(Vec::new());
+        field!((*self), prev_sign).write(Vec::new());
+        ({ brunsli_ComponentStateImpl::InitAll(self) });
+    }
     fn SetWidth(&self, mut w: i32) {
         field!((*self), width).write(w);
         field!((*self), prev_is_nonempty)
@@ -13481,6 +13258,32 @@ impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
                 || 0_i32,
             )
         });
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_ComponentState>) {
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), context_offset).write({ (*_a0.upgrade().deref()).context_offset });
+        field!((*self), order).write(Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).order[(__i) as usize]
+        })));
+        field!((*self), mult_row).write(Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).mult_row[(__i) as usize]
+        })));
+        field!((*self), mult_col).write(Box::new(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0.upgrade().deref()).mult_col[(__i) as usize]
+        })));
+        field!((*self), is_zero_prob).write(field!(_a0, is_zero_prob).with_mut(std::mem::take));
+        field!((*self), sign_prob).write(field!(_a0, sign_prob).with_mut(std::mem::take));
+        field!((*self), num_nonzero_prob).write(Box::new(std::array::from_fn::<_, 2016, _>(
+            |__i: usize| ((*_a0.upgrade().deref()).num_nonzero_prob[(__i) as usize]).clone(),
+        )));
+        field!((*self), first_extra_bit_prob)
+            .write(field!(_a0, first_extra_bit_prob).with_mut(std::mem::take));
+        field!((*self), prev_is_nonempty)
+            .write(field!(_a0, prev_is_nonempty).with_mut(std::mem::take));
+        field!((*self), prev_num_nonzeros)
+            .write(field!(_a0, prev_num_nonzeros).with_mut(std::mem::take));
+        field!((*self), prev_abs_coeff).write(field!(_a0, prev_abs_coeff).with_mut(std::mem::take));
+        field!((*self), prev_sign).write(field!(_a0, prev_sign).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentState>) -> Ptr<brunsli_ComponentState> {
         field!((*self), width).write({ (*_a0.upgrade().deref()).width });
@@ -13661,12 +13464,33 @@ impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
     }
 }
 pub trait brunsli_ComponentStateDCImpl {
+    fn construct(&self);
     fn SetWidth(&self, w: i32);
     fn InitAll(&self);
+    fn move_from(&self, _a0: Ptr<brunsli_ComponentStateDC>);
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentStateDC>) -> Ptr<brunsli_ComponentStateDC>;
     fn destructor(&self);
 }
 impl brunsli_ComponentStateDCImpl for Ptr<brunsli_ComponentStateDC> {
+    fn construct(&self) {
+        field!((*self), width).write(0);
+        field!((*self), is_zero_prob).write({
+            let __v: Value<brunsli_Prob> = Rc::new(RefCell::new(<brunsli_Prob>::zero_init()));
+            brunsli_ProbImpl::construct(&__v.as_pointer());
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), is_empty_block_prob).write(Vec::from_fn(
+            (kNumIsEmptyBlockContexts_105.with(|rc| *rc.borrow()) as usize),
+            |_| <brunsli_Prob>::default(),
+        ));
+        field!((*self), sign_prob).write(Vec::from_fn(9_usize, |_| <brunsli_Prob>::default()));
+        field!((*self), first_extra_bit_prob)
+            .write(Vec::from_fn(10_usize, |_| <brunsli_Prob>::default()));
+        field!((*self), prev_is_nonempty).write(Vec::new());
+        field!((*self), prev_abs_coeff).write(Vec::new());
+        field!((*self), prev_sign).write(Vec::new());
+        ({ brunsli_ComponentStateDCImpl::InitAll(self) });
+    }
     fn SetWidth(&self, mut w: i32) {
         field!((*self), width).write(w);
         field!((*self), prev_is_nonempty)
@@ -13675,6 +13499,19 @@ impl brunsli_ComponentStateDCImpl for Ptr<brunsli_ComponentStateDC> {
             .with_mut(|__v: &mut Vec<i32>| __v.resize_with(((w + 3) as usize), || 0_i32));
         field!((*self), prev_sign)
             .with_mut(|__v: &mut Vec<i32>| __v.resize_with(((w + 1) as usize), || 0_i32));
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_ComponentStateDC>) {
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), is_zero_prob).write({ (*_a0.upgrade().deref()).is_zero_prob.clone() });
+        field!((*self), is_empty_block_prob)
+            .write(field!(_a0, is_empty_block_prob).with_mut(std::mem::take));
+        field!((*self), sign_prob).write(field!(_a0, sign_prob).with_mut(std::mem::take));
+        field!((*self), first_extra_bit_prob)
+            .write(field!(_a0, first_extra_bit_prob).with_mut(std::mem::take));
+        field!((*self), prev_is_nonempty)
+            .write(field!(_a0, prev_is_nonempty).with_mut(std::mem::take));
+        field!((*self), prev_abs_coeff).write(field!(_a0, prev_abs_coeff).with_mut(std::mem::take));
+        field!((*self), prev_sign).write(field!(_a0, prev_sign).with_mut(std::mem::take));
     }
     fn move_assign(&self, _a0: Ptr<brunsli_ComponentStateDC>) -> Ptr<brunsli_ComponentStateDC> {
         field!((*self), width).write({ (*_a0.upgrade().deref()).width });
@@ -13760,12 +13597,16 @@ pub trait brunsli_HuffmanDecodingDataImpl {
     fn ReadSymbol(&self, mut br: Ptr<brunsli_BrunsliBitReader>) -> u16 {
         unimplemented!()
     }
+    fn move_from(&self, _a0: Ptr<brunsli_HuffmanDecodingData>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_HuffmanDecodingData>,
     ) -> Ptr<brunsli_HuffmanDecodingData>;
 }
 impl brunsli_HuffmanDecodingDataImpl for Ptr<brunsli_HuffmanDecodingData> {
+    fn move_from(&self, _a0: Ptr<brunsli_HuffmanDecodingData>) {
+        field!((*self), table_).write(field!(_a0, table_).with_mut(std::mem::take));
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_HuffmanDecodingData>,
@@ -13913,9 +13754,31 @@ impl brunsli_HuffmanDecodingDataImpl for Ptr<brunsli_HuffmanDecodingData> {
     }
 }
 pub trait brunsli_JPEGComponentImpl {
+    fn construct(&self);
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGComponent>);
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGComponent>) -> Ptr<brunsli_JPEGComponent>;
 }
 impl brunsli_JPEGComponentImpl for Ptr<brunsli_JPEGComponent> {
+    fn construct(&self) {
+        field!((*self), id).write(0);
+        field!((*self), h_samp_factor).write(1);
+        field!((*self), v_samp_factor).write(1);
+        field!((*self), quant_idx).write(0_u8);
+        field!((*self), width_in_blocks).write(0_u32);
+        field!((*self), height_in_blocks).write(0_u32);
+        field!((*self), num_blocks).write(0_u32);
+        field!((*self), coeffs).write(Vec::new());
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGComponent>) {
+        field!((*self), id).write({ (*_a0.upgrade().deref()).id });
+        field!((*self), h_samp_factor).write({ (*_a0.upgrade().deref()).h_samp_factor });
+        field!((*self), v_samp_factor).write({ (*_a0.upgrade().deref()).v_samp_factor });
+        field!((*self), quant_idx).write({ (*_a0.upgrade().deref()).quant_idx });
+        field!((*self), width_in_blocks).write({ (*_a0.upgrade().deref()).width_in_blocks });
+        field!((*self), height_in_blocks).write({ (*_a0.upgrade().deref()).height_in_blocks });
+        field!((*self), num_blocks).write({ (*_a0.upgrade().deref()).num_blocks });
+        field!((*self), coeffs).write(field!(_a0, coeffs).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGComponent>) -> Ptr<brunsli_JPEGComponent> {
         field!((*self), id).write({ (*_a0.upgrade().deref()).id });
         field!((*self), h_samp_factor).write({ (*_a0.upgrade().deref()).h_samp_factor });
@@ -13931,9 +13794,61 @@ impl brunsli_JPEGComponentImpl for Ptr<brunsli_JPEGComponent> {
     }
 }
 pub trait brunsli_JPEGDataImpl {
+    fn construct(&self);
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGData>);
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGData>) -> Ptr<brunsli_JPEGData>;
 }
 impl brunsli_JPEGDataImpl for Ptr<brunsli_JPEGData> {
+    fn construct(&self) {
+        field!((*self), width).write(0);
+        field!((*self), height).write(0);
+        field!((*self), version).write(2);
+        field!((*self), max_h_samp_factor).write(1);
+        field!((*self), max_v_samp_factor).write(1);
+        field!((*self), MCU_rows).write(0);
+        field!((*self), MCU_cols).write(0);
+        field!((*self), restart_interval).write(0);
+        field!((*self), app_data).write(Vec::new());
+        field!((*self), com_data).write(Vec::new());
+        field!((*self), quant).write(Vec::new());
+        field!((*self), huffman_code).write(Vec::new());
+        field!((*self), components).write(Vec::new());
+        field!((*self), scan_info).write(Vec::new());
+        field!((*self), marker_order).write(Vec::new());
+        field!((*self), inter_marker_data).write(Vec::new());
+        field!((*self), tail_data).write(Vec::new());
+        field!((*self), original_jpg).write(Ptr::<u8>::null());
+        field!((*self), original_jpg_size).write(0_usize);
+        field!((*self), error).write(brunsli_JPEGReadError_OK);
+        field!((*self), has_zero_padding_bit).write(false);
+        field!((*self), padding_bits).write(Vec::new());
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGData>) {
+        field!((*self), width).write({ (*_a0.upgrade().deref()).width });
+        field!((*self), height).write({ (*_a0.upgrade().deref()).height });
+        field!((*self), version).write({ (*_a0.upgrade().deref()).version });
+        field!((*self), max_h_samp_factor).write({ (*_a0.upgrade().deref()).max_h_samp_factor });
+        field!((*self), max_v_samp_factor).write({ (*_a0.upgrade().deref()).max_v_samp_factor });
+        field!((*self), MCU_rows).write({ (*_a0.upgrade().deref()).MCU_rows });
+        field!((*self), MCU_cols).write({ (*_a0.upgrade().deref()).MCU_cols });
+        field!((*self), restart_interval).write({ (*_a0.upgrade().deref()).restart_interval });
+        field!((*self), app_data).write(field!(_a0, app_data).with_mut(std::mem::take));
+        field!((*self), com_data).write(field!(_a0, com_data).with_mut(std::mem::take));
+        field!((*self), quant).write(field!(_a0, quant).with_mut(std::mem::take));
+        field!((*self), huffman_code).write(field!(_a0, huffman_code).with_mut(std::mem::take));
+        field!((*self), components).write(field!(_a0, components).with_mut(std::mem::take));
+        field!((*self), scan_info).write(field!(_a0, scan_info).with_mut(std::mem::take));
+        field!((*self), marker_order).write(field!(_a0, marker_order).with_mut(std::mem::take));
+        field!((*self), inter_marker_data)
+            .write(field!(_a0, inter_marker_data).with_mut(std::mem::take));
+        field!((*self), tail_data).write(field!(_a0, tail_data).with_mut(std::mem::take));
+        field!((*self), original_jpg).write({ (*_a0.upgrade().deref()).original_jpg.clone() });
+        field!((*self), original_jpg_size).write({ (*_a0.upgrade().deref()).original_jpg_size });
+        field!((*self), error).write({ (*_a0.upgrade().deref()).error });
+        field!((*self), has_zero_padding_bit)
+            .write({ (*_a0.upgrade().deref()).has_zero_padding_bit });
+        field!((*self), padding_bits).write(field!(_a0, padding_bits).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGData>) -> Ptr<brunsli_JPEGData> {
         field!((*self), width).write({ (*_a0.upgrade().deref()).width });
         field!((*self), height).write({ (*_a0.upgrade().deref()).height });
@@ -13982,9 +13897,14 @@ impl brunsli_JPEGDataImpl for Ptr<brunsli_JPEGData> {
     }
 }
 pub trait brunsli_JPEGOutputImpl {
+    fn construct(&self, cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>, data: AnyPtr);
     fn Write(&self, buf: Ptr<u8>, len: usize) -> bool;
 }
 impl brunsli_JPEGOutputImpl for Ptr<brunsli_JPEGOutput> {
+    fn construct(&self, mut cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>, mut data: AnyPtr) {
+        field!((*self), cb).write((cb).clone());
+        field!((*self), data).write((data).clone());
+    }
     fn Write(&self, mut buf: Ptr<u8>, mut len: usize) -> bool {
         if (len == 0_usize) {
             return true;
@@ -14000,9 +13920,25 @@ impl brunsli_JPEGOutputImpl for Ptr<brunsli_JPEGOutput> {
     }
 }
 pub trait brunsli_JPEGScanInfoImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGScanInfo>);
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGScanInfo>) -> Ptr<brunsli_JPEGScanInfo>;
 }
 impl brunsli_JPEGScanInfoImpl for Ptr<brunsli_JPEGScanInfo> {
+    fn move_from(&self, _a0: Ptr<brunsli_JPEGScanInfo>) {
+        field!((*self), Ss).write({ (*_a0.upgrade().deref()).Ss });
+        field!((*self), Se).write({ (*_a0.upgrade().deref()).Se });
+        field!((*self), Ah).write({ (*_a0.upgrade().deref()).Ah });
+        field!((*self), Al).write({ (*_a0.upgrade().deref()).Al });
+        field!((*self), num_components).write({ (*_a0.upgrade().deref()).num_components });
+        field!((*self), components).write(
+            (0..4)
+                .map(|__i| field_ref!(_a0, components).decay().offset(__i).read())
+                .collect(),
+        );
+        field!((*self), reset_points).write(field!(_a0, reset_points).with_mut(std::mem::take));
+        field!((*self), extra_zero_runs)
+            .write(field!(_a0, extra_zero_runs).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<brunsli_JPEGScanInfo>) -> Ptr<brunsli_JPEGScanInfo> {
         field!((*self), Ss).write({ (*_a0.upgrade().deref()).Ss });
         field!((*self), Se).write({ (*_a0.upgrade().deref()).Se });
@@ -14029,14 +13965,19 @@ impl brunsli_JPEGScanInfoImpl for Ptr<brunsli_JPEGScanInfo> {
     }
 }
 pub trait brunsli_PermutationCoderImpl {
+    fn construct(&self);
     fn Init(&self, values: Vec<u8>);
     fn Clear(&self);
     fn num_bits(&self) -> i32;
     fn Remove(&self, code: usize, value: Ptr<u8>) -> bool;
     fn RemoveValue(&self, value: u8, code: Ptr<i32>, nbits: Ptr<i32>) -> bool;
+    fn move_from(&self, _a0: Ptr<brunsli_PermutationCoder>);
     fn move_assign(&self, _a0: Ptr<brunsli_PermutationCoder>) -> Ptr<brunsli_PermutationCoder>;
 }
 impl brunsli_PermutationCoderImpl for Ptr<brunsli_PermutationCoder> {
+    fn construct(&self) {
+        field!((*self), values_).write(Vec::new());
+    }
     fn Init(&self, mut values: Vec<u8>) {
         field!((*self), values_).with_mut(|__b0| {
             (*__b0) = std::mem::take(&mut values);
@@ -14115,6 +14056,9 @@ impl brunsli_PermutationCoderImpl for Ptr<brunsli_PermutationCoder> {
         };
         return true;
     }
+    fn move_from(&self, _a0: Ptr<brunsli_PermutationCoder>) {
+        field!((*self), values_).write(field!(_a0, values_).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<brunsli_PermutationCoder>) -> Ptr<brunsli_PermutationCoder> {
         field!((*self), values_).with_mut(|__b0| {
             (*__b0) = field!(_a0, values_).with_mut(std::mem::take);
@@ -14123,12 +14067,21 @@ impl brunsli_PermutationCoderImpl for Ptr<brunsli_PermutationCoder> {
     }
 }
 pub trait brunsli_ProbImpl {
+    fn construct(&self);
     fn destructor(&self);
     fn Init(&self, probability: u8);
     fn Add(&self, val: i32);
     fn get_proba(&self) -> u8;
 }
 impl brunsli_ProbImpl for Ptr<brunsli_Prob> {
+    fn construct(&self) {
+        field!((*self), prob8).write(kInitProb_80.with(|rc| *rc.borrow()));
+        field!((*self), total).write(kInitProbCount_81.with(|rc| *rc.borrow()));
+        field!((*self), count).write(
+            (((kInitProb_80.with(|rc| *rc.borrow()) as i32)
+                * (kInitProbCount_81.with(|rc| *rc.borrow()) as i32)) as u16),
+        );
+    }
     fn destructor(&self) {}
     fn Init(&self, mut probability: u8) {
         field!((*self), prob8).write(probability);
@@ -14168,10 +14121,18 @@ impl brunsli_ProbImpl for Ptr<brunsli_Prob> {
     }
 }
 pub trait brunsli_WordSourceImpl {
+    fn construct(&self, data: Ptr<u8>, len: usize, optimistic: bool);
     fn GetNextWord(&self) -> u16;
     fn CanRead(&self, n: usize) -> bool;
 }
 impl brunsli_WordSourceImpl for Ptr<brunsli_WordSource> {
+    fn construct(&self, mut data: Ptr<u8>, mut len: usize, mut optimistic: bool) {
+        field!((*self), data_).write((data).clone());
+        field!((*self), len_).write((len & (!1 as usize)));
+        field!((*self), pos_).write(0_usize);
+        field!((*self), error_).write(false);
+        field!((*self), optimistic_).write(optimistic);
+    }
     fn GetNextWord(&self) -> u16 {
         let mut val: u16 = 0_u16;
         if ((*self).with(|__s| __s.pos_) < (*self).with(|__s| __s.len_)) {
@@ -14202,12 +14163,23 @@ impl brunsli_WordSourceImpl for Ptr<brunsli_WordSource> {
     }
 }
 pub trait brunsli_internal_dec_AcDcStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_AcDcState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_AcDcState>,
     ) -> Ptr<brunsli_internal_dec_AcDcState>;
 }
 impl brunsli_internal_dec_AcDcStateImpl for Ptr<brunsli_internal_dec_AcDcState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_AcDcState>) {
+        field!((*self), next_mcu_y).write({ (*_a0.upgrade().deref()).next_mcu_y });
+        field!((*self), next_component).write({ (*_a0.upgrade().deref()).next_component });
+        field!((*self), next_iy).write({ (*_a0.upgrade().deref()).next_iy });
+        field!((*self), next_x).write({ (*_a0.upgrade().deref()).next_x });
+        field!((*self), ac_coeffs_order_decoded)
+            .write({ (*_a0.upgrade().deref()).ac_coeffs_order_decoded });
+        field!((*self), ac).write(field!(_a0, ac).with_mut(std::mem::take));
+        field!((*self), dc).write(field!(_a0, dc).with_mut(std::mem::take));
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_AcDcState>,
@@ -14228,12 +14200,29 @@ impl brunsli_internal_dec_AcDcStateImpl for Ptr<brunsli_internal_dec_AcDcState> 
     }
 }
 pub trait brunsli_internal_dec_BitWriterImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_BitWriter>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_BitWriter>,
     ) -> Ptr<brunsli_internal_dec_BitWriter>;
 }
 impl brunsli_internal_dec_BitWriterImpl for Ptr<brunsli_internal_dec_BitWriter> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_BitWriter>) {
+        field!((*self), healthy).write({ (*_a0.upgrade().deref()).healthy });
+        field!((*self), output).write({ (*_a0.upgrade().deref()).output.clone() });
+        field!((*self), chunk).write({
+            let __v: Value<brunsli_internal_dec_OutputChunk> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
+            brunsli_internal_dec_OutputChunkImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, chunk)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
+        field!((*self), pos).write({ (*_a0.upgrade().deref()).pos });
+        field!((*self), put_buffer).write({ (*_a0.upgrade().deref()).put_buffer });
+        field!((*self), put_bits).write({ (*_a0.upgrade().deref()).put_bits });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_BitWriter>,
@@ -14254,12 +14243,21 @@ impl brunsli_internal_dec_BitWriterImpl for Ptr<brunsli_internal_dec_BitWriter> 
     }
 }
 pub trait brunsli_internal_dec_BufferImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_Buffer>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_Buffer>,
     ) -> Ptr<brunsli_internal_dec_Buffer>;
 }
 impl brunsli_internal_dec_BufferImpl for Ptr<brunsli_internal_dec_Buffer> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_Buffer>) {
+        field!((*self), data_len).write({ (*_a0.upgrade().deref()).data_len });
+        field!((*self), borrowed_len).write({ (*_a0.upgrade().deref()).borrowed_len });
+        field!((*self), data).write(field!(_a0, data).with_mut(std::mem::take));
+        field!((*self), external_data).write({ (*_a0.upgrade().deref()).external_data.clone() });
+        field!((*self), external_pos).write({ (*_a0.upgrade().deref()).external_pos });
+        field!((*self), external_len).write({ (*_a0.upgrade().deref()).external_len });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_Buffer>,
@@ -14276,12 +14274,21 @@ impl brunsli_internal_dec_BufferImpl for Ptr<brunsli_internal_dec_Buffer> {
     }
 }
 pub trait brunsli_internal_dec_DCTCodingStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_DCTCodingState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_DCTCodingState>,
     ) -> Ptr<brunsli_internal_dec_DCTCodingState>;
 }
 impl brunsli_internal_dec_DCTCodingStateImpl for Ptr<brunsli_internal_dec_DCTCodingState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_DCTCodingState>) {
+        field!((*self), eob_run_).write({ (*_a0.upgrade().deref()).eob_run_ });
+        field!((*self), cur_ac_huff_).write({ (*_a0.upgrade().deref()).cur_ac_huff_.clone() });
+        field!((*self), refinement_bits_)
+            .write(field!(_a0, refinement_bits_).with_mut(std::mem::take));
+        field!((*self), refinement_bits_count_)
+            .write({ (*_a0.upgrade().deref()).refinement_bits_count_ });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_DCTCodingState>,
@@ -14297,12 +14304,48 @@ impl brunsli_internal_dec_DCTCodingStateImpl for Ptr<brunsli_internal_dec_DCTCod
     }
 }
 pub trait brunsli_internal_dec_EncodeScanStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_EncodeScanState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_EncodeScanState>,
     ) -> Ptr<brunsli_internal_dec_EncodeScanState>;
 }
 impl brunsli_internal_dec_EncodeScanStateImpl for Ptr<brunsli_internal_dec_EncodeScanState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_EncodeScanState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), mcu_y).write({ (*_a0.upgrade().deref()).mcu_y });
+        field!((*self), bw).write({
+            let __v: Value<brunsli_internal_dec_BitWriter> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_BitWriter>::zero_init()));
+            brunsli_internal_dec_BitWriterImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, bw)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), last_dc_coeff).write(Box::new(std::array::from_fn::<_, 4, _>(
+            |__i: usize| (*_a0.upgrade().deref()).last_dc_coeff[(__i) as usize],
+        )));
+        field!((*self), restarts_to_go).write({ (*_a0.upgrade().deref()).restarts_to_go });
+        field!((*self), next_restart_marker)
+            .write({ (*_a0.upgrade().deref()).next_restart_marker });
+        field!((*self), block_scan_index).write({ (*_a0.upgrade().deref()).block_scan_index });
+        field!((*self), coding_state).write({
+            let __v: Value<brunsli_internal_dec_DCTCodingState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_DCTCodingState>::zero_init(),
+            ));
+            brunsli_internal_dec_DCTCodingStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, coding_state)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), extra_zero_runs_pos)
+            .write({ (*_a0.upgrade().deref()).extra_zero_runs_pos });
+        field!((*self), next_extra_zero_run_index)
+            .write({ (*_a0.upgrade().deref()).next_extra_zero_run_index });
+        field!((*self), next_reset_point_pos)
+            .write({ (*_a0.upgrade().deref()).next_reset_point_pos });
+        field!((*self), next_reset_point).write({ (*_a0.upgrade().deref()).next_reset_point });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_EncodeScanState>,
@@ -14341,12 +14384,17 @@ impl brunsli_internal_dec_EncodeScanStateImpl for Ptr<brunsli_internal_dec_Encod
     }
 }
 pub trait brunsli_internal_dec_FallbackStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_FallbackState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_FallbackState>,
     ) -> Ptr<brunsli_internal_dec_FallbackState>;
 }
 impl brunsli_internal_dec_FallbackStateImpl for Ptr<brunsli_internal_dec_FallbackState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_FallbackState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), storage).write(field!(_a0, storage).with_mut(std::mem::take));
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_FallbackState>,
@@ -14359,12 +14407,34 @@ impl brunsli_internal_dec_FallbackStateImpl for Ptr<brunsli_internal_dec_Fallbac
     }
 }
 pub trait brunsli_internal_dec_HistogramDataStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_HistogramDataState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_HistogramDataState>,
     ) -> Ptr<brunsli_internal_dec_HistogramDataState>;
 }
 impl brunsli_internal_dec_HistogramDataStateImpl for Ptr<brunsli_internal_dec_HistogramDataState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_HistogramDataState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
+        field!((*self), max_run_length_prefix)
+            .write({ (*_a0.upgrade().deref()).max_run_length_prefix });
+        field!((*self), entropy).write(
+            field!(_a0, entropy)
+                .with_mut(|__v: &mut Option<Value<brunsli_HuffmanDecodingData>>| __v.take()),
+        );
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
+        field!((*self), counts).write(field!(_a0, counts).with_mut(std::mem::take));
+        field!((*self), arena).write({
+            let __v: Value<brunsli_Arena_brunsli_HuffmanCode_> = Rc::new(RefCell::new(
+                <brunsli_Arena_brunsli_HuffmanCode_>::zero_init(),
+            ));
+            brunsli_Arena_brunsli_HuffmanCode_Impl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, arena)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_HistogramDataState>,
@@ -14391,12 +14461,94 @@ impl brunsli_internal_dec_HistogramDataStateImpl for Ptr<brunsli_internal_dec_Hi
     }
 }
 pub trait brunsli_internal_dec_InternalStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_InternalState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_InternalState>,
     ) -> Ptr<brunsli_internal_dec_InternalState>;
 }
 impl brunsli_internal_dec_InternalStateImpl for Ptr<brunsli_internal_dec_InternalState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_InternalState>) {
+        field!((*self), ac_dc).write({
+            let __v: Value<brunsli_internal_dec_AcDcState> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_AcDcState>::zero_init()));
+            brunsli_internal_dec_AcDcStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, ac_dc)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), section).write({ (*_a0.upgrade().deref()).section });
+        field!((*self), header).write({ (*_a0.upgrade().deref()).header.clone() });
+        field!((*self), fallback).write({
+            let __v: Value<brunsli_internal_dec_FallbackState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_FallbackState>::zero_init(),
+            ));
+            brunsli_internal_dec_FallbackStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, fallback)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), section_header).write({ (*_a0.upgrade().deref()).section_header });
+        field!((*self), metadata).write({ (*_a0.upgrade().deref()).metadata.clone() });
+        field!((*self), internals).write({
+            let __v: Value<brunsli_internal_dec_JpegInternalsState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_JpegInternalsState>::zero_init(),
+            ));
+            brunsli_internal_dec_JpegInternalsStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, internals)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), quant).write({
+            let __v: Value<brunsli_internal_dec_QuantDataState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_QuantDataState>::zero_init(),
+            ));
+            brunsli_internal_dec_QuantDataStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, quant)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), histogram).write({
+            let __v: Value<brunsli_internal_dec_HistogramDataState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_HistogramDataState>::zero_init(),
+            ));
+            brunsli_internal_dec_HistogramDataStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, histogram)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), context_map_).write(field!(_a0, context_map_).with_mut(std::mem::take));
+        field!((*self), entropy_codes_).write(field!(_a0, entropy_codes_).with_mut(std::mem::take));
+        field!((*self), block_state_).write(field!(_a0, block_state_).with_mut(std::mem::take));
+        field!((*self), is_meta_warm).write({ (*_a0.upgrade().deref()).is_meta_warm });
+        field!((*self), shallow_histograms).write({ (*_a0.upgrade().deref()).shallow_histograms });
+        field!((*self), num_contexts).write({ (*_a0.upgrade().deref()).num_contexts });
+        field!((*self), num_histograms).write({ (*_a0.upgrade().deref()).num_histograms });
+        field!((*self), subdecoders_initialized)
+            .write({ (*_a0.upgrade().deref()).subdecoders_initialized });
+        field!((*self), ans_decoder).write({ (*_a0.upgrade().deref()).ans_decoder });
+        field!((*self), bit_reader).write({ (*_a0.upgrade().deref()).bit_reader });
+        field!((*self), arith_decoder).write({ (*_a0.upgrade().deref()).arith_decoder });
+        field!((*self), result).write({ (*_a0.upgrade().deref()).result });
+        field!((*self), last_stage).write({ (*_a0.upgrade().deref()).last_stage });
+        field!((*self), buffer).write({
+            let __v: Value<brunsli_internal_dec_Buffer> =
+                Rc::new(RefCell::new(<brunsli_internal_dec_Buffer>::zero_init()));
+            brunsli_internal_dec_BufferImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, buffer)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), serialization).write({
+            let __v: Value<brunsli_internal_dec_SerializationState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_SerializationState>::zero_init(),
+            ));
+            brunsli_internal_dec_SerializationStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, serialization)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_InternalState>,
@@ -14471,12 +14623,42 @@ impl brunsli_internal_dec_InternalStateImpl for Ptr<brunsli_internal_dec_Interna
     }
 }
 pub trait brunsli_internal_dec_JpegInternalsStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_JpegInternalsState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_JpegInternalsState>,
     ) -> Ptr<brunsli_internal_dec_JpegInternalsState>;
 }
 impl brunsli_internal_dec_JpegInternalsStateImpl for Ptr<brunsli_internal_dec_JpegInternalsState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_JpegInternalsState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), have_dri).write({ (*_a0.upgrade().deref()).have_dri });
+        field!((*self), num_scans).write({ (*_a0.upgrade().deref()).num_scans });
+        field!((*self), dht_count).write({ (*_a0.upgrade().deref()).dht_count });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
+        field!((*self), is_known_last_huffman_code)
+            .write({ (*_a0.upgrade().deref()).is_known_last_huffman_code });
+        field!((*self), terminal_huffman_code_count)
+            .write({ (*_a0.upgrade().deref()).terminal_huffman_code_count });
+        field!((*self), is_dc_table).write({ (*_a0.upgrade().deref()).is_dc_table });
+        field!((*self), total_count).write({ (*_a0.upgrade().deref()).total_count });
+        field!((*self), space).write({ (*_a0.upgrade().deref()).space });
+        field!((*self), max_len).write({ (*_a0.upgrade().deref()).max_len });
+        field!((*self), max_count).write({ (*_a0.upgrade().deref()).max_count });
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
+        field!((*self), p).write({
+            let __v: Value<brunsli_PermutationCoder> =
+                Rc::new(RefCell::new(<brunsli_PermutationCoder>::zero_init()));
+            brunsli_PermutationCoderImpl::move_from(&__v.as_pointer(), { field_ptr!(_a0, p) });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        field!((*self), varint).write({ (*_a0.upgrade().deref()).varint });
+        field!((*self), j).write({ (*_a0.upgrade().deref()).j });
+        field!((*self), last_block_idx).write({ (*_a0.upgrade().deref()).last_block_idx });
+        field!((*self), last_num).write({ (*_a0.upgrade().deref()).last_num });
+        field!((*self), num_padding_bits).write({ (*_a0.upgrade().deref()).num_padding_bits });
+        field!((*self), intermarker_length).write({ (*_a0.upgrade().deref()).intermarker_length });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_JpegInternalsState>,
@@ -14529,12 +14711,53 @@ impl brunsli_internal_dec_MetadataStateImpl for Ptr<brunsli_internal_dec_Metadat
     }
 }
 pub trait brunsli_internal_dec_OutputChunkImpl {
+    fn construct_2(&self, data: Ptr<u8>, size: usize);
+    fn construct_3(&self, size: usize);
+    fn construct_1(&self, bytes: Vec<u8>);
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_OutputChunk>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_OutputChunk>,
     ) -> Ptr<brunsli_internal_dec_OutputChunk>;
+    fn construct_4(&self, bytes: Ptr<Vec<u8>>);
 }
 impl brunsli_internal_dec_OutputChunkImpl for Ptr<brunsli_internal_dec_OutputChunk> {
+    fn construct_2(&self, mut data: Ptr<u8>, mut size: usize) {
+        field!((*self), next).write((data).clone());
+        field!((*self), len).write(size);
+        field!((*self), buffer).write(None);
+    }
+    fn construct_3(&self, mut size: usize) {
+        field!((*self), next).write(Ptr::<u8>::null());
+        field!((*self), len).write(0_usize);
+        field!((*self), buffer).write(None);
+        {
+            let _p: Ptr<_> = Ptr::alloc(Vec::from_fn(size, |_| 0_u8));
+            field_ptr!((*self), buffer).write(_p.to_owned_opt())
+        };
+        let __rhs = (*self).with(|__s| __s.buffer.clone()).as_pointer().decay();
+        field!((*self), next).write(__rhs);
+        field!((*self), len).write(size);
+    }
+    fn construct_1(&self, bytes: Vec<u8>) {
+        let bytes: Value<Vec<u8>> = Rc::new(RefCell::new(bytes));
+        field!((*self), next).write(Ptr::<u8>::null());
+        field!((*self), len).write(0_usize);
+        field!((*self), buffer).write(None);
+        {
+            let _p: Ptr<_> = Ptr::alloc(({ (*bytes.borrow()).clone() }));
+            field_ptr!((*self), buffer).write(_p.to_owned_opt())
+        };
+        let __rhs = (*self).with(|__s| __s.buffer.clone()).as_pointer().decay();
+        field!((*self), next).write(__rhs);
+        field!((*self), len).write({ (*bytes.borrow()).len() });
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_OutputChunk>) {
+        field!((*self), next).write({ (*_a0.upgrade().deref()).next.clone() });
+        field!((*self), len).write({ (*_a0.upgrade().deref()).len });
+        field!((*self), buffer)
+            .write(field!(_a0, buffer).with_mut(|__v: &mut Option<Value<Vec<u8>>>| __v.take()));
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_OutputChunk>,
@@ -14546,14 +14769,33 @@ impl brunsli_internal_dec_OutputChunkImpl for Ptr<brunsli_internal_dec_OutputChu
         });
         return (*self).clone();
     }
+    fn construct_4(&self, bytes: Ptr<Vec<u8>>) {
+        field!((*self), next).write(Ptr::<u8>::null());
+        field!((*self), len).write((*bytes.upgrade().deref()).len());
+        field!((*self), buffer).write(None);
+        let mut src: AnyPtr = (bytes.decay()).to_any();
+        field!((*self), next).write(src.reinterpret_cast::<u8>());
+    }
 }
 pub trait brunsli_internal_dec_QuantDataStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_QuantDataState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_QuantDataState>,
     ) -> Ptr<brunsli_internal_dec_QuantDataState>;
 }
 impl brunsli_internal_dec_QuantDataStateImpl for Ptr<brunsli_internal_dec_QuantDataState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_QuantDataState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), br).write({ (*_a0.upgrade().deref()).br.clone() });
+        field!((*self), i).write({ (*_a0.upgrade().deref()).i });
+        field!((*self), j).write({ (*_a0.upgrade().deref()).j });
+        field!((*self), data_precision).write({ (*_a0.upgrade().deref()).data_precision });
+        field!((*self), vs).write({ (*_a0.upgrade().deref()).vs });
+        field!((*self), delta).write({ (*_a0.upgrade().deref()).delta });
+        field!((*self), sign).write({ (*_a0.upgrade().deref()).sign });
+        field!((*self), predictor).write(field!(_a0, predictor).with_mut(std::mem::take));
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_QuantDataState>,
@@ -14573,12 +14815,39 @@ impl brunsli_internal_dec_QuantDataStateImpl for Ptr<brunsli_internal_dec_QuantD
     }
 }
 pub trait brunsli_internal_dec_SerializationStateImpl {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_SerializationState>);
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_SerializationState>,
     ) -> Ptr<brunsli_internal_dec_SerializationState>;
 }
 impl brunsli_internal_dec_SerializationStateImpl for Ptr<brunsli_internal_dec_SerializationState> {
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_SerializationState>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), output_queue).write(field!(_a0, output_queue).with_mut(std::mem::take));
+        field!((*self), section_index).write({ (*_a0.upgrade().deref()).section_index });
+        field!((*self), dht_index).write({ (*_a0.upgrade().deref()).dht_index });
+        field!((*self), dqt_index).write({ (*_a0.upgrade().deref()).dqt_index });
+        field!((*self), app_index).write({ (*_a0.upgrade().deref()).app_index });
+        field!((*self), com_index).write({ (*_a0.upgrade().deref()).com_index });
+        field!((*self), data_index).write({ (*_a0.upgrade().deref()).data_index });
+        field!((*self), scan_index).write({ (*_a0.upgrade().deref()).scan_index });
+        field!((*self), dc_huff_table).write(field!(_a0, dc_huff_table).with_mut(std::mem::take));
+        field!((*self), ac_huff_table).write(field!(_a0, ac_huff_table).with_mut(std::mem::take));
+        field!((*self), pad_bits).write({ (*_a0.upgrade().deref()).pad_bits.clone() });
+        field!((*self), pad_bits_end).write({ (*_a0.upgrade().deref()).pad_bits_end.clone() });
+        field!((*self), seen_dri_marker).write({ (*_a0.upgrade().deref()).seen_dri_marker });
+        field!((*self), is_progressive).write({ (*_a0.upgrade().deref()).is_progressive });
+        field!((*self), scan_state).write({
+            let __v: Value<brunsli_internal_dec_EncodeScanState> = Rc::new(RefCell::new(
+                <brunsli_internal_dec_EncodeScanState>::zero_init(),
+            ));
+            brunsli_internal_dec_EncodeScanStateImpl::move_from(&__v.as_pointer(), {
+                field_ptr!(_a0, scan_state)
+            });
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+    }
     fn move_assign(
         &self,
         _a0: Ptr<brunsli_internal_dec_SerializationState>,
@@ -14614,11 +14883,48 @@ impl brunsli_internal_dec_SerializationStateImpl for Ptr<brunsli_internal_dec_Se
     }
 }
 pub trait brunsli_internal_dec_StateImpl {
+    fn construct(&self) {
+        unimplemented!()
+    }
     fn destructor(&self) {
         unimplemented!()
     }
 }
 impl brunsli_internal_dec_StateImpl for Ptr<brunsli_internal_dec_State> {
+    fn construct(&self) {
+        field!((*self), stage).write(brunsli_internal_dec_Stage_SIGNATURE);
+        field!((*self), tags_met).write(0_u32);
+        field!((*self), skip_tags).write(0_u32);
+        field!((*self), data).write(Ptr::<u8>::null());
+        field!((*self), len).write(0_usize);
+        field!((*self), pos).write(0_usize);
+        field!((*self), context_map).write(Ptr::<u8>::null());
+        field!((*self), entropy_codes).write(Ptr::<brunsli_ANSDecodingData>::null());
+        field!((*self), use_legacy_context_model).write(false);
+        field!((*self), is_storage_allocated).write(false);
+        field!((*self), meta).write(Vec::new());
+        field!((*self), internal)
+            .write(Ptr::alloc(<brunsli_internal_dec_InternalState>::default()).to_owned_opt());
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_State>) {
+        field!((*self), stage).write({ (*_a0.upgrade().deref()).stage });
+        field!((*self), tags_met).write({ (*_a0.upgrade().deref()).tags_met });
+        field!((*self), skip_tags).write({ (*_a0.upgrade().deref()).skip_tags });
+        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
+        field!((*self), len).write({ (*_a0.upgrade().deref()).len });
+        field!((*self), pos).write({ (*_a0.upgrade().deref()).pos });
+        field!((*self), context_map).write({ (*_a0.upgrade().deref()).context_map.clone() });
+        field!((*self), entropy_codes).write({ (*_a0.upgrade().deref()).entropy_codes.clone() });
+        field!((*self), use_legacy_context_model)
+            .write({ (*_a0.upgrade().deref()).use_legacy_context_model });
+        field!((*self), is_storage_allocated)
+            .write({ (*_a0.upgrade().deref()).is_storage_allocated });
+        field!((*self), meta).write(field!(_a0, meta).with_mut(std::mem::take));
+        field!((*self), internal)
+            .write(field!(_a0, internal).with_mut(
+                |__v: &mut Option<Value<brunsli_internal_dec_InternalState>>| __v.take(),
+            ));
+    }
     fn destructor(&self) {}
 }
 pub fn __cpp2rust_init_globals() {

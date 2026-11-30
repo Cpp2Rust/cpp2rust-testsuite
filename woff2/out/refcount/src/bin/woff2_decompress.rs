@@ -223,7 +223,7 @@ thread_local!(
             | (('l' as i8) as i32)) as u32),
     ])));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(24)]
 pub struct woff2_Buffer {
     #[offset(0)]
@@ -233,15 +233,6 @@ pub struct woff2_Buffer {
     length_: usize,
     #[offset(16)]
     offset_: usize,
-}
-impl woff2_Buffer {
-    pub fn new(mut data: Ptr<u8>, mut len: usize) -> Self {
-        Self {
-            buffer_: (data).clone(),
-            length_: len,
-            offset_: 0_usize,
-        }
-    }
 }
 pub fn Size255UShort_9(mut value: u16) -> usize {
     let mut result: usize = 3_usize;
@@ -419,7 +410,7 @@ thread_local!(
 thread_local!(
     pub static kSfntEntrySize_24: Value<usize> = Rc::new(RefCell::new(16_usize));
 );
-#[derive(Copy, Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(12)]
 pub struct woff2_Point {
     #[offset(0)]
@@ -429,7 +420,7 @@ pub struct woff2_Point {
     #[offset(8)]
     pub on_curve: bool,
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(40)]
 pub struct woff2_Table {
     #[offset(0)]
@@ -526,7 +517,7 @@ pub trait woff2_WOFF2Out {
     fn Write_3(&mut self, buf: AnyPtr, offset: usize, n: usize) -> bool;
     fn Size(&mut self) -> usize;
 }
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(32)]
 pub struct woff2_WOFF2StringOut {
     #[offset(8)]
@@ -537,8 +528,7 @@ pub struct woff2_WOFF2StringOut {
     #[offset(24)]
     offset_: usize,
 }
-impl woff2_WOFF2StringOut {}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, Default)]
+#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
 #[byte_size(32)]
 pub struct woff2_WOFF2MemoryOut {
     #[offset(8)]
@@ -549,7 +539,6 @@ pub struct woff2_WOFF2MemoryOut {
     #[offset(24)]
     offset_: usize,
 }
-impl woff2_WOFF2MemoryOut {}
 pub fn Round4_29(mut value: u64) -> u64 {
     if ((<u64>::MAX as u64).wrapping_sub(value) < 3_u64) {
         return value;
@@ -650,7 +639,9 @@ thread_local!(
     pub static kMaxPlausibleCompressionRatio_54: Value<f32> =
         Rc::new(RefCell::new((100_f64 as f32)));
 );
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(40)]
 pub struct TtcFont_55 {
     #[offset(0)]
@@ -663,17 +654,9 @@ pub struct TtcFont_55 {
     #[byte_size(24)]
     pub table_indices: Vec<u16>,
 }
-impl TtcFont_55 {
-    pub fn move_from(_a0: Ptr<TtcFont_55>) -> Self {
-        Self {
-            flavor: { (*_a0.upgrade().deref()).flavor },
-            dst_offset: { (*_a0.upgrade().deref()).dst_offset },
-            header_checksum: { (*_a0.upgrade().deref()).header_checksum },
-            table_indices: field!(_a0, table_indices).with_mut(std::mem::take),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(80)]
 pub struct WOFF2Header_56 {
     #[offset(0)]
@@ -695,21 +678,9 @@ pub struct WOFF2Header_56 {
     #[byte_size(24)]
     pub ttc_fonts: Vec<TtcFont_55>,
 }
-impl WOFF2Header_56 {
-    pub fn move_from(_a0: Ptr<WOFF2Header_56>) -> Self {
-        Self {
-            flavor: { (*_a0.upgrade().deref()).flavor },
-            header_version: { (*_a0.upgrade().deref()).header_version },
-            num_tables: { (*_a0.upgrade().deref()).num_tables },
-            compressed_offset: { (*_a0.upgrade().deref()).compressed_offset },
-            compressed_length: { (*_a0.upgrade().deref()).compressed_length },
-            uncompressed_size: { (*_a0.upgrade().deref()).uncompressed_size },
-            tables: field!(_a0, tables).with_mut(std::mem::take),
-            ttc_fonts: field!(_a0, ttc_fonts).with_mut(std::mem::take),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(80)]
 pub struct WOFF2FontInfo_57 {
     #[offset(0)]
@@ -725,19 +696,9 @@ pub struct WOFF2FontInfo_57 {
     #[byte_size(48)]
     pub table_entry_by_tag: Map<u32, (Value<u32>, Value<u32>)>,
 }
-impl WOFF2FontInfo_57 {
-    pub fn move_from(_a0: Ptr<WOFF2FontInfo_57>) -> Self {
-        Self {
-            num_glyphs: { (*_a0.upgrade().deref()).num_glyphs },
-            index_format: { (*_a0.upgrade().deref()).index_format },
-            num_hmetrics: { (*_a0.upgrade().deref()).num_hmetrics },
-            x_mins: field!(_a0, x_mins).with_mut(std::mem::take),
-            table_entry_by_tag: field_ptr!(_a0, table_entry_by_tag)
-                .with_mut(|__m: &mut Map<u32, (Value<u32>, Value<u32>)>| std::mem::take(__m)),
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+)]
 #[byte_size(80)]
 pub struct RebuildMetadata_58 {
     #[offset(0)]
@@ -748,20 +709,6 @@ pub struct RebuildMetadata_58 {
     #[offset(32)]
     #[byte_size(48)]
     pub checksums: Map<(Value<u32>, Value<u32>), (Value<(Value<u32>, Value<u32>)>, Value<u32>)>,
-}
-impl RebuildMetadata_58 {
-    pub fn move_from(_a0: Ptr<RebuildMetadata_58>) -> Self {
-        Self {
-            header_checksum: { (*_a0.upgrade().deref()).header_checksum },
-            font_infos: field!(_a0, font_infos).with_mut(std::mem::take),
-            checksums: field_ptr!(_a0, checksums).with_mut(
-                |__m: &mut Map<
-                    (Value<u32>, Value<u32>),
-                    (Value<(Value<u32>, Value<u32>)>, Value<u32>),
-                >| std::mem::take(__m),
-            ),
-        }
-    }
 }
 pub fn WithSign_59(mut flag: i32, mut baseval: i32) -> i32 {
     return if ((flag & 1) != 0) { baseval } else { -baseval };
@@ -1236,9 +1183,13 @@ pub fn ReconstructGlyf_67(
     mut info: Ptr<WOFF2FontInfo_57>,
     mut out: PtrDyn<dyn woff2_WOFF2Out>,
 ) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new({ (data).clone() }, {
-        (glyf_table.with(|__s| __s.transform_length) as usize)
-    })));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, {
+            (glyf_table.with(|__s| __s.transform_length) as usize)
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let version: Value<u16> = Rc::new(RefCell::new(0_u16));
     let substreams: Value<Vec<(Value<Ptr<u8>>, Value<u64>)>> = Rc::new(RefCell::new(Vec::from_fn(
         (kNumSubStreams_68.with(|rc| *rc.borrow()) as usize),
@@ -1321,34 +1272,69 @@ pub fn ReconstructGlyf_67(
             i.prefix_inc();
         }
     }
-    let n_contour_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[0_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[0_usize].1.borrow()) as usize) },
-    )));
-    let n_points_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[1_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[1_usize].1.borrow()) as usize) },
-    )));
-    let flag_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[2_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[2_usize].1.borrow()) as usize) },
-    )));
-    let glyph_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[3_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[3_usize].1.borrow()) as usize) },
-    )));
-    let composite_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[4_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[4_usize].1.borrow()) as usize) },
-    )));
-    let bbox_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[5_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[5_usize].1.borrow()) as usize) },
-    )));
-    let instruction_stream: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (*(*substreams.borrow())[6_usize].0.borrow()).clone() },
-        { ((*(*substreams.borrow())[6_usize].1.borrow()) as usize) },
-    )));
+    let n_contour_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[0_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[0_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let n_points_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[1_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[1_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let flag_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[2_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[2_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let glyph_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[3_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[3_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let composite_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[4_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[4_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let bbox_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[5_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[5_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
+    let instruction_stream: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(
+            &__v.as_pointer(),
+            { (*(*substreams.borrow())[6_usize].0.borrow()).clone() },
+            { ((*(*substreams.borrow())[6_usize].1.borrow()) as usize) },
+        );
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut overlap_bitmap: Ptr<u8> = Ptr::<u8>::null();
     let mut overlap_bitmap_length: u32 = 0_u32;
     if has_overlap_bitmap {
@@ -1776,10 +1762,16 @@ pub fn ReconstructGlyf_67(
                     glyf_checksum.write({ (glyf_checksum.read()).wrapping_add(__tmp_4) })
                 };
                 if (((*n_contours.borrow()) as i32) > 0) {
-                    let x_min_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-                        { ({ (*glyph_buf.borrow()).decay() }).offset((2) as isize) },
-                        { 2_usize },
-                    )));
+                    let x_min_buf: Value<woff2_Buffer> = Rc::new(RefCell::new({
+                        let __v: Value<woff2_Buffer> =
+                            Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+                        woff2_BufferImpl::construct(
+                            &__v.as_pointer(),
+                            { ({ (*glyph_buf.borrow()).decay() }).offset((2) as isize) },
+                            { 2_usize },
+                        );
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                    }));
                     if ((!({
                         woff2_BufferImpl::ReadS16(
                             &x_min_buf.as_pointer(),
@@ -1836,10 +1828,11 @@ pub fn ReadNumHMetrics_70(
     mut data_size: usize,
     mut num_hmetrics: Ptr<u16>,
 ) -> bool {
-    let buffer: Value<woff2_Buffer> =
-        Rc::new(RefCell::new(woff2_Buffer::new({ (data).clone() }, {
-            data_size
-        })));
+    let buffer: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, { data_size });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     if ((((!({ woff2_BufferImpl::Skip(&buffer.as_pointer(), 34_usize) }))
         || (!({ woff2_BufferImpl::ReadU16(&buffer.as_pointer(), (num_hmetrics).clone()) })))
         as i64)
@@ -1858,10 +1851,13 @@ pub fn ReconstructTransformedHmtx_71(
     mut checksum: Ptr<u32>,
     mut out: PtrDyn<dyn woff2_WOFF2Out>,
 ) -> bool {
-    let hmtx_buff_in: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new(
-        { (transformed_buf).clone() },
-        { transformed_size },
-    )));
+    let hmtx_buff_in: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(&__v.as_pointer(), { (transformed_buf).clone() }, {
+            transformed_size
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let hmtx_flags: Value<u8> = Rc::new(RefCell::new(0_u8));
     if ((!({ woff2_BufferImpl::ReadU8(&hmtx_buff_in.as_pointer(), (hmtx_flags.as_pointer())) })
         as i64)
@@ -2516,9 +2512,11 @@ pub fn ReadWOFF2Header_79(
     mut length: usize,
     mut hdr: Ptr<WOFF2Header_56>,
 ) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new({ (data).clone() }, {
-        length
-    })));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, { length });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let signature: Value<u32> = Rc::new(RefCell::new(0_u32));
     if (({
         ((((!({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (signature.as_pointer())) }))
@@ -2977,9 +2975,11 @@ pub fn WriteHeaders_80(
     return true;
 }
 pub fn ComputeWOFF2FinalSize_81(mut data: Ptr<u8>, mut length: usize) -> usize {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(woff2_Buffer::new({ (data).clone() }, {
-        length
-    })));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
+        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, { length });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let total_length: Value<u32> = Rc::new(RefCell::new(0_u32));
     if (!({ woff2_BufferImpl::Skip(&file.as_pointer(), 16_usize) }))
         || (!({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (total_length.as_pointer())) }))
@@ -2994,10 +2994,14 @@ pub fn ConvertWOFF2ToTTF_82(
     mut data: Ptr<u8>,
     mut length: usize,
 ) -> bool {
-    let out: Value<woff2_WOFF2MemoryOut> = Rc::new(RefCell::new(woff2_WOFF2MemoryOut::new(
-        { (result).clone() },
-        { result_length },
-    )));
+    let out: Value<woff2_WOFF2MemoryOut> = Rc::new(RefCell::new({
+        let __v: Value<woff2_WOFF2MemoryOut> =
+            Rc::new(RefCell::new(<woff2_WOFF2MemoryOut>::zero_init()));
+        woff2_WOFF2MemoryOutImpl::construct(&__v.as_pointer(), { (result).clone() }, {
+            result_length
+        });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     return ({
         ConvertWOFF2ToTTF_83(
             data,
@@ -3085,24 +3089,6 @@ pub fn ConvertWOFF2ToTTF_83(
 thread_local!(
     static kNumSubStreams_68: Value<i32> = Rc::new(RefCell::new(7));
 );
-impl woff2_WOFF2StringOut {
-    pub fn new(mut buf: Ptr<Vec<i8>>) -> Self {
-        Self {
-            buf_: (buf).clone(),
-            max_size_: kDefaultMaxSize_28.with(|rc| *rc.borrow()),
-            offset_: 0_usize,
-        }
-    }
-}
-impl woff2_WOFF2MemoryOut {
-    pub fn new(mut buf: Ptr<u8>, mut buf_size: usize) -> Self {
-        Self {
-            buf_: (buf).clone(),
-            buf_size_: buf_size,
-            offset_: 0_usize,
-        }
-    }
-}
 impl woff2_WOFF2StringOut {}
 impl woff2_WOFF2MemoryOut {}
 pub fn GetFileContent_84(filename: Vec<i8>) -> Vec<i8> {
@@ -3243,9 +3229,12 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         .chain(std::iter::once(0))
         .collect(),
     ));
-    let out: Value<woff2_WOFF2StringOut> = Rc::new(RefCell::new(woff2_WOFF2StringOut::new({
-        (output.as_pointer())
-    })));
+    let out: Value<woff2_WOFF2StringOut> = Rc::new(RefCell::new({
+        let __v: Value<woff2_WOFF2StringOut> =
+            Rc::new(RefCell::new(<woff2_WOFF2StringOut>::zero_init()));
+        woff2_WOFF2StringOutImpl::construct(&__v.as_pointer(), { (output.as_pointer()) });
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    }));
     let mut ok: bool = ({
         ConvertWOFF2ToTTF_83(
             (raw_input).clone(),
@@ -3359,9 +3348,20 @@ impl woff2_WOFF2Out for woff2_WOFF2StringOut {
     }
 }
 pub trait RebuildMetadata_58Impl {
+    fn move_from(&self, _a0: Ptr<RebuildMetadata_58>);
     fn move_assign(&self, _a0: Ptr<RebuildMetadata_58>) -> Ptr<RebuildMetadata_58>;
 }
 impl RebuildMetadata_58Impl for Ptr<RebuildMetadata_58> {
+    fn move_from(&self, _a0: Ptr<RebuildMetadata_58>) {
+        field!((*self), header_checksum).write({ (*_a0.upgrade().deref()).header_checksum });
+        field!((*self), font_infos).write(field!(_a0, font_infos).with_mut(std::mem::take));
+        field!((*self), checksums).write(field_ptr!(_a0, checksums).with_mut(
+            |__m: &mut Map<
+                (Value<u32>, Value<u32>),
+                (Value<(Value<u32>, Value<u32>)>, Value<u32>),
+            >| std::mem::take(__m),
+        ));
+    }
     fn move_assign(&self, _a0: Ptr<RebuildMetadata_58>) -> Ptr<RebuildMetadata_58> {
         field!((*self), header_checksum).write({ (*_a0.upgrade().deref()).header_checksum });
         field!((*self), font_infos).with_mut(|__b0| {
@@ -3374,9 +3374,16 @@ impl RebuildMetadata_58Impl for Ptr<RebuildMetadata_58> {
     }
 }
 pub trait TtcFont_55Impl {
+    fn move_from(&self, _a0: Ptr<TtcFont_55>);
     fn move_assign(&self, _a0: Ptr<TtcFont_55>) -> Ptr<TtcFont_55>;
 }
 impl TtcFont_55Impl for Ptr<TtcFont_55> {
+    fn move_from(&self, _a0: Ptr<TtcFont_55>) {
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), dst_offset).write({ (*_a0.upgrade().deref()).dst_offset });
+        field!((*self), header_checksum).write({ (*_a0.upgrade().deref()).header_checksum });
+        field!((*self), table_indices).write(field!(_a0, table_indices).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<TtcFont_55>) -> Ptr<TtcFont_55> {
         field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
         field!((*self), dst_offset).write({ (*_a0.upgrade().deref()).dst_offset });
@@ -3388,9 +3395,20 @@ impl TtcFont_55Impl for Ptr<TtcFont_55> {
     }
 }
 pub trait WOFF2FontInfo_57Impl {
+    fn move_from(&self, _a0: Ptr<WOFF2FontInfo_57>);
     fn move_assign(&self, _a0: Ptr<WOFF2FontInfo_57>) -> Ptr<WOFF2FontInfo_57>;
 }
 impl WOFF2FontInfo_57Impl for Ptr<WOFF2FontInfo_57> {
+    fn move_from(&self, _a0: Ptr<WOFF2FontInfo_57>) {
+        field!((*self), num_glyphs).write({ (*_a0.upgrade().deref()).num_glyphs });
+        field!((*self), index_format).write({ (*_a0.upgrade().deref()).index_format });
+        field!((*self), num_hmetrics).write({ (*_a0.upgrade().deref()).num_hmetrics });
+        field!((*self), x_mins).write(field!(_a0, x_mins).with_mut(std::mem::take));
+        field!((*self), table_entry_by_tag).write(
+            field_ptr!(_a0, table_entry_by_tag)
+                .with_mut(|__m: &mut Map<u32, (Value<u32>, Value<u32>)>| std::mem::take(__m)),
+        );
+    }
     fn move_assign(&self, _a0: Ptr<WOFF2FontInfo_57>) -> Ptr<WOFF2FontInfo_57> {
         field!((*self), num_glyphs).write({ (*_a0.upgrade().deref()).num_glyphs });
         field!((*self), index_format).write({ (*_a0.upgrade().deref()).index_format });
@@ -3405,9 +3423,20 @@ impl WOFF2FontInfo_57Impl for Ptr<WOFF2FontInfo_57> {
     }
 }
 pub trait WOFF2Header_56Impl {
+    fn move_from(&self, _a0: Ptr<WOFF2Header_56>);
     fn move_assign(&self, _a0: Ptr<WOFF2Header_56>) -> Ptr<WOFF2Header_56>;
 }
 impl WOFF2Header_56Impl for Ptr<WOFF2Header_56> {
+    fn move_from(&self, _a0: Ptr<WOFF2Header_56>) {
+        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
+        field!((*self), num_tables).write({ (*_a0.upgrade().deref()).num_tables });
+        field!((*self), compressed_offset).write({ (*_a0.upgrade().deref()).compressed_offset });
+        field!((*self), compressed_length).write({ (*_a0.upgrade().deref()).compressed_length });
+        field!((*self), uncompressed_size).write({ (*_a0.upgrade().deref()).uncompressed_size });
+        field!((*self), tables).write(field!(_a0, tables).with_mut(std::mem::take));
+        field!((*self), ttc_fonts).write(field!(_a0, ttc_fonts).with_mut(std::mem::take));
+    }
     fn move_assign(&self, _a0: Ptr<WOFF2Header_56>) -> Ptr<WOFF2Header_56> {
         field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
         field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
@@ -3425,6 +3454,7 @@ impl WOFF2Header_56Impl for Ptr<WOFF2Header_56> {
     }
 }
 pub trait woff2_BufferImpl {
+    fn construct(&self, data: Ptr<u8>, len: usize);
     fn Skip(&self, n_bytes: usize) -> bool;
     fn Read(&self, data: Ptr<u8>, n_bytes: usize) -> bool;
     fn ReadU8(&self, value: Ptr<u8>) -> bool;
@@ -3441,6 +3471,11 @@ pub trait woff2_BufferImpl {
     fn set_offset(&self, newoffset: usize) -> bool;
 }
 impl woff2_BufferImpl for Ptr<woff2_Buffer> {
+    fn construct(&self, mut data: Ptr<u8>, mut len: usize) {
+        field!((*self), buffer_).write((data).clone());
+        field!((*self), length_).write(len);
+        field!((*self), offset_).write(0_usize);
+    }
     fn Skip(&self, mut n_bytes: usize) -> bool {
         return ({ woff2_BufferImpl::Read(self, Ptr::<u8>::null(), n_bytes) });
     }
@@ -3638,7 +3673,22 @@ impl woff2_TableImpl for Ptr<woff2_Table> {
         return ({ (*self).with(|__s| __s.tag) } < { other.with(|__s| __s.tag) });
     }
 }
+pub trait woff2_WOFF2MemoryOutImpl {
+    fn construct(&self, mut buf: Ptr<u8>, mut buf_size: usize) {
+        unimplemented!()
+    }
+}
+impl woff2_WOFF2MemoryOutImpl for Ptr<woff2_WOFF2MemoryOut> {
+    fn construct(&self, mut buf: Ptr<u8>, mut buf_size: usize) {
+        field!((*self), buf_).write((buf).clone());
+        field!((*self), buf_size_).write(buf_size);
+        field!((*self), offset_).write(0_usize);
+    }
+}
 pub trait woff2_WOFF2StringOutImpl {
+    fn construct(&self, mut buf: Ptr<Vec<i8>>) {
+        unimplemented!()
+    }
     fn MaxSize(&self) -> usize;
     fn SetMaxSize(&self, mut max_size: usize) {
         unimplemented!()
@@ -3647,6 +3697,11 @@ pub trait woff2_WOFF2StringOutImpl {
 impl woff2_WOFF2StringOutImpl for Ptr<woff2_WOFF2StringOut> {
     fn MaxSize(&self) -> usize {
         return (*self).with(|__s| __s.max_size_);
+    }
+    fn construct(&self, mut buf: Ptr<Vec<i8>>) {
+        field!((*self), buf_).write((buf).clone());
+        field!((*self), max_size_).write(kDefaultMaxSize_28.with(|rc| *rc.borrow()));
+        field!((*self), offset_).write(0_usize);
     }
     fn SetMaxSize(&self, mut max_size: usize) {
         field!((*self), max_size_).write(max_size);
