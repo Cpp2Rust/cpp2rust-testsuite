@@ -3416,7 +3416,7 @@ pub const brunsli_internal_dec_SerializationStatus_ERROR: brunsli_internal_dec_S
 pub const brunsli_internal_dec_SerializationStatus_DONE: brunsli_internal_dec_SerializationStatus =
     3;
 #[repr(C)]
-#[derive(FnPtrArg, ZeroInitializationUnsafe)]
+#[derive(FnPtrArg, ZeroInitializationUnsafe, MoveCtorUnsafe)]
 pub struct brunsli_internal_dec_State {
     pub stage: brunsli_internal_dec_Stage,
     pub tags_met: u32,

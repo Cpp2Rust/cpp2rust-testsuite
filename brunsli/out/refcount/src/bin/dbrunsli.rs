@@ -2674,7 +2674,7 @@ pub const brunsli_internal_dec_SerializationStatus_ERROR: brunsli_internal_dec_S
     2;
 pub const brunsli_internal_dec_SerializationStatus_DONE: brunsli_internal_dec_SerializationStatus =
     3;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, MoveCtor)]
 #[byte_size(96)]
 pub struct brunsli_internal_dec_State {
     #[offset(0)]
@@ -14884,6 +14884,9 @@ impl brunsli_internal_dec_SerializationStateImpl for Ptr<brunsli_internal_dec_Se
 }
 pub trait brunsli_internal_dec_StateImpl {
     fn construct(&self) {
+        unimplemented!()
+    }
+    fn move_from(&self, _a0: Ptr<brunsli_internal_dec_State>) {
         unimplemented!()
     }
     fn destructor(&self) {
