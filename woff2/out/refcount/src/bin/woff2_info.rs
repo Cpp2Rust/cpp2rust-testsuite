@@ -223,7 +223,9 @@ thread_local!(
             | (('l' as i8) as i32)) as u32),
     ])));
 );
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(24)]
 pub struct woff2_Buffer {
     #[offset(0)]
@@ -410,7 +412,18 @@ thread_local!(
 thread_local!(
     pub static kSfntEntrySize_24: Value<usize> = Rc::new(RefCell::new(16_usize));
 );
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Copy,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Copyable,
+    Default,
+)]
 #[byte_size(12)]
 pub struct woff2_Point {
     #[offset(0)]
@@ -420,7 +433,9 @@ pub struct woff2_Point {
     #[offset(8)]
     pub on_curve: bool,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Default)]
+#[derive(
+    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+)]
 #[byte_size(40)]
 pub struct woff2_Table {
     #[offset(0)]
@@ -509,8 +524,20 @@ pub fn CollectionHeaderSize_27(mut header_version: u32, mut num_fonts: u32) -> u
     return size;
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(64)]
 pub struct woff2_Font_Table {
     #[offset(0)]
@@ -534,8 +561,20 @@ pub struct woff2_Font_Table {
     pub flag_byte: u8,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(56)]
 pub struct woff2_Font {
     #[offset(0)]
@@ -547,8 +586,20 @@ pub struct woff2_Font {
     pub tables: Map<u32, (Value<u32>, Value<woff2_Font_Table>)>,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, MoveCtor, MoveAssign, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    CopyAssignable,
+    Swappable,
+    Default,
 )]
+#[memberwise(move_constructor, move_assign)]
 #[byte_size(80)]
 pub struct woff2_FontCollection {
     #[offset(0)]
@@ -804,11 +855,8 @@ pub fn ReadTrueTypeCollection_35(
     return true;
 }
 pub fn ReadFont_36(mut data: Ptr<u8>, mut len: usize, mut font: Ptr<woff2_Font>) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
-        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, { len });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font, flavor))) }) {
         return false;
     }
@@ -822,11 +870,8 @@ pub fn ReadFontCollection_37(
     mut len: usize,
     mut font_collection: Ptr<woff2_FontCollection>,
 ) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
-        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-        woff2_BufferImpl::construct(&__v.as_pointer(), { (data).clone() }, { len });
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font_collection, flavor))) }) {
         return false;
     }
@@ -1171,15 +1216,12 @@ pub fn GetGlyphData_47(
         return false;
     }
     let mut index_fmt: i32 = ({ IndexFormat_46((font).clone()) });
-    let loca_buf: Value<woff2_Buffer> = Rc::new(RefCell::new({
-        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-        woff2_BufferImpl::construct(
-            &__v.as_pointer(),
-            { loca_table.with(|__s| __s.data.clone()) },
-            { (loca_table.with(|__s| __s.length) as usize) },
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let loca_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+    woff2_BufferImpl::construct(
+        &loca_buf.as_pointer(),
+        { loca_table.with(|__s| __s.data.clone()) },
+        { (loca_table.with(|__s| __s.length) as usize) },
+    );
     if (index_fmt == 0) {
         let offset1: Value<u16> = Rc::new(RefCell::new(0_u16));
         let offset2: Value<u16> = Rc::new(RefCell::new(0_u16));
@@ -1377,15 +1419,12 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(
         ({ GetFileContent_49({ (*filename.borrow()).clone() }) }),
     ));
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new({
-        let __v: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-        woff2_BufferImpl::construct(
-            &__v.as_pointer(),
-            { input.decay().reinterpret_cast::<u8>() },
-            { ((*input.borrow()).len() - 1) },
-        );
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }));
+    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
+    woff2_BufferImpl::construct(
+        &file.as_pointer(),
+        { input.decay().reinterpret_cast::<u8>() },
+        { ((*input.borrow()).len() - 1) },
+    );
     printf!(b"WOFF2Header\n");
     let signature: Value<u32> = Rc::new(RefCell::new(0_u32));
     let flavor: Value<u32> = Rc::new(RefCell::new(0_u32));
@@ -1820,25 +1859,8 @@ pub trait woff2_FontImpl {
     fn OutputOrderedTags(&self) -> Vec<u32>;
     fn FindTable_2(&self, tag: u32) -> Ptr<woff2_Font_Table>;
     fn FindTable_3(&self, tag: u32) -> Ptr<woff2_Font_Table>;
-    fn move_from(&self, _a0: Ptr<woff2_Font>);
-    fn move_assign(&self, _a0: Ptr<woff2_Font>) -> Ptr<woff2_Font>;
 }
 impl woff2_FontImpl for Ptr<woff2_Font> {
-    fn move_from(&self, _a0: Ptr<woff2_Font>) {
-        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
-        field!((*self), num_tables).write({ (*_a0.upgrade().deref()).num_tables });
-        field!((*self), tables).write(field_ptr!(_a0, tables).with_mut(
-            |__m: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| std::mem::take(__m),
-        ));
-    }
-    fn move_assign(&self, _a0: Ptr<woff2_Font>) -> Ptr<woff2_Font> {
-        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
-        field!((*self), num_tables).write({ (*_a0.upgrade().deref()).num_tables });
-        field!((*self), tables).with_mut(|__b0| {
-            (*__b0) = field!(_a0, tables).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
     fn FindTable_2(&self, tag: u32) -> Ptr<woff2_Font_Table> {
         let tag: Value<u32> = Rc::new(RefCell::new(tag));
         let it: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
@@ -1958,60 +1980,10 @@ impl woff2_FontImpl for Ptr<woff2_Font> {
         return ({ std::mem::take(&mut (*output_order.borrow_mut())) });
     }
 }
-pub trait woff2_FontCollectionImpl {
-    fn move_from(&self, _a0: Ptr<woff2_FontCollection>);
-    fn move_assign(&self, _a0: Ptr<woff2_FontCollection>) -> Ptr<woff2_FontCollection>;
-}
-impl woff2_FontCollectionImpl for Ptr<woff2_FontCollection> {
-    fn move_from(&self, _a0: Ptr<woff2_FontCollection>) {
-        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
-        field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
-        field!((*self), tables).write(field_ptr!(_a0, tables).with_mut(
-            |__m: &mut Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>| std::mem::take(__m),
-        ));
-        field!((*self), fonts).write(field!(_a0, fonts).with_mut(std::mem::take));
-    }
-    fn move_assign(&self, _a0: Ptr<woff2_FontCollection>) -> Ptr<woff2_FontCollection> {
-        field!((*self), flavor).write({ (*_a0.upgrade().deref()).flavor });
-        field!((*self), header_version).write({ (*_a0.upgrade().deref()).header_version });
-        field!((*self), tables).with_mut(|__b0| {
-            (*__b0) = field!(_a0, tables).with_mut(std::mem::take);
-        });
-        field!((*self), fonts).with_mut(|__b0| {
-            (*__b0) = field!(_a0, fonts).with_mut(std::mem::take);
-        });
-        return (*self).clone();
-    }
-}
 pub trait woff2_Font_TableImpl {
     fn IsReused(&self) -> bool;
-    fn move_from(&self, _a0: Ptr<woff2_Font_Table>);
-    fn move_assign(&self, _a0: Ptr<woff2_Font_Table>) -> Ptr<woff2_Font_Table>;
 }
 impl woff2_Font_TableImpl for Ptr<woff2_Font_Table> {
-    fn move_from(&self, _a0: Ptr<woff2_Font_Table>) {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), checksum).write({ (*_a0.upgrade().deref()).checksum });
-        field!((*self), offset).write({ (*_a0.upgrade().deref()).offset });
-        field!((*self), length).write({ (*_a0.upgrade().deref()).length });
-        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
-        field!((*self), buffer).write(field!(_a0, buffer).with_mut(std::mem::take));
-        field!((*self), reuse_of).write({ (*_a0.upgrade().deref()).reuse_of.clone() });
-        field!((*self), flag_byte).write({ (*_a0.upgrade().deref()).flag_byte });
-    }
-    fn move_assign(&self, _a0: Ptr<woff2_Font_Table>) -> Ptr<woff2_Font_Table> {
-        field!((*self), tag).write({ (*_a0.upgrade().deref()).tag });
-        field!((*self), checksum).write({ (*_a0.upgrade().deref()).checksum });
-        field!((*self), offset).write({ (*_a0.upgrade().deref()).offset });
-        field!((*self), length).write({ (*_a0.upgrade().deref()).length });
-        field!((*self), data).write({ (*_a0.upgrade().deref()).data.clone() });
-        field!((*self), buffer).with_mut(|__b0| {
-            (*__b0) = field!(_a0, buffer).with_mut(std::mem::take);
-        });
-        field!((*self), reuse_of).write({ (*_a0.upgrade().deref()).reuse_of.clone() });
-        field!((*self), flag_byte).write({ (*_a0.upgrade().deref()).flag_byte });
-        return (*self).clone();
-    }
     fn IsReused(&self) -> bool {
         return !(((*self).with(|__s| __s.reuse_of.clone())).is_null());
     }
