@@ -122,12 +122,20 @@ pub const brunsli_JPEGReadError_EOB_RUN_TOO_LONG: brunsli_JPEGReadError = 40;
 pub const brunsli_JPEGReadError_IMAGE_TOO_LARGE: brunsli_JPEGReadError = 41;
 pub const brunsli_JPEGReadError_INVALID_QUANT_TBL_PRECISION: brunsli_JPEGReadError = 42;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct brunsli_JPEGQuantTable {
     pub values: [i32; 64],
     pub precision: i32,
     pub index: i32,
     pub is_last: bool,
+}
+impl DefaultConstructibleUnsafe for brunsli_JPEGQuantTable {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.values).write(std::array::from_fn::<_, 64, _>(|_| 0_i32));
+        (&raw mut self.precision).write(0);
+        (&raw mut self.index).write(0);
+        (&raw mut self.is_last).write(true);
+    }
 }
 impl Default for brunsli_JPEGQuantTable {
     fn default() -> Self {
@@ -142,12 +150,20 @@ impl Default for brunsli_JPEGQuantTable {
     }
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe)]
+#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct brunsli_JPEGHuffmanCode {
     pub counts: [i32; 17],
     pub values: [i32; 257],
     pub slot_id: i32,
     pub is_last: bool,
+}
+impl DefaultConstructibleUnsafe for brunsli_JPEGHuffmanCode {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.counts).write(std::array::from_fn::<_, 17, _>(|_| 0_i32));
+        (&raw mut self.values).write(std::array::from_fn::<_, 257, _>(|_| 0_i32));
+        (&raw mut self.slot_id).write(0);
+        (&raw mut self.is_last).write(true);
+    }
 }
 impl Default for brunsli_JPEGHuffmanCode {
     fn default() -> Self {
@@ -168,8 +184,8 @@ impl Default for brunsli_JPEGHuffmanCode {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_JPEGComponentScanInfo {
@@ -184,8 +200,8 @@ pub struct brunsli_JPEGComponentScanInfo {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
@@ -201,10 +217,9 @@ pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_JPEGScanInfo {
     pub Ss: i32,
     pub Se: i32,
@@ -214,6 +229,20 @@ pub struct brunsli_JPEGScanInfo {
     pub components: [brunsli_JPEGComponentScanInfo; 4],
     pub reset_points: Vec<i32>,
     pub extra_zero_runs: Vec<brunsli_JPEGScanInfo_ExtraZeroRunInfo>,
+}
+impl DefaultConstructibleUnsafe for brunsli_JPEGScanInfo {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.Ss).write(0_i32);
+        (&raw mut self.Se).write(0_i32);
+        (&raw mut self.Ah).write(0_i32);
+        (&raw mut self.Al).write(0_i32);
+        (&raw mut self.num_components).write(0_usize);
+        (&raw mut self.components).write(std::array::from_fn::<_, 4, _>(|_| {
+            <brunsli_JPEGComponentScanInfo>::default()
+        }));
+        (&raw mut self.reset_points).write(Vec::new());
+        (&raw mut self.extra_zero_runs).write(Vec::new());
+    }
 }
 impl Default for brunsli_JPEGScanInfo {
     fn default() -> Self {
@@ -242,10 +271,9 @@ impl Default for brunsli_JPEGScanInfo {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_JPEGComponent {
     pub id: i32,
     pub h_samp_factor: i32,
@@ -256,8 +284,8 @@ pub struct brunsli_JPEGComponent {
     pub num_blocks: u32,
     pub coeffs: Vec<i16>,
 }
-impl brunsli_JPEGComponent {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_JPEGComponent {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.id).write(0);
         (&raw mut self.h_samp_factor).write(1);
         (&raw mut self.v_samp_factor).write(1);
@@ -273,7 +301,7 @@ impl Default for brunsli_JPEGComponent {
         unsafe {
             {
                 let mut __v: brunsli_JPEGComponent = <brunsli_JPEGComponent>::zero_init();
-                brunsli_JPEGComponent::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -288,10 +316,9 @@ impl Default for brunsli_JPEGComponent {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_JPEGData {
     pub width: i32,
     pub height: i32,
@@ -316,8 +343,8 @@ pub struct brunsli_JPEGData {
     pub has_zero_padding_bit: bool,
     pub padding_bits: Vec<i32>,
 }
-impl brunsli_JPEGData {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_JPEGData {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.width).write(0);
         (&raw mut self.height).write(0);
         (&raw mut self.version).write(2);
@@ -347,7 +374,7 @@ impl Default for brunsli_JPEGData {
         unsafe {
             {
                 let mut __v: brunsli_JPEGData = <brunsli_JPEGData>::zero_init();
-                brunsli_JPEGData::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -1168,23 +1195,22 @@ pub static mut kInitProb_80: std::cell::LazyCell<u8> =
 pub static mut kInitProbCount_81: std::cell::LazyCell<u8> =
     std::cell::LazyCell::new(|| unsafe { 3_u8 });
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    MovableUnsafe,
+)]
+#[memberwise(copy_assign)]
 pub struct brunsli_Prob {
     prob8: u8,
     total: u8,
     count: u16,
 }
 impl brunsli_Prob {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.prob8).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProb_80)));
-        (&raw mut self.total)
-            .write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProbCount_81)));
-        (&raw mut self.count).write(
-            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProb_80)) as i32)
-                * ((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProbCount_81)) as i32))
-                as u16),
-        );
-    }
     pub unsafe fn Init(&mut self, mut probability: u8) {
         self.prob8 = probability;
         self.total = (*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProbCount_81));
@@ -1216,6 +1242,18 @@ impl brunsli_Prob {
         return self.prob8;
     }
 }
+impl DefaultConstructibleUnsafe for brunsli_Prob {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.prob8).write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProb_80)));
+        (&raw mut self.total)
+            .write((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProbCount_81)));
+        (&raw mut self.count).write(
+            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProb_80)) as i32)
+                * ((*std::cell::LazyCell::force_mut(&mut *&raw mut kInitProbCount_81)) as i32))
+                as u16),
+        );
+    }
+}
 impl DestructibleUnsafe for brunsli_Prob {
     unsafe fn destroy(&mut self) {}
 }
@@ -1224,7 +1262,7 @@ impl Default for brunsli_Prob {
         unsafe {
             {
                 let mut __v: brunsli_Prob = <brunsli_Prob>::zero_init();
-                brunsli_Prob::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -1609,10 +1647,9 @@ pub unsafe fn IsEmptyBlockContext_106(mut prev: *const i32, mut x: i32) -> i32 {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_ComponentStateDC {
     pub width: i32,
     #[destroy]
@@ -1625,9 +1662,18 @@ pub struct brunsli_ComponentStateDC {
     pub prev_sign: Vec<i32>,
 }
 impl brunsli_ComponentStateDC {
-    pub unsafe fn construct(&mut self) {
+    pub unsafe fn SetWidth(&mut self, mut w: i32) {
+        self.width = w;
+        self.prev_is_nonempty.resize((((w) + (1)) as usize), 1);
+        self.prev_abs_coeff
+            .resize_with((((w) + (3)) as usize), || 0_i32);
+        self.prev_sign.resize_with((((w) + (1)) as usize), || 0_i32);
+    }
+}
+impl DefaultConstructibleUnsafe for brunsli_ComponentStateDC {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.width).write(0);
-        brunsli_Prob::construct(&mut self.is_zero_prob);
+        DefaultConstructibleUnsafe::default_constructor(&mut self.is_zero_prob);
         (&raw mut self.is_empty_block_prob).write(Vec::from_fn(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumIsEmptyBlockContexts_105))
                 as usize),
@@ -1641,20 +1687,13 @@ impl brunsli_ComponentStateDC {
         (&raw mut self.prev_sign).write(Vec::new());
         (unsafe { brunsli_ComponentStateDC::InitAll(self) });
     }
-    pub unsafe fn SetWidth(&mut self, mut w: i32) {
-        self.width = w;
-        self.prev_is_nonempty.resize((((w) + (1)) as usize), 1);
-        self.prev_abs_coeff
-            .resize_with((((w) + (3)) as usize), || 0_i32);
-        self.prev_sign.resize_with((((w) + (1)) as usize), || 0_i32);
-    }
 }
 impl Default for brunsli_ComponentStateDC {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: brunsli_ComponentStateDC = <brunsli_ComponentStateDC>::zero_init();
-                brunsli_ComponentStateDC::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -1669,10 +1708,9 @@ impl Default for brunsli_ComponentStateDC {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_ComponentState {
     pub width: i32,
     pub context_offset: i32,
@@ -1690,43 +1728,6 @@ pub struct brunsli_ComponentState {
     pub prev_sign: Vec<i32>,
 }
 impl brunsli_ComponentState {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.width).write(0);
-        (&raw mut self.context_offset).write(0_i32);
-        (&raw mut self.order).write([0_u32; 64]);
-        (&raw mut self.mult_row).write([0_i32; 64]);
-        (&raw mut self.mult_col).write([0_i32; 64]);
-        (&raw mut self.is_zero_prob).write(Vec::from_fn(
-            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumNonzeroBuckets_90)) as i32)
-                * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)))
-                as usize),
-            |_| <brunsli_Prob>::default(),
-        ));
-        (&raw mut self.sign_prob).write(Vec::from_fn(
-            ((((2_usize).wrapping_mul(
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kMaxAverageContext_82)),
-            ) as usize)
-                .wrapping_add(1_usize)) as usize)
-                .wrapping_mul(
-                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize),
-                ),
-            |_| <brunsli_Prob>::default(),
-        ));
-        (&raw mut self.num_nonzero_prob).write(std::array::from_fn::<_, 2016, _>(|_| {
-            let mut __v: brunsli_Prob = <brunsli_Prob>::zero_init();
-            brunsli_Prob::construct(&mut __v);
-            __v
-        }));
-        (&raw mut self.first_extra_bit_prob).write(Vec::from_fn(
-            (((10) * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3))) as usize),
-            |_| <brunsli_Prob>::default(),
-        ));
-        (&raw mut self.prev_is_nonempty).write(Vec::new());
-        (&raw mut self.prev_num_nonzeros).write(Vec::new());
-        (&raw mut self.prev_abs_coeff).write(Vec::new());
-        (&raw mut self.prev_sign).write(Vec::new());
-        (unsafe { brunsli_ComponentState::InitAll(self) });
-    }
     pub unsafe fn SetWidth(&mut self, mut w: i32) {
         self.width = w;
         self.prev_is_nonempty.resize((((w) + (1)) as usize), 1);
@@ -1776,12 +1777,51 @@ impl brunsli_ComponentState {
             ) as usize);
     }
 }
+impl DefaultConstructibleUnsafe for brunsli_ComponentState {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.width).write(0);
+        (&raw mut self.context_offset).write(0_i32);
+        (&raw mut self.order).write([0_u32; 64]);
+        (&raw mut self.mult_row).write([0_i32; 64]);
+        (&raw mut self.mult_col).write([0_i32; 64]);
+        (&raw mut self.is_zero_prob).write(Vec::from_fn(
+            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumNonzeroBuckets_90)) as i32)
+                * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)))
+                as usize),
+            |_| <brunsli_Prob>::default(),
+        ));
+        (&raw mut self.sign_prob).write(Vec::from_fn(
+            ((((2_usize).wrapping_mul(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kMaxAverageContext_82)),
+            ) as usize)
+                .wrapping_add(1_usize)) as usize)
+                .wrapping_mul(
+                    ((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize),
+                ),
+            |_| <brunsli_Prob>::default(),
+        ));
+        (&raw mut self.num_nonzero_prob).write(std::array::from_fn::<_, 2016, _>(|_| {
+            let mut __v: brunsli_Prob = <brunsli_Prob>::zero_init();
+            DefaultConstructibleUnsafe::default_constructor(&mut __v);
+            __v
+        }));
+        (&raw mut self.first_extra_bit_prob).write(Vec::from_fn(
+            (((10) * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3))) as usize),
+            |_| <brunsli_Prob>::default(),
+        ));
+        (&raw mut self.prev_is_nonempty).write(Vec::new());
+        (&raw mut self.prev_num_nonzeros).write(Vec::new());
+        (&raw mut self.prev_abs_coeff).write(Vec::new());
+        (&raw mut self.prev_sign).write(Vec::new());
+        (unsafe { brunsli_ComponentState::InitAll(self) });
+    }
+}
 impl Default for brunsli_ComponentState {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: brunsli_ComponentState = <brunsli_ComponentState>::zero_init();
-                brunsli_ComponentState::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -2295,17 +2335,13 @@ impl brunsli_ComponentState {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_PermutationCoder {
     values_: Vec<u8>,
 }
 impl brunsli_PermutationCoder {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.values_).write(Vec::new());
-    }
     pub unsafe fn Init(&mut self, mut values: Vec<u8>) {
         {
             self.values_ = std::mem::take(&mut values);
@@ -2377,12 +2413,17 @@ impl brunsli_PermutationCoder {
         return true;
     }
 }
+impl DefaultConstructibleUnsafe for brunsli_PermutationCoder {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.values_).write(Vec::new());
+    }
+}
 impl Default for brunsli_PermutationCoder {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: brunsli_PermutationCoder = <brunsli_PermutationCoder>::zero_init();
-                brunsli_PermutationCoder::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -2645,7 +2686,15 @@ pub unsafe fn FindBestMatrix_119(
     return best_q;
 }
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, CopyableUnsafe, Default)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DefaultConstructibleUnsafe,
+    CopyableUnsafe,
+    Default,
+)]
 pub struct brunsli_Storage {
     pub data: *mut u8,
     pub length: usize,
@@ -2685,8 +2734,8 @@ pub unsafe fn WriteBits_120(mut n_bits: usize, mut bits: u64, mut storage: *mut 
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_ANSEncSymbolInfo {
@@ -2700,24 +2749,19 @@ pub struct brunsli_ANSEncSymbolInfo {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_ANSTable {
     pub info_: [brunsli_ANSEncSymbolInfo; 18],
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct brunsli_ANSCoder {
     state_: u32,
 }
 impl brunsli_ANSCoder {
-    pub unsafe fn construct(&mut self) {
-        (&raw mut self.state_).write(((19_u32) << (16)));
-    }
     pub unsafe fn PutSymbol(&mut self, t: brunsli_ANSEncSymbolInfo, mut nbits: *mut u8) -> u32 {
         let mut bits: u32 = 0_u32;
         (*nbits) = 0_u8;
@@ -2740,12 +2784,17 @@ impl brunsli_ANSCoder {
         return self.state_;
     }
 }
+impl DefaultConstructibleUnsafe for brunsli_ANSCoder {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.state_).write(((19_u32) << (16)));
+    }
+}
 impl Default for brunsli_ANSCoder {
     fn default() -> Self {
         unsafe {
             {
                 let mut __v: brunsli_ANSCoder = <brunsli_ANSCoder>::zero_init();
-                brunsli_ANSCoder::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -3095,8 +3144,8 @@ pub unsafe fn FastLog2_127(mut v: i32) -> f64 {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_HistogramPair {
@@ -3752,7 +3801,14 @@ pub const brunsli_JpegReadMode_JPEG_READ_HEADER: brunsli_JpegReadMode = 0;
 pub const brunsli_JpegReadMode_JPEG_READ_TABLES: brunsli_JpegReadMode = 1;
 pub const brunsli_JpegReadMode_JPEG_READ_ALL: brunsli_JpegReadMode = 2;
 #[repr(C)]
-#[derive(Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
+)]
 pub struct brunsli_internal_enc_ComponentMeta {
     pub context_offset: usize,
     pub approx_total_nonzeros: usize,
@@ -3794,16 +3850,14 @@ impl Default for brunsli_internal_enc_ComponentMeta {
     }
 }
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct brunsli_internal_enc_Histogram {
     pub data_: [i32; 18],
     pub total_count_: i32,
     pub bit_cost_: f64,
 }
-impl brunsli_internal_enc_Histogram {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_internal_enc_Histogram {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.data_).write([0_i32; 18]);
         (&raw mut self.total_count_).write(0_i32);
         (&raw mut self.bit_cost_).write(0_f64);
@@ -3816,7 +3870,7 @@ impl Default for brunsli_internal_enc_Histogram {
             {
                 let mut __v: brunsli_internal_enc_Histogram =
                     <brunsli_internal_enc_Histogram>::zero_init();
-                brunsli_internal_enc_Histogram::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -3830,14 +3884,13 @@ static mut kMaxNumberOfHistograms_139: std::cell::LazyCell<usize> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_internal_enc_EntropyCodes {
     clustered_: Vec<brunsli_internal_enc_Histogram>,
     context_map_: Vec<u32>,
@@ -3878,16 +3931,15 @@ impl brunsli_internal_enc_EntropyCodes {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_internal_enc_EntropySource {
     num_bands_: usize,
     histograms_: Vec<brunsli_internal_enc_Histogram>,
 }
-impl brunsli_internal_enc_EntropySource {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_internal_enc_EntropySource {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.num_bands_).write(0_usize);
         (&raw mut self.histograms_).write(Vec::new());
     }
@@ -3898,7 +3950,7 @@ impl Default for brunsli_internal_enc_EntropySource {
             {
                 let mut __v: brunsli_internal_enc_EntropySource =
                     <brunsli_internal_enc_EntropySource>::zero_init();
-                brunsli_internal_enc_EntropySource::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -3907,17 +3959,15 @@ impl Default for brunsli_internal_enc_EntropySource {
 static mut kSlackForOneBlock_140: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 1024_usize });
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 struct brunsli_internal_enc_DataStream_CodeWord {
     pub context: u32,
     pub value: u16,
     pub code: u8,
     pub nbits: u8,
 }
-impl brunsli_internal_enc_DataStream_CodeWord {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_internal_enc_DataStream_CodeWord {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.context).write(0_u32);
         (&raw mut self.value).write(0_u16);
         (&raw mut self.code).write(0_u8);
@@ -3930,7 +3980,7 @@ impl Default for brunsli_internal_enc_DataStream_CodeWord {
             {
                 let mut __v: brunsli_internal_enc_DataStream_CodeWord =
                     <brunsli_internal_enc_DataStream_CodeWord>::zero_init();
-                brunsli_internal_enc_DataStream_CodeWord::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -3945,10 +3995,9 @@ impl Default for brunsli_internal_enc_DataStream_CodeWord {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_internal_enc_DataStream {
     pos_: i32,
     bw_pos_: i32,
@@ -3960,8 +4009,8 @@ pub struct brunsli_internal_enc_DataStream {
     bw_bitpos_: i32,
     code_words_: Vec<brunsli_internal_enc_DataStream_CodeWord>,
 }
-impl brunsli_internal_enc_DataStream {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_internal_enc_DataStream {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.pos_).write(3);
         (&raw mut self.bw_pos_).write(0);
         (&raw mut self.ac_pos0_).write(1);
@@ -3979,7 +4028,7 @@ impl Default for brunsli_internal_enc_DataStream {
             {
                 let mut __v: brunsli_internal_enc_DataStream =
                     <brunsli_internal_enc_DataStream>::zero_init();
-                brunsli_internal_enc_DataStream::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -3994,10 +4043,9 @@ impl Default for brunsli_internal_enc_DataStream {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct brunsli_internal_enc_State {
     pub entropy_source: brunsli_internal_enc_EntropySource,
     pub entropy_codes: *mut brunsli_internal_enc_EntropyCodes,
@@ -4007,12 +4055,12 @@ pub struct brunsli_internal_enc_State {
     pub num_contexts: usize,
     pub use_legacy_context_model: bool,
 }
-impl brunsli_internal_enc_State {
-    pub unsafe fn construct_1(&mut self) {
-        brunsli_internal_enc_EntropySource::construct(&mut self.entropy_source);
+impl DefaultConstructibleUnsafe for brunsli_internal_enc_State {
+    unsafe fn default_constructor(&mut self) {
+        DefaultConstructibleUnsafe::default_constructor(&mut self.entropy_source);
         (&raw mut self.entropy_codes).write(std::ptr::null_mut());
-        brunsli_internal_enc_DataStream::construct(&mut self.data_stream_dc);
-        brunsli_internal_enc_DataStream::construct(&mut self.data_stream_ac);
+        DefaultConstructibleUnsafe::default_constructor(&mut self.data_stream_dc);
+        DefaultConstructibleUnsafe::default_constructor(&mut self.data_stream_ac);
         (&raw mut self.meta).write(Vec::new());
         (&raw mut self.num_contexts).write(0_usize);
         (&raw mut self.use_legacy_context_model).write(false);
@@ -4813,7 +4861,7 @@ pub unsafe fn EncodeHuffmanCode_158(
         return false;
     }
     let mut p: brunsli_PermutationCoder = <brunsli_PermutationCoder>::zero_init();
-    brunsli_PermutationCoder::construct(&mut p);
+    DefaultConstructibleUnsafe::default_constructor(&mut p);
     (unsafe {
         brunsli_PermutationCoder::Init(
             &mut p,
@@ -5165,7 +5213,6 @@ pub unsafe fn EncodeAuxData_162(
     }
     return true;
 }
-impl brunsli_internal_enc_Histogram {}
 impl brunsli_internal_enc_Histogram {
     pub unsafe fn Clear(&mut self) {
         {
@@ -5225,7 +5272,7 @@ impl brunsli_internal_enc_Histogram {
 pub unsafe fn ComputeCoeffOrder_163(num_zeros: *const [i32; 64], mut order: *mut u32) {
     let mut pos_and_val: Vec<(i32, i32)> = Vec::from_fn(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize),
-        |_| <(i32, i32)>::default(),
+        |_| (0_i32, 0_i32),
     );
     {
         let mut i: i32 = 0;
@@ -5384,7 +5431,6 @@ impl brunsli_internal_enc_EntropyCodes {
         return (&self.ans_tables_[(entropy_ix as usize)] as *const brunsli_ANSTable);
     }
 }
-impl brunsli_internal_enc_DataStream {}
 impl brunsli_internal_enc_DataStream {
     pub unsafe fn Resize(&mut self, mut max_num_code_words: usize) {
         self.code_words_.resize_with(max_num_code_words, || {
@@ -5423,7 +5469,7 @@ impl brunsli_internal_enc_DataStream {
         .wrapping_add(context);
         let mut word: brunsli_internal_enc_DataStream_CodeWord =
             <brunsli_internal_enc_DataStream_CodeWord>::zero_init();
-        brunsli_internal_enc_DataStream_CodeWord::construct(&mut word);
+        DefaultConstructibleUnsafe::default_constructor(&mut word);
         word.context = (histo_ix as u32);
         word.code = ((code as u32) as u8);
         word.nbits = 0_u8;
@@ -5445,7 +5491,7 @@ impl brunsli_internal_enc_DataStream {
         if ((self.bw_bitpos_) > (16)) {
             let mut word: brunsli_internal_enc_DataStream_CodeWord =
                 <brunsli_internal_enc_DataStream_CodeWord>::zero_init();
-            brunsli_internal_enc_DataStream_CodeWord::construct(&mut word);
+            DefaultConstructibleUnsafe::default_constructor(&mut word);
             word.context = 0_u32;
             word.code = 0_u8;
             word.nbits = 16_u8;
@@ -5508,7 +5554,7 @@ impl brunsli_internal_enc_DataStream {
         (unsafe { brunsli_internal_enc_DataStream::FlushBitWriter(self) });
         (unsafe { brunsli_internal_enc_DataStream::FlushArithmeticCoder(self) });
         let mut ans: brunsli_ANSCoder = <brunsli_ANSCoder>::zero_init();
-        brunsli_ANSCoder::construct(&mut ans);
+        DefaultConstructibleUnsafe::default_constructor(&mut ans);
         {
             let mut i: i32 = ((self.pos_) - (1));
             'loop_: while ((i) >= (0)) {
@@ -7102,7 +7148,7 @@ pub unsafe fn BrunsliEncodeJpeg_191(
     mut len: *mut usize,
 ) -> bool {
     let mut state: brunsli_internal_enc_State = <brunsli_internal_enc_State>::zero_init();
-    brunsli_internal_enc_State::construct_1(&mut state);
+    DefaultConstructibleUnsafe::default_constructor(&mut state);
     let meta: *mut Vec<brunsli_internal_enc_ComponentMeta> = &mut state.meta;
     let mut num_components: usize = (*jpg).components.len();
     state.use_legacy_context_model = !((((*jpg).version) & (2)) != 0);
@@ -7243,7 +7289,7 @@ pub unsafe fn BrunsliEncodeJpegBypass_195(
         return false;
     }
     let mut jpg: brunsli_JPEGData = <brunsli_JPEGData>::zero_init();
-    brunsli_JPEGData::construct(&mut jpg);
+    DefaultConstructibleUnsafe::default_constructor(&mut jpg);
     if !(unsafe {
         ReadJpeg_196(
             jpg_data,
@@ -7263,7 +7309,7 @@ pub unsafe fn BrunsliEncodeJpegBypass_195(
     jpg.original_jpg = jpg_data;
     jpg.original_jpg_size = jpg_data_len;
     let mut state: brunsli_internal_enc_State = <brunsli_internal_enc_State>::zero_init();
-    brunsli_internal_enc_State::construct_1(&mut state);
+    DefaultConstructibleUnsafe::default_constructor(&mut state);
     if !(unsafe {
         EncodeSection_180(
             &jpg,
@@ -7312,8 +7358,8 @@ static mut kContextBits_184: std::cell::LazyCell<[i32; 33]> = std::cell::LazyCel
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct brunsli_HuffmanTree {
@@ -9105,15 +9151,13 @@ pub static mut kJpegHuffmanRootTableBits_230: std::cell::LazyCell<i32> =
 pub static mut kJpegHuffmanLutSize_231: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 1024 });
 #[repr(C)]
-#[derive(
-    Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, DestructibleUnsafe, CopyableUnsafe,
-)]
+#[derive(Copy, Clone, VaArg, FnPtrArg, ZeroInitializationUnsafe, TriviallyCopyableUnsafe)]
 pub struct brunsli_HuffmanTableEntry {
     pub bits: u8,
     pub value: u16,
 }
-impl brunsli_HuffmanTableEntry {
-    pub unsafe fn construct(&mut self) {
+impl DefaultConstructibleUnsafe for brunsli_HuffmanTableEntry {
+    unsafe fn default_constructor(&mut self) {
         (&raw mut self.bits).write(0_u8);
         (&raw mut self.value).write(65535_u16);
     }
@@ -9123,7 +9167,7 @@ impl Default for brunsli_HuffmanTableEntry {
         unsafe {
             {
                 let mut __v: brunsli_HuffmanTableEntry = <brunsli_HuffmanTableEntry>::zero_init();
-                brunsli_HuffmanTableEntry::construct(&mut __v);
+                DefaultConstructibleUnsafe::default_constructor(&mut __v);
                 __v
             }
         }
@@ -9379,7 +9423,8 @@ pub unsafe fn ProcessSOS_236(
         (*jpg).error = brunsli_JPEGReadError_INVALID_COMPS_IN_SCAN;
         return false;
     };
-    let mut scan_info: brunsli_JPEGScanInfo = <brunsli_JPEGScanInfo>::default();
+    let mut scan_info: brunsli_JPEGScanInfo = <brunsli_JPEGScanInfo>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut scan_info);
     scan_info.num_components = (comps_in_scan as usize);
     if (((*pos).wrapping_add((((2) * (comps_in_scan)) as usize))) > (len)) {
         write!(
@@ -9608,7 +9653,8 @@ pub unsafe fn ProcessDHT_237(
             (*jpg).error = brunsli_JPEGReadError_UNEXPECTED_EOF;
             return false;
         };
-        let mut huff: brunsli_JPEGHuffmanCode = <brunsli_JPEGHuffmanCode>::default();
+        let mut huff: brunsli_JPEGHuffmanCode = <brunsli_JPEGHuffmanCode>::zero_init();
+        DefaultConstructibleUnsafe::default_constructor(&mut huff);
         huff.slot_id = (unsafe { ReadUint8_233(data, pos) });
         let mut huffman_index: i32 = huff.slot_id;
         let mut is_ac_table: i32 = ((((huff.slot_id) & (16)) != (0)) as i32);
@@ -9878,7 +9924,8 @@ pub unsafe fn ProcessDQT_239(
             (*jpg).error = brunsli_JPEGReadError_UNEXPECTED_EOF;
             return false;
         };
-        let mut table: brunsli_JPEGQuantTable = <brunsli_JPEGQuantTable>::default();
+        let mut table: brunsli_JPEGQuantTable = <brunsli_JPEGQuantTable>::zero_init();
+        DefaultConstructibleUnsafe::default_constructor(&mut table);
         table.index = quant_table_index;
         table.precision = quant_table_precision;
         {
@@ -10092,8 +10139,8 @@ pub unsafe fn ProcessCOM_242(
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct BitReaderState_243 {
@@ -11244,7 +11291,7 @@ pub unsafe fn BuildJpegHuffmanTable_238(
     mut lut: *mut brunsli_HuffmanTableEntry,
 ) {
     let mut code: brunsli_HuffmanTableEntry = <brunsli_HuffmanTableEntry>::zero_init();
-    brunsli_HuffmanTableEntry::construct(&mut code);
+    DefaultConstructibleUnsafe::default_constructor(&mut code);
     let mut table: *mut brunsli_HuffmanTableEntry = std::ptr::null_mut();
     let mut len: i32 = 0_i32;
     let mut idx: i32 = 0_i32;
@@ -11556,7 +11603,7 @@ pub unsafe fn ProcessFile_258(
     let mut output: Vec<libc::c_char> = vec![0];
     {
         let mut jpg: brunsli_JPEGData = <brunsli_JPEGData>::zero_init();
-        brunsli_JPEGData::construct(&mut jpg);
+        DefaultConstructibleUnsafe::default_constructor(&mut jpg);
         let mut input_data: *const u8 = ((input.as_ptr()) as *const u8);
         ok = (unsafe {
             ReadJpeg_196(

@@ -222,8 +222,8 @@ pub static mut kKnownTags_8: std::cell::LazyCell<[u32; 63]> = std::cell::LazyCel
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Buffer {
@@ -558,8 +558,8 @@ pub static mut kSfntEntrySize_24: std::cell::LazyCell<usize> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Point {
@@ -574,8 +574,8 @@ pub struct woff2_Point {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Table {
@@ -687,7 +687,7 @@ pub unsafe trait woff2_WOFF2Out {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -708,7 +708,7 @@ impl woff2_WOFF2StringOut {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
+    DefaultInitializableUnsafe,
     CopyableUnsafe,
     Default,
 )]
@@ -816,16 +816,23 @@ pub static mut kMaxPlausibleCompressionRatio_54: std::cell::LazyCell<f32> =
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct TtcFont_55 {
     pub flavor: u32,
     pub dst_offset: u32,
     pub header_checksum: u32,
     pub table_indices: Vec<u16>,
+}
+impl DefaultConstructibleUnsafe for TtcFont_55 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.flavor).write(0_u32);
+        (&raw mut self.dst_offset).write(0_u32);
+        (&raw mut self.header_checksum).write(0_u32);
+        (&raw mut self.table_indices).write(Vec::new());
+    }
 }
 #[repr(C)]
 #[derive(
@@ -836,11 +843,10 @@ pub struct TtcFont_55 {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct WOFF2Header_56 {
     pub flavor: u32,
     pub header_version: u32,
@@ -851,26 +857,17 @@ pub struct WOFF2Header_56 {
     pub tables: Vec<woff2_Table>,
     pub ttc_fonts: Vec<TtcFont_55>,
 }
-#[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
-#[memberwise(move_constructor, move_assign)]
-pub struct WOFF2FontInfo_57 {
-    pub num_glyphs: u16,
-    pub index_format: u16,
-    pub num_hmetrics: u16,
-    pub x_mins: Vec<i16>,
-    pub table_entry_by_tag: UnsafeMap<u32, (u32, u32)>,
+impl DefaultConstructibleUnsafe for WOFF2Header_56 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.flavor).write(0_u32);
+        (&raw mut self.header_version).write(0_u32);
+        (&raw mut self.num_tables).write(0_u16);
+        (&raw mut self.compressed_offset).write(0_u64);
+        (&raw mut self.compressed_length).write(0_u32);
+        (&raw mut self.uncompressed_size).write(0_u32);
+        (&raw mut self.tables).write(Vec::new());
+        (&raw mut self.ttc_fonts).write(Vec::new());
+    }
 }
 #[repr(C)]
 #[derive(
@@ -881,15 +878,50 @@ pub struct WOFF2FontInfo_57 {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
+pub struct WOFF2FontInfo_57 {
+    pub num_glyphs: u16,
+    pub index_format: u16,
+    pub num_hmetrics: u16,
+    pub x_mins: Vec<i16>,
+    pub table_entry_by_tag: UnsafeMap<u32, (u32, u32)>,
+}
+impl DefaultConstructibleUnsafe for WOFF2FontInfo_57 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.num_glyphs).write(0_u16);
+        (&raw mut self.index_format).write(0_u16);
+        (&raw mut self.num_hmetrics).write(0_u16);
+        (&raw mut self.x_mins).write(Vec::new());
+        (&raw mut self.table_entry_by_tag).write(UnsafeMap::new());
+    }
+}
+#[repr(C)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct RebuildMetadata_58 {
     pub header_checksum: u32,
     pub font_infos: Vec<WOFF2FontInfo_57>,
     pub checksums: UnsafeMap<(u32, u32), ((u32, u32), u32)>,
+}
+impl DefaultConstructibleUnsafe for RebuildMetadata_58 {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.header_checksum).write(0_u32);
+        (&raw mut self.font_infos).write(Vec::new());
+        (&raw mut self.checksums).write(UnsafeMap::new());
+    }
 }
 pub unsafe fn WithSign_59(mut flag: i32, mut baseval: i32) -> i32 {
     return if (((flag) & (1)) != 0) {
@@ -1379,7 +1411,7 @@ pub unsafe fn ReconstructGlyf_67(
     let mut version: u16 = 0_u16;
     let mut substreams: Vec<(*const u8, u64)> = Vec::from_fn(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumSubStreams_68)) as usize),
-        |_| <(*const u8, u64)>::default(),
+        |_| (std::ptr::null(), 0_u64),
     );
     let glyf_start: usize = (unsafe { (*out).Size() });
     if ((!(unsafe { woff2_Buffer::ReadU16(&mut file, (&mut version as *mut u16)) }) as i64) != 0) {
@@ -3022,8 +3054,10 @@ pub unsafe fn ConvertWOFF2ToTTF_83(
     mut length: usize,
     mut out: *mut dyn woff2_WOFF2Out,
 ) -> bool {
-    let mut metadata: RebuildMetadata_58 = <RebuildMetadata_58>::default();
-    let mut hdr: WOFF2Header_56 = <WOFF2Header_56>::default();
+    let mut metadata: RebuildMetadata_58 = <RebuildMetadata_58>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut metadata);
+    let mut hdr: WOFF2Header_56 = <WOFF2Header_56>::zero_init();
+    DefaultConstructibleUnsafe::default_constructor(&mut hdr);
     if !(unsafe { ReadWOFF2Header_79(data, length, (&mut hdr as *mut WOFF2Header_56)) }) {
         return false;
     }

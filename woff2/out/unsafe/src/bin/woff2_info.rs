@@ -222,8 +222,8 @@ pub static mut kKnownTags_8: std::cell::LazyCell<[u32; 63]> = std::cell::LazyCel
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    DefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Buffer {
@@ -558,8 +558,8 @@ pub static mut kSfntEntrySize_24: std::cell::LazyCell<usize> =
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Point {
@@ -574,8 +574,8 @@ pub struct woff2_Point {
     VaArg,
     FnPtrArg,
     ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    CopyableUnsafe,
+    TriviallyDefaultConstructibleUnsafe,
+    TriviallyCopyableUnsafe,
     Default,
 )]
 pub struct woff2_Table {
@@ -682,11 +682,10 @@ pub unsafe fn CollectionHeaderSize_27(mut header_version: u32, mut num_fonts: u3
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct woff2_Font_Table {
     pub tag: u32,
     pub checksum: u32,
@@ -697,24 +696,17 @@ pub struct woff2_Font_Table {
     pub reuse_of: *mut woff2_Font_Table,
     pub flag_byte: u8,
 }
-#[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
-#[memberwise(move_constructor, move_assign)]
-pub struct woff2_Font {
-    pub flavor: u32,
-    pub num_tables: u16,
-    pub tables: UnsafeMap<u32, (u32, woff2_Font_Table)>,
+impl DefaultConstructibleUnsafe for woff2_Font_Table {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.tag).write(0_u32);
+        (&raw mut self.checksum).write(0_u32);
+        (&raw mut self.offset).write(0_u32);
+        (&raw mut self.length).write(0_u32);
+        (&raw mut self.data).write(std::ptr::null());
+        (&raw mut self.buffer).write(Vec::new());
+        (&raw mut self.reuse_of).write(std::ptr::null_mut());
+        (&raw mut self.flag_byte).write(0_u8);
+    }
 }
 #[repr(C)]
 #[derive(
@@ -725,16 +717,48 @@ pub struct woff2_Font {
     DestructibleUnsafe,
     MemberwiseUnsafe,
     CopyConstructibleUnsafe,
-    CopyAssignableUnsafe,
     SwappableUnsafe,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
+pub struct woff2_Font {
+    pub flavor: u32,
+    pub num_tables: u16,
+    pub tables: UnsafeMap<u32, (u32, woff2_Font_Table)>,
+}
+impl DefaultConstructibleUnsafe for woff2_Font {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.flavor).write(0_u32);
+        (&raw mut self.num_tables).write(0_u16);
+        (&raw mut self.tables).write(UnsafeMap::new());
+    }
+}
+#[repr(C)]
+#[derive(
+    Clone,
+    VaArg,
+    FnPtrArg,
+    ZeroInitializationUnsafe,
+    DestructibleUnsafe,
+    MemberwiseUnsafe,
+    CopyConstructibleUnsafe,
+    SwappableUnsafe,
+    Default,
+)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 pub struct woff2_FontCollection {
     pub flavor: u32,
     pub header_version: u32,
     pub tables: UnsafeMap<u32, (u32, *mut woff2_Font_Table)>,
     pub fonts: Vec<woff2_Font>,
+}
+impl DefaultConstructibleUnsafe for woff2_FontCollection {
+    unsafe fn default_constructor(&mut self) {
+        (&raw mut self.flavor).write(0_u32);
+        (&raw mut self.header_version).write(0_u32);
+        (&raw mut self.tables).write(UnsafeMap::new());
+        (&raw mut self.fonts).write(Vec::new());
+    }
 }
 pub unsafe fn StoreU32_28(mut dst: *mut u8, mut offset: usize, mut x: u32) -> usize {
     (*dst.offset((offset) as isize)) = (((x) >> (24)) as u8);
@@ -885,7 +909,8 @@ pub unsafe fn ReadTrueTypeFont_33(
         let mut i: u16 = 0_u16;
         'loop_: while ((i as i32) < ((*font).num_tables as i32)) {
             'for_body: {
-                let mut table: woff2_Font_Table = <woff2_Font_Table>::default();
+                let mut table: woff2_Font_Table = <woff2_Font_Table>::zero_init();
+                DefaultConstructibleUnsafe::default_constructor(&mut table);
                 table.flag_byte = 0_u8;
                 table.reuse_of = std::ptr::null_mut();
                 if (((!(unsafe {
@@ -909,9 +934,15 @@ pub unsafe fn ReadTrueTypeFont_33(
                 if (*font).tables.find(&table.tag) != (*font).tables.end() {
                     return false;
                 }
-                (*(*font)
-                    .tables
-                    .subscript(&table.tag, || <woff2_Font_Table>::default())) = (table).clone();
+                (unsafe {
+                    let _arg0: *const woff2_Font_Table = &table;
+                    CopyAssignableUnsafe::copy_assign(
+                        &mut (*(*font)
+                            .tables
+                            .subscript(&table.tag, || <woff2_Font_Table>::default())),
+                        _arg0,
+                    )
+                });
             }
             i.prefix_inc();
         }

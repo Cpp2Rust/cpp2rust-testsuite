@@ -224,7 +224,15 @@ thread_local!(
     ])));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct woff2_Buffer {
@@ -420,8 +428,8 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    Copyable,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
     Default,
 )]
 #[byte_size(12)]
@@ -434,7 +442,15 @@ pub struct woff2_Point {
     pub on_curve: bool,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(40)]
 pub struct woff2_Table {
@@ -533,7 +549,15 @@ pub trait woff2_WOFF2Out {
     fn Size(&mut self) -> usize;
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultInitializable,
+    Copyable,
+    Default,
 )]
 #[byte_size(32)]
 pub struct woff2_WOFF2StringOut {
@@ -546,7 +570,15 @@ pub struct woff2_WOFF2StringOut {
     offset_: usize,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultInitializable,
+    Copyable,
+    Default,
 )]
 #[byte_size(32)]
 pub struct woff2_WOFF2MemoryOut {
@@ -668,11 +700,10 @@ thread_local!(
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct TtcFont_55 {
     #[offset(0)]
@@ -685,6 +716,14 @@ pub struct TtcFont_55 {
     #[byte_size(24)]
     pub table_indices: Vec<u16>,
 }
+impl DefaultConstructible for TtcFont_55 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), flavor).write(0_u32);
+        field!((*this), dst_offset).write(0_u32);
+        field!((*this), header_checksum).write(0_u32);
+        field!((*this), table_indices).write(Vec::new());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -695,11 +734,10 @@ pub struct TtcFont_55 {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(80)]
 pub struct WOFF2Header_56 {
     #[offset(0)]
@@ -721,6 +759,18 @@ pub struct WOFF2Header_56 {
     #[byte_size(24)]
     pub ttc_fonts: Vec<TtcFont_55>,
 }
+impl DefaultConstructible for WOFF2Header_56 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), flavor).write(0_u32);
+        field!((*this), header_version).write(0_u32);
+        field!((*this), num_tables).write(0_u16);
+        field!((*this), compressed_offset).write(0_u64);
+        field!((*this), compressed_length).write(0_u32);
+        field!((*this), uncompressed_size).write(0_u32);
+        field!((*this), tables).write(Vec::new());
+        field!((*this), ttc_fonts).write(Vec::new());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -731,11 +781,10 @@ pub struct WOFF2Header_56 {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(80)]
 pub struct WOFF2FontInfo_57 {
     #[offset(0)]
@@ -751,6 +800,15 @@ pub struct WOFF2FontInfo_57 {
     #[byte_size(48)]
     pub table_entry_by_tag: Map<u32, (Value<u32>, Value<u32>)>,
 }
+impl DefaultConstructible for WOFF2FontInfo_57 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), num_glyphs).write(0_u16);
+        field!((*this), index_format).write(0_u16);
+        field!((*this), num_hmetrics).write(0_u16);
+        field!((*this), x_mins).write(Vec::new());
+        field!((*this), table_entry_by_tag).write(Map::new());
+    }
+}
 #[derive(
     Clone,
     Record,
@@ -761,11 +819,10 @@ pub struct WOFF2FontInfo_57 {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(80)]
 pub struct RebuildMetadata_58 {
     #[offset(0)]
@@ -776,6 +833,13 @@ pub struct RebuildMetadata_58 {
     #[offset(32)]
     #[byte_size(48)]
     pub checksums: Map<(Value<u32>, Value<u32>), (Value<(Value<u32>, Value<u32>)>, Value<u32>)>,
+}
+impl DefaultConstructible for RebuildMetadata_58 {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), header_checksum).write(0_u32);
+        field!((*this), font_infos).write(Vec::new());
+        field!((*this), checksums).write(Map::new());
+    }
 }
 pub fn WithSign_59(mut flag: i32, mut baseval: i32) -> i32 {
     return if ((flag & 1) != 0) { baseval } else { -baseval };
@@ -3040,8 +3104,10 @@ pub fn ConvertWOFF2ToTTF_83(
     mut out: PtrDyn<dyn woff2_WOFF2Out>,
 ) -> bool {
     let metadata: Value<RebuildMetadata_58> =
-        Rc::new(RefCell::new(<RebuildMetadata_58>::default()));
-    let hdr: Value<WOFF2Header_56> = Rc::new(RefCell::new(<WOFF2Header_56>::default()));
+        Rc::new(RefCell::new(<RebuildMetadata_58>::zero_init()));
+    DefaultConstructible::default_constructor(&metadata.as_pointer());
+    let hdr: Value<WOFF2Header_56> = Rc::new(RefCell::new(<WOFF2Header_56>::zero_init()));
+    DefaultConstructible::default_constructor(&hdr.as_pointer());
     if !({ ReadWOFF2Header_79((data).clone(), length, (hdr.as_pointer())) }) {
         return false;
     }

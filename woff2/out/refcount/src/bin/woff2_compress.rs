@@ -224,7 +224,15 @@ thread_local!(
     ])));
 );
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    DefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(24)]
 pub struct woff2_Buffer {
@@ -420,8 +428,8 @@ thread_local!(
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    Copyable,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
     Default,
 )]
 #[byte_size(12)]
@@ -434,7 +442,15 @@ pub struct woff2_Point {
     pub on_curve: bool,
 }
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, Destructible, Copyable, Default,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
+    Default,
 )]
 #[byte_size(40)]
 pub struct woff2_Table {
@@ -533,11 +549,10 @@ pub fn CollectionHeaderSize_27(mut header_version: u32, mut num_fonts: u32) -> u
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(64)]
 pub struct woff2_Font_Table {
     #[offset(0)]
@@ -560,30 +575,17 @@ pub struct woff2_Font_Table {
     #[offset(56)]
     pub flag_byte: u8,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    CopyAssignable,
-    Swappable,
-    Default,
-)]
-#[memberwise(move_constructor, move_assign)]
-#[byte_size(56)]
-pub struct woff2_Font {
-    #[offset(0)]
-    pub flavor: u32,
-    #[offset(4)]
-    pub num_tables: u16,
-    #[offset(8)]
-    #[byte_size(48)]
-    pub tables: Map<u32, (Value<u32>, Value<woff2_Font_Table>)>,
+impl DefaultConstructible for woff2_Font_Table {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), tag).write(0_u32);
+        field!((*this), checksum).write(0_u32);
+        field!((*this), offset).write(0_u32);
+        field!((*this), length).write(0_u32);
+        field!((*this), data).write(Ptr::<u8>::null());
+        field!((*this), buffer).write(Vec::new());
+        field!((*this), reuse_of).write(Ptr::<woff2_Font_Table>::null());
+        field!((*this), flag_byte).write(0_u8);
+    }
 }
 #[derive(
     Clone,
@@ -595,11 +597,41 @@ pub struct woff2_Font {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
+#[byte_size(56)]
+pub struct woff2_Font {
+    #[offset(0)]
+    pub flavor: u32,
+    #[offset(4)]
+    pub num_tables: u16,
+    #[offset(8)]
+    #[byte_size(48)]
+    pub tables: Map<u32, (Value<u32>, Value<woff2_Font_Table>)>,
+}
+impl DefaultConstructible for woff2_Font {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), flavor).write(0_u32);
+        field!((*this), num_tables).write(0_u16);
+        field!((*this), tables).write(Map::new());
+    }
+}
+#[derive(
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    VaArg,
+    FnPtrArg,
+    Destructible,
+    Memberwise,
+    CopyConstructible,
+    Swappable,
+    Default,
+)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(80)]
 pub struct woff2_FontCollection {
     #[offset(0)]
@@ -612,6 +644,14 @@ pub struct woff2_FontCollection {
     #[offset(56)]
     #[byte_size(24)]
     pub fonts: Vec<woff2_Font>,
+}
+impl DefaultConstructible for woff2_FontCollection {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), flavor).write(0_u32);
+        field!((*this), header_version).write(0_u32);
+        field!((*this), tables).write(Map::new());
+        field!((*this), fonts).write(Vec::new());
+    }
 }
 pub fn StoreU32_28(mut dst: Ptr<u8>, mut offset: usize, mut x: u32) -> usize {
     elem!(dst, offset).write(((x >> 24) as u8));
@@ -660,7 +700,8 @@ pub fn ReadTrueTypeFont_33(
         'loop_: while ({ (i as i32) } < { (font.with(|__s| __s.num_tables) as i32) }) {
             'for_body: {
                 let table: Value<woff2_Font_Table> =
-                    Rc::new(RefCell::new(<woff2_Font_Table>::default()));
+                    Rc::new(RefCell::new(<woff2_Font_Table>::zero_init()));
+                DefaultConstructible::default_constructor(&table.as_pointer());
                 (*table.borrow_mut()).flag_byte = 0_u8;
                 (*table.borrow_mut()).reuse_of = Ptr::<woff2_Font_Table>::null();
                 if (((!({
@@ -695,15 +736,18 @@ pub fn ReadTrueTypeFont_33(
                 {
                     return false;
                 }
-                let __rhs = (*table.borrow()).clone();
-                match (field_ptr!(table.as_pointer(), tag),) {
-                    (__tmp_10,) => field!(font, tables).with_mut(
-                        |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                            __v.subscript(__tmp_10, || <woff2_Font_Table>::default())
+                ({
+                    CopyAssignable::copy_assign(
+                        &match (field_ptr!(table.as_pointer(), tag),) {
+                            (__tmp_10,) => field!(font, tables).with_mut(
+                                |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
+                                    __v.subscript(__tmp_10, || <woff2_Font_Table>::default())
+                                },
+                            ),
                         },
-                    ),
-                }
-                .write(__rhs);
+                        table.as_pointer(),
+                    )
+                });
             }
             i.prefix_inc();
         }
@@ -1293,8 +1337,8 @@ pub fn RemoveDigitalSignature_48(mut font: Ptr<woff2_Font>) -> bool {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
-    Copyable,
+    TriviallyDefaultConstructible,
+    TriviallyCopyable,
     Default,
 )]
 #[byte_size(12)]
@@ -1316,10 +1360,9 @@ pub struct woff2_Glyph_Point {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(72)]
 pub struct woff2_Glyph {
     #[offset(0)]
@@ -1348,12 +1391,27 @@ pub struct woff2_Glyph {
     #[offset(68)]
     pub have_instructions: bool,
 }
+impl DefaultConstructible for woff2_Glyph {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), x_min).write(0_i16);
+        field!((*this), x_max).write(0_i16);
+        field!((*this), y_min).write(0_i16);
+        field!((*this), y_max).write(0_i16);
+        field!((*this), instructions_size).write(0_u16);
+        field!((*this), instructions_data).write(Ptr::<u8>::null());
+        field!((*this), overlap_simple_flag_set).write(false);
+        field!((*this), contours).write(Vec::new());
+        field!((*this), composite_data).write(Ptr::<u8>::null());
+        field!((*this), composite_data_size).write(0_u32);
+        field!((*this), have_instructions).write(false);
+    }
+}
 impl Default for woff2_Glyph {
     fn default() -> Self {
         {
             {
                 let __v: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                woff2_GlyphImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -2103,7 +2161,7 @@ pub fn WriteNormalizedLoca_73(
                     )
                 });
                 let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                woff2_GlyphImpl::construct(&glyph.as_pointer());
+                DefaultConstructible::default_constructor(&glyph.as_pointer());
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2531,14 +2589,13 @@ pub fn WriteLong_89(mut out: Ptr<Vec<u8>>, mut value: i32) {
     ZeroInitialization,
     VaArg,
     FnPtrArg,
-    Destructible,
+    DefaultInitializable,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
     Default,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(224)]
 pub struct GlyfEncoder_90 {
     #[offset(0)]
@@ -2628,7 +2685,7 @@ pub fn TransformGlyfAndLocaTables_91(mut font: Ptr<woff2_Font>) -> bool {
         'loop_: while (i < num_glyphs) {
             'for_body: {
                 let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                woff2_GlyphImpl::construct(&glyph.as_pointer());
+                DefaultConstructible::default_constructor(&glyph.as_pointer());
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2722,7 +2779,7 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
         'loop_: while (i < num_glyphs) {
             'for_body: {
                 let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                woff2_GlyphImpl::construct(&glyph.as_pointer());
+                DefaultConstructible::default_constructor(&glyph.as_pointer());
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2878,10 +2935,9 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
     Destructible,
     Memberwise,
     CopyConstructible,
-    CopyAssignable,
     Swappable,
 )]
-#[memberwise(move_constructor, move_assign)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct woff2_WOFF2Params {
     #[offset(0)]
@@ -2892,13 +2948,24 @@ pub struct woff2_WOFF2Params {
     #[offset(36)]
     pub allow_transforms: bool,
 }
+impl DefaultConstructible for woff2_WOFF2Params {
+    fn default_constructor(this: &Ptr<Self>) {
+        field!((*this), extended_metadata).write({
+            let mut __bytes = Ptr::<i8>::from_string_literal(b"").to_c_bytes();
+            __bytes.push(0);
+            __bytes
+        });
+        field!((*this), brotli_quality).write(11);
+        field!((*this), allow_transforms).write(true);
+    }
+}
 impl Default for woff2_WOFF2Params {
     fn default() -> Self {
         {
             {
                 let __v: Value<woff2_WOFF2Params> =
                     Rc::new(RefCell::new(<woff2_WOFF2Params>::zero_init()));
-                woff2_WOFF2ParamsImpl::construct(&__v.as_pointer());
+                DefaultConstructible::default_constructor(&__v.as_pointer());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         }
@@ -3200,7 +3267,7 @@ pub fn ConvertTTFToWOFF2_109(
     mut result_length: Ptr<usize>,
 ) -> bool {
     let params: Value<woff2_WOFF2Params> = Rc::new(RefCell::new(<woff2_WOFF2Params>::zero_init()));
-    woff2_WOFF2ParamsImpl::construct(&params.as_pointer());
+    DefaultConstructible::default_constructor(&params.as_pointer());
     return ({ ConvertTTFToWOFF2_110(data, length, result, result_length, params.as_pointer()) });
 }
 pub fn ConvertTTFToWOFF2_110(
@@ -3211,7 +3278,8 @@ pub fn ConvertTTFToWOFF2_110(
     params: Ptr<woff2_WOFF2Params>,
 ) -> bool {
     let font_collection: Value<woff2_FontCollection> =
-        Rc::new(RefCell::new(<woff2_FontCollection>::default()));
+        Rc::new(RefCell::new(<woff2_FontCollection>::zero_init()));
+    DefaultConstructible::default_constructor(&font_collection.as_pointer());
     if !({ ReadFontCollection_37((data).clone(), length, (font_collection.as_pointer())) }) {
         fprintf!(libcc2rs::c_stderr(), b"Parsing of the input font failed.\n");
         return false;
@@ -3814,7 +3882,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     ));
     let mut output_data: Ptr<u8> = (output.decay().offset(0_usize)).reinterpret_cast::<u8>();
     let params: Value<woff2_WOFF2Params> = Rc::new(RefCell::new(<woff2_WOFF2Params>::zero_init()));
-    woff2_WOFF2ParamsImpl::construct(&params.as_pointer());
+    DefaultConstructible::default_constructor(&params.as_pointer());
     if !({
         ConvertTTFToWOFF2_110(
             (input_data).clone(),
@@ -4637,44 +4705,12 @@ impl woff2_Font_TableImpl for Ptr<woff2_Font_Table> {
         return !(((*self).with(|__s| __s.reuse_of.clone())).is_null());
     }
 }
-pub trait woff2_GlyphImpl {
-    fn construct(&self);
-}
-impl woff2_GlyphImpl for Ptr<woff2_Glyph> {
-    fn construct(&self) {
-        field!((*self), x_min).write(0_i16);
-        field!((*self), x_max).write(0_i16);
-        field!((*self), y_min).write(0_i16);
-        field!((*self), y_max).write(0_i16);
-        field!((*self), instructions_size).write(0_u16);
-        field!((*self), instructions_data).write(Ptr::<u8>::null());
-        field!((*self), overlap_simple_flag_set).write(false);
-        field!((*self), contours).write(Vec::new());
-        field!((*self), composite_data).write(Ptr::<u8>::null());
-        field!((*self), composite_data_size).write(0_u32);
-        field!((*self), have_instructions).write(false);
-    }
-}
 pub trait woff2_TableImpl {
     fn operator_lt(&self, other: Ptr<woff2_Table>) -> bool;
 }
 impl woff2_TableImpl for Ptr<woff2_Table> {
     fn operator_lt(&self, other: Ptr<woff2_Table>) -> bool {
         return ({ (*self).with(|__s| __s.tag) } < { other.with(|__s| __s.tag) });
-    }
-}
-pub trait woff2_WOFF2ParamsImpl {
-    fn construct(&self);
-}
-impl woff2_WOFF2ParamsImpl for Ptr<woff2_WOFF2Params> {
-    fn construct(&self) {
-        field!((*self), extended_metadata).write({
-            let mut __bytes = Ptr::<i8>::from_string_literal(b"").to_c_bytes();
-            __bytes.push(0);
-            __bytes
-        });
-        field!((*self), brotli_quality).write(11);
-        field!((*self), allow_transforms).write(true);
     }
 }
 pub fn __cpp2rust_init_globals() {
