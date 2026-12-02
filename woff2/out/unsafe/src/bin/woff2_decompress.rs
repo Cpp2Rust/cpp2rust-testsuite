@@ -396,39 +396,39 @@ pub unsafe fn Size255UShort_9(mut value: u16) -> usize {
 pub unsafe fn Write255UShort_10(mut out: *mut Vec<u8>, mut value: i32) {
     if ((value) < (253)) {
         {
-            let __a1 = (value as u8);
-            (*out).push(__a1)
+            let mut __tmp_10: u8 = (value as u8);
+            (*out).push_moved(&mut __tmp_10)
         };
     } else if ((value) < (506)) {
         {
-            let __a1 = 255_u8;
-            (*out).push(__a1)
+            let mut __tmp_11: u8 = 255_u8;
+            (*out).push_moved(&mut __tmp_11)
         };
         {
-            let __a1 = (((value) - (253)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_12: u8 = (((value) - (253)) as u8);
+            (*out).push_moved(&mut __tmp_12)
         };
     } else if ((value) < (762)) {
         {
-            let __a1 = 254_u8;
-            (*out).push(__a1)
+            let mut __tmp_13: u8 = 254_u8;
+            (*out).push_moved(&mut __tmp_13)
         };
         {
-            let __a1 = (((value) - (506)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_14: u8 = (((value) - (506)) as u8);
+            (*out).push_moved(&mut __tmp_14)
         };
     } else {
         {
-            let __a1 = 253_u8;
-            (*out).push(__a1)
+            let mut __tmp_15: u8 = 253_u8;
+            (*out).push_moved(&mut __tmp_15)
         };
         {
-            let __a1 = (((value) >> (8)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_16: u8 = (((value) >> (8)) as u8);
+            (*out).push_moved(&mut __tmp_16)
         };
         {
-            let __a1 = (((value) & (255)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_17: u8 = (((value) & (255)) as u8);
+            (*out).push_moved(&mut __tmp_17)
         };
     }
 }
@@ -1404,10 +1404,10 @@ pub unsafe fn ReconstructGlyf_67(
     mut info: *mut WOFF2FontInfo_57,
     mut out: *mut dyn woff2_WOFF2Out,
 ) -> bool {
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { data }, {
-        ((*glyf_table).transform_length as usize)
-    });
+    object_unsafe!(
+        file,
+        woff2_Buffer(data, ((*glyf_table).transform_length as usize))
+    );
     let mut version: u16 = 0_u16;
     let mut substreams: Vec<(*const u8, u64)> = Vec::from_fn(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumSubStreams_68)) as usize),
@@ -1479,34 +1479,55 @@ pub unsafe fn ReconstructGlyf_67(
             i.prefix_inc();
         }
     }
-    let mut n_contour_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut n_contour_stream, { substreams[(0_usize)].0 }, {
-        ((substreams[(0_usize)].1) as usize)
-    });
-    let mut n_points_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut n_points_stream, { substreams[(1_usize)].0 }, {
-        ((substreams[(1_usize)].1) as usize)
-    });
-    let mut flag_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut flag_stream, { substreams[(2_usize)].0 }, {
-        ((substreams[(2_usize)].1) as usize)
-    });
-    let mut glyph_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut glyph_stream, { substreams[(3_usize)].0 }, {
-        ((substreams[(3_usize)].1) as usize)
-    });
-    let mut composite_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut composite_stream, { substreams[(4_usize)].0 }, {
-        ((substreams[(4_usize)].1) as usize)
-    });
-    let mut bbox_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut bbox_stream, { substreams[(5_usize)].0 }, {
-        ((substreams[(5_usize)].1) as usize)
-    });
-    let mut instruction_stream: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut instruction_stream, { substreams[(6_usize)].0 }, {
-        ((substreams[(6_usize)].1) as usize)
-    });
+    object_unsafe!(
+        n_contour_stream,
+        woff2_Buffer(
+            substreams[(0_usize)].0,
+            ((substreams[(0_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        n_points_stream,
+        woff2_Buffer(
+            substreams[(1_usize)].0,
+            ((substreams[(1_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        flag_stream,
+        woff2_Buffer(
+            substreams[(2_usize)].0,
+            ((substreams[(2_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        glyph_stream,
+        woff2_Buffer(
+            substreams[(3_usize)].0,
+            ((substreams[(3_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        composite_stream,
+        woff2_Buffer(
+            substreams[(4_usize)].0,
+            ((substreams[(4_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        bbox_stream,
+        woff2_Buffer(
+            substreams[(5_usize)].0,
+            ((substreams[(5_usize)].1) as usize)
+        )
+    );
+    object_unsafe!(
+        instruction_stream,
+        woff2_Buffer(
+            substreams[(6_usize)].0,
+            ((substreams[(6_usize)].1) as usize)
+        )
+    );
     let mut overlap_bitmap: *const u8 = std::ptr::null();
     let mut overlap_bitmap_length: u32 = 0_u32;
     if has_overlap_bitmap {
@@ -1678,10 +1699,7 @@ pub unsafe fn ReconstructGlyf_67(
                                 {
                                     return false;
                                 }
-                                {
-                                    let a0_clone = n_points_contour.clone();
-                                    n_points_vec.push(a0_clone)
-                                };
+                                n_points_vec.push_copied(&mut n_points_contour);
                                 if (((((total_n_points).wrapping_add(n_points_contour))
                                     < (total_n_points))
                                     as i64)
@@ -1931,17 +1949,16 @@ pub unsafe fn ReconstructGlyf_67(
                     (*glyf_checksum) = (*glyf_checksum).wrapping_add(__tmp_4)
                 };
                 if ((n_contours as i32) > (0)) {
-                    let mut x_min_buf: woff2_Buffer = <woff2_Buffer>::zero_init();
-                    woff2_Buffer::construct(
-                        &mut x_min_buf,
-                        {
+                    object_unsafe!(
+                        x_min_buf,
+                        woff2_Buffer(
                             (glyph_buf
                                 .as_deref_mut()
                                 .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr())
                                 .offset((2) as isize))
-                            .cast_const()
-                        },
-                        { 2_usize },
+                            .cast_const(),
+                            2_usize
+                        )
                     );
                     if ((!(unsafe {
                         woff2_Buffer::ReadS16(
@@ -1995,8 +2012,7 @@ pub unsafe fn ReadNumHMetrics_70(
     mut data_size: usize,
     mut num_hmetrics: *mut u16,
 ) -> bool {
-    let mut buffer: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut buffer, { data }, { data_size });
+    object_unsafe!(buffer, woff2_Buffer(data, data_size));
     if ((((!(unsafe { woff2_Buffer::Skip(&mut buffer, 34_usize) }))
         || (!(unsafe { woff2_Buffer::ReadU16(&mut buffer, num_hmetrics) }))) as i64)
         != 0)
@@ -2014,8 +2030,10 @@ pub unsafe fn ReconstructTransformedHmtx_71(
     mut checksum: *mut u32,
     mut out: *mut dyn woff2_WOFF2Out,
 ) -> bool {
-    let mut hmtx_buff_in: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut hmtx_buff_in, { transformed_buf }, { transformed_size });
+    object_unsafe!(
+        hmtx_buff_in,
+        woff2_Buffer(transformed_buf, transformed_size)
+    );
     let mut hmtx_flags: u8 = 0_u8;
     if ((!(unsafe { woff2_Buffer::ReadU8(&mut hmtx_buff_in, (&mut hmtx_flags as *mut u8)) })
         as i64)
@@ -2058,10 +2076,7 @@ pub unsafe fn ReconstructTransformedHmtx_71(
                 {
                     return false;
                 }
-                {
-                    let a0_clone = advance_width.clone();
-                    advance_widths.push(a0_clone)
-                };
+                advance_widths.push_copied(&mut advance_width);
             }
             i.postfix_inc();
         }
@@ -2082,10 +2097,7 @@ pub unsafe fn ReconstructTransformedHmtx_71(
                 } else {
                     lsb = (&(*x_mins))[(i as usize)];
                 }
-                {
-                    let a0_clone = lsb.clone();
-                    lsbs.push(a0_clone)
-                };
+                lsbs.push_copied(&mut lsb);
             }
             i.postfix_inc();
         }
@@ -2106,10 +2118,7 @@ pub unsafe fn ReconstructTransformedHmtx_71(
                 } else {
                     lsb = (&(*x_mins))[(i as usize)];
                 }
-                {
-                    let a0_clone = lsb.clone();
-                    lsbs.push(a0_clone)
-                };
+                lsbs.push_copied(&mut lsb);
             }
             i.postfix_inc();
         }
@@ -2333,17 +2342,19 @@ pub unsafe fn Tables_77(
         let __range3: *mut Vec<u16> = &mut (&mut (*hdr)).ttc_fonts[(font_index)].table_indices;
         'loop_: for index in IterRange::new((*__range3).begin(), (*__range3).end()) {
             let mut index: u16 = (*index.iter_deref());
-            {
-                let __a1 = (&mut (&mut (*hdr)).tables[(index as usize)] as *mut woff2_Table);
-                tables.push(__a1)
+            match (
+                (&mut (&mut (&mut (*hdr)).tables[(index as usize)] as *mut woff2_Table)
+                    as *mut *mut woff2_Table),
+            ) {
+                (__tmp_5,) => tables.push_moved(__tmp_5),
             };
         }
     } else {
         'loop_: for table in IterRange::new((*hdr).tables.begin(), (*hdr).tables.end()) {
             let table: *mut woff2_Table = &mut (*table.iter_deref());
             {
-                let __a1 = (table);
-                tables.push(__a1)
+                let mut __tmp_6: *mut woff2_Table = (table);
+                tables.push_moved(&mut __tmp_6)
             };
         }
     }
@@ -2627,8 +2638,7 @@ pub unsafe fn ReadWOFF2Header_79(
     mut length: usize,
     mut hdr: *mut WOFF2Header_56,
 ) -> bool {
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { data }, { length });
+    object_unsafe!(file, woff2_Buffer(data, length));
     let mut signature: u32 = 0_u32;
     if (((((!(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut signature as *mut u32)) }))
         || ((signature) != (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2Signature_20))))
@@ -2889,9 +2899,11 @@ pub unsafe fn WriteHeaders_80(
     mut hdr: *mut WOFF2Header_56,
     mut out: *mut dyn woff2_WOFF2Out,
 ) -> bool {
-    let mut output: Vec<u8> =
-        vec![0_u8; ((unsafe { ComputeOffsetToFirstTable_76(&(*hdr),) }) as usize)];
-    let mut sorted_tables: Vec<woff2_Table> = (*hdr).tables.clone();
+    let mut output: Vec<u8> = Vec::from_fn(
+        ((unsafe { ComputeOffsetToFirstTable_76(&(*hdr)) }) as usize),
+        |_| copy_constructed_unsafe(&mut 0_u8),
+    );
+    let mut sorted_tables: Vec<woff2_Table> = copy_constructed_unsafe(&mut (*hdr).tables);
     if ((*hdr).header_version != 0) {
         'loop_: for ttc_font in IterRange::new((*hdr).ttc_fonts.begin(), (*hdr).ttc_fonts.end()) {
             let ttc_font: *mut TtcFont_55 = &mut (*ttc_font.iter_deref());
@@ -2914,16 +2926,16 @@ pub unsafe fn WriteHeaders_80(
         }
     } else {
         {
-            let mut __tmp_5 = { sorted_tables.begin() };
-            let __n = sorted_tables.end().iter_distance(&__tmp_5);
+            let mut __tmp_7 = { sorted_tables.begin() };
+            let __n = sorted_tables.end().iter_distance(&__tmp_7);
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| (*__tmp_5.iter_at(__x)).cmp(&*__tmp_5.iter_at(__y)));
+            __order.sort_by(|&__x, &__y| (*__tmp_7.iter_at(__x)).cmp(&*__tmp_7.iter_at(__y)));
             let __values: Vec<_> = __order
                 .iter()
-                .map(|&__i| std::ptr::read(__tmp_5.iter_at(__i)))
+                .map(|&__i| std::ptr::read(__tmp_7.iter_at(__i)))
                 .collect();
             for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__tmp_5.iter_at(__i), __v);
+                std::ptr::write(__tmp_7.iter_at(__i), __v);
             }
         };
     }
@@ -3027,8 +3039,7 @@ pub unsafe fn WriteHeaders_80(
     return true;
 }
 pub unsafe fn ComputeWOFF2FinalSize_81(mut data: *const u8, mut length: usize) -> usize {
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { data }, { length });
+    object_unsafe!(file, woff2_Buffer(data, length));
     let mut total_length: u32 = 0_u32;
     if (!(unsafe { woff2_Buffer::Skip(&mut file, 16_usize) }))
         || (!(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut total_length as *mut u32)) }))
@@ -3043,8 +3054,7 @@ pub unsafe fn ConvertWOFF2ToTTF_82(
     mut data: *const u8,
     mut length: usize,
 ) -> bool {
-    let mut out: woff2_WOFF2MemoryOut = <woff2_WOFF2MemoryOut>::zero_init();
-    woff2_WOFF2MemoryOut::construct(&mut out, { result }, { result_length });
+    object_unsafe!(out, woff2_WOFF2MemoryOut(result, result_length));
     return (unsafe {
         ConvertWOFF2ToTTF_83(data, length, (&mut out as *mut woff2_WOFF2MemoryOut))
     });
@@ -3054,10 +3064,8 @@ pub unsafe fn ConvertWOFF2ToTTF_83(
     mut length: usize,
     mut out: *mut dyn woff2_WOFF2Out,
 ) -> bool {
-    let mut metadata: RebuildMetadata_58 = <RebuildMetadata_58>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut metadata);
-    let mut hdr: WOFF2Header_56 = <WOFF2Header_56>::zero_init();
-    DefaultConstructibleUnsafe::default_constructor(&mut hdr);
+    object_unsafe!(metadata, RebuildMetadata_58);
+    object_unsafe!(hdr, WOFF2Header_56);
     if !(unsafe { ReadWOFF2Header_79(data, length, (&mut hdr as *mut WOFF2Header_56)) }) {
         return false;
     }
@@ -3284,8 +3292,10 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
     .cloned()
     .chain(std::iter::once(0))
     .collect();
-    let mut out: woff2_WOFF2StringOut = <woff2_WOFF2StringOut>::zero_init();
-    woff2_WOFF2StringOut::construct(&mut out, { (&mut output as *mut Vec<libc::c_char>) });
+    object_unsafe!(
+        out,
+        woff2_WOFF2StringOut((&mut output as *mut Vec<libc::c_char>))
+    );
     let ok: bool = (unsafe {
         ConvertWOFF2ToTTF_83(
             raw_input,

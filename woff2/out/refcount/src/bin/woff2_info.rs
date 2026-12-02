@@ -257,41 +257,41 @@ pub fn Size255UShort_9(mut value: u16) -> usize {
 }
 pub fn Write255UShort_10(mut out: Ptr<Vec<u8>>, mut value: i32) {
     if (value < 253) {
-        {
-            let __a1 = (value as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_5: Value<u8> = Rc::new(RefCell::new((value as u8)));
+            MoveConstructible::push_moved(&out, __tmp_5.as_pointer())
+        });
     } else if (value < 506) {
-        {
-            let __a1 = 255_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value - 253) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_6: Value<u8> = Rc::new(RefCell::new(255_u8));
+            MoveConstructible::push_moved(&out, __tmp_6.as_pointer())
+        });
+        ({
+            let __tmp_7: Value<u8> = Rc::new(RefCell::new(((value - 253) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_7.as_pointer())
+        });
     } else if (value < 762) {
-        {
-            let __a1 = 254_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value - 506) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_8: Value<u8> = Rc::new(RefCell::new(254_u8));
+            MoveConstructible::push_moved(&out, __tmp_8.as_pointer())
+        });
+        ({
+            let __tmp_9: Value<u8> = Rc::new(RefCell::new(((value - 506) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_9.as_pointer())
+        });
     } else {
-        {
-            let __a1 = 253_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value >> 8) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value & 255) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_10: Value<u8> = Rc::new(RefCell::new(253_u8));
+            MoveConstructible::push_moved(&out, __tmp_10.as_pointer())
+        });
+        ({
+            let __tmp_11: Value<u8> = Rc::new(RefCell::new(((value >> 8) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_11.as_pointer())
+        });
+        ({
+            let __tmp_12: Value<u8> = Rc::new(RefCell::new(((value & 255) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_12.as_pointer())
+        });
     }
 }
 pub fn Store255UShort_11(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
@@ -699,9 +699,7 @@ pub fn ReadTrueTypeFont_33(
         let mut i: u16 = 0_u16;
         'loop_: while ({ (i as i32) } < { (font.with(|__s| __s.num_tables) as i32) }) {
             'for_body: {
-                let table: Value<woff2_Font_Table> =
-                    Rc::new(RefCell::new(<woff2_Font_Table>::zero_init()));
-                DefaultConstructible::default_constructor(&table.as_pointer());
+                object!(table, woff2_Font_Table);
                 (*table.borrow_mut()).flag_byte = 0_u8;
                 (*table.borrow_mut()).reuse_of = Ptr::<woff2_Font_Table>::null();
                 if (((!({
@@ -736,18 +734,17 @@ pub fn ReadTrueTypeFont_33(
                 {
                     return false;
                 }
-                ({
-                    CopyAssignable::copy_assign(
-                        &match (field_ptr!(table.as_pointer(), tag),) {
-                            (__tmp_10,) => field!(font, tables).with_mut(
+                assign!(
+                    *match (field_ptr!(table.as_pointer(), tag),) {
+                        (__tmp_10,) => {
+                            field!(font, tables).with_mut(
                                 |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                                     __v.subscript(__tmp_10, || <woff2_Font_Table>::default())
                                 },
-                            ),
-                        },
-                        table.as_pointer(),
-                    )
-                });
+                            )
+                        }
+                    } = table
+                );
             }
             i.prefix_inc();
         }
@@ -859,10 +856,7 @@ pub fn ReadTrueTypeCollection_35(
                 if !({ woff2_BufferImpl::ReadU32(&file, (offset.as_pointer())) }) {
                     return false;
                 }
-                {
-                    let a0_clone = ({ (*offset.borrow()) }).clone();
-                    (*offsets.borrow_mut()).push(a0_clone)
-                };
+                CopyConstructible::push_copied(&offsets.as_pointer(), offset.as_pointer());
             }
             i.postfix_inc();
         }
@@ -899,8 +893,7 @@ pub fn ReadTrueTypeCollection_35(
     return true;
 }
 pub fn ReadFont_36(mut data: Ptr<u8>, mut len: usize, mut font: Ptr<woff2_Font>) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
+    object!(file, woff2_Buffer((data).clone(), len));
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font, flavor))) }) {
         return false;
     }
@@ -914,8 +907,7 @@ pub fn ReadFontCollection_37(
     mut len: usize,
     mut font_collection: Ptr<woff2_FontCollection>,
 ) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
+    object!(file, woff2_Buffer((data).clone(), len));
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font_collection, flavor))) }) {
         return false;
     }
@@ -1260,11 +1252,12 @@ pub fn GetGlyphData_47(
         return false;
     }
     let mut index_fmt: i32 = ({ IndexFormat_46((font).clone()) });
-    let loca_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(
-        &loca_buf.as_pointer(),
-        { loca_table.with(|__s| __s.data.clone()) },
-        { (loca_table.with(|__s| __s.length) as usize) },
+    object!(
+        loca_buf,
+        woff2_Buffer(
+            loca_table.with(|__s| __s.data.clone()),
+            (loca_table.with(|__s| __s.length) as usize)
+        )
     );
     if (index_fmt == 0) {
         let offset1: Value<u16> = Rc::new(RefCell::new(0_u16));
@@ -1463,11 +1456,11 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(
         ({ GetFileContent_49({ (*filename.borrow()).clone() }) }),
     ));
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(
-        &file.as_pointer(),
-        { input.decay().reinterpret_cast::<u8>() },
-        { ((*input.borrow()).len() - 1) },
+    object!(
+        file,
+        woff2_Buffer(input.decay().reinterpret_cast::<u8>(), {
+            ((*input.borrow()).len() - 1)
+        })
     );
     printf!(b"WOFF2Header\n");
     let signature: Value<u32> = Rc::new(RefCell::new(0_u32));
@@ -1544,7 +1537,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     printf!(b"metaOrigLength      %d\n", (*metaOrigLength.borrow()));
     printf!(b"privOffset          %d\n", (*privOffset.borrow()));
     printf!(b"privLength          %d\n", (*privLength.borrow()));
-    let mut table_tags: Vec<u32> = Vec::new();
+    let table_tags: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::new()));
     printf!(
         b"TableDirectory starts at +%zu\n",
         ({ woff2_BufferImpl::offset(&file.as_pointer(),) })
@@ -1572,10 +1565,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                         kKnownTags_8.with(|rc| rc.borrow()[__idx0])
                     });
                 }
-                {
-                    let a0_clone = ({ (*tag.borrow()) }).clone();
-                    table_tags.push(a0_clone)
-                };
+                CopyConstructible::push_copied(&table_tags.as_pointer(), tag.as_pointer());
                 if !({ ReadBase128_17((file.as_pointer()), (origLength.as_pointer())) }) {
                     return 1;
                 }
@@ -1655,7 +1645,9 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                                 }) {
                                     return 1;
                                 }
-                                if (((*table_idx.borrow()) as usize) >= table_tags.len()) {
+                                if (((*table_idx.borrow()) as usize)
+                                    >= (*table_tags.borrow()).len())
+                                {
                                     return 1;
                                 }
                                 printf!(
@@ -1663,10 +1655,13 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
                                     j,
                                     Rc::new(RefCell::new(
                                         ({
-                                            PrintTag_51({
-                                                (table_tags[((*table_idx.borrow()) as usize)]
-                                                    as i32)
-                                            })
+                                            PrintTag_51(
+                                                ({
+                                                    (*table_tags.borrow())
+                                                        [((*table_idx.borrow()) as usize)]
+                                                }
+                                                    as i32),
+                                            )
                                         })
                                     ))
                                     .decay(),
@@ -1952,10 +1947,7 @@ impl woff2_FontImpl for Ptr<woff2_Font> {
             if ((table.with(|__s| __s.tag) & 2155905152_u32) != 0) {
                 continue 'loop_;
             }
-            {
-                let a0_clone = table.with(|__s| __s.tag).clone();
-                (*output_order.borrow_mut()).push(a0_clone)
-            };
+            CopyConstructible::push_copied(&output_order.as_pointer(), field_ptr!(table, tag));
         }
         let glyf_loc: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
             let mut __tmp_1 = { output_order.decay().begin() };
@@ -2016,8 +2008,8 @@ impl woff2_FontImpl for Ptr<woff2_Font> {
                         .iter_add(1_isize),
                     )
                 };
-                (*output_order.borrow_mut())
-                    .insert(__tmp_6.index(), kLocaTableTag_2.with(|rc| *rc.borrow()));
+                let __a2 = copy_constructed(kLocaTableTag_2.with(|v| v.as_pointer()));
+                (*output_order.borrow_mut()).insert(__tmp_6.index(), __a2);
                 (__tmp_6).clone()
             };
         }

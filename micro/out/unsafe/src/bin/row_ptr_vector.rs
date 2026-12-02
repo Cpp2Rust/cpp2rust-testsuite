@@ -38,9 +38,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    grid.push(__a1)
+                match ((&mut Vec::from_fn((N as usize), |_| 0_i32) as *mut Vec<i32>),) {
+                    (__tmp_0,) => grid.push_moved(__tmp_0),
                 };
                 {
                     let mut j: i32 = 0;

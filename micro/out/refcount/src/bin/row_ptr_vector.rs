@@ -35,9 +35,10 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    (*grid.borrow_mut()).push(__a1)
+                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
+                    (__tmp_0,) => {
+                        MoveConstructible::push_moved(&grid.as_pointer(), (__tmp_0).clone())
+                    }
                 };
                 {
                     let mut j: i32 = 0;

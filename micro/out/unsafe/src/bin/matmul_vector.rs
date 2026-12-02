@@ -54,13 +54,11 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    a.push(__a1)
+                match ((&mut Vec::from_fn((N as usize), |_| 0_i32) as *mut Vec<i32>),) {
+                    (__tmp_0,) => a.push_moved(__tmp_0),
                 };
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    b.push(__a1)
+                match ((&mut Vec::from_fn((N as usize), |_| 0_i32) as *mut Vec<i32>),) {
+                    (__tmp_1,) => b.push_moved(__tmp_1),
                 };
                 {
                     let mut j: i32 = 0;
@@ -86,9 +84,8 @@ unsafe fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while ((i) < (N)) {
                         'for_body: {
-                            {
-                                let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                                c.push(__a1)
+                            match ((&mut Vec::from_fn((N as usize), |_| 0_i32) as *mut Vec<i32>),) {
+                                (__tmp_2,) => c.push_moved(__tmp_2),
                             };
                         }
                         i.prefix_inc();

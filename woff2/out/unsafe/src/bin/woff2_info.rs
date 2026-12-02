@@ -396,39 +396,39 @@ pub unsafe fn Size255UShort_9(mut value: u16) -> usize {
 pub unsafe fn Write255UShort_10(mut out: *mut Vec<u8>, mut value: i32) {
     if ((value) < (253)) {
         {
-            let __a1 = (value as u8);
-            (*out).push(__a1)
+            let mut __tmp_10: u8 = (value as u8);
+            (*out).push_moved(&mut __tmp_10)
         };
     } else if ((value) < (506)) {
         {
-            let __a1 = 255_u8;
-            (*out).push(__a1)
+            let mut __tmp_11: u8 = 255_u8;
+            (*out).push_moved(&mut __tmp_11)
         };
         {
-            let __a1 = (((value) - (253)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_12: u8 = (((value) - (253)) as u8);
+            (*out).push_moved(&mut __tmp_12)
         };
     } else if ((value) < (762)) {
         {
-            let __a1 = 254_u8;
-            (*out).push(__a1)
+            let mut __tmp_13: u8 = 254_u8;
+            (*out).push_moved(&mut __tmp_13)
         };
         {
-            let __a1 = (((value) - (506)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_14: u8 = (((value) - (506)) as u8);
+            (*out).push_moved(&mut __tmp_14)
         };
     } else {
         {
-            let __a1 = 253_u8;
-            (*out).push(__a1)
+            let mut __tmp_15: u8 = 253_u8;
+            (*out).push_moved(&mut __tmp_15)
         };
         {
-            let __a1 = (((value) >> (8)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_16: u8 = (((value) >> (8)) as u8);
+            (*out).push_moved(&mut __tmp_16)
         };
         {
-            let __a1 = (((value) & (255)) as u8);
-            (*out).push(__a1)
+            let mut __tmp_17: u8 = (((value) & (255)) as u8);
+            (*out).push_moved(&mut __tmp_17)
         };
     }
 }
@@ -828,10 +828,7 @@ impl woff2_Font {
             if ((((*table).tag) & (2155905152_u32)) != 0) {
                 continue 'loop_;
             }
-            {
-                let a0_clone = (*table).tag.clone();
-                output_order.push(a0_clone)
-            };
+            output_order.push_copied(&(*table).tag);
         }
         let mut glyf_loc: UnsafeRandomAccessIterator<u32> = {
             let mut __tmp_2 = { output_order.begin() };
@@ -886,7 +883,9 @@ impl woff2_Font {
                     as usize;
                 UnsafeRandomAccessIterator::Vec(output_order.insert_mut(
                     pos,
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+                    copy_constructed_unsafe(
+                        &(*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+                    ),
                 ))
             };
         }
@@ -909,8 +908,7 @@ pub unsafe fn ReadTrueTypeFont_33(
         let mut i: u16 = 0_u16;
         'loop_: while ((i as i32) < ((*font).num_tables as i32)) {
             'for_body: {
-                let mut table: woff2_Font_Table = <woff2_Font_Table>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut table);
+                object_unsafe!(table, woff2_Font_Table);
                 table.flag_byte = 0_u8;
                 table.reuse_of = std::ptr::null_mut();
                 if (((!(unsafe {
@@ -936,11 +934,10 @@ pub unsafe fn ReadTrueTypeFont_33(
                 }
                 (unsafe {
                     let _arg0: *const woff2_Font_Table = &table;
-                    CopyAssignableUnsafe::copy_assign(
-                        &mut (*(*font)
+                    assign_unsafe!(
+                        (*(*font)
                             .tables
-                            .subscript(&table.tag, || <woff2_Font_Table>::default())),
-                        _arg0,
+                            .subscript(&table.tag, || <woff2_Font_Table>::default())) = *_arg0
                     )
                 });
             }
@@ -1023,10 +1020,7 @@ pub unsafe fn ReadTrueTypeCollection_35(
                 if !(unsafe { woff2_Buffer::ReadU32(&mut (*file), (&mut offset as *mut u32)) }) {
                     return false;
                 }
-                {
-                    let a0_clone = offset.clone();
-                    offsets.push(a0_clone)
-                };
+                offsets.push_copied(&mut offset);
             }
             i.postfix_inc();
         }
@@ -1057,8 +1051,7 @@ pub unsafe fn ReadTrueTypeCollection_35(
     return true;
 }
 pub unsafe fn ReadFont_36(mut data: *const u8, mut len: usize, mut font: *mut woff2_Font) -> bool {
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { data }, { len });
+    object_unsafe!(file, woff2_Buffer(data, len));
     if !(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut (*font).flavor as *mut u32)) }) {
         return false;
     }
@@ -1072,8 +1065,7 @@ pub unsafe fn ReadFontCollection_37(
     mut len: usize,
     mut font_collection: *mut woff2_FontCollection,
 ) -> bool {
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { data }, { len });
+    object_unsafe!(file, woff2_Buffer(data, len));
     if !(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut (*font_collection).flavor as *mut u32)) })
     {
         return false;
@@ -1391,10 +1383,10 @@ pub unsafe fn GetGlyphData_47(
         return false;
     }
     let mut index_fmt: i32 = (unsafe { IndexFormat_46(font) });
-    let mut loca_buf: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut loca_buf, { (*loca_table).data }, {
-        ((*loca_table).length as usize)
-    });
+    object_unsafe!(
+        loca_buf,
+        woff2_Buffer((*loca_table).data, ((*loca_table).length as usize))
+    );
     if ((index_fmt) == (0)) {
         let mut offset1: u16 = 0_u16;
         let mut offset2: u16 = 0_u16;
@@ -1569,10 +1561,10 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
         )
     });
     let mut input: Vec<libc::c_char> = (unsafe { GetFileContent_49(filename.clone()) });
-    let mut file: woff2_Buffer = <woff2_Buffer>::zero_init();
-    woff2_Buffer::construct(&mut file, { ((input.as_ptr()) as *const u8) }, {
-        (input.len() - 1)
-    });
+    object_unsafe!(
+        file,
+        woff2_Buffer(((input.as_ptr()) as *const u8), (input.len() - 1))
+    );
     (unsafe { libc::printf(c"WOFF2Header\n".as_ptr() as *const libc::c_char) });
     let mut signature: u32 = 0_u32;
     let mut flavor: u32 = 0_u32;
@@ -1755,10 +1747,7 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
                     tag = (*std::cell::LazyCell::force_mut(&mut *&raw mut kKnownTags_8))
                         [((flags as i32) & (63)) as usize];
                 }
-                {
-                    let a0_clone = tag.clone();
-                    table_tags.push(a0_clone)
-                };
+                table_tags.push_copied(&mut tag);
                 if !(unsafe {
                     ReadBase128_17(
                         (&mut file as *mut woff2_Buffer),

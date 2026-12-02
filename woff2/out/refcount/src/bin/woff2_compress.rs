@@ -257,41 +257,41 @@ pub fn Size255UShort_9(mut value: u16) -> usize {
 }
 pub fn Write255UShort_10(mut out: Ptr<Vec<u8>>, mut value: i32) {
     if (value < 253) {
-        {
-            let __a1 = (value as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_5: Value<u8> = Rc::new(RefCell::new((value as u8)));
+            MoveConstructible::push_moved(&out, __tmp_5.as_pointer())
+        });
     } else if (value < 506) {
-        {
-            let __a1 = 255_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value - 253) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_6: Value<u8> = Rc::new(RefCell::new(255_u8));
+            MoveConstructible::push_moved(&out, __tmp_6.as_pointer())
+        });
+        ({
+            let __tmp_7: Value<u8> = Rc::new(RefCell::new(((value - 253) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_7.as_pointer())
+        });
     } else if (value < 762) {
-        {
-            let __a1 = 254_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value - 506) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_8: Value<u8> = Rc::new(RefCell::new(254_u8));
+            MoveConstructible::push_moved(&out, __tmp_8.as_pointer())
+        });
+        ({
+            let __tmp_9: Value<u8> = Rc::new(RefCell::new(((value - 506) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_9.as_pointer())
+        });
     } else {
-        {
-            let __a1 = 253_u8;
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value >> 8) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
-        {
-            let __a1 = ((value & 255) as u8);
-            out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-        };
+        ({
+            let __tmp_10: Value<u8> = Rc::new(RefCell::new(253_u8));
+            MoveConstructible::push_moved(&out, __tmp_10.as_pointer())
+        });
+        ({
+            let __tmp_11: Value<u8> = Rc::new(RefCell::new(((value >> 8) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_11.as_pointer())
+        });
+        ({
+            let __tmp_12: Value<u8> = Rc::new(RefCell::new(((value & 255) as u8)));
+            MoveConstructible::push_moved(&out, __tmp_12.as_pointer())
+        });
     }
 }
 pub fn Store255UShort_11(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
@@ -699,9 +699,7 @@ pub fn ReadTrueTypeFont_33(
         let mut i: u16 = 0_u16;
         'loop_: while ({ (i as i32) } < { (font.with(|__s| __s.num_tables) as i32) }) {
             'for_body: {
-                let table: Value<woff2_Font_Table> =
-                    Rc::new(RefCell::new(<woff2_Font_Table>::zero_init()));
-                DefaultConstructible::default_constructor(&table.as_pointer());
+                object!(table, woff2_Font_Table);
                 (*table.borrow_mut()).flag_byte = 0_u8;
                 (*table.borrow_mut()).reuse_of = Ptr::<woff2_Font_Table>::null();
                 if (((!({
@@ -736,18 +734,17 @@ pub fn ReadTrueTypeFont_33(
                 {
                     return false;
                 }
-                ({
-                    CopyAssignable::copy_assign(
-                        &match (field_ptr!(table.as_pointer(), tag),) {
-                            (__tmp_10,) => field!(font, tables).with_mut(
+                assign!(
+                    *match (field_ptr!(table.as_pointer(), tag),) {
+                        (__tmp_10,) => {
+                            field!(font, tables).with_mut(
                                 |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                                     __v.subscript(__tmp_10, || <woff2_Font_Table>::default())
                                 },
-                            ),
-                        },
-                        table.as_pointer(),
-                    )
-                });
+                            )
+                        }
+                    } = table
+                );
             }
             i.prefix_inc();
         }
@@ -859,10 +856,7 @@ pub fn ReadTrueTypeCollection_35(
                 if !({ woff2_BufferImpl::ReadU32(&file, (offset.as_pointer())) }) {
                     return false;
                 }
-                {
-                    let a0_clone = ({ (*offset.borrow()) }).clone();
-                    (*offsets.borrow_mut()).push(a0_clone)
-                };
+                CopyConstructible::push_copied(&offsets.as_pointer(), offset.as_pointer());
             }
             i.postfix_inc();
         }
@@ -899,8 +893,7 @@ pub fn ReadTrueTypeCollection_35(
     return true;
 }
 pub fn ReadFont_36(mut data: Ptr<u8>, mut len: usize, mut font: Ptr<woff2_Font>) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
+    object!(file, woff2_Buffer((data).clone(), len));
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font, flavor))) }) {
         return false;
     }
@@ -914,8 +907,7 @@ pub fn ReadFontCollection_37(
     mut len: usize,
     mut font_collection: Ptr<woff2_FontCollection>,
 ) -> bool {
-    let file: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(&file.as_pointer(), { (data).clone() }, { len });
+    object!(file, woff2_Buffer((data).clone(), len));
     if !({ woff2_BufferImpl::ReadU32(&file.as_pointer(), (field_ptr!(font_collection, flavor))) }) {
         return false;
     }
@@ -1260,11 +1252,12 @@ pub fn GetGlyphData_47(
         return false;
     }
     let mut index_fmt: i32 = ({ IndexFormat_46((font).clone()) });
-    let loca_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(
-        &loca_buf.as_pointer(),
-        { loca_table.with(|__s| __s.data.clone()) },
-        { (loca_table.with(|__s| __s.length) as usize) },
+    object!(
+        loca_buf,
+        woff2_Buffer(
+            loca_table.with(|__s| __s.data.clone()),
+            (loca_table.with(|__s| __s.length) as usize)
+        )
     );
     if (index_fmt == 0) {
         let offset1: Value<u16> = Rc::new(RefCell::new(0_u16));
@@ -1516,8 +1509,7 @@ pub fn ReadCompositeGlyphData_62(
     return true;
 }
 pub fn ReadGlyph_63(mut data: Ptr<u8>, mut len: usize, mut glyph: Ptr<woff2_Glyph>) -> bool {
-    let buffer: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(&buffer.as_pointer(), { (data).clone() }, { len });
+    object!(buffer, woff2_Buffer((data).clone(), len));
     let num_contours: Value<i16> = Rc::new(RefCell::new(0_i16));
     if !({ woff2_BufferImpl::ReadS16(&buffer.as_pointer(), (num_contours.as_pointer())) }) {
         return false;
@@ -2160,8 +2152,7 @@ pub fn WriteNormalizedLoca_73(
                         (loca_dst).clone(),
                     )
                 });
-                let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                DefaultConstructible::default_constructor(&glyph.as_pointer());
+                object!(glyph, woff2_Glyph);
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2545,42 +2536,39 @@ pub fn WriteBytes_87(mut out: Ptr<Vec<u8>>, in_: Ptr<Vec<u8>>) {
         let mut i: usize = 0_usize;
         'loop_: while ({ i } < { (*in_.upgrade().deref()).len() }) {
             'for_body: {
-                {
-                    let a0_clone = (index!(in_, i).read()).clone();
-                    out.with_mut(|__v: &mut Vec<u8>| __v.push(a0_clone))
-                };
+                CopyConstructible::push_copied(&out, in_.decay().offset(i));
             }
             i.prefix_inc();
         }
     }
 }
 pub fn WriteUShort_88(mut out: Ptr<Vec<u8>>, mut value: i32) {
-    {
-        let __a1 = ((value >> 8) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
-    {
-        let __a1 = ((value & 255) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
+    ({
+        let __tmp_1: Value<u8> = Rc::new(RefCell::new(((value >> 8) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_1.as_pointer())
+    });
+    ({
+        let __tmp_2: Value<u8> = Rc::new(RefCell::new(((value & 255) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_2.as_pointer())
+    });
 }
 pub fn WriteLong_89(mut out: Ptr<Vec<u8>>, mut value: i32) {
-    {
-        let __a1 = (((value >> 24) & 255) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
-    {
-        let __a1 = (((value >> 16) & 255) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
-    {
-        let __a1 = (((value >> 8) & 255) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
-    {
-        let __a1 = ((value & 255) as u8);
-        out.with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-    };
+    ({
+        let __tmp_3: Value<u8> = Rc::new(RefCell::new((((value >> 24) & 255) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_3.as_pointer())
+    });
+    ({
+        let __tmp_4: Value<u8> = Rc::new(RefCell::new((((value >> 16) & 255) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_4.as_pointer())
+    });
+    ({
+        let __tmp_5: Value<u8> = Rc::new(RefCell::new((((value >> 8) & 255) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_5.as_pointer())
+    });
+    ({
+        let __tmp_6: Value<u8> = Rc::new(RefCell::new(((value & 255) as u8)));
+        MoveConstructible::push_moved(&out, __tmp_6.as_pointer())
+    });
 }
 #[derive(
     Clone,
@@ -2652,10 +2640,10 @@ pub fn TransformGlyfAndLocaTables_91(mut font: Ptr<woff2_Font>) -> bool {
     ))
     .as_pointer(),)
     {
-        (__tmp_2,) => field!(font, tables).with_mut(
+        (__tmp_26,) => field!(font, tables).with_mut(
             |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                 __v.subscript_move(
-                    __tmp_2,
+                    __tmp_26,
                     |__k| cpp_move!(__k),
                     || <woff2_Font_Table>::default(),
                 )
@@ -2667,10 +2655,10 @@ pub fn TransformGlyfAndLocaTables_91(mut font: Ptr<woff2_Font>) -> bool {
     ))
     .as_pointer(),)
     {
-        (__tmp_3,) => field!(font, tables).with_mut(
+        (__tmp_27,) => field!(font, tables).with_mut(
             |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                 __v.subscript_move(
-                    __tmp_3,
+                    __tmp_27,
                     |__k| cpp_move!(__k),
                     || <woff2_Font_Table>::default(),
                 )
@@ -2678,14 +2666,12 @@ pub fn TransformGlyfAndLocaTables_91(mut font: Ptr<woff2_Font>) -> bool {
         ),
     });
     let mut num_glyphs: i32 = ({ NumGlyphs_45((font).clone()) });
-    let encoder: Value<GlyfEncoder_90> = Rc::new(RefCell::new(<GlyfEncoder_90>::zero_init()));
-    GlyfEncoder_90Impl::construct(&encoder.as_pointer(), { num_glyphs });
+    object!(encoder, GlyfEncoder_90(num_glyphs));
     {
         let mut i: i32 = 0;
         'loop_: while (i < num_glyphs) {
             'for_body: {
-                let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                DefaultConstructible::default_constructor(&glyph.as_pointer());
+                object!(glyph, woff2_Glyph);
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2747,11 +2733,12 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
     if (hhea_table).is_null() {
         return false;
     }
-    let hhea_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(
-        &hhea_buf.as_pointer(),
-        { hhea_table.with(|__s| __s.data.clone()) },
-        { (hhea_table.with(|__s| __s.length) as usize) },
+    object!(
+        hhea_buf,
+        woff2_Buffer(
+            hhea_table.with(|__s| __s.data.clone()),
+            (hhea_table.with(|__s| __s.length) as usize)
+        )
     );
     let num_hmetrics: Value<u16> = Rc::new(RefCell::new(0_u16));
     if (!({ woff2_BufferImpl::Skip(&hhea_buf.as_pointer(), 34_usize) }))
@@ -2768,18 +2755,18 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
     let monospace_lsbs: Value<Vec<i16>> = Rc::new(RefCell::new(Vec::new()));
     let mut remove_proportional_lsb: bool = true;
     let mut remove_monospace_lsb: bool = ((num_glyphs - ((*num_hmetrics.borrow()) as i32)) > 0);
-    let hmtx_buf: Value<woff2_Buffer> = Rc::new(RefCell::new(<woff2_Buffer>::zero_init()));
-    woff2_BufferImpl::construct(
-        &hmtx_buf.as_pointer(),
-        { hmtx_table.with(|__s| __s.data.clone()) },
-        { (hmtx_table.with(|__s| __s.length) as usize) },
+    object!(
+        hmtx_buf,
+        woff2_Buffer(
+            hmtx_table.with(|__s| __s.data.clone()),
+            (hmtx_table.with(|__s| __s.length) as usize)
+        )
     );
     {
         let mut i: i32 = 0;
         'loop_: while (i < num_glyphs) {
             'for_body: {
-                let glyph: Value<woff2_Glyph> = Rc::new(RefCell::new(<woff2_Glyph>::zero_init()));
-                DefaultConstructible::default_constructor(&glyph.as_pointer());
+                object!(glyph, woff2_Glyph);
                 let glyph_data: Value<Ptr<u8>> = Rc::new(RefCell::new(Ptr::<u8>::null()));
                 let glyph_size: Value<usize> = Rc::new(RefCell::new(0_usize));
                 if (!({
@@ -2820,14 +2807,14 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
                     {
                         remove_proportional_lsb = false;
                     }
-                    {
-                        let a0_clone = ({ (*advance_width.borrow()) }).clone();
-                        (*advance_widths.borrow_mut()).push(a0_clone)
-                    };
-                    {
-                        let a0_clone = ({ (*lsb.borrow()) }).clone();
-                        (*proportional_lsbs.borrow_mut()).push(a0_clone)
-                    };
+                    CopyConstructible::push_copied(
+                        &advance_widths.as_pointer(),
+                        advance_width.as_pointer(),
+                    );
+                    CopyConstructible::push_copied(
+                        &proportional_lsbs.as_pointer(),
+                        lsb.as_pointer(),
+                    );
                 } else {
                     if !({ woff2_BufferImpl::ReadS16(&hmtx_buf.as_pointer(), (lsb.as_pointer())) })
                     {
@@ -2838,10 +2825,7 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
                     {
                         remove_monospace_lsb = false;
                     }
-                    {
-                        let a0_clone = ({ (*lsb.borrow()) }).clone();
-                        (*monospace_lsbs.borrow_mut()).push(a0_clone)
-                    };
+                    CopyConstructible::push_copied(&monospace_lsbs.as_pointer(), lsb.as_pointer());
                 }
                 if (!(remove_proportional_lsb)) && (!(remove_monospace_lsb)) {
                     return true;
@@ -2855,10 +2839,10 @@ pub fn TransformHmtxTable_92(mut font: Ptr<woff2_Font>) -> bool {
     ))
     .as_pointer(),)
     {
-        (__tmp_4,) => field!(font, tables).with_mut(
+        (__tmp_28,) => field!(font, tables).with_mut(
             |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
                 __v.subscript_move(
-                    __tmp_4,
+                    __tmp_28,
                     |__k| cpp_move!(__k),
                     || <woff2_Font_Table>::default(),
                 )
@@ -3266,8 +3250,7 @@ pub fn ConvertTTFToWOFF2_109(
     mut result: Ptr<u8>,
     mut result_length: Ptr<usize>,
 ) -> bool {
-    let params: Value<woff2_WOFF2Params> = Rc::new(RefCell::new(<woff2_WOFF2Params>::zero_init()));
-    DefaultConstructible::default_constructor(&params.as_pointer());
+    object!(params, woff2_WOFF2Params);
     return ({ ConvertTTFToWOFF2_110(data, length, result, result_length, params.as_pointer()) });
 }
 pub fn ConvertTTFToWOFF2_110(
@@ -3277,9 +3260,7 @@ pub fn ConvertTTFToWOFF2_110(
     mut result_length: Ptr<usize>,
     params: Ptr<woff2_WOFF2Params>,
 ) -> bool {
-    let font_collection: Value<woff2_FontCollection> =
-        Rc::new(RefCell::new(<woff2_FontCollection>::zero_init()));
-    DefaultConstructible::default_constructor(&font_collection.as_pointer());
+    object!(font_collection, woff2_FontCollection);
     if !({ ReadFontCollection_37((data).clone(), length, (font_collection.as_pointer())) }) {
         fprintf!(libcc2rs::c_stderr(), b"Parsing of the input font failed.\n");
         return false;
@@ -3493,32 +3474,29 @@ pub fn ConvertTTFToWOFF2_110(
             } else {
                 return false;
             }
-            let mut table: woff2_Table = <woff2_Table>::default();
-            table.tag = src_table.with(|__s| __s.tag);
-            table.flags = (src_table.with(|__s| __s.flag_byte) as u32);
-            table.src_length = src_table.with(|__s| __s.length);
-            table.transform_length = src_table.with(|__s| __s.length);
+            let table: Value<woff2_Table> = Rc::new(RefCell::new(<woff2_Table>::default()));
+            (*table.borrow_mut()).tag = src_table.with(|__s| __s.tag);
+            (*table.borrow_mut()).flags = (src_table.with(|__s| __s.flag_byte) as u32);
+            (*table.borrow_mut()).src_length = src_table.with(|__s| __s.length);
+            (*table.borrow_mut()).transform_length = src_table.with(|__s| __s.length);
             let mut transformed_data: Ptr<u8> = src_table.with(|__s| __s.data.clone());
             let mut transformed_table: Ptr<woff2_Font_Table> = ({
                 woff2_FontImpl::FindTable_3(&font, (src_table.with(|__s| __s.tag) ^ 2155905152_u32))
             });
             if !((transformed_table).is_null()) {
-                table.flags = (transformed_table.with(|__s| __s.flag_byte) as u32);
-                table.flags |= kWoff2FlagsTransform_21.with(|rc| *rc.borrow());
-                table.transform_length = transformed_table.with(|__s| __s.length);
+                (*table.borrow_mut()).flags = (transformed_table.with(|__s| __s.flag_byte) as u32);
+                (*table.borrow_mut()).flags |= kWoff2FlagsTransform_21.with(|rc| *rc.borrow());
+                (*table.borrow_mut()).transform_length = transformed_table.with(|__s| __s.length);
                 transformed_data = transformed_table.with(|__s| __s.data.clone());
             }
-            {
-                let a0_clone = table.clone();
-                (*tables.borrow_mut()).push(a0_clone)
-            };
+            CopyConstructible::push_copied(&tables.as_pointer(), table.as_pointer());
         }
     }
     let mut woff2_length: usize = ({
         ComputeWoff2Length_101(
             font_collection.as_pointer(),
             tables.as_pointer(),
-            { (*index_by_tag_offset.borrow()).clone() },
+            copy_constructed(index_by_tag_offset.as_pointer()),
             { ((*total_compressed_length.borrow()) as usize) },
             { ((*compressed_metadata_buf_length.borrow()) as usize) },
         )
@@ -3881,8 +3859,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
             .collect(),
     ));
     let mut output_data: Ptr<u8> = (output.decay().offset(0_usize)).reinterpret_cast::<u8>();
-    let params: Value<woff2_WOFF2Params> = Rc::new(RefCell::new(<woff2_WOFF2Params>::zero_init()));
-    DefaultConstructible::default_constructor(&params.as_pointer());
+    object!(params, woff2_WOFF2Params);
     if !({
         ConvertTTFToWOFF2_110(
             (input_data).clone(),
@@ -4267,95 +4244,161 @@ impl GlyfEncoder_90Impl for Ptr<GlyfEncoder_90> {
         let mut y_sign_bit: i32 = if (y < 0) { 0 } else { 1 };
         let mut xy_sign_bits: i32 = (x_sign_bit + (2 * y_sign_bit));
         if (x == 0) && (abs_y < 1280) {
-            {
-                let __a1 = (((on_curve_bit + ((abs_y & 3840) >> 7)) + y_sign_bit) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_y & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_7: Value<u8> = Rc::new(RefCell::new(
+                    (((on_curve_bit + ((abs_y & 3840) >> 7)) + y_sign_bit) as u8),
+                ));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_7.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_8: Value<u8> = Rc::new(RefCell::new(((abs_y & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_8.as_pointer(),
+                )
+            });
         } else if (y == 0) && (abs_x < 1280) {
-            {
-                let __a1 = ((((on_curve_bit + 10) + ((abs_x & 3840) >> 7)) + x_sign_bit) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_x & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_9: Value<u8> = Rc::new(RefCell::new(
+                    ((((on_curve_bit + 10) + ((abs_x & 3840) >> 7)) + x_sign_bit) as u8),
+                ));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_9.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_10: Value<u8> = Rc::new(RefCell::new(((abs_x & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_10.as_pointer(),
+                )
+            });
         } else if (abs_x < 65) && (abs_y < 65) {
-            {
-                let __a1 = (((((on_curve_bit + 20) + ((abs_x - 1) & 48))
-                    + (((abs_y - 1) & 48) >> 2))
-                    + xy_sign_bits) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = (((((abs_x - 1) & 15) << 4) | ((abs_y - 1) & 15)) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_11: Value<u8> = Rc::new(RefCell::new(
+                    (((((on_curve_bit + 20) + ((abs_x - 1) & 48)) + (((abs_y - 1) & 48) >> 2))
+                        + xy_sign_bits) as u8),
+                ));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_11.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_12: Value<u8> = Rc::new(RefCell::new(
+                    (((((abs_x - 1) & 15) << 4) | ((abs_y - 1) & 15)) as u8),
+                ));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_12.as_pointer(),
+                )
+            });
         } else if (abs_x < 769) && (abs_y < 769) {
-            {
-                let __a1 = (((((on_curve_bit + 84) + (12 * (((abs_x - 1) & 768) >> 8)))
-                    + (((abs_y - 1) & 768) >> 6))
-                    + xy_sign_bits) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = (((abs_x - 1) & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = (((abs_y - 1) & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_13: Value<u8> = Rc::new(RefCell::new(
+                    (((((on_curve_bit + 84) + (12 * (((abs_x - 1) & 768) >> 8)))
+                        + (((abs_y - 1) & 768) >> 6))
+                        + xy_sign_bits) as u8),
+                ));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_13.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_14: Value<u8> = Rc::new(RefCell::new((((abs_x - 1) & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_14.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_15: Value<u8> = Rc::new(RefCell::new((((abs_y - 1) & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_15.as_pointer(),
+                )
+            });
         } else if (abs_x < 4096) && (abs_y < 4096) {
-            {
-                let __a1 = (((on_curve_bit + 120) + xy_sign_bits) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_x >> 4) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((((abs_x & 15) << 4) | (abs_y >> 8)) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_y & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_16: Value<u8> =
+                    Rc::new(RefCell::new((((on_curve_bit + 120) + xy_sign_bits) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_16.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_17: Value<u8> = Rc::new(RefCell::new(((abs_x >> 4) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_17.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_18: Value<u8> =
+                    Rc::new(RefCell::new(((((abs_x & 15) << 4) | (abs_y >> 8)) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_18.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_19: Value<u8> = Rc::new(RefCell::new(((abs_y & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_19.as_pointer(),
+                )
+            });
         } else {
-            {
-                let __a1 = (((on_curve_bit + 124) + xy_sign_bits) as u8);
-                field!((*self), flag_byte_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_x >> 8) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_x & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_y >> 8) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
-            {
-                let __a1 = ((abs_y & 255) as u8);
-                field!((*self), glyph_stream_).with_mut(|__v: &mut Vec<u8>| __v.push(__a1))
-            };
+            ({
+                let __tmp_20: Value<u8> =
+                    Rc::new(RefCell::new((((on_curve_bit + 124) + xy_sign_bits) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), flag_byte_stream_).as_pointer(),
+                    __tmp_20.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_21: Value<u8> = Rc::new(RefCell::new(((abs_x >> 8) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_21.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_22: Value<u8> = Rc::new(RefCell::new(((abs_x & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_22.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_23: Value<u8> = Rc::new(RefCell::new(((abs_y >> 8) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_23.as_pointer(),
+                )
+            });
+            ({
+                let __tmp_24: Value<u8> = Rc::new(RefCell::new(((abs_y & 255) as u8)));
+                MoveConstructible::push_moved(
+                    &field_ref!((*self), glyph_stream_).as_pointer(),
+                    __tmp_24.as_pointer(),
+                )
+            });
         }
     }
     fn EnsureOverlapBitmap(&self) {
         if (*(*self).upgrade().deref()).overlap_bitmap_.is_empty() {
             {
-                let mut __tmp_1 = { ((((*self).with(|__s| __s.n_glyphs_) + 7) >> 3) as usize) };
+                let mut __tmp_25 = { ((((*self).with(|__s| __s.n_glyphs_) + 7) >> 3) as usize) };
                 field!((*self), overlap_bitmap_)
-                    .with_mut(|__v: &mut Vec<u8>| __v.resize_with(__tmp_1, || 0_u8))
+                    .with_mut(|__v: &mut Vec<u8>| __v.resize_with(__tmp_25, || 0_u8))
             };
         }
     }
@@ -4625,10 +4668,7 @@ impl woff2_FontImpl for Ptr<woff2_Font> {
             if ((table.with(|__s| __s.tag) & 2155905152_u32) != 0) {
                 continue 'loop_;
             }
-            {
-                let a0_clone = table.with(|__s| __s.tag).clone();
-                (*output_order.borrow_mut()).push(a0_clone)
-            };
+            CopyConstructible::push_copied(&output_order.as_pointer(), field_ptr!(table, tag));
         }
         let glyf_loc: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
             let mut __tmp_1 = { output_order.decay().begin() };
@@ -4689,8 +4729,8 @@ impl woff2_FontImpl for Ptr<woff2_Font> {
                         .iter_add(1_isize),
                     )
                 };
-                (*output_order.borrow_mut())
-                    .insert(__tmp_6.index(), kLocaTableTag_2.with(|rc| *rc.borrow()));
+                let __a2 = copy_constructed(kLocaTableTag_2.with(|v| v.as_pointer()));
+                (*output_order.borrow_mut()).insert(__tmp_6.index(), __a2);
                 (__tmp_6).clone()
             };
         }

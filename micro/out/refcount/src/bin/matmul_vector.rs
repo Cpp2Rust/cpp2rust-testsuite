@@ -55,13 +55,11 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    (*a.borrow_mut()).push(__a1)
+                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
+                    (__tmp_0,) => MoveConstructible::push_moved(&a.as_pointer(), (__tmp_0).clone()),
                 };
-                {
-                    let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                    (*b.borrow_mut()).push(__a1)
+                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
+                    (__tmp_1,) => MoveConstructible::push_moved(&b.as_pointer(), (__tmp_1).clone()),
                 };
                 {
                     let mut j: i32 = 0;
@@ -89,9 +87,13 @@ fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
+                            match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32)))
+                                .as_pointer(),)
                             {
-                                let __a1 = Vec::from_fn((N as usize), |_| 0_i32);
-                                (*c.borrow_mut()).push(__a1)
+                                (__tmp_2,) => MoveConstructible::push_moved(
+                                    &c.as_pointer(),
+                                    (__tmp_2).clone(),
+                                ),
                             };
                         }
                         i.prefix_inc();
