@@ -6,14 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fib_0(n: Ptr<u64>) {
+pub fn fib_0(n: LvalueRef<u64>) {
+    let n = n.as_pointer();
     if ((n.read()) == 0_u64) || ((n.read()) == 1_u64) {
         return;
     }
     let n_1: Value<u64> = Rc::new(RefCell::new((n.read()).wrapping_sub(1_u64)));
     let n_2: Value<u64> = Rc::new(RefCell::new((n.read()).wrapping_sub(2_u64)));
-    ({ fib_0(n_1.as_pointer()) });
-    ({ fib_0(n_2.as_pointer()) });
+    ({ fib_0(LvalueRef::bind(n_1.as_pointer())) });
+    ({ fib_0(LvalueRef::bind(n_2.as_pointer())) });
     n.write({ (*n_1.borrow()).wrapping_add((*n_2.borrow())) });
 }
 pub fn main() {
@@ -22,7 +23,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let n: Value<u64> = Rc::new(RefCell::new(45_u64));
-    ({ fib_0(n.as_pointer()) });
+    ({ fib_0(LvalueRef::bind(n.as_pointer())) });
     write!(libcc2rs::cout(), "Fibonacci number: {:}\n", (*n.borrow()),);
     return 0;
 }

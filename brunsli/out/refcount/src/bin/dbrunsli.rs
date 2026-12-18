@@ -45,27 +45,28 @@ thread_local!(
     pub static kMaxDimPixels_11: Value<i32> = Rc::new(RefCell::new(65535));
 );
 thread_local!(
-    pub static kDefaultQuantMatrix_12: Value<Box<[Box<[u8]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([
-            16_u8, 11_u8, 10_u8, 16_u8, 24_u8, 40_u8, 51_u8, 61_u8, 12_u8, 12_u8, 14_u8, 19_u8,
-            26_u8, 58_u8, 60_u8, 55_u8, 14_u8, 13_u8, 16_u8, 24_u8, 40_u8, 57_u8, 69_u8, 56_u8,
-            14_u8, 17_u8, 22_u8, 29_u8, 51_u8, 87_u8, 80_u8, 62_u8, 18_u8, 22_u8, 37_u8, 56_u8,
-            68_u8, 109_u8, 103_u8, 77_u8, 24_u8, 35_u8, 55_u8, 64_u8, 81_u8, 104_u8, 113_u8, 92_u8,
-            49_u8, 64_u8, 78_u8, 87_u8, 103_u8, 121_u8, 120_u8, 101_u8, 72_u8, 92_u8, 95_u8, 98_u8,
-            112_u8, 100_u8, 103_u8, 99_u8,
-        ]),
-        Box::new([
-            17_u8, 18_u8, 24_u8, 47_u8, 99_u8, 99_u8, 99_u8, 99_u8, 18_u8, 21_u8, 26_u8, 66_u8,
-            99_u8, 99_u8, 99_u8, 99_u8, 24_u8, 26_u8, 56_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
-            47_u8, 66_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
-            99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
-            99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
-            99_u8, 99_u8, 99_u8, 99_u8,
-        ]),
-    ])));
+    pub static kDefaultQuantMatrix_12: Value<Box<[Box<[u8]>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([
+                16_u8, 11_u8, 10_u8, 16_u8, 24_u8, 40_u8, 51_u8, 61_u8, 12_u8, 12_u8, 14_u8, 19_u8,
+                26_u8, 58_u8, 60_u8, 55_u8, 14_u8, 13_u8, 16_u8, 24_u8, 40_u8, 57_u8, 69_u8, 56_u8,
+                14_u8, 17_u8, 22_u8, 29_u8, 51_u8, 87_u8, 80_u8, 62_u8, 18_u8, 22_u8, 37_u8, 56_u8,
+                68_u8, 109_u8, 103_u8, 77_u8, 24_u8, 35_u8, 55_u8, 64_u8, 81_u8, 104_u8, 113_u8,
+                92_u8, 49_u8, 64_u8, 78_u8, 87_u8, 103_u8, 121_u8, 120_u8, 101_u8, 72_u8, 92_u8,
+                95_u8, 98_u8, 112_u8, 100_u8, 103_u8, 99_u8,
+            ]),
+            Box::<[_]>::from([
+                17_u8, 18_u8, 24_u8, 47_u8, 99_u8, 99_u8, 99_u8, 99_u8, 18_u8, 21_u8, 26_u8, 66_u8,
+                99_u8, 99_u8, 99_u8, 99_u8, 24_u8, 26_u8, 56_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
+                47_u8, 66_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
+                99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
+                99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8, 99_u8,
+                99_u8, 99_u8, 99_u8, 99_u8,
+            ]),
+        ])));
 );
 thread_local!(
-    pub static kJPEGNaturalOrder_13: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([
+    pub static kJPEGNaturalOrder_13: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u32, 1_u32, 8_u32, 16_u32, 9_u32, 2_u32, 3_u32, 10_u32, 17_u32, 24_u32, 32_u32, 25_u32,
         18_u32, 11_u32, 4_u32, 5_u32, 12_u32, 19_u32, 26_u32, 33_u32, 40_u32, 48_u32, 41_u32,
         34_u32, 27_u32, 20_u32, 13_u32, 6_u32, 7_u32, 14_u32, 21_u32, 28_u32, 35_u32, 42_u32,
@@ -77,7 +78,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static kJPEGZigZagOrder_14: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([
+    pub static kJPEGZigZagOrder_14: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u32, 1_u32, 5_u32, 6_u32, 14_u32, 15_u32, 27_u32, 28_u32, 2_u32, 4_u32, 7_u32, 13_u32,
         16_u32, 26_u32, 29_u32, 42_u32, 3_u32, 8_u32, 12_u32, 17_u32, 25_u32, 30_u32, 41_u32,
         43_u32, 9_u32, 11_u32, 18_u32, 24_u32, 31_u32, 40_u32, 44_u32, 53_u32, 10_u32, 19_u32,
@@ -130,7 +131,10 @@ pub const brunsli_JPEGReadError_OUT_OF_BAND_COEFF: brunsli_JPEGReadError = 39;
 pub const brunsli_JPEGReadError_EOB_RUN_TOO_LONG: brunsli_JPEGReadError = 40;
 pub const brunsli_JPEGReadError_IMAGE_TOO_LARGE: brunsli_JPEGReadError = 41;
 pub const brunsli_JPEGReadError_INVALID_QUANT_TBL_PRECISION: brunsli_JPEGReadError = 42;
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(268)]
 pub struct brunsli_JPEGQuantTable {
     #[offset(0)]
@@ -144,29 +148,20 @@ pub struct brunsli_JPEGQuantTable {
     #[offset(264)]
     pub is_last: bool,
 }
-impl DefaultConstructible for brunsli_JPEGQuantTable {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), values).write(Box::<[i32]>::from(std::array::from_fn::<_, 64, _>(|_| {
+impl brunsli_JPEGQuantTable {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, values).write(Box::<[i32]>::from(std::array::from_fn::<_, 64, _>(|_| {
             0_i32
         })));
-        field!((*this), precision).write(0);
-        field!((*this), index).write(0);
-        field!((*this), is_last).write(true);
+        field!(this, precision).write(0);
+        field!(this, index).write(0);
+        field!(this, is_last).write(true);
     }
 }
-impl Default for brunsli_JPEGQuantTable {
-    fn default() -> Self {
-        {
-            brunsli_JPEGQuantTable {
-                values: Box::<[i32]>::from(std::array::from_fn::<_, 64, _>(|_| 0_i32)),
-                precision: 0,
-                index: 0,
-                is_last: true,
-            }
-        }
-    }
-}
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(1104)]
 pub struct brunsli_JPEGHuffmanCode {
     #[offset(0)]
@@ -182,42 +177,21 @@ pub struct brunsli_JPEGHuffmanCode {
     #[offset(1100)]
     pub is_last: bool,
 }
-impl DefaultConstructible for brunsli_JPEGHuffmanCode {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), counts).write(Box::<[i32]>::from(std::array::from_fn::<_, 17, _>(|_| {
+impl brunsli_JPEGHuffmanCode {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, counts).write(Box::<[i32]>::from(std::array::from_fn::<_, 17, _>(|_| {
             0_i32
         })));
-        field!((*this), values).write(Box::<[i32]>::from(std::array::from_fn::<_, 257, _>(|_| {
+        field!(this, values).write(Box::<[i32]>::from(std::array::from_fn::<_, 257, _>(|_| {
             0_i32
         })));
-        field!((*this), slot_id).write(0);
-        field!((*this), is_last).write(true);
+        field!(this, slot_id).write(0);
+        field!(this, is_last).write(true);
     }
 }
-impl Default for brunsli_JPEGHuffmanCode {
-    fn default() -> Self {
-        {
-            brunsli_JPEGHuffmanCode {
-                counts: Box::<[i32]>::from(std::array::from_fn::<_, 17, _>(|_| 0_i32)),
-                values: Box::<[i32]>::from(std::array::from_fn::<_, 257, _>(|_| 0_i32)),
-                slot_id: 0,
-                is_last: true,
-            }
-        }
-    }
-}
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct brunsli_JPEGComponentScanInfo {
     #[offset(0)]
@@ -227,18 +201,9 @@ pub struct brunsli_JPEGComponentScanInfo {
     #[offset(8)]
     pub ac_tbl_idx: i32,
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     #[offset(0)]
@@ -246,19 +211,12 @@ pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     #[offset(4)]
     pub num_extra_zero_runs: i32,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(120)]
 pub struct brunsli_JPEGScanInfo {
     #[offset(0)]
@@ -277,60 +235,31 @@ pub struct brunsli_JPEGScanInfo {
     pub components: Box<[brunsli_JPEGComponentScanInfo]>,
     #[offset(72)]
     #[byte_size(24)]
-    pub reset_points: Vec<i32>,
+    pub reset_points: CxxVector<i32>,
     #[offset(96)]
     #[byte_size(24)]
-    pub extra_zero_runs: Vec<brunsli_JPEGScanInfo_ExtraZeroRunInfo>,
+    pub extra_zero_runs: CxxVector<brunsli_JPEGScanInfo_ExtraZeroRunInfo>,
 }
-impl DefaultConstructible for brunsli_JPEGScanInfo {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), Ss).write(0_i32);
-        field!((*this), Se).write(0_i32);
-        field!((*this), Ah).write(0_i32);
-        field!((*this), Al).write(0_i32);
-        field!((*this), num_components).write(0_usize);
-        field!((*this), components).write(Box::<[brunsli_JPEGComponentScanInfo]>::from(
+impl brunsli_JPEGScanInfo {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, Ss).write(0_i32);
+        field!(this, Se).write(0_i32);
+        field!(this, Ah).write(0_i32);
+        field!(this, Al).write(0_i32);
+        field!(this, num_components).write(0_usize);
+        field!(this, components).write(Box::<[brunsli_JPEGComponentScanInfo]>::from(
             std::array::from_fn::<_, 4, _>(|_| <brunsli_JPEGComponentScanInfo>::default()),
         ));
-        field!((*this), reset_points).write(Vec::new());
-        field!((*this), extra_zero_runs).write(Vec::new());
+        DefaultConstructible::default_constructor((field_ptr!(this, reset_points)));
+        DefaultConstructible::default_constructor((field_ptr!(this, extra_zero_runs)));
     }
 }
-impl Default for brunsli_JPEGScanInfo {
-    fn default() -> Self {
-        {
-            brunsli_JPEGScanInfo {
-                Ss: 0_i32,
-                Se: 0_i32,
-                Ah: 0_i32,
-                Al: 0_i32,
-                num_components: 0_usize,
-                components: Box::<[brunsli_JPEGComponentScanInfo]>::from(std::array::from_fn::<
-                    _,
-                    4,
-                    _,
-                >(|_| {
-                    <brunsli_JPEGComponentScanInfo>::default()
-                })),
-                reset_points: Default::default(),
-                extra_zero_runs: Default::default(),
-            }
-        }
-    }
-}
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(56)]
 pub struct brunsli_JPEGComponent {
     #[offset(0)]
@@ -349,45 +278,26 @@ pub struct brunsli_JPEGComponent {
     pub num_blocks: u32,
     #[offset(32)]
     #[byte_size(24)]
-    pub coeffs: Vec<i16>,
+    pub coeffs: CxxVector<i16>,
 }
-impl DefaultConstructible for brunsli_JPEGComponent {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), id).write(0);
-        field!((*this), h_samp_factor).write(1);
-        field!((*this), v_samp_factor).write(1);
-        field!((*this), quant_idx).write(0_u8);
-        field!((*this), width_in_blocks).write(0_u32);
-        field!((*this), height_in_blocks).write(0_u32);
-        field!((*this), num_blocks).write(0_u32);
-        field!((*this), coeffs).write(Vec::new());
+impl brunsli_JPEGComponent {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, id).write(0);
+        field!(this, h_samp_factor).write(1);
+        field!(this, v_samp_factor).write(1);
+        field!(this, quant_idx).write(0_u8);
+        field!(this, width_in_blocks).write(0_u32);
+        field!(this, height_in_blocks).write(0_u32);
+        field!(this, num_blocks).write(0_u32);
+        DefaultConstructible::default_constructor((field_ptr!(this, coeffs)));
     }
 }
-impl Default for brunsli_JPEGComponent {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<brunsli_JPEGComponent> =
-                    Rc::new(RefCell::new(<brunsli_JPEGComponent>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(296)]
 pub struct brunsli_JPEGData {
     #[offset(0)]
@@ -408,31 +318,31 @@ pub struct brunsli_JPEGData {
     pub restart_interval: i32,
     #[offset(32)]
     #[byte_size(24)]
-    pub app_data: Vec<Vec<u8>>,
+    pub app_data: CxxVector<CxxVector<u8>>,
     #[offset(56)]
     #[byte_size(24)]
-    pub com_data: Vec<Vec<u8>>,
+    pub com_data: CxxVector<CxxVector<u8>>,
     #[offset(80)]
     #[byte_size(24)]
-    pub quant: Vec<brunsli_JPEGQuantTable>,
+    pub quant: CxxVector<brunsli_JPEGQuantTable>,
     #[offset(104)]
     #[byte_size(24)]
-    pub huffman_code: Vec<brunsli_JPEGHuffmanCode>,
+    pub huffman_code: CxxVector<brunsli_JPEGHuffmanCode>,
     #[offset(128)]
     #[byte_size(24)]
-    pub components: Vec<brunsli_JPEGComponent>,
+    pub components: CxxVector<brunsli_JPEGComponent>,
     #[offset(152)]
     #[byte_size(24)]
-    pub scan_info: Vec<brunsli_JPEGScanInfo>,
+    pub scan_info: CxxVector<brunsli_JPEGScanInfo>,
     #[offset(176)]
     #[byte_size(24)]
-    pub marker_order: Vec<u8>,
+    pub marker_order: CxxVector<u8>,
     #[offset(200)]
     #[byte_size(24)]
-    pub inter_marker_data: Vec<Vec<u8>>,
+    pub inter_marker_data: CxxVector<CxxVector<u8>>,
     #[offset(224)]
     #[byte_size(24)]
-    pub tail_data: Vec<u8>,
+    pub tail_data: CxxVector<u8>,
     #[offset(248)]
     #[byte_size(8)]
     pub original_jpg: Ptr<u8>,
@@ -445,73 +355,127 @@ pub struct brunsli_JPEGData {
     pub has_zero_padding_bit: bool,
     #[offset(272)]
     #[byte_size(24)]
-    pub padding_bits: Vec<i32>,
+    pub padding_bits: CxxVector<i32>,
 }
-impl DefaultConstructible for brunsli_JPEGData {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), width).write(0);
-        field!((*this), height).write(0);
-        field!((*this), version).write(2);
-        field!((*this), max_h_samp_factor).write(1);
-        field!((*this), max_v_samp_factor).write(1);
-        field!((*this), MCU_rows).write(0);
-        field!((*this), MCU_cols).write(0);
-        field!((*this), restart_interval).write(0);
-        field!((*this), app_data).write(Vec::new());
-        field!((*this), com_data).write(Vec::new());
-        field!((*this), quant).write(Vec::new());
-        field!((*this), huffman_code).write(Vec::new());
-        field!((*this), components).write(Vec::new());
-        field!((*this), scan_info).write(Vec::new());
-        field!((*this), marker_order).write(Vec::new());
-        field!((*this), inter_marker_data).write(Vec::new());
-        field!((*this), tail_data).write(Vec::new());
-        field!((*this), original_jpg).write(Ptr::<u8>::null());
-        field!((*this), original_jpg_size).write(0_usize);
-        field!((*this), error).write(brunsli_JPEGReadError_OK);
-        field!((*this), has_zero_padding_bit).write(false);
-        field!((*this), padding_bits).write(Vec::new());
+impl brunsli_JPEGData {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, width).write(0);
+        field!(this, height).write(0);
+        field!(this, version).write(2);
+        field!(this, max_h_samp_factor).write(1);
+        field!(this, max_v_samp_factor).write(1);
+        field!(this, MCU_rows).write(0);
+        field!(this, MCU_cols).write(0);
+        field!(this, restart_interval).write(0);
+        DefaultConstructible::default_constructor((field_ptr!(this, app_data)));
+        DefaultConstructible::default_constructor((field_ptr!(this, com_data)));
+        DefaultConstructible::default_constructor((field_ptr!(this, quant)));
+        DefaultConstructible::default_constructor((field_ptr!(this, huffman_code)));
+        DefaultConstructible::default_constructor((field_ptr!(this, components)));
+        DefaultConstructible::default_constructor((field_ptr!(this, scan_info)));
+        DefaultConstructible::default_constructor((field_ptr!(this, marker_order)));
+        DefaultConstructible::default_constructor((field_ptr!(this, inter_marker_data)));
+        DefaultConstructible::default_constructor((field_ptr!(this, tail_data)));
+        field!(this, original_jpg).write(Ptr::<u8>::null());
+        field!(this, original_jpg_size).write(0_usize);
+        field!(this, error).write(brunsli_JPEGReadError_OK);
+        field!(this, has_zero_padding_bit).write(false);
+        DefaultConstructible::default_constructor((field_ptr!(this, padding_bits)));
     }
 }
-impl Default for brunsli_JPEGData {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<brunsli_JPEGData> =
-                    Rc::new(RefCell::new(<brunsli_JPEGData>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
-    }
-}
-pub fn JPEGDataIs420_15(jpg: Ptr<brunsli_JPEGData>) -> bool {
-    return ((((((((((*jpg.upgrade().deref()).components.len() == 3_usize)
+pub fn JPEGDataIs420_15(jpg: LvalueRef<Const<brunsli_JPEGData>>) -> bool {
+    let jpg = jpg.as_pointer();
+    return (((((((((CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        == 3_usize)
         && (jpg.with(|__s| __s.max_h_samp_factor) == 2))
         && (jpg.with(|__s| __s.max_v_samp_factor) == 2))
-        && (vec_elem!(jpg, components, 0_usize).with(|__s| __s.h_samp_factor) == 2))
-        && (vec_elem!(jpg, components, 0_usize).with(|__s| __s.v_samp_factor) == 2))
-        && (vec_elem!(jpg, components, 1_usize).with(|__s| __s.h_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 1_usize).with(|__s| __s.v_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 2_usize).with(|__s| __s.h_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 2_usize).with(|__s| __s.v_samp_factor) == 1));
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (0_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 2))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (0_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 2))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (1_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (1_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (2_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (2_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 1));
 }
-pub fn JPEGDataIs444_16(jpg: Ptr<brunsli_JPEGData>) -> bool {
-    return ((((((((((*jpg.upgrade().deref()).components.len() == 3_usize)
+pub fn JPEGDataIs444_16(jpg: LvalueRef<Const<brunsli_JPEGData>>) -> bool {
+    let jpg = jpg.as_pointer();
+    return (((((((((CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        == 3_usize)
         && (jpg.with(|__s| __s.max_h_samp_factor) == 1))
         && (jpg.with(|__s| __s.max_v_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 0_usize).with(|__s| __s.h_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 0_usize).with(|__s| __s.v_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 1_usize).with(|__s| __s.h_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 1_usize).with(|__s| __s.v_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 2_usize).with(|__s| __s.h_samp_factor) == 1))
-        && (vec_elem!(jpg, components, 2_usize).with(|__s| __s.v_samp_factor) == 1));
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (0_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (0_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (1_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (1_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (2_usize),
+        )
+        .with(|__s| __s.h_samp_factor)
+            == 1))
+        && (CxxVector::element_const(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+            (2_usize),
+        )
+        .with(|__s| __s.v_samp_factor)
+            == 1));
 }
-pub fn PaddingBitsLimit_17(jpg: Ptr<brunsli_JPEGData>) -> u64 {
+pub fn PaddingBitsLimit_17(jpg: LvalueRef<Const<brunsli_JPEGData>>) -> u64 {
+    let jpg = jpg.as_pointer();
     let mut num_blocks: u64 = (((jpg.with(|__s| __s.width) as u64).wrapping_add(15_u64)) >> 3_u32)
         .wrapping_mul((((jpg.with(|__s| __s.height) as u64).wrapping_add(15_u64)) >> 3_u32));
-    return (((7_u64).wrapping_mul(num_blocks))
-        .wrapping_mul(((*jpg.upgrade().deref()).components.len() as u64)))
+    return (((7_u64).wrapping_mul(num_blocks)).wrapping_mul(
+        (CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const()) as u64),
+    ))
     .wrapping_add(256_u64);
 }
 thread_local!(
@@ -600,7 +564,7 @@ thread_local!(
     pub static kMaxApp0Densities_45: Value<usize> = Rc::new(RefCell::new(8_usize));
 );
 thread_local!(
-    pub static kApp0Densities_46: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([
+    pub static kApp0Densities_46: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u16, 72_u16, 96_u16, 100_u16, 150_u16, 180_u16, 240_u16, 300_u16,
     ])));
 );
@@ -609,9 +573,9 @@ thread_local!(
 );
 thread_local!(
     pub static kStockQuantizationTables_48: Value<Box<[Box<[Box<[u8]>]>]>> =
-        Rc::new(RefCell::new(Box::new([
-            Box::new([
-                Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([
+                Box::<[_]>::from([
                     3_u8, 2_u8, 2_u8, 3_u8, 5_u8, 8_u8, 10_u8, 12_u8, 2_u8, 2_u8, 3_u8, 4_u8, 5_u8,
                     12_u8, 12_u8, 11_u8, 3_u8, 3_u8, 3_u8, 5_u8, 8_u8, 11_u8, 14_u8, 11_u8, 3_u8,
                     3_u8, 4_u8, 6_u8, 10_u8, 17_u8, 16_u8, 12_u8, 4_u8, 4_u8, 7_u8, 11_u8, 14_u8,
@@ -619,7 +583,7 @@ thread_local!(
                     10_u8, 13_u8, 16_u8, 17_u8, 21_u8, 24_u8, 24_u8, 20_u8, 14_u8, 18_u8, 19_u8,
                     20_u8, 22_u8, 20_u8, 21_u8, 20_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     8_u8, 6_u8, 5_u8, 8_u8, 12_u8, 20_u8, 26_u8, 31_u8, 6_u8, 6_u8, 7_u8, 10_u8,
                     13_u8, 29_u8, 30_u8, 28_u8, 7_u8, 7_u8, 8_u8, 12_u8, 20_u8, 29_u8, 35_u8,
                     28_u8, 7_u8, 9_u8, 11_u8, 15_u8, 26_u8, 44_u8, 40_u8, 31_u8, 9_u8, 11_u8,
@@ -627,7 +591,7 @@ thread_local!(
                     52_u8, 57_u8, 46_u8, 25_u8, 32_u8, 39_u8, 44_u8, 52_u8, 61_u8, 60_u8, 51_u8,
                     36_u8, 46_u8, 48_u8, 49_u8, 56_u8, 50_u8, 52_u8, 50_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     6_u8, 4_u8, 4_u8, 6_u8, 10_u8, 16_u8, 20_u8, 24_u8, 5_u8, 5_u8, 6_u8, 8_u8,
                     10_u8, 23_u8, 24_u8, 22_u8, 6_u8, 5_u8, 6_u8, 10_u8, 16_u8, 23_u8, 28_u8,
                     22_u8, 6_u8, 7_u8, 9_u8, 12_u8, 20_u8, 35_u8, 32_u8, 25_u8, 7_u8, 9_u8, 15_u8,
@@ -635,7 +599,7 @@ thread_local!(
                     45_u8, 37_u8, 20_u8, 26_u8, 31_u8, 35_u8, 41_u8, 48_u8, 48_u8, 40_u8, 29_u8,
                     37_u8, 38_u8, 39_u8, 45_u8, 40_u8, 41_u8, 40_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     5_u8, 3_u8, 3_u8, 5_u8, 7_u8, 12_u8, 15_u8, 18_u8, 4_u8, 4_u8, 4_u8, 6_u8,
                     8_u8, 17_u8, 18_u8, 17_u8, 4_u8, 4_u8, 5_u8, 7_u8, 12_u8, 17_u8, 21_u8, 17_u8,
                     4_u8, 5_u8, 7_u8, 9_u8, 15_u8, 26_u8, 24_u8, 19_u8, 5_u8, 7_u8, 11_u8, 17_u8,
@@ -643,14 +607,14 @@ thread_local!(
                     28_u8, 15_u8, 19_u8, 23_u8, 26_u8, 31_u8, 36_u8, 36_u8, 30_u8, 22_u8, 28_u8,
                     29_u8, 29_u8, 34_u8, 30_u8, 31_u8, 30_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     2_u8, 1_u8, 1_u8, 2_u8, 2_u8, 4_u8, 5_u8, 6_u8, 1_u8, 1_u8, 1_u8, 2_u8, 3_u8,
                     6_u8, 6_u8, 6_u8, 1_u8, 1_u8, 2_u8, 2_u8, 4_u8, 6_u8, 7_u8, 6_u8, 1_u8, 2_u8,
                     2_u8, 3_u8, 5_u8, 9_u8, 8_u8, 6_u8, 2_u8, 2_u8, 4_u8, 6_u8, 7_u8, 11_u8, 10_u8,
@@ -658,14 +622,14 @@ thread_local!(
                     10_u8, 12_u8, 12_u8, 10_u8, 7_u8, 9_u8, 10_u8, 10_u8, 11_u8, 10_u8, 10_u8,
                     10_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 2_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 2_u8,
                     3_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 2_u8, 3_u8, 3_u8, 1_u8, 1_u8, 1_u8, 2_u8,
                     2_u8, 3_u8, 3_u8, 3_u8, 1_u8, 1_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     10_u8, 7_u8, 6_u8, 10_u8, 14_u8, 24_u8, 31_u8, 37_u8, 7_u8, 7_u8, 8_u8, 11_u8,
                     16_u8, 35_u8, 36_u8, 33_u8, 8_u8, 8_u8, 10_u8, 14_u8, 24_u8, 34_u8, 41_u8,
                     34_u8, 8_u8, 10_u8, 13_u8, 17_u8, 31_u8, 52_u8, 48_u8, 37_u8, 11_u8, 13_u8,
@@ -674,8 +638,8 @@ thread_local!(
                     43_u8, 55_u8, 57_u8, 59_u8, 67_u8, 60_u8, 62_u8, 59_u8,
                 ]),
             ]),
-            Box::new([
-                Box::new([
+            Box::<[_]>::from([
+                Box::<[_]>::from([
                     9_u8, 9_u8, 9_u8, 12_u8, 11_u8, 12_u8, 24_u8, 13_u8, 13_u8, 24_u8, 50_u8,
                     33_u8, 28_u8, 33_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
                     50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
@@ -683,7 +647,7 @@ thread_local!(
                     50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
                     50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     3_u8, 4_u8, 5_u8, 9_u8, 20_u8, 20_u8, 20_u8, 20_u8, 4_u8, 4_u8, 5_u8, 13_u8,
                     20_u8, 20_u8, 20_u8, 20_u8, 5_u8, 5_u8, 11_u8, 20_u8, 20_u8, 20_u8, 20_u8,
                     20_u8, 9_u8, 13_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8,
@@ -691,7 +655,7 @@ thread_local!(
                     20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8,
                     20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8, 20_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     9_u8, 9_u8, 12_u8, 24_u8, 50_u8, 50_u8, 50_u8, 50_u8, 9_u8, 11_u8, 13_u8,
                     33_u8, 50_u8, 50_u8, 50_u8, 50_u8, 12_u8, 13_u8, 28_u8, 50_u8, 50_u8, 50_u8,
                     50_u8, 50_u8, 24_u8, 33_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
@@ -699,7 +663,7 @@ thread_local!(
                     50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
                     50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8, 50_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     5_u8, 5_u8, 7_u8, 14_u8, 30_u8, 30_u8, 30_u8, 30_u8, 5_u8, 6_u8, 8_u8, 20_u8,
                     30_u8, 30_u8, 30_u8, 30_u8, 7_u8, 8_u8, 17_u8, 30_u8, 30_u8, 30_u8, 30_u8,
                     30_u8, 14_u8, 20_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8,
@@ -707,7 +671,7 @@ thread_local!(
                     30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8,
                     30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8, 30_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     7_u8, 7_u8, 10_u8, 19_u8, 40_u8, 40_u8, 40_u8, 40_u8, 7_u8, 8_u8, 10_u8, 26_u8,
                     40_u8, 40_u8, 40_u8, 40_u8, 10_u8, 10_u8, 22_u8, 40_u8, 40_u8, 40_u8, 40_u8,
                     40_u8, 19_u8, 26_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8,
@@ -715,14 +679,14 @@ thread_local!(
                     40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8,
                     40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8, 40_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                     1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     2_u8, 2_u8, 2_u8, 5_u8, 10_u8, 10_u8, 10_u8, 10_u8, 2_u8, 2_u8, 3_u8, 7_u8,
                     10_u8, 10_u8, 10_u8, 10_u8, 2_u8, 3_u8, 6_u8, 10_u8, 10_u8, 10_u8, 10_u8,
                     10_u8, 5_u8, 7_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8,
@@ -730,7 +694,7 @@ thread_local!(
                     10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8,
                     10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8, 10_u8,
                 ]),
-                Box::new([
+                Box::<[_]>::from([
                     10_u8, 11_u8, 14_u8, 28_u8, 59_u8, 59_u8, 59_u8, 59_u8, 11_u8, 13_u8, 16_u8,
                     40_u8, 59_u8, 59_u8, 59_u8, 59_u8, 14_u8, 16_u8, 34_u8, 59_u8, 59_u8, 59_u8,
                     59_u8, 59_u8, 28_u8, 40_u8, 59_u8, 59_u8, 59_u8, 59_u8, 59_u8, 59_u8, 59_u8,
@@ -758,16 +722,16 @@ thread_local!(
 );
 thread_local!(
     pub static kStockDCHuffmanCodeCounts_54: Value<Box<[Box<[i32]>]>> =
-        Rc::new(RefCell::new(Box::new([
-            Box::new([0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0]),
-            Box::new([0, 1, 5, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0]),
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0]),
+            Box::<[_]>::from([0, 1, 5, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0]),
         ])));
 );
 thread_local!(
     pub static kStockDCHuffmanCodeValues_55: Value<Box<[Box<[i32]>]>> =
-        Rc::new(RefCell::new(Box::new([
-            Box::new([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 256]),
-            Box::new([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 256]),
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 256]),
+            Box::<[_]>::from([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 256]),
         ])));
 );
 thread_local!(
@@ -775,9 +739,9 @@ thread_local!(
 );
 thread_local!(
     pub static kStockACHuffmanCodeCounts_57: Value<Box<[Box<[i32]>]>> =
-        Rc::new(RefCell::new(Box::new([
-            Box::new([0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 126]),
-            Box::new([0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 120]),
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([0, 2, 1, 3, 3, 2, 4, 3, 5, 5, 4, 4, 0, 0, 1, 126]),
+            Box::<[_]>::from([0, 2, 1, 2, 4, 4, 3, 4, 7, 5, 4, 4, 0, 1, 2, 120]),
         ])));
 );
 thread_local!(
@@ -785,8 +749,8 @@ thread_local!(
 );
 thread_local!(
     pub static kStockACHuffmanCodeValues_59: Value<Box<[Box<[i32]>]>> =
-        Rc::new(RefCell::new(Box::new([
-            Box::new([
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([
                 1, 2, 3, 0, 4, 17, 5, 18, 33, 49, 65, 6, 19, 81, 97, 7, 34, 113, 20, 50, 129, 145,
                 161, 8, 35, 66, 177, 193, 21, 82, 209, 240, 36, 51, 98, 114, 130, 9, 10, 22, 23,
                 24, 25, 26, 37, 38, 39, 40, 41, 42, 52, 53, 54, 55, 56, 57, 58, 67, 68, 69, 70, 71,
@@ -798,7 +762,7 @@ thread_local!(
                 228, 229, 230, 231, 232, 233, 234, 241, 242, 243, 244, 245, 246, 247, 248, 249,
                 250, 256,
             ]),
-            Box::new([
+            Box::<[_]>::from([
                 0, 1, 2, 3, 17, 4, 5, 33, 49, 6, 18, 65, 81, 7, 97, 113, 19, 34, 50, 129, 8, 20,
                 66, 145, 161, 177, 193, 9, 35, 51, 82, 240, 21, 98, 114, 209, 10, 22, 36, 52, 225,
                 37, 241, 23, 24, 25, 26, 38, 39, 40, 41, 42, 53, 54, 55, 56, 57, 58, 67, 68, 69,
@@ -813,13 +777,13 @@ thread_local!(
         ])));
 );
 thread_local!(
-    pub static kDefaultDCValues_60: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kDefaultDCValues_60: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
         14_u8, 15_u8,
     ])));
 );
 thread_local!(
-    pub static kDefaultACValues_61: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kDefaultACValues_61: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_u8, 0_u8, 2_u8, 3_u8, 17_u8, 4_u8, 5_u8, 33_u8, 18_u8, 49_u8, 65_u8, 6_u8, 81_u8, 19_u8,
         97_u8, 7_u8, 34_u8, 113_u8, 50_u8, 129_u8, 20_u8, 145_u8, 161_u8, 8_u8, 35_u8, 66_u8,
         177_u8, 193_u8, 21_u8, 82_u8, 209_u8, 240_u8, 36_u8, 51_u8, 98_u8, 114_u8, 9_u8, 130_u8,
@@ -845,7 +809,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static kBrunsliSignature_44: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kBrunsliSignature_44: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         ({ SectionMarker_29(kBrunsliSignatureTag_30.with(|rc| *rc.borrow())) }),
         4_u8,
         (('B' as i8) as u8),
@@ -855,7 +819,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static AppData_0xe0_62: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static AppData_0xe0_62: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         224_u8,
         0_u8,
         16_u8,
@@ -876,7 +840,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static AppData_0xec_64: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static AppData_0xec_64: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         236_u8,
         0_u8,
         17_u8,
@@ -898,7 +862,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static AppData_0xee_65: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static AppData_0xee_65: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         238_u8,
         0_u8,
         14_u8,
@@ -917,7 +881,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static AppData_0xe2_63: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static AppData_0xe2_63: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         226_u8, 12_u8, 88_u8, 73_u8, 67_u8, 67_u8, 95_u8, 80_u8, 82_u8, 79_u8, 70_u8, 73_u8, 76_u8,
         69_u8, 0_u8, 1_u8, 1_u8, 0_u8, 0_u8, 12_u8, 72_u8, 76_u8, 105_u8, 110_u8, 111_u8, 2_u8,
         16_u8, 0_u8, 0_u8, 109_u8, 110_u8, 116_u8, 114_u8, 82_u8, 71_u8, 66_u8, 32_u8, 88_u8,
@@ -1180,24 +1144,24 @@ pub fn BrunsliUnalignedRead16_66(mut p: AnyPtr) -> u16 {
     let t: Value<u16> = Rc::new(RefCell::new(0_u16));
     {
         let mut __tmp_0 = { (t.as_pointer()).to_any() };
-        __tmp_0.memcpy(&p, ::std::mem::size_of::<u16>());
-        (__tmp_0).clone()
+        (__tmp_0).memcpy(&(p), (::std::mem::size_of::<u16>()));
+        ((__tmp_0).clone())
     };
     return (*t.borrow());
 }
 pub fn BrunsliUnalignedWrite16_67(mut p: AnyPtr, v: u16) {
     let v: Value<u16> = Rc::new(RefCell::new(v));
     {
-        p.memcpy(&(v.as_pointer()).to_any(), ::std::mem::size_of::<u16>());
-        (p).clone()
+        (p).memcpy(&((v.as_pointer()).to_any()), (::std::mem::size_of::<u16>()));
+        ((p).clone())
     };
 }
 pub fn BrunsliUnalignedRead32_68(mut p: AnyPtr) -> u32 {
     let t: Value<u32> = Rc::new(RefCell::new(0_u32));
     {
         let mut __tmp_1 = { (t.as_pointer()).to_any() };
-        __tmp_1.memcpy(&p, ::std::mem::size_of::<u32>());
-        (__tmp_1).clone()
+        (__tmp_1).memcpy(&(p), (::std::mem::size_of::<u32>()));
+        ((__tmp_1).clone())
     };
     return (*t.borrow());
 }
@@ -1205,35 +1169,52 @@ pub fn BrunsliUnalignedRead64_69(mut p: AnyPtr) -> u64 {
     let t: Value<u64> = Rc::new(RefCell::new(0_u64));
     {
         let mut __tmp_2 = { (t.as_pointer()).to_any() };
-        __tmp_2.memcpy(&p, ::std::mem::size_of::<u64>());
-        (__tmp_2).clone()
+        (__tmp_2).memcpy(&(p), (::std::mem::size_of::<u64>()));
+        ((__tmp_2).clone())
     };
     return (*t.borrow());
 }
 pub fn BrunsliUnalignedWrite64_70(mut p: AnyPtr, v: u64) {
     let v: Value<u64> = Rc::new(RefCell::new(v));
     {
-        p.memcpy(&(v.as_pointer()).to_any(), ::std::mem::size_of::<u64>());
-        (p).clone()
+        (p).memcpy(&((v.as_pointer()).to_any()), (::std::mem::size_of::<u64>()));
+        ((p).clone())
     };
 }
-pub fn Append_71(mut dst: Ptr<Vec<u8>>, mut begin: Ptr<u8>, mut end: Ptr<u8>) {
+pub fn Append_71(mut dst: Ptr<CxxVector<u8>>, mut begin: Ptr<u8>, mut end: Ptr<u8>) {
     {
-        let mut __tmp_3 = { <RandomAccessIterator<u8>>::from(dst.decay().end()) };
-        let start_idx = __tmp_3.index();
-        let mut temp_vec: Vec<u8> = Vec::new();
-        let mut __it = (begin).clone();
-        while __it != end {
-            temp_vec.push((__it.iter_deref().read()));
-            __it.iter_inc();
+        temporary!(__tmp_4: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __v: Value<RandomAccessIterator<u8>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::insert_iterators(
+                ((dst).clone()).bind_lvalue(),
+                (temporary!(
+                    __tmp_3,
+                    CopyConstructible::copy_constructor(
+                        (__tmp_3.as_pointer()),
+                        (temporary!(
+                            __tmp_4,
+                            (__tmp_4.as_pointer())
+                                .write(CxxVector::end(((dst).clone()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
+                .bind_parameter_object(),
+                ((Rc::new(RefCell::new((begin).clone()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new((end).clone()))).as_pointer()).bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
+                    __return.write((__arg0.read()));
+                },
+            ));
         }
-        dst.with_mut(|v: &mut Vec<u8>| {
-            v.splice(start_idx..start_idx, temp_vec);
-        });
-        (__tmp_3).clone()
     };
 }
-pub fn Append_72(mut dst: Ptr<Vec<u8>>, mut begin: Ptr<u8>, mut length: usize) {
+pub fn Append_72(mut dst: Ptr<CxxVector<u8>>, mut begin: Ptr<u8>, mut length: usize) {
     ({
         Append_71(
             (dst).clone(),
@@ -1242,22 +1223,25 @@ pub fn Append_72(mut dst: Ptr<Vec<u8>>, mut begin: Ptr<u8>, mut length: usize) {
         )
     });
 }
-pub fn Append_73(mut dst: Ptr<Vec<u8>>, src: Ptr<Vec<u8>>) {
+pub fn Append_73(mut dst: Ptr<CxxVector<u8>>, src: LvalueRef<Const<CxxVector<u8>>>) {
+    let src = src.as_pointer();
     ({
-        Append_72((dst).clone(), src.decay(), {
-            (*src.upgrade().deref()).len()
-        })
+        Append_72(
+            (dst).clone(),
+            CxxVector::data_const(((src).clone()).bind_lvalue_const()),
+            CxxVector::size(((src).clone()).bind_lvalue_const()),
+        )
     });
 }
 pub fn Log2FloorNonZero_74(mut n: u32) -> i32 {
-    return (31 ^ n.leading_zeros() as i32);
+    return (31 ^ (n).leading_zeros() as i32);
 }
 pub fn BrunsliSuppressUnusedFunctions_75() {}
 thread_local!(
     pub static kNormalizeThreshold_76: Value<u8> = Rc::new(RefCell::new(254_u8));
 );
 thread_local!(
-    pub static kDivLut17_77: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([
+    pub static kDivLut17_77: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u16, 0_u16, 0_u16, 43690_u16, 32768_u16, 26214_u16, 21845_u16, 18724_u16, 16384_u16,
         14563_u16, 13107_u16, 11915_u16, 10922_u16, 10082_u16, 9362_u16, 8738_u16, 8192_u16,
         7710_u16, 7281_u16, 6898_u16, 6553_u16, 6241_u16, 5957_u16, 5698_u16, 5461_u16, 5242_u16,
@@ -1313,18 +1297,12 @@ thread_local!(
 thread_local!(
     pub static kInitProbCount_81: Value<u8> = Rc::new(RefCell::new(3_u8));
 );
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct brunsli_Prob {
     #[offset(0)]
@@ -1334,18 +1312,67 @@ pub struct brunsli_Prob {
     #[offset(2)]
     count: u16,
 }
-impl DefaultConstructible for brunsli_Prob {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), prob8).write(kInitProb_80.with(|rc| *rc.borrow()));
-        field!((*this), total).write(kInitProbCount_81.with(|rc| *rc.borrow()));
-        field!((*this), count).write(
-            (((kInitProb_80.with(|rc| *rc.borrow()) as i32)
-                * (kInitProbCount_81.with(|rc| *rc.borrow()) as i32)) as u16),
+impl brunsli_Prob {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn Init(this: LvalueRef<Self>, mut probability: u8) {
+        let this = this.as_pointer();
+        field!(this, prob8).write(probability);
+        field!(this, total).write(kInitProbCount_81.with(|rc| *rc.borrow()));
+        field!(this, count).write(
+            (((kInitProbCount_81.with(|rc| *rc.borrow()) as i32) * (probability as i32)) as u16),
         );
+    }
+    pub fn Add(this: LvalueRef<Self>, mut val: i32) {
+        let this = this.as_pointer();
+        field!(this, total).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        if (val == 0) {
+            field!(this, count).write({ ((this.with(|__s| __s.count) as i32) + 256) as u16 });
+        } else {
+            field!(this, count).with_mut(|__v| {
+                __v.prefix_inc();
+            });
+        }
+        let __rhs = ({
+            FastDivide_78(
+                (this.with(|__s| __s.count) as u32),
+                this.with(|__s| __s.total),
+            )
+        });
+        field!(this, prob8).write(__rhs);
+        if ((this.with(|__s| __s.total) as i32)
+            == (kNormalizeThreshold_76.with(|rc| *rc.borrow()) as i32))
+        {
+            field!(this, count).write({ ((this.with(|__s| __s.count) as i32) >> 1) as u16 });
+            field!(this, total)
+                .write((((kNormalizeThreshold_76.with(|rc| *rc.borrow()) as i32) >> 1) as u8));
+        }
+    }
+    pub fn get_proba(this: LvalueRef<Const<Self>>) -> u8 {
+        let this = this.as_pointer();
+        return this.with(|__s| __s.prob8);
     }
 }
 impl Destructible for brunsli_Prob {
-    fn destroy(this: &Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
+}
+impl Default for brunsli_Prob {
+    fn default() -> Self {
+        {
+            brunsli_Prob {
+                prob8: kInitProb_80.with(|rc| *rc.borrow()),
+                total: kInitProbCount_81.with(|rc| *rc.borrow()),
+                count: (((kInitProb_80.with(|rc| *rc.borrow()) as i32)
+                    * (kInitProbCount_81.with(|rc| *rc.borrow()) as i32))
+                    as u16),
+            }
+        }
+    }
 }
 thread_local!(
     pub static kMaxAverageContext_82: Value<usize> = Rc::new(RefCell::new(8_usize));
@@ -1379,7 +1406,7 @@ thread_local!(
     ));
 );
 thread_local!(
-    pub static kNonzeroBuckets_89: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kNonzeroBuckets_89: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 4_u8, 5_u8, 5_u8, 5_u8, 6_u8, 6_u8, 6_u8, 6_u8, 7_u8, 7_u8,
         7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8, 8_u8,
         8_u8, 8_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8, 9_u8,
@@ -1394,125 +1421,132 @@ thread_local!(
     pub static kNumSchemes_91: Value<i32> = Rc::new(RefCell::new(7));
 );
 thread_local!(
-    pub static kFreqContext_92: Value<Box<[Box<[u8]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([0_u8; 64]),
-        Box::new([
-            0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
-            0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8,
-            1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
-            1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
-            1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 0_u8, 0_u8, 0_u8,
-        ]),
-        Box::new([
-            0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 2_u8, 2_u8, 2_u8,
-            2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8,
-            3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
-            3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
-            3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 1_u8, 1_u8, 1_u8,
-        ]),
-        Box::new([
-            0_u8, 1_u8, 1_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 4_u8, 4_u8, 4_u8, 4_u8,
-            4_u8, 4_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 6_u8, 6_u8, 6_u8, 6_u8,
-            6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 7_u8, 7_u8,
-            7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8,
-            7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 2_u8, 2_u8, 2_u8,
-        ]),
-        Box::new([
-            0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 4_u8, 5_u8, 5_u8, 6_u8, 6_u8, 7_u8, 7_u8, 8_u8, 8_u8,
-            8_u8, 8_u8, 9_u8, 9_u8, 9_u8, 9_u8, 10_u8, 10_u8, 10_u8, 10_u8, 11_u8, 11_u8, 11_u8,
-            11_u8, 12_u8, 12_u8, 12_u8, 12_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8,
-            13_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 15_u8, 15_u8, 15_u8,
-            15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8,
-            15_u8,
-        ]),
-        Box::new([
-            0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
-            14_u8, 15_u8, 16_u8, 16_u8, 17_u8, 17_u8, 18_u8, 18_u8, 19_u8, 19_u8, 20_u8, 20_u8,
-            21_u8, 21_u8, 22_u8, 22_u8, 23_u8, 23_u8, 24_u8, 24_u8, 24_u8, 24_u8, 25_u8, 25_u8,
-            25_u8, 25_u8, 26_u8, 26_u8, 26_u8, 26_u8, 27_u8, 27_u8, 27_u8, 27_u8, 28_u8, 28_u8,
-            28_u8, 28_u8, 29_u8, 29_u8, 29_u8, 29_u8, 30_u8, 30_u8, 30_u8, 30_u8, 31_u8, 31_u8,
-            31_u8, 31_u8,
-        ]),
-        Box::new([
-            0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8, 13_u8,
-            14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8, 25_u8,
-            26_u8, 27_u8, 28_u8, 29_u8, 30_u8, 31_u8, 32_u8, 33_u8, 34_u8, 35_u8, 36_u8, 37_u8,
-            38_u8, 39_u8, 40_u8, 41_u8, 42_u8, 43_u8, 44_u8, 45_u8, 46_u8, 47_u8, 48_u8, 49_u8,
-            50_u8, 51_u8, 52_u8, 53_u8, 54_u8, 55_u8, 56_u8, 57_u8, 58_u8, 59_u8, 60_u8, 61_u8,
-            62_u8, 63_u8,
-        ]),
-    ])));
+    pub static kFreqContext_92: Value<Box<[Box<[u8]>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([0_u8; 64]),
+            Box::<[_]>::from([
+                0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
+                0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 1_u8, 1_u8, 1_u8, 1_u8,
+                1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
+                1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8,
+                1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 0_u8, 0_u8, 0_u8,
+            ]),
+            Box::<[_]>::from([
+                0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 1_u8, 2_u8, 2_u8, 2_u8, 2_u8,
+                2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8,
+                3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
+                3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 3_u8,
+                3_u8, 3_u8, 3_u8, 3_u8, 3_u8, 1_u8, 1_u8, 1_u8,
+            ]),
+            Box::<[_]>::from([
+                0_u8, 1_u8, 1_u8, 2_u8, 2_u8, 2_u8, 3_u8, 3_u8, 3_u8, 3_u8, 4_u8, 4_u8, 4_u8, 4_u8,
+                4_u8, 4_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 5_u8, 6_u8, 6_u8, 6_u8, 6_u8,
+                6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 6_u8, 7_u8, 7_u8,
+                7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 7_u8,
+                7_u8, 7_u8, 7_u8, 7_u8, 7_u8, 2_u8, 2_u8, 2_u8,
+            ]),
+            Box::<[_]>::from([
+                0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 4_u8, 5_u8, 5_u8, 6_u8, 6_u8, 7_u8, 7_u8, 8_u8, 8_u8,
+                8_u8, 8_u8, 9_u8, 9_u8, 9_u8, 9_u8, 10_u8, 10_u8, 10_u8, 10_u8, 11_u8, 11_u8,
+                11_u8, 11_u8, 12_u8, 12_u8, 12_u8, 12_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8, 13_u8,
+                13_u8, 13_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 14_u8, 15_u8, 15_u8,
+                15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8, 15_u8,
+                15_u8, 15_u8,
+            ]),
+            Box::<[_]>::from([
+                0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8,
+                13_u8, 14_u8, 15_u8, 16_u8, 16_u8, 17_u8, 17_u8, 18_u8, 18_u8, 19_u8, 19_u8, 20_u8,
+                20_u8, 21_u8, 21_u8, 22_u8, 22_u8, 23_u8, 23_u8, 24_u8, 24_u8, 24_u8, 24_u8, 25_u8,
+                25_u8, 25_u8, 25_u8, 26_u8, 26_u8, 26_u8, 26_u8, 27_u8, 27_u8, 27_u8, 27_u8, 28_u8,
+                28_u8, 28_u8, 28_u8, 29_u8, 29_u8, 29_u8, 29_u8, 30_u8, 30_u8, 30_u8, 30_u8, 31_u8,
+                31_u8, 31_u8, 31_u8,
+            ]),
+            Box::<[_]>::from([
+                0_u8, 1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8, 12_u8,
+                13_u8, 14_u8, 15_u8, 16_u8, 17_u8, 18_u8, 19_u8, 20_u8, 21_u8, 22_u8, 23_u8, 24_u8,
+                25_u8, 26_u8, 27_u8, 28_u8, 29_u8, 30_u8, 31_u8, 32_u8, 33_u8, 34_u8, 35_u8, 36_u8,
+                37_u8, 38_u8, 39_u8, 40_u8, 41_u8, 42_u8, 43_u8, 44_u8, 45_u8, 46_u8, 47_u8, 48_u8,
+                49_u8, 50_u8, 51_u8, 52_u8, 53_u8, 54_u8, 55_u8, 56_u8, 57_u8, 58_u8, 59_u8, 60_u8,
+                61_u8, 62_u8, 63_u8,
+            ]),
+        ])));
 );
 thread_local!(
-    pub static kNumNonzeroContext_93: Value<Box<[Box<[u16]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([
-            0_u16, 1_u16, 1_u16, 2_u16, 2_u16, 2_u16, 3_u16, 3_u16, 3_u16, 3_u16, 4_u16, 4_u16,
-            4_u16, 4_u16, 4_u16, 4_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16,
-            6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16,
-            6_u16, 6_u16, 6_u16, 6_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16,
-            7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16,
-            7_u16, 7_u16, 7_u16, 7_u16,
-        ]),
-        Box::new([
-            0_u16, 2_u16, 2_u16, 4_u16, 4_u16, 4_u16, 6_u16, 6_u16, 6_u16, 6_u16, 8_u16, 8_u16,
-            8_u16, 8_u16, 8_u16, 8_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16,
-            10_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16,
-            12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16,
-            14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16,
-            14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16,
-        ]),
-        Box::new([
-            0_u16, 4_u16, 4_u16, 8_u16, 8_u16, 8_u16, 12_u16, 12_u16, 12_u16, 12_u16, 16_u16,
-            16_u16, 16_u16, 16_u16, 16_u16, 16_u16, 20_u16, 20_u16, 20_u16, 20_u16, 20_u16, 20_u16,
-            20_u16, 20_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16,
-            24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 28_u16, 28_u16, 28_u16, 28_u16,
-            28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16,
-            28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16,
-        ]),
-        Box::new([
-            0_u16, 8_u16, 8_u16, 16_u16, 16_u16, 16_u16, 24_u16, 24_u16, 24_u16, 24_u16, 32_u16,
-            32_u16, 32_u16, 32_u16, 32_u16, 32_u16, 40_u16, 40_u16, 40_u16, 40_u16, 40_u16, 40_u16,
-            40_u16, 40_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16,
-            48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 55_u16, 55_u16, 55_u16, 55_u16,
-            55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16,
-            55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16,
-        ]),
-        Box::new([
-            0_u16, 16_u16, 16_u16, 32_u16, 32_u16, 32_u16, 48_u16, 48_u16, 48_u16, 48_u16, 64_u16,
-            64_u16, 64_u16, 64_u16, 64_u16, 64_u16, 80_u16, 80_u16, 80_u16, 80_u16, 80_u16, 80_u16,
-            80_u16, 80_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16,
-            95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 109_u16, 109_u16, 109_u16,
-            109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16,
-            109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16,
-            109_u16, 109_u16, 109_u16,
-        ]),
-        Box::new([
-            0_u16, 32_u16, 32_u16, 64_u16, 64_u16, 64_u16, 96_u16, 96_u16, 96_u16, 96_u16, 127_u16,
-            127_u16, 127_u16, 127_u16, 127_u16, 127_u16, 157_u16, 157_u16, 157_u16, 157_u16,
-            157_u16, 157_u16, 157_u16, 157_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16,
-            185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16,
-            185_u16, 185_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
-            211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
-            211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
-        ]),
-        Box::new([
-            0_u16, 64_u16, 64_u16, 127_u16, 127_u16, 127_u16, 188_u16, 188_u16, 188_u16, 188_u16,
-            246_u16, 246_u16, 246_u16, 246_u16, 246_u16, 246_u16, 300_u16, 300_u16, 300_u16,
-            300_u16, 300_u16, 300_u16, 300_u16, 300_u16, 348_u16, 348_u16, 348_u16, 348_u16,
-            348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16,
-            348_u16, 348_u16, 348_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
-            388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
-            388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
-        ]),
-    ])));
+    pub static kNumNonzeroContext_93: Value<Box<[Box<[u16]>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([
+                0_u16, 1_u16, 1_u16, 2_u16, 2_u16, 2_u16, 3_u16, 3_u16, 3_u16, 3_u16, 4_u16, 4_u16,
+                4_u16, 4_u16, 4_u16, 4_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16, 5_u16,
+                6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16, 6_u16,
+                6_u16, 6_u16, 6_u16, 6_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16,
+                7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16, 7_u16,
+                7_u16, 7_u16, 7_u16, 7_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 2_u16, 2_u16, 4_u16, 4_u16, 4_u16, 6_u16, 6_u16, 6_u16, 6_u16, 8_u16, 8_u16,
+                8_u16, 8_u16, 8_u16, 8_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16, 10_u16,
+                10_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16,
+                12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 12_u16, 14_u16, 14_u16, 14_u16,
+                14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16,
+                14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16, 14_u16,
+                14_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 4_u16, 4_u16, 8_u16, 8_u16, 8_u16, 12_u16, 12_u16, 12_u16, 12_u16, 16_u16,
+                16_u16, 16_u16, 16_u16, 16_u16, 16_u16, 20_u16, 20_u16, 20_u16, 20_u16, 20_u16,
+                20_u16, 20_u16, 20_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16,
+                24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 24_u16, 28_u16,
+                28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16,
+                28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16, 28_u16,
+                28_u16, 28_u16, 28_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 8_u16, 8_u16, 16_u16, 16_u16, 16_u16, 24_u16, 24_u16, 24_u16, 24_u16,
+                32_u16, 32_u16, 32_u16, 32_u16, 32_u16, 32_u16, 40_u16, 40_u16, 40_u16, 40_u16,
+                40_u16, 40_u16, 40_u16, 40_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16,
+                48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16, 48_u16,
+                55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16,
+                55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16, 55_u16,
+                55_u16, 55_u16, 55_u16, 55_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 16_u16, 16_u16, 32_u16, 32_u16, 32_u16, 48_u16, 48_u16, 48_u16, 48_u16,
+                64_u16, 64_u16, 64_u16, 64_u16, 64_u16, 64_u16, 80_u16, 80_u16, 80_u16, 80_u16,
+                80_u16, 80_u16, 80_u16, 80_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16,
+                95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16, 95_u16,
+                109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16,
+                109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16,
+                109_u16, 109_u16, 109_u16, 109_u16, 109_u16, 109_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 32_u16, 32_u16, 64_u16, 64_u16, 64_u16, 96_u16, 96_u16, 96_u16, 96_u16,
+                127_u16, 127_u16, 127_u16, 127_u16, 127_u16, 127_u16, 157_u16, 157_u16, 157_u16,
+                157_u16, 157_u16, 157_u16, 157_u16, 157_u16, 185_u16, 185_u16, 185_u16, 185_u16,
+                185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16, 185_u16,
+                185_u16, 185_u16, 185_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
+                211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
+                211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16, 211_u16,
+            ]),
+            Box::<[_]>::from([
+                0_u16, 64_u16, 64_u16, 127_u16, 127_u16, 127_u16, 188_u16, 188_u16, 188_u16,
+                188_u16, 246_u16, 246_u16, 246_u16, 246_u16, 246_u16, 246_u16, 300_u16, 300_u16,
+                300_u16, 300_u16, 300_u16, 300_u16, 300_u16, 300_u16, 348_u16, 348_u16, 348_u16,
+                348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16, 348_u16,
+                348_u16, 348_u16, 348_u16, 348_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
+                388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
+                388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16, 388_u16,
+                388_u16,
+            ]),
+        ])));
 );
 thread_local!(
-    pub static kNumNonzeroContextSkip_94: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([
-        8_u16, 15_u16, 31_u16, 61_u16, 120_u16, 231_u16, 412_u16,
-    ])));
+    pub static kNumNonzeroContextSkip_94: Value<Box<[u16]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            8_u16, 15_u16, 31_u16, 61_u16, 120_u16, 231_u16, 412_u16,
+        ])));
 );
 thread_local!(
-    pub static kContextAlgorithm_95: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kContextAlgorithm_95: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0_u8, 1_u8, 1_u8, 1_u8, 1_u8, 0_u8, 0_u8, 0_u8, 2_u8, 3_u8, 1_u8, 1_u8, 1_u8, 0_u8, 0_u8,
         0_u8, 2_u8, 2_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 2_u8, 2_u8, 0_u8, 0_u8, 0_u8, 0_u8,
         0_u8, 0_u8, 2_u8, 2_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8, 0_u8,
@@ -1716,79 +1750,77 @@ thread_local!(
 pub fn IsEmptyBlockContext_106(mut prev: Ptr<i32>, mut x: i32) -> i32 {
     return ((elem!(prev, (x - 1)).read()) + (elem!(prev, x).read()));
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(152)]
 pub struct brunsli_ComponentStateDC {
     #[offset(0)]
     pub width: i32,
     #[offset(4)]
     #[byte_size(4)]
-    #[destroy]
     pub is_zero_prob: brunsli_Prob,
     #[offset(8)]
     #[byte_size(24)]
-    pub is_empty_block_prob: Vec<brunsli_Prob>,
+    pub is_empty_block_prob: CxxVector<brunsli_Prob>,
     #[offset(32)]
     #[byte_size(24)]
-    pub sign_prob: Vec<brunsli_Prob>,
+    pub sign_prob: CxxVector<brunsli_Prob>,
     #[offset(56)]
     #[byte_size(24)]
-    pub first_extra_bit_prob: Vec<brunsli_Prob>,
+    pub first_extra_bit_prob: CxxVector<brunsli_Prob>,
     #[offset(80)]
     #[byte_size(24)]
-    pub prev_is_nonempty: Vec<i32>,
+    pub prev_is_nonempty: CxxVector<i32>,
     #[offset(104)]
     #[byte_size(24)]
-    pub prev_abs_coeff: Vec<i32>,
+    pub prev_abs_coeff: CxxVector<i32>,
     #[offset(128)]
     #[byte_size(24)]
-    pub prev_sign: Vec<i32>,
+    pub prev_sign: CxxVector<i32>,
 }
-impl DefaultConstructible for brunsli_ComponentStateDC {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), width).write(0);
-        DefaultConstructible::default_constructor(&field_ptr!(this, is_zero_prob));
-        field!((*this), is_empty_block_prob).write(Vec::from_fn(
-            (kNumIsEmptyBlockContexts_105.with(|rc| *rc.borrow()) as usize),
-            |_| <brunsli_Prob>::default_constructed(),
-        ));
-        field!((*this), sign_prob).write(Vec::from_fn(9_usize, |_| {
-            <brunsli_Prob>::default_constructed()
-        }));
-        field!((*this), first_extra_bit_prob).write(Vec::from_fn(10_usize, |_| {
-            <brunsli_Prob>::default_constructed()
-        }));
-        field!((*this), prev_is_nonempty).write(Vec::new());
-        field!((*this), prev_abs_coeff).write(Vec::new());
-        field!((*this), prev_sign).write(Vec::new());
-        ({ brunsli_ComponentStateDCImpl::InitAll(this) });
+impl brunsli_ComponentStateDC {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, width).write(0);
+        field!(this, is_zero_prob).write(<brunsli_Prob>::default());
+        Constructor::constructor(
+            (field_ptr!(this, is_empty_block_prob)),
+            ((kNumIsEmptyBlockContexts_105.with(|rc| *rc.borrow()) as usize),),
+        );
+        Constructor::constructor((field_ptr!(this, sign_prob)), ((9_usize),));
+        Constructor::constructor((field_ptr!(this, first_extra_bit_prob)), ((10_usize),));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_is_nonempty)));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_abs_coeff)));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_sign)));
+        ({ brunsli_ComponentStateDC::InitAll(LvalueRef::bind(this.clone())) });
+    }
+    pub fn SetWidth(this: LvalueRef<Self>, mut w: i32) {
+        let this = this.as_pointer();
+        field!(this, width).write(w);
+        CxxVector::resize_value(
+            (field_ptr!(this, prev_is_nonempty)).bind_lvalue(),
+            ((w + 1) as usize),
+            ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const(),
+        );
+        CxxVector::resize(
+            (field_ptr!(this, prev_abs_coeff)).bind_lvalue(),
+            ((w + 3) as usize),
+        );
+        CxxVector::resize(
+            (field_ptr!(this, prev_sign)).bind_lvalue(),
+            ((w + 1) as usize),
+        );
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(9008)]
 pub struct brunsli_ComponentState {
     #[offset(0)]
@@ -1809,32 +1841,79 @@ pub struct brunsli_ComponentState {
     pub mult_col: Box<[i32]>,
     #[offset(776)]
     #[byte_size(24)]
-    pub is_zero_prob: Vec<brunsli_Prob>,
+    pub is_zero_prob: CxxVector<brunsli_Prob>,
     #[offset(800)]
     #[byte_size(24)]
-    pub sign_prob: Vec<brunsli_Prob>,
+    pub sign_prob: CxxVector<brunsli_Prob>,
     #[offset(824)]
     #[byte_size(8064)]
     #[array_len(2016)]
-    #[destroy]
     pub num_nonzero_prob: Box<[brunsli_Prob]>,
     #[offset(8888)]
     #[byte_size(24)]
-    pub first_extra_bit_prob: Vec<brunsli_Prob>,
+    pub first_extra_bit_prob: CxxVector<brunsli_Prob>,
     #[offset(8912)]
     #[byte_size(24)]
-    pub prev_is_nonempty: Vec<i32>,
+    pub prev_is_nonempty: CxxVector<i32>,
     #[offset(8936)]
     #[byte_size(24)]
-    pub prev_num_nonzeros: Vec<u8>,
+    pub prev_num_nonzeros: CxxVector<u8>,
     #[offset(8960)]
     #[byte_size(24)]
-    pub prev_abs_coeff: Vec<i32>,
+    pub prev_abs_coeff: CxxVector<i32>,
     #[offset(8984)]
     #[byte_size(24)]
-    pub prev_sign: Vec<i32>,
+    pub prev_sign: CxxVector<i32>,
 }
 impl brunsli_ComponentState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, width).write(0);
+        field!(this, context_offset).write(0_i32);
+        field!(this, order).write((0..64).map(|_| 0_u32).collect::<Box<[u32]>>());
+        field!(this, mult_row).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(this, mult_col).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
+        Constructor::constructor(
+            (field_ptr!(this, is_zero_prob)),
+            ((((kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)
+                * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),),
+        );
+        Constructor::constructor((field_ptr!(this, sign_prob)), ((( ( ( ( ( ( 2_usize ) . wrapping_mul ( kMaxAverageContext_82 .with(|rc| *rc.borrow()) ) as usize ) ) . wrapping_add ( 1_usize ) ) as usize ) ) . wrapping_mul ( ( kDCTBlockSize_3 .with(|rc| *rc.borrow()) as usize ) ) ),)) ;
+        field!(this, num_nonzero_prob).write(
+            (0..2016)
+                .map(|_| <brunsli_Prob>::default())
+                .collect::<Box<[brunsli_Prob]>>(),
+        );
+        Constructor::constructor(
+            (field_ptr!(this, first_extra_bit_prob)),
+            (((10 * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),),
+        );
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_is_nonempty)));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_num_nonzeros)));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_abs_coeff)));
+        DefaultConstructible::default_constructor((field_ptr!(this, prev_sign)));
+        ({ brunsli_ComponentState::InitAll(LvalueRef::bind(this.clone())) });
+    }
+    pub fn SetWidth(this: LvalueRef<Self>, mut w: i32) {
+        let this = this.as_pointer();
+        field!(this, width).write(w);
+        CxxVector::resize_value(
+            (field_ptr!(this, prev_is_nonempty)).bind_lvalue(),
+            ((w + 1) as usize),
+            ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const(),
+        );
+        CxxVector::resize(
+            (field_ptr!(this, prev_num_nonzeros)).bind_lvalue(),
+            (w as usize),
+        );
+        CxxVector::resize(
+            (field_ptr!(this, prev_abs_coeff)).bind_lvalue(),
+            (((kDCTBlockSize_3.with(|rc| *rc.borrow()) * 2) * (w + 3)) as usize),
+        );
+        CxxVector::resize(
+            (field_ptr!(this, prev_sign)).bind_lvalue(),
+            ((kDCTBlockSize_3.with(|rc| *rc.borrow()) * (w + 1)) as usize),
+        );
+    }
     pub fn SizeInBytes(mut w: i32) -> usize {
         return (((((4 + ((10 + (3 * w)) * kDCTBlockSize_3.with(|rc| *rc.borrow()))) + (2 * w))
             as usize)
@@ -1854,42 +1933,6 @@ impl brunsli_ComponentState {
                     )) as u64)
                     .wrapping_mul((4usize as u64)) as u64),
             ) as usize);
-    }
-}
-impl DefaultConstructible for brunsli_ComponentState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), width).write(0);
-        field!((*this), context_offset).write(0_i32);
-        field!((*this), order).write((0..64).map(|_| 0_u32).collect::<Box<[u32]>>());
-        field!((*this), mult_row).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*this), mult_col).write((0..64).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!((*this), is_zero_prob).write(Vec::from_fn(
-            (((kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)
-                * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
-            |_| <brunsli_Prob>::default_constructed(),
-        ));
-        field!((*this), sign_prob).write(Vec::from_fn(
-            ((((2_usize).wrapping_mul(kMaxAverageContext_82.with(|rc| *rc.borrow())) as usize)
-                .wrapping_add(1_usize)) as usize)
-                .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)),
-            |_| <brunsli_Prob>::default_constructed(),
-        ));
-        field!((*this), num_nonzero_prob).write(Box::new(std::array::from_fn::<_, 2016, _>(
-            |_| {
-                let __v: Value<brunsli_Prob> = Rc::new(RefCell::new(<brunsli_Prob>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            },
-        )));
-        field!((*this), first_extra_bit_prob).write(Vec::from_fn(
-            ((10 * kDCTBlockSize_3.with(|rc| *rc.borrow())) as usize),
-            |_| <brunsli_Prob>::default_constructed(),
-        ));
-        field!((*this), prev_is_nonempty).write(Vec::new());
-        field!((*this), prev_num_nonzeros).write(Vec::new());
-        field!((*this), prev_abs_coeff).write(Vec::new());
-        field!((*this), prev_sign).write(Vec::new());
-        ({ brunsli_ComponentStateImpl::InitAll(this) });
     }
 }
 thread_local!(
@@ -1939,8 +1982,69 @@ pub fn ComputeACPredictMultipliers_109(
         }
     }
 }
+impl brunsli_ComponentStateDC {
+    fn InitAll(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        ({ brunsli_Prob::Init(LvalueRef::bind(field_ptr!(this, is_zero_prob)), 135_u8) });
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < CxxVector::size((field_ptr!(this, sign_prob)).bind_lvalue_const())) {
+                'for_body: {
+                    ({
+                        brunsli_Prob::Init(
+                            LvalueRef::bind(CxxVector::element(
+                                (field_ptr!(this, sign_prob)).bind_lvalue(),
+                                (i),
+                            )),
+                            128_u8,
+                        )
+                    });
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < CxxVector::size(
+                (field_ptr!(this, is_empty_block_prob)).bind_lvalue_const(),
+            )) {
+                'for_body: {
+                    ({
+                        brunsli_Prob::Init(
+                            LvalueRef::bind(CxxVector::element(
+                                (field_ptr!(this, is_empty_block_prob)).bind_lvalue(),
+                                (i),
+                            )),
+                            74_u8,
+                        )
+                    });
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < CxxVector::size(
+                (field_ptr!(this, first_extra_bit_prob)).bind_lvalue_const(),
+            )) {
+                'for_body: {
+                    ({
+                        brunsli_Prob::Init(
+                            LvalueRef::bind(CxxVector::element(
+                                (field_ptr!(this, first_extra_bit_prob)).bind_lvalue(),
+                                (i),
+                            )),
+                            150_u8,
+                        )
+                    });
+                }
+                i.prefix_inc();
+            }
+        }
+    }
+}
 thread_local!(
-    pub static kInitProb_110: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kInitProb_110: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         228_u8, 216_u8, 216_u8, 195_u8, 192_u8, 189_u8, 182_u8, 184_u8, 179_u8, 176_u8, 171_u8,
         168_u8, 166_u8, 159_u8, 156_u8, 151_u8, 151_u8, 150_u8, 150_u8, 146_u8, 144_u8, 138_u8,
         138_u8, 137_u8, 135_u8, 131_u8, 127_u8, 126_u8, 124_u8, 123_u8, 124_u8, 123_u8, 122_u8,
@@ -1950,308 +2054,639 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static kInitProbNonzero_111: Value<Box<[Box<[u8]>]>> = Rc::new(RefCell::new(Box::new([
-        Box::new([
-            251_u8, 252_u8, 117_u8, 249_u8, 161_u8, 136_u8, 83_u8, 238_u8, 184_u8, 126_u8, 137_u8,
-            129_u8, 140_u8, 119_u8, 70_u8, 213_u8, 160_u8, 175_u8, 174_u8, 130_u8, 166_u8, 134_u8,
-            122_u8, 125_u8, 131_u8, 144_u8, 136_u8, 133_u8, 139_u8, 123_u8, 79_u8, 216_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            254_u8, 252_u8, 174_u8, 232_u8, 189_u8, 155_u8, 122_u8, 177_u8, 204_u8, 173_u8, 146_u8,
-            149_u8, 141_u8, 133_u8, 103_u8, 109_u8, 167_u8, 187_u8, 168_u8, 142_u8, 154_u8, 147_u8,
-            125_u8, 139_u8, 144_u8, 138_u8, 138_u8, 153_u8, 141_u8, 133_u8, 90_u8, 121_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            251_u8, 240_u8, 197_u8, 176_u8, 184_u8, 177_u8, 114_u8, 89_u8, 194_u8, 165_u8, 153_u8,
-            161_u8, 158_u8, 136_u8, 92_u8, 95_u8, 123_u8, 171_u8, 160_u8, 140_u8, 148_u8, 136_u8,
-            129_u8, 139_u8, 145_u8, 136_u8, 143_u8, 134_u8, 138_u8, 124_u8, 92_u8, 154_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            247_u8, 220_u8, 201_u8, 110_u8, 194_u8, 176_u8, 147_u8, 59_u8, 175_u8, 171_u8, 156_u8,
-            157_u8, 152_u8, 146_u8, 115_u8, 114_u8, 88_u8, 151_u8, 164_u8, 141_u8, 153_u8, 135_u8,
-            141_u8, 131_u8, 146_u8, 139_u8, 140_u8, 145_u8, 138_u8, 137_u8, 112_u8, 184_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            238_u8, 179_u8, 203_u8, 63_u8, 194_u8, 173_u8, 149_u8, 71_u8, 139_u8, 169_u8, 154_u8,
-            159_u8, 150_u8, 146_u8, 117_u8, 143_u8, 78_u8, 122_u8, 152_u8, 137_u8, 149_u8, 138_u8,
-            138_u8, 133_u8, 134_u8, 142_u8, 142_u8, 142_u8, 148_u8, 128_u8, 118_u8, 199_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            227_u8, 127_u8, 200_u8, 44_u8, 192_u8, 170_u8, 148_u8, 100_u8, 102_u8, 161_u8, 156_u8,
-            153_u8, 148_u8, 149_u8, 124_u8, 160_u8, 88_u8, 101_u8, 134_u8, 132_u8, 149_u8, 145_u8,
-            134_u8, 134_u8, 136_u8, 141_u8, 138_u8, 142_u8, 144_u8, 137_u8, 116_u8, 208_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            214_u8, 86_u8, 195_u8, 44_u8, 187_u8, 163_u8, 148_u8, 126_u8, 81_u8, 147_u8, 156_u8,
-            152_u8, 150_u8, 144_u8, 121_u8, 172_u8, 96_u8, 95_u8, 117_u8, 122_u8, 145_u8, 152_u8,
-            136_u8, 133_u8, 135_u8, 135_u8, 131_u8, 142_u8, 141_u8, 135_u8, 114_u8, 217_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            198_u8, 56_u8, 191_u8, 54_u8, 171_u8, 162_u8, 147_u8, 144_u8, 74_u8, 128_u8, 152_u8,
-            149_u8, 150_u8, 142_u8, 119_u8, 177_u8, 101_u8, 100_u8, 106_u8, 111_u8, 135_u8, 154_u8,
-            136_u8, 137_u8, 136_u8, 132_u8, 133_u8, 142_u8, 144_u8, 130_u8, 117_u8, 222_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            176_u8, 40_u8, 189_u8, 73_u8, 147_u8, 159_u8, 148_u8, 152_u8, 79_u8, 106_u8, 147_u8,
-            149_u8, 151_u8, 139_u8, 123_u8, 188_u8, 108_u8, 110_u8, 106_u8, 97_u8, 125_u8, 151_u8,
-            137_u8, 138_u8, 135_u8, 135_u8, 134_u8, 136_u8, 140_u8, 131_u8, 116_u8, 221_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            148_u8, 33_u8, 185_u8, 88_u8, 117_u8, 158_u8, 145_u8, 163_u8, 95_u8, 91_u8, 137_u8,
-            146_u8, 150_u8, 140_u8, 120_u8, 197_u8, 115_u8, 116_u8, 114_u8, 92_u8, 114_u8, 144_u8,
-            130_u8, 133_u8, 132_u8, 133_u8, 129_u8, 140_u8, 138_u8, 130_u8, 111_u8, 224_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            117_u8, 31_u8, 180_u8, 104_u8, 93_u8, 150_u8, 143_u8, 166_u8, 99_u8, 85_u8, 124_u8,
-            139_u8, 148_u8, 142_u8, 118_u8, 201_u8, 105_u8, 120_u8, 120_u8, 90_u8, 107_u8, 135_u8,
-            127_u8, 130_u8, 131_u8, 131_u8, 132_u8, 140_u8, 142_u8, 133_u8, 114_u8, 229_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            87_u8, 35_u8, 170_u8, 110_u8, 78_u8, 141_u8, 144_u8, 176_u8, 106_u8, 90_u8, 112_u8,
-            132_u8, 143_u8, 138_u8, 119_u8, 204_u8, 111_u8, 121_u8, 125_u8, 90_u8, 105_u8, 131_u8,
-            124_u8, 122_u8, 129_u8, 128_u8, 129_u8, 137_u8, 138_u8, 133_u8, 114_u8, 227_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            63_u8, 42_u8, 159_u8, 123_u8, 73_u8, 127_u8, 142_u8, 191_u8, 105_u8, 91_u8, 105_u8,
-            123_u8, 139_u8, 137_u8, 120_u8, 209_u8, 117_u8, 110_u8, 122_u8, 98_u8, 110_u8, 125_u8,
-            115_u8, 123_u8, 122_u8, 126_u8, 128_u8, 134_u8, 141_u8, 129_u8, 113_u8, 229_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            45_u8, 53_u8, 146_u8, 135_u8, 71_u8, 114_u8, 138_u8, 193_u8, 100_u8, 98_u8, 98_u8,
-            113_u8, 133_u8, 135_u8, 118_u8, 222_u8, 113_u8, 111_u8, 139_u8, 103_u8, 107_u8, 126_u8,
-            111_u8, 119_u8, 121_u8, 122_u8, 127_u8, 135_u8, 141_u8, 128_u8, 114_u8, 242_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            33_u8, 60_u8, 132_u8, 138_u8, 75_u8, 100_u8, 134_u8, 203_u8, 112_u8, 99_u8, 98_u8,
-            105_u8, 126_u8, 131_u8, 115_u8, 229_u8, 107_u8, 93_u8, 121_u8, 106_u8, 108_u8, 122_u8,
-            106_u8, 109_u8, 114_u8, 116_u8, 127_u8, 133_u8, 143_u8, 128_u8, 110_u8, 242_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            24_u8, 70_u8, 118_u8, 134_u8, 76_u8, 87_u8, 130_u8, 201_u8, 110_u8, 96_u8, 99_u8,
-            97_u8, 119_u8, 130_u8, 111_u8, 229_u8, 97_u8, 104_u8, 125_u8, 102_u8, 112_u8, 125_u8,
-            101_u8, 109_u8, 113_u8, 114_u8, 125_u8, 129_u8, 142_u8, 127_u8, 112_u8, 241_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            17_u8, 65_u8, 100_u8, 121_u8, 80_u8, 75_u8, 124_u8, 174_u8, 117_u8, 100_u8, 94_u8,
-            93_u8, 114_u8, 128_u8, 110_u8, 216_u8, 103_u8, 94_u8, 113_u8, 122_u8, 118_u8, 126_u8,
-            113_u8, 108_u8, 105_u8, 108_u8, 122_u8, 128_u8, 141_u8, 125_u8, 113_u8, 238_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            12_u8, 70_u8, 82_u8, 132_u8, 78_u8, 65_u8, 118_u8, 155_u8, 136_u8, 103_u8, 97_u8,
-            89_u8, 106_u8, 124_u8, 111_u8, 215_u8, 115_u8, 123_u8, 129_u8, 99_u8, 104_u8, 127_u8,
-            110_u8, 108_u8, 101_u8, 109_u8, 118_u8, 126_u8, 136_u8, 123_u8, 110_u8, 233_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            8_u8, 66_u8, 61_u8, 117_u8, 91_u8, 59_u8, 108_u8, 195_u8, 101_u8, 112_u8, 99_u8, 99_u8,
-            99_u8, 116_u8, 106_u8, 230_u8, 127_u8, 99_u8, 144_u8, 101_u8, 118_u8, 137_u8, 117_u8,
-            111_u8, 106_u8, 104_u8, 116_u8, 121_u8, 134_u8, 122_u8, 110_u8, 223_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            6_u8, 78_u8, 42_u8, 146_u8, 101_u8, 54_u8, 94_u8, 201_u8, 116_u8, 102_u8, 110_u8,
-            94_u8, 92_u8, 108_u8, 103_u8, 214_u8, 108_u8, 111_u8, 127_u8, 102_u8, 121_u8, 132_u8,
-            120_u8, 121_u8, 95_u8, 98_u8, 110_u8, 121_u8, 129_u8, 117_u8, 107_u8, 235_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            5_u8, 93_u8, 29_u8, 145_u8, 102_u8, 52_u8, 77_u8, 216_u8, 108_u8, 115_u8, 108_u8,
-            102_u8, 89_u8, 97_u8, 94_u8, 229_u8, 89_u8, 103_u8, 139_u8, 120_u8, 103_u8, 151_u8,
-            102_u8, 100_u8, 97_u8, 96_u8, 99_u8, 111_u8, 125_u8, 116_u8, 104_u8, 242_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            4_u8, 105_u8, 21_u8, 145_u8, 100_u8, 54_u8, 64_u8, 217_u8, 100_u8, 122_u8, 128_u8,
-            87_u8, 88_u8, 91_u8, 87_u8, 230_u8, 112_u8, 80_u8, 148_u8, 95_u8, 146_u8, 123_u8,
-            96_u8, 140_u8, 90_u8, 91_u8, 98_u8, 106_u8, 122_u8, 111_u8, 100_u8, 249_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            4_u8, 130_u8, 14_u8, 142_u8, 104_u8, 56_u8, 51_u8, 208_u8, 116_u8, 135_u8, 100_u8,
-            89_u8, 82_u8, 84_u8, 75_u8, 239_u8, 85_u8, 85_u8, 122_u8, 125_u8, 94_u8, 144_u8,
-            151_u8, 136_u8, 92_u8, 97_u8, 104_u8, 109_u8, 113_u8, 110_u8, 91_u8, 246_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            3_u8, 126_u8, 9_u8, 172_u8, 105_u8, 57_u8, 39_u8, 219_u8, 95_u8, 120_u8, 118_u8, 96_u8,
-            93_u8, 75_u8, 66_u8, 241_u8, 102_u8, 134_u8, 96_u8, 156_u8, 146_u8, 162_u8, 130_u8,
-            112_u8, 82_u8, 89_u8, 97_u8, 101_u8, 116_u8, 103_u8, 82_u8, 254_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            3_u8, 149_u8, 7_u8, 182_u8, 122_u8, 54_u8, 29_u8, 224_u8, 103_u8, 100_u8, 113_u8,
-            96_u8, 90_u8, 74_u8, 55_u8, 250_u8, 127_u8, 94_u8, 118_u8, 93_u8, 135_u8, 160_u8,
-            113_u8, 130_u8, 95_u8, 117_u8, 106_u8, 96_u8, 111_u8, 97_u8, 77_u8, 242_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            3_u8, 150_u8, 4_u8, 170_u8, 138_u8, 59_u8, 20_u8, 229_u8, 91_u8, 150_u8, 107_u8, 98_u8,
-            92_u8, 68_u8, 48_u8, 245_u8, 113_u8, 64_u8, 114_u8, 111_u8, 134_u8, 127_u8, 102_u8,
-            104_u8, 85_u8, 118_u8, 103_u8, 107_u8, 102_u8, 91_u8, 72_u8, 245_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            3_u8, 171_u8, 3_u8, 165_u8, 137_u8, 62_u8, 14_u8, 211_u8, 96_u8, 127_u8, 132_u8,
-            121_u8, 95_u8, 62_u8, 37_u8, 248_u8, 102_u8, 57_u8, 144_u8, 85_u8, 127_u8, 191_u8,
-            102_u8, 97_u8, 127_u8, 104_u8, 91_u8, 102_u8, 107_u8, 81_u8, 64_u8, 254_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            2_u8, 166_u8, 2_u8, 196_u8, 122_u8, 65_u8, 10_u8, 243_u8, 102_u8, 93_u8, 117_u8, 92_u8,
-            96_u8, 63_u8, 29_u8, 251_u8, 169_u8, 159_u8, 149_u8, 96_u8, 91_u8, 139_u8, 157_u8,
-            40_u8, 100_u8, 89_u8, 120_u8, 92_u8, 109_u8, 79_u8, 58_u8, 247_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            2_u8, 176_u8, 2_u8, 189_u8, 118_u8, 48_u8, 7_u8, 219_u8, 68_u8, 43_u8, 109_u8, 96_u8,
-            129_u8, 75_u8, 19_u8, 254_u8, 2_u8, 3_u8, 185_u8, 6_u8, 102_u8, 127_u8, 127_u8, 127_u8,
-            1_u8, 131_u8, 83_u8, 99_u8, 107_u8, 80_u8, 45_u8, 254_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            1_u8, 205_u8, 2_u8, 208_u8, 64_u8, 89_u8, 4_u8, 223_u8, 29_u8, 169_u8, 29_u8, 123_u8,
-            118_u8, 76_u8, 11_u8, 240_u8, 202_u8, 243_u8, 65_u8, 6_u8, 12_u8, 243_u8, 96_u8, 55_u8,
-            102_u8, 102_u8, 114_u8, 102_u8, 107_u8, 74_u8, 31_u8, 247_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            1_u8, 216_u8, 1_u8, 214_u8, 127_u8, 94_u8, 2_u8, 234_u8, 145_u8, 3_u8, 127_u8, 106_u8,
-            155_u8, 80_u8, 4_u8, 247_u8, 4_u8, 65_u8, 86_u8, 127_u8, 127_u8, 127_u8, 127_u8,
-            102_u8, 127_u8, 143_u8, 143_u8, 108_u8, 113_u8, 80_u8, 16_u8, 216_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-        Box::new([
-            2_u8, 199_u8, 1_u8, 222_u8, 93_u8, 94_u8, 1_u8, 232_u8, 2_u8, 65_u8, 74_u8, 139_u8,
-            201_u8, 48_u8, 2_u8, 254_u8, 169_u8, 127_u8, 52_u8, 243_u8, 251_u8, 249_u8, 102_u8,
-            86_u8, 202_u8, 153_u8, 65_u8, 65_u8, 146_u8, 69_u8, 8_u8, 238_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-            128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
-        ]),
-    ])));
+    pub static kInitProbNonzero_111: Value<Box<[Box<[u8]>]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            Box::<[_]>::from([
+                251_u8, 252_u8, 117_u8, 249_u8, 161_u8, 136_u8, 83_u8, 238_u8, 184_u8, 126_u8,
+                137_u8, 129_u8, 140_u8, 119_u8, 70_u8, 213_u8, 160_u8, 175_u8, 174_u8, 130_u8,
+                166_u8, 134_u8, 122_u8, 125_u8, 131_u8, 144_u8, 136_u8, 133_u8, 139_u8, 123_u8,
+                79_u8, 216_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                254_u8, 252_u8, 174_u8, 232_u8, 189_u8, 155_u8, 122_u8, 177_u8, 204_u8, 173_u8,
+                146_u8, 149_u8, 141_u8, 133_u8, 103_u8, 109_u8, 167_u8, 187_u8, 168_u8, 142_u8,
+                154_u8, 147_u8, 125_u8, 139_u8, 144_u8, 138_u8, 138_u8, 153_u8, 141_u8, 133_u8,
+                90_u8, 121_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                251_u8, 240_u8, 197_u8, 176_u8, 184_u8, 177_u8, 114_u8, 89_u8, 194_u8, 165_u8,
+                153_u8, 161_u8, 158_u8, 136_u8, 92_u8, 95_u8, 123_u8, 171_u8, 160_u8, 140_u8,
+                148_u8, 136_u8, 129_u8, 139_u8, 145_u8, 136_u8, 143_u8, 134_u8, 138_u8, 124_u8,
+                92_u8, 154_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                247_u8, 220_u8, 201_u8, 110_u8, 194_u8, 176_u8, 147_u8, 59_u8, 175_u8, 171_u8,
+                156_u8, 157_u8, 152_u8, 146_u8, 115_u8, 114_u8, 88_u8, 151_u8, 164_u8, 141_u8,
+                153_u8, 135_u8, 141_u8, 131_u8, 146_u8, 139_u8, 140_u8, 145_u8, 138_u8, 137_u8,
+                112_u8, 184_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                238_u8, 179_u8, 203_u8, 63_u8, 194_u8, 173_u8, 149_u8, 71_u8, 139_u8, 169_u8,
+                154_u8, 159_u8, 150_u8, 146_u8, 117_u8, 143_u8, 78_u8, 122_u8, 152_u8, 137_u8,
+                149_u8, 138_u8, 138_u8, 133_u8, 134_u8, 142_u8, 142_u8, 142_u8, 148_u8, 128_u8,
+                118_u8, 199_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                227_u8, 127_u8, 200_u8, 44_u8, 192_u8, 170_u8, 148_u8, 100_u8, 102_u8, 161_u8,
+                156_u8, 153_u8, 148_u8, 149_u8, 124_u8, 160_u8, 88_u8, 101_u8, 134_u8, 132_u8,
+                149_u8, 145_u8, 134_u8, 134_u8, 136_u8, 141_u8, 138_u8, 142_u8, 144_u8, 137_u8,
+                116_u8, 208_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                214_u8, 86_u8, 195_u8, 44_u8, 187_u8, 163_u8, 148_u8, 126_u8, 81_u8, 147_u8,
+                156_u8, 152_u8, 150_u8, 144_u8, 121_u8, 172_u8, 96_u8, 95_u8, 117_u8, 122_u8,
+                145_u8, 152_u8, 136_u8, 133_u8, 135_u8, 135_u8, 131_u8, 142_u8, 141_u8, 135_u8,
+                114_u8, 217_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                198_u8, 56_u8, 191_u8, 54_u8, 171_u8, 162_u8, 147_u8, 144_u8, 74_u8, 128_u8,
+                152_u8, 149_u8, 150_u8, 142_u8, 119_u8, 177_u8, 101_u8, 100_u8, 106_u8, 111_u8,
+                135_u8, 154_u8, 136_u8, 137_u8, 136_u8, 132_u8, 133_u8, 142_u8, 144_u8, 130_u8,
+                117_u8, 222_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                176_u8, 40_u8, 189_u8, 73_u8, 147_u8, 159_u8, 148_u8, 152_u8, 79_u8, 106_u8,
+                147_u8, 149_u8, 151_u8, 139_u8, 123_u8, 188_u8, 108_u8, 110_u8, 106_u8, 97_u8,
+                125_u8, 151_u8, 137_u8, 138_u8, 135_u8, 135_u8, 134_u8, 136_u8, 140_u8, 131_u8,
+                116_u8, 221_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                148_u8, 33_u8, 185_u8, 88_u8, 117_u8, 158_u8, 145_u8, 163_u8, 95_u8, 91_u8, 137_u8,
+                146_u8, 150_u8, 140_u8, 120_u8, 197_u8, 115_u8, 116_u8, 114_u8, 92_u8, 114_u8,
+                144_u8, 130_u8, 133_u8, 132_u8, 133_u8, 129_u8, 140_u8, 138_u8, 130_u8, 111_u8,
+                224_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                117_u8, 31_u8, 180_u8, 104_u8, 93_u8, 150_u8, 143_u8, 166_u8, 99_u8, 85_u8, 124_u8,
+                139_u8, 148_u8, 142_u8, 118_u8, 201_u8, 105_u8, 120_u8, 120_u8, 90_u8, 107_u8,
+                135_u8, 127_u8, 130_u8, 131_u8, 131_u8, 132_u8, 140_u8, 142_u8, 133_u8, 114_u8,
+                229_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                87_u8, 35_u8, 170_u8, 110_u8, 78_u8, 141_u8, 144_u8, 176_u8, 106_u8, 90_u8, 112_u8,
+                132_u8, 143_u8, 138_u8, 119_u8, 204_u8, 111_u8, 121_u8, 125_u8, 90_u8, 105_u8,
+                131_u8, 124_u8, 122_u8, 129_u8, 128_u8, 129_u8, 137_u8, 138_u8, 133_u8, 114_u8,
+                227_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                63_u8, 42_u8, 159_u8, 123_u8, 73_u8, 127_u8, 142_u8, 191_u8, 105_u8, 91_u8, 105_u8,
+                123_u8, 139_u8, 137_u8, 120_u8, 209_u8, 117_u8, 110_u8, 122_u8, 98_u8, 110_u8,
+                125_u8, 115_u8, 123_u8, 122_u8, 126_u8, 128_u8, 134_u8, 141_u8, 129_u8, 113_u8,
+                229_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                45_u8, 53_u8, 146_u8, 135_u8, 71_u8, 114_u8, 138_u8, 193_u8, 100_u8, 98_u8, 98_u8,
+                113_u8, 133_u8, 135_u8, 118_u8, 222_u8, 113_u8, 111_u8, 139_u8, 103_u8, 107_u8,
+                126_u8, 111_u8, 119_u8, 121_u8, 122_u8, 127_u8, 135_u8, 141_u8, 128_u8, 114_u8,
+                242_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                33_u8, 60_u8, 132_u8, 138_u8, 75_u8, 100_u8, 134_u8, 203_u8, 112_u8, 99_u8, 98_u8,
+                105_u8, 126_u8, 131_u8, 115_u8, 229_u8, 107_u8, 93_u8, 121_u8, 106_u8, 108_u8,
+                122_u8, 106_u8, 109_u8, 114_u8, 116_u8, 127_u8, 133_u8, 143_u8, 128_u8, 110_u8,
+                242_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                24_u8, 70_u8, 118_u8, 134_u8, 76_u8, 87_u8, 130_u8, 201_u8, 110_u8, 96_u8, 99_u8,
+                97_u8, 119_u8, 130_u8, 111_u8, 229_u8, 97_u8, 104_u8, 125_u8, 102_u8, 112_u8,
+                125_u8, 101_u8, 109_u8, 113_u8, 114_u8, 125_u8, 129_u8, 142_u8, 127_u8, 112_u8,
+                241_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                17_u8, 65_u8, 100_u8, 121_u8, 80_u8, 75_u8, 124_u8, 174_u8, 117_u8, 100_u8, 94_u8,
+                93_u8, 114_u8, 128_u8, 110_u8, 216_u8, 103_u8, 94_u8, 113_u8, 122_u8, 118_u8,
+                126_u8, 113_u8, 108_u8, 105_u8, 108_u8, 122_u8, 128_u8, 141_u8, 125_u8, 113_u8,
+                238_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                12_u8, 70_u8, 82_u8, 132_u8, 78_u8, 65_u8, 118_u8, 155_u8, 136_u8, 103_u8, 97_u8,
+                89_u8, 106_u8, 124_u8, 111_u8, 215_u8, 115_u8, 123_u8, 129_u8, 99_u8, 104_u8,
+                127_u8, 110_u8, 108_u8, 101_u8, 109_u8, 118_u8, 126_u8, 136_u8, 123_u8, 110_u8,
+                233_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                8_u8, 66_u8, 61_u8, 117_u8, 91_u8, 59_u8, 108_u8, 195_u8, 101_u8, 112_u8, 99_u8,
+                99_u8, 99_u8, 116_u8, 106_u8, 230_u8, 127_u8, 99_u8, 144_u8, 101_u8, 118_u8,
+                137_u8, 117_u8, 111_u8, 106_u8, 104_u8, 116_u8, 121_u8, 134_u8, 122_u8, 110_u8,
+                223_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                6_u8, 78_u8, 42_u8, 146_u8, 101_u8, 54_u8, 94_u8, 201_u8, 116_u8, 102_u8, 110_u8,
+                94_u8, 92_u8, 108_u8, 103_u8, 214_u8, 108_u8, 111_u8, 127_u8, 102_u8, 121_u8,
+                132_u8, 120_u8, 121_u8, 95_u8, 98_u8, 110_u8, 121_u8, 129_u8, 117_u8, 107_u8,
+                235_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                5_u8, 93_u8, 29_u8, 145_u8, 102_u8, 52_u8, 77_u8, 216_u8, 108_u8, 115_u8, 108_u8,
+                102_u8, 89_u8, 97_u8, 94_u8, 229_u8, 89_u8, 103_u8, 139_u8, 120_u8, 103_u8, 151_u8,
+                102_u8, 100_u8, 97_u8, 96_u8, 99_u8, 111_u8, 125_u8, 116_u8, 104_u8, 242_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8,
+            ]),
+            Box::<[_]>::from([
+                4_u8, 105_u8, 21_u8, 145_u8, 100_u8, 54_u8, 64_u8, 217_u8, 100_u8, 122_u8, 128_u8,
+                87_u8, 88_u8, 91_u8, 87_u8, 230_u8, 112_u8, 80_u8, 148_u8, 95_u8, 146_u8, 123_u8,
+                96_u8, 140_u8, 90_u8, 91_u8, 98_u8, 106_u8, 122_u8, 111_u8, 100_u8, 249_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                4_u8, 130_u8, 14_u8, 142_u8, 104_u8, 56_u8, 51_u8, 208_u8, 116_u8, 135_u8, 100_u8,
+                89_u8, 82_u8, 84_u8, 75_u8, 239_u8, 85_u8, 85_u8, 122_u8, 125_u8, 94_u8, 144_u8,
+                151_u8, 136_u8, 92_u8, 97_u8, 104_u8, 109_u8, 113_u8, 110_u8, 91_u8, 246_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8,
+            ]),
+            Box::<[_]>::from([
+                3_u8, 126_u8, 9_u8, 172_u8, 105_u8, 57_u8, 39_u8, 219_u8, 95_u8, 120_u8, 118_u8,
+                96_u8, 93_u8, 75_u8, 66_u8, 241_u8, 102_u8, 134_u8, 96_u8, 156_u8, 146_u8, 162_u8,
+                130_u8, 112_u8, 82_u8, 89_u8, 97_u8, 101_u8, 116_u8, 103_u8, 82_u8, 254_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                3_u8, 149_u8, 7_u8, 182_u8, 122_u8, 54_u8, 29_u8, 224_u8, 103_u8, 100_u8, 113_u8,
+                96_u8, 90_u8, 74_u8, 55_u8, 250_u8, 127_u8, 94_u8, 118_u8, 93_u8, 135_u8, 160_u8,
+                113_u8, 130_u8, 95_u8, 117_u8, 106_u8, 96_u8, 111_u8, 97_u8, 77_u8, 242_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                3_u8, 150_u8, 4_u8, 170_u8, 138_u8, 59_u8, 20_u8, 229_u8, 91_u8, 150_u8, 107_u8,
+                98_u8, 92_u8, 68_u8, 48_u8, 245_u8, 113_u8, 64_u8, 114_u8, 111_u8, 134_u8, 127_u8,
+                102_u8, 104_u8, 85_u8, 118_u8, 103_u8, 107_u8, 102_u8, 91_u8, 72_u8, 245_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8,
+            ]),
+            Box::<[_]>::from([
+                3_u8, 171_u8, 3_u8, 165_u8, 137_u8, 62_u8, 14_u8, 211_u8, 96_u8, 127_u8, 132_u8,
+                121_u8, 95_u8, 62_u8, 37_u8, 248_u8, 102_u8, 57_u8, 144_u8, 85_u8, 127_u8, 191_u8,
+                102_u8, 97_u8, 127_u8, 104_u8, 91_u8, 102_u8, 107_u8, 81_u8, 64_u8, 254_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                2_u8, 166_u8, 2_u8, 196_u8, 122_u8, 65_u8, 10_u8, 243_u8, 102_u8, 93_u8, 117_u8,
+                92_u8, 96_u8, 63_u8, 29_u8, 251_u8, 169_u8, 159_u8, 149_u8, 96_u8, 91_u8, 139_u8,
+                157_u8, 40_u8, 100_u8, 89_u8, 120_u8, 92_u8, 109_u8, 79_u8, 58_u8, 247_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                2_u8, 176_u8, 2_u8, 189_u8, 118_u8, 48_u8, 7_u8, 219_u8, 68_u8, 43_u8, 109_u8,
+                96_u8, 129_u8, 75_u8, 19_u8, 254_u8, 2_u8, 3_u8, 185_u8, 6_u8, 102_u8, 127_u8,
+                127_u8, 127_u8, 1_u8, 131_u8, 83_u8, 99_u8, 107_u8, 80_u8, 45_u8, 254_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                1_u8, 205_u8, 2_u8, 208_u8, 64_u8, 89_u8, 4_u8, 223_u8, 29_u8, 169_u8, 29_u8,
+                123_u8, 118_u8, 76_u8, 11_u8, 240_u8, 202_u8, 243_u8, 65_u8, 6_u8, 12_u8, 243_u8,
+                96_u8, 55_u8, 102_u8, 102_u8, 114_u8, 102_u8, 107_u8, 74_u8, 31_u8, 247_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+            Box::<[_]>::from([
+                1_u8, 216_u8, 1_u8, 214_u8, 127_u8, 94_u8, 2_u8, 234_u8, 145_u8, 3_u8, 127_u8,
+                106_u8, 155_u8, 80_u8, 4_u8, 247_u8, 4_u8, 65_u8, 86_u8, 127_u8, 127_u8, 127_u8,
+                127_u8, 102_u8, 127_u8, 143_u8, 143_u8, 108_u8, 113_u8, 80_u8, 16_u8, 216_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8,
+            ]),
+            Box::<[_]>::from([
+                2_u8, 199_u8, 1_u8, 222_u8, 93_u8, 94_u8, 1_u8, 232_u8, 2_u8, 65_u8, 74_u8, 139_u8,
+                201_u8, 48_u8, 2_u8, 254_u8, 169_u8, 127_u8, 52_u8, 243_u8, 251_u8, 249_u8, 102_u8,
+                86_u8, 202_u8, 153_u8, 65_u8, 65_u8, 146_u8, 69_u8, 8_u8, 238_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+                128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8, 128_u8,
+            ]),
+        ])));
 );
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[byte_size(24)]
-pub struct brunsli_PermutationCoder {
-    #[offset(0)]
-    #[byte_size(24)]
-    values_: Vec<u8>,
-}
-impl DefaultConstructible for brunsli_PermutationCoder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), values_).write(Vec::new());
-    }
-}
-impl Default for brunsli_PermutationCoder {
-    fn default() -> Self {
+impl brunsli_ComponentState {
+    fn InitAll(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         {
-            {
-                let __v: Value<brunsli_PermutationCoder> =
-                    Rc::new(RefCell::new(<brunsli_PermutationCoder>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            let mut i: i32 = 0;
+            'loop_: while (i < (kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)) {
+                'for_body: {
+                    {
+                        let mut k: i32 = 0;
+                        'loop_: while (k < kDCTBlockSize_3.with(|rc| *rc.borrow())) {
+                            'for_body: {
+                                let mut v: i32 = ((({
+                                    let __idx0 = (k) as usize;
+                                    kInitProb_110.with(|rc| rc.borrow()[__idx0])
+                                }) as i32)
+                                    + (9 * (i - 7)));
+                                if !(v <= 255) {
+                                    ({
+                                        BrunsliDumpAndAbort_79(
+                                            Ptr::<i8>::from_string_literal(b"context.cc"),
+                                            227,
+                                            Ptr::<i8>::from_string_literal(b"InitAll"),
+                                        )
+                                    });
+                                    'loop_: while true {}
+                                };
+                                ({
+                                    brunsli_Prob::Init(
+                                        LvalueRef::bind(CxxVector::element(
+                                            (field_ptr!(this, is_zero_prob)).bind_lvalue(),
+                                            (((i * kDCTBlockSize_3.with(|rc| *rc.borrow())) + k)
+                                                as usize),
+                                        )),
+                                        (v as u8),
+                                    )
+                                });
+                            }
+                            k.prefix_inc();
+                        }
+                    }
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < CxxVector::size((field_ptr!(this, sign_prob)).bind_lvalue_const())) {
+                'for_body: {
+                    if (i
+                        < (kMaxAverageContext_82.with(|rc| *rc.borrow()))
+                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)))
+                    {
+                        ({
+                            brunsli_Prob::Init(
+                                LvalueRef::bind(CxxVector::element(
+                                    (field_ptr!(this, sign_prob)).bind_lvalue(),
+                                    (i),
+                                )),
+                                108_u8,
+                            )
+                        });
+                    } else if (i
+                        < (((kMaxAverageContext_82.with(|rc| *rc.borrow())).wrapping_add(1_usize))
+                            as usize)
+                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)))
+                    {
+                        ({
+                            brunsli_Prob::Init(
+                                LvalueRef::bind(CxxVector::element(
+                                    (field_ptr!(this, sign_prob)).bind_lvalue(),
+                                    (i),
+                                )),
+                                128_u8,
+                            )
+                        });
+                    } else {
+                        ({
+                            brunsli_Prob::Init(
+                                LvalueRef::bind(CxxVector::element(
+                                    (field_ptr!(this, sign_prob)).bind_lvalue(),
+                                    (i),
+                                )),
+                                148_u8,
+                            )
+                        });
+                    }
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < CxxVector::size(
+                (field_ptr!(this, first_extra_bit_prob)).bind_lvalue_const(),
+            )) {
+                'for_body: {
+                    ({
+                        brunsli_Prob::Init(
+                            LvalueRef::bind(CxxVector::element(
+                                (field_ptr!(this, first_extra_bit_prob)).bind_lvalue(),
+                                (i),
+                            )),
+                            158_u8,
+                        )
+                    });
+                }
+                i.prefix_inc();
+            }
+        }
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < kNumNonZeroContextCount_88.with(|rc| *rc.borrow())) {
+                'for_body: {
+                    let mut non_zero_probs: Ptr<brunsli_Prob> =
+                        array_field_ptr!(this, num_nonzero_prob).offset(
+                            ((i).wrapping_mul(kNumNonZeroTreeSize_85.with(|rc| *rc.borrow())))
+                                as isize,
+                        );
+                    {
+                        let mut j: usize = 0_usize;
+                        'loop_: while (j < kNumNonZeroTreeSize_85.with(|rc| *rc.borrow())) {
+                            'for_body: {
+                                ({
+                                    brunsli_Prob::Init(
+                                        LvalueRef::bind(non_zero_probs.offset((j) as isize)),
+                                        ({
+                                            let __idx0 = (i) as usize;
+                                            let __idx1 = (j) as usize;
+                                            kInitProbNonzero_111
+                                                .with(|rc| rc.borrow()[__idx0][__idx1])
+                                        }),
+                                    )
+                                });
+                            }
+                            j.prefix_inc();
+                        }
+                    }
+                }
+                i.prefix_inc();
             }
         }
     }
 }
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
+#[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
+#[byte_size(24)]
+pub struct brunsli_PermutationCoder {
+    #[offset(0)]
+    #[byte_size(24)]
+    values_: CxxVector<u8>,
+}
+impl brunsli_PermutationCoder {
+    pub fn constructor_1(this: Ptr<Self>) {
+        DefaultConstructible::default_constructor((field_ptr!(this, values_)));
+    }
+    pub fn Init(this: LvalueRef<Self>, values: ParameterObject<CxxVector<u8>>) {
+        let values = values.as_pointer();
+        let this = this.as_pointer();
+        MoveAssignable::move_assign(
+            (field_ptr!(this, values_)).bind_lvalue(),
+            ((values).clone()).bind_rvalue(),
+        )
+        .as_pointer();
+    }
+    pub fn Clear(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        {
+            temporary!(__tmp_0: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Swappable::swap(
+                (temporary!(
+                    __tmp_0,
+                    DefaultConstructible::default_constructor((__tmp_0.as_pointer()))
+                ))
+                .bind_lvalue(),
+                (field_ptr!(this, values_)).bind_lvalue(),
+            )
+        };
+    }
+    pub fn num_bits(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
+        let mut num_values: u32 =
+            ((CxxVector::size((field_ptr!(this, values_)).bind_lvalue_const())) as u32);
+        if !(num_values > 0_u32) {
+            ({
+                BrunsliDumpAndAbort_79(
+                    Ptr::<i8>::from_string_literal(b"lehmer_code.cc"),
+                    51,
+                    Ptr::<i8>::from_string_literal(b"num_bits"),
+                )
+            });
+            'loop_: while true {}
+        };
+        if (num_values <= 1_u32) {
+            return 0;
+        }
+        return (({ Log2FloorNonZero_74((num_values).wrapping_sub(1_u32)) }) + 1);
+    }
+    pub fn Remove(this: LvalueRef<Self>, mut code: usize, mut value: Ptr<u8>) -> bool {
+        let this = this.as_pointer();
+        if (code >= CxxVector::size((field_ptr!(this, values_)).bind_lvalue_const())) {
+            return false;
+        }
+        let __rhs = (CxxVector::element((field_ptr!(this, values_)).bind_lvalue(), (code)).read());
+        value.write(__rhs);
+        {
+            temporary!(__tmp_3: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_2: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<RandomAccessIterator<u8>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::erase(
+                    (field_ptr!(this, values_)).bind_lvalue(),
+                    (temporary!(
+                        __tmp_1,
+                        CopyConstructible::copy_constructor(
+                            (__tmp_1.as_pointer()),
+                            (temporary!(__tmp_2, {
+                                let __n: Value<isize> = Rc::new(RefCell::new((code as isize)));
+                                Addition::addition(
+                                    (__tmp_2.as_pointer()),
+                                    (temporary!(
+                                        __tmp_3,
+                                        (__tmp_3.as_pointer()).write(CxxVector::begin(
+                                            (field_ptr!(this, values_)).bind_lvalue()
+                                        ))
+                                    ))
+                                    .bind_lvalue_const(),
+                                    __n.as_pointer().bind_lvalue_const(),
+                                )
+                            }))
+                            .bind_lvalue_const()
+                        )
+                    ))
+                    .bind_parameter_object(),
+                ));
+            }
+        };
+        return true;
+    }
+    pub fn RemoveValue(
+        this: LvalueRef<Self>,
+        value: u8,
+        mut code: Ptr<i32>,
+        mut nbits: Ptr<i32>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let value: Value<u8> = Rc::new(RefCell::new(value));
+        object!(it, (RandomAccessIterator<u8>), |it| {
+            temporary!(__tmp_4: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __it = (temporary!(
+                    __tmp_4,
+                    (__tmp_4.as_pointer())
+                        .write(CxxVector::begin((field_ptr!(this, values_)).bind_lvalue()))
+                ))
+                .bind_parameter_object();
+                let __last = (temporary!(
+                    __tmp_5,
+                    (__tmp_5.as_pointer())
+                        .write(CxxVector::end((field_ptr!(this, values_)).bind_lvalue()))
+                ))
+                .bind_parameter_object();
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                        .as_pointer()
+                        .bind_lvalue_const(),
+                    (value.as_pointer()).clone().bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                }
+                MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
+            }
+        });
+        if {
+            temporary!(__tmp_6: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Cpp17EqualityComparable::is_equal(
+                (it.as_pointer()).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_6,
+                    (__tmp_6.as_pointer())
+                        .write(CxxVector::end((field_ptr!(this, values_)).bind_lvalue()))
+                ))
+                .bind_lvalue_const(),
+            )
+        } {
+            return false;
+        }
+        {
+            temporary!(__tmp_8: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            let __rhs = ((match (temporary!(
+                __tmp_8,
+                (__tmp_8.as_pointer())
+                    .write(CxxVector::begin((field_ptr!(this, values_)).bind_lvalue()))
+            ),)
+            {
+                (__tmp_7,) => {
+                    let __r: Value<isize> = Rc::new(RefCell::new(0));
+                    Subtraction::subtraction(
+                        __r.as_pointer(),
+                        (it.as_pointer()).bind_lvalue_const(),
+                        ((__tmp_7).clone()).bind_lvalue_const(),
+                    );
+                    __r.as_pointer().read()
+                }
+            }) as i32);
+            code.write(__rhs)
+        };
+        let __rhs = ({ brunsli_PermutationCoder::num_bits(LvalueRef::bind(this.clone())) });
+        nbits.write(__rhs);
+        {
+            temporary!(__tmp_9: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __v: Value<RandomAccessIterator<u8>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (__v.as_pointer()).write(CxxVector::erase(
+                    (field_ptr!(this, values_)).bind_lvalue(),
+                    (temporary!(
+                        __tmp_9,
+                        CopyConstructible::copy_constructor(
+                            (__tmp_9.as_pointer()),
+                            (it.as_pointer()).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_parameter_object(),
+                ));
+            }
+        };
+        return true;
+    }
+}
 pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<u32>) {
-    let items: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::from_fn(len, |_| 0_u32)));
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+        (items.clone()),
+        ((len),)
+    ));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < len) {
             'for_body: {
-                (*items.borrow_mut())[i] = (i as u32);
+                CxxVector::element((items.as_pointer()).bind_lvalue(), (i)).write((i as u32));
             }
             i.prefix_inc();
         }
@@ -2260,18 +2695,51 @@ pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<
         let mut i: usize = 0_usize;
         'loop_: while (i < len) {
             'for_body: {
-                let it: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new({
-                    let mut __tmp_4 = { items.decay().begin() };
-                    let mut __tmp_5 = { items.decay().end() };
-                    let mut __it = (__tmp_4).clone();
-                    while __it != __tmp_5
-                        && !CppEq::equal(&__it.iter_deref(), &sigma.offset((i) as isize))
+                object!(it, (RandomAccessIterator<u32>), |it| {
+                    temporary!(__tmp_10: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_11: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        __it.iter_inc();
+                        let __it = (temporary!(
+                            __tmp_10,
+                            (__tmp_10.as_pointer())
+                                .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_parameter_object();
+                        let __last = (temporary!(
+                            __tmp_11,
+                            (__tmp_11.as_pointer())
+                                .write(CxxVector::end((items.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_parameter_object();
+                        while NotEqualComparable::is_not_equal(
+                            __it.as_pointer().bind_lvalue_const(),
+                            __last.as_pointer().bind_lvalue_const(),
+                        ) && !Cpp17EqualityComparable::is_equal(
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                .as_pointer()
+                                .bind_lvalue_const(),
+                            (sigma.offset((i) as isize)).clone().bind_lvalue_const(),
+                        ) {
+                            PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                        }
+                        MoveConstructible::move_constructor(
+                            (it.clone()),
+                            __it.as_pointer().bind_rvalue(),
+                        );
                     }
-                    __it
-                }));
-                if !((*it.borrow()) != items.decay().end()) {
+                });
+                if {
+                    temporary!(__tmp_12: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    !(NotEqualComparable::is_not_equal(
+                        (it.as_pointer()).bind_lvalue_const(),
+                        (temporary!(
+                            __tmp_12,
+                            (__tmp_12.as_pointer())
+                                .write(CxxVector::end((items.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),
+                    ))
+                } {
                     ({
                         BrunsliDumpAndAbort_79(
                             Ptr::<i8>::from_string_literal(b"lehmer_code.cc"),
@@ -2281,15 +2749,43 @@ pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<
                     });
                     'loop_: while true {}
                 };
-                let __rhs = (((*it.borrow()).iter_distance(&items.decay().begin())) as u32);
-                elem!(code, i).write(__rhs);
                 {
-                    let mut __tmp_6 =
-                        { <RandomAccessIterator<u32>>::from(({ (*it.borrow()).clone() })) };
-                    items
-                        .as_pointer()
-                        .with_mut(|__v: &mut Vec<u32>| __v.remove(__tmp_6.index()));
-                    (__tmp_6).clone()
+                    temporary!(__tmp_14: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    let __rhs = ((match (temporary!(
+                        __tmp_14,
+                        (__tmp_14.as_pointer())
+                            .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
+                    ),)
+                    {
+                        (__tmp_13,) => {
+                            let __r: Value<isize> = Rc::new(RefCell::new(0));
+                            Subtraction::subtraction(
+                                __r.as_pointer(),
+                                (it.as_pointer()).bind_lvalue_const(),
+                                ((__tmp_13).clone()).bind_lvalue_const(),
+                            );
+                            __r.as_pointer().read()
+                        }
+                    }) as u32);
+                    elem!(code, i).write(__rhs)
+                };
+                {
+                    temporary!(__tmp_15: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    {
+                        let __v: Value<RandomAccessIterator<u32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::erase(
+                            (items.as_pointer()).bind_lvalue(),
+                            (temporary!(
+                                __tmp_15,
+                                CopyConstructible::copy_constructor(
+                                    (__tmp_15.as_pointer()),
+                                    (it.as_pointer()).bind_lvalue_const()
+                                )
+                            ))
+                            .bind_parameter_object(),
+                        ));
+                    }
                 };
             }
             i.prefix_inc();
@@ -2297,12 +2793,15 @@ pub fn ComputeLehmerCode_112(mut sigma: Ptr<u32>, mut len: usize, mut code: Ptr<
     }
 }
 pub fn DecodeLehmerCode_113(mut code: Ptr<u32>, mut len: usize, mut sigma: Ptr<u32>) -> bool {
-    let items: Value<Vec<u32>> = Rc::new(RefCell::new(Vec::from_fn(len, |_| 0_u32)));
+    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+        (items.clone()),
+        ((len),)
+    ));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < len) {
             'for_body: {
-                (*items.borrow_mut())[i] = (i as u32);
+                CxxVector::element((items.as_pointer()).bind_lvalue(), (i)).write((i as u32));
             }
             i.prefix_inc();
         }
@@ -2312,20 +2811,46 @@ pub fn DecodeLehmerCode_113(mut code: Ptr<u32>, mut len: usize, mut sigma: Ptr<u
         'loop_: while (i < len) {
             'for_body: {
                 let mut index: u32 = (elem!(code, i).read());
-                if ((index as usize) >= (*items.borrow()).len()) {
+                if ((index as usize) >= CxxVector::size((items.as_pointer()).bind_lvalue_const())) {
                     return false;
                 }
-                let mut value: u32 = { (*items.borrow())[(index as usize)] };
+                let mut value: u32 =
+                    (CxxVector::element((items.as_pointer()).bind_lvalue(), (index as usize))
+                        .read());
                 {
-                    let mut __tmp_7 = {
-                        <RandomAccessIterator<u32>>::from(
-                            items.decay().begin().iter_add((index as isize)),
-                        )
-                    };
-                    items
-                        .as_pointer()
-                        .with_mut(|__v: &mut Vec<u32>| __v.remove(__tmp_7.index()));
-                    (__tmp_7).clone()
+                    temporary!(__tmp_18: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_17: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_16: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    {
+                        let __v: Value<RandomAccessIterator<u32>> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        (__v.as_pointer()).write(CxxVector::erase(
+                            (items.as_pointer()).bind_lvalue(),
+                            (temporary!(
+                                __tmp_16,
+                                CopyConstructible::copy_constructor(
+                                    (__tmp_16.as_pointer()),
+                                    (temporary!(__tmp_17, {
+                                        let __n: Value<isize> =
+                                            Rc::new(RefCell::new((index as isize)));
+                                        Addition::addition(
+                                            (__tmp_17.as_pointer()),
+                                            (temporary!(
+                                                __tmp_18,
+                                                (__tmp_18.as_pointer()).write(CxxVector::begin(
+                                                    (items.as_pointer()).bind_lvalue()
+                                                ))
+                                            ))
+                                            .bind_lvalue_const(),
+                                            __n.as_pointer().bind_lvalue_const(),
+                                        )
+                                    }))
+                                    .bind_lvalue_const()
+                                )
+                            ))
+                            .bind_parameter_object(),
+                        ));
+                    }
                 };
                 elem!(sigma, i).write(value);
             }
@@ -2494,21 +3019,14 @@ pub fn FindBestMatrix_119(mut src: Ptr<i32>, mut is_chroma: bool, mut dst: Ptr<u
     return best_q;
 }
 thread_local!(
-    pub static kBitMask_120: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::new([
+    pub static kBitMask_120: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535,
     ])));
 );
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, Ptr< u8 > , usize , bool )]
 #[byte_size(32)]
 pub struct brunsli_WordSource {
     #[offset(0)]
@@ -2523,7 +3041,49 @@ pub struct brunsli_WordSource {
     #[offset(25)]
     pub optimistic_: bool,
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+impl brunsli_WordSource {
+    pub fn constructor_1(this: Ptr<Self>, mut data: Ptr<u8>, mut len: usize, mut optimistic: bool) {
+        field!(this, data_).write((data).clone());
+        field!(this, len_).write((len & (!1 as usize)));
+        field!(this, pos_).write(0_usize);
+        field!(this, error_).write(false);
+        field!(this, optimistic_).write(optimistic);
+    }
+    pub fn GetNextWord(this: LvalueRef<Self>) -> u16 {
+        let this = this.as_pointer();
+        let mut val: u16 = 0_u16;
+        if (this.with(|__s| __s.pos_) < this.with(|__s| __s.len_)) {
+            val = ({
+                BrunsliUnalignedRead16_66(
+                    (this
+                        .with(|__s| __s.data_.clone())
+                        .offset((this.with(|__s| __s.pos_)) as isize))
+                    .to_any(),
+                )
+            });
+        } else {
+            field!(this, error_).write(true);
+        }
+        field!(this, pos_).write({ (this.with(|__s| __s.pos_)).wrapping_add(2_usize) });
+        return val;
+    }
+    pub fn CanRead(this: LvalueRef<Self>, mut n: usize) -> bool {
+        let this = this.as_pointer();
+        if this.with(|__s| __s.optimistic_) {
+            return true;
+        }
+        let mut delta: usize = (2_usize).wrapping_mul(n);
+        let mut projected_end: usize = (this.with(|__s| __s.pos_)).wrapping_add(delta);
+        if (projected_end < this.with(|__s| __s.pos_)) {
+            return false;
+        }
+        return (projected_end <= this.with(|__s| __s.len_));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct brunsli_BitSource {
     #[offset(0)]
@@ -2531,36 +3091,77 @@ pub struct brunsli_BitSource {
     #[offset(4)]
     pub bit_pos_: i32,
 }
-impl DefaultConstructible for brunsli_BitSource {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), val_).write(0_u32);
-        field!((*this), bit_pos_).write(0_i32);
+impl brunsli_BitSource {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn Init(this: LvalueRef<Self>, mut in_: Ptr<brunsli_WordSource>) {
+        let this = this.as_pointer();
+        let __rhs = (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32);
+        field!(this, val_).write(__rhs);
+        field!(this, bit_pos_).write(0);
+    }
+    pub fn ReadBits(
+        this: LvalueRef<Self>,
+        mut nbits: i32,
+        mut in_: Ptr<brunsli_WordSource>,
+    ) -> u32 {
+        let this = this.as_pointer();
+        if ((this.with(|__s| __s.bit_pos_) + nbits) > 16) {
+            let mut new_bits: u32 =
+                (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32);
+            {
+                field!(this, val_).with_mut(|__v| *__v = *__v | (new_bits << 16))
+            };
+        }
+        let mut result: u32 = ((this.with(|__s| __s.val_) >> this.with(|__s| __s.bit_pos_))
+            & (({
+                let __idx0 = (nbits) as usize;
+                kBitMask_120.with(|rc| rc.borrow()[__idx0])
+            }) as u32));
+        {
+            field!(this, bit_pos_).with_mut(|__v| *__v = *__v + nbits)
+        };
+        if (this.with(|__s| __s.bit_pos_) > 16) {
+            {
+                field!(this, bit_pos_).with_mut(|__v| *__v = *__v - 16)
+            };
+            {
+                field!(this, val_).with_mut(|__v| *__v = *__v >> 16)
+            };
+        }
+        return result;
+    }
+    pub fn Finish(this: LvalueRef<Self>) -> bool {
+        let this = this.as_pointer();
+        let mut n_bits: usize = ((16 - this.with(|__s| __s.bit_pos_)) as usize);
+        if (n_bits > 0_usize) {
+            let mut padding_bits: i32 = (((this.with(|__s| __s.val_)
+                >> this.with(|__s| __s.bit_pos_))
+                & (({
+                    let __idx0 = (n_bits) as usize;
+                    kBitMask_120.with(|rc| rc.borrow()[__idx0])
+                }) as u32)) as i32);
+            if (padding_bits != 0) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 impl Default for brunsli_BitSource {
     fn default() -> Self {
         {
-            {
-                let __v: Value<brunsli_BitSource> =
-                    Rc::new(RefCell::new(<brunsli_BitSource>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            brunsli_BitSource {
+                val_: 0_u32,
+                bit_pos_: 0_i32,
             }
         }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(6)]
 pub struct brunsli_ANSSymbolInfo {
     #[offset(0)]
@@ -2570,7 +3171,10 @@ pub struct brunsli_ANSSymbolInfo {
     #[offset(4)]
     pub symbol_: u8,
 }
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(6144)]
 pub struct brunsli_ANSDecodingData {
     #[offset(0)]
@@ -2578,61 +3182,120 @@ pub struct brunsli_ANSDecodingData {
     #[array_len(1024)]
     pub map_: Box<[brunsli_ANSSymbolInfo]>,
 }
-impl DefaultConstructible for brunsli_ANSDecodingData {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), map_).write(
-            (0..1024)
-                .map(|_| <brunsli_ANSSymbolInfo>::default())
-                .collect::<Box<[brunsli_ANSSymbolInfo]>>(),
-        );
+impl brunsli_ANSDecodingData {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for brunsli_ANSDecodingData {
     fn default() -> Self {
         {
-            {
-                let __v: Value<brunsli_ANSDecodingData> =
-                    Rc::new(RefCell::new(<brunsli_ANSDecodingData>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            brunsli_ANSDecodingData {
+                map_: (0..1024)
+                    .map(|_| <brunsli_ANSSymbolInfo>::default())
+                    .collect::<Box<[brunsli_ANSSymbolInfo]>>(),
             }
         }
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct brunsli_ANSDecoder {
     #[offset(0)]
     state_: u32,
 }
-impl DefaultConstructible for brunsli_ANSDecoder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), state_).write(0_u32);
+impl brunsli_ANSDecoder {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn Init(this: LvalueRef<Self>, mut in_: Ptr<brunsli_WordSource>) {
+        let this = this.as_pointer();
+        let __rhs = (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32);
+        field!(this, state_).write(__rhs);
+        let __rhs = ({ (this.with(|__s| __s.state_) << 16_u32) } | {
+            (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32)
+        });
+        field!(this, state_).write(__rhs);
+    }
+    pub fn ReadSymbol(
+        this: LvalueRef<Self>,
+        code: LvalueRef<Const<brunsli_ANSDecodingData>>,
+        mut in_: Ptr<brunsli_WordSource>,
+    ) -> i32 {
+        let this = this.as_pointer();
+        let code = code.as_pointer();
+        let mut res: u32 = (this.with(|__s| __s.state_)
+            & ((BRUNSLI_ANS_TAB_SIZE_1.with(|rc| *rc.borrow()) - 1) as u32));
+        let s: Ptr<brunsli_ANSSymbolInfo> = array_field_ptr!(code, map_).offset((res) as isize);
+        field!(this, state_).write(
+            ((s.with(|__s| __s.freq_) as u32).wrapping_mul(
+                (this.with(|__s| __s.state_) >> BRUNSLI_ANS_LOG_TAB_SIZE_0.with(|rc| *rc.borrow())),
+            ))
+            .wrapping_add((s.with(|__s| __s.offset_) as u32)),
+        );
+        if (this.with(|__s| __s.state_) < (1_u32 << 16_u32)) {
+            let __rhs = ({ (this.with(|__s| __s.state_) << 16_u32) } | {
+                (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32)
+            });
+            field!(this, state_).write(__rhs);
+        }
+        return (s.with(|__s| __s.symbol_) as i32);
+    }
+    pub fn CheckCRC(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
+        return (this.with(|__s| __s.state_) == (19_u32 << 16_u32));
     }
 }
 impl Default for brunsli_ANSDecoder {
     fn default() -> Self {
-        {
-            {
-                let __v: Value<brunsli_ANSDecoder> =
-                    Rc::new(RefCell::new(<brunsli_ANSDecoder>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+        { brunsli_ANSDecoder { state_: 0_u32 } }
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+impl brunsli_ANSDecodingData {
+    pub fn Init(this: LvalueRef<Self>, counts: LvalueRef<Const<CxxVector<u32>>>) -> bool {
+        let this = this.as_pointer();
+        let counts = counts.as_pointer();
+        let mut pos: usize = 0_usize;
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while ({ i } < { CxxVector::size(((counts).clone()).bind_lvalue_const()) }) {
+                'for_body: {
+                    {
+                        let mut j: usize = 0_usize;
+                        'loop_: while ({ j } < {
+                            ((CxxVector::element_const(((counts).clone()).bind_lvalue_const(), (i))
+                                .read()) as usize)
+                        }) {
+                            'for_body: {
+                                field!(array_elem!(this, map_, pos), symbol_).write((i as u8));
+                                field!(array_elem!(this, map_, pos), freq_).write(
+                                    ((CxxVector::element_const(
+                                        ((counts).clone()).bind_lvalue_const(),
+                                        (i),
+                                    )
+                                    .read()) as u16),
+                                );
+                                field!(array_elem!(this, map_, pos), offset_).write((j as u16));
+                            }
+                            {
+                                j.prefix_inc();
+                                pos.prefix_inc()
+                            };
+                        }
+                    }
+                }
+                i.prefix_inc();
+            }
+        }
+        return (pos == (BRUNSLI_ANS_TAB_SIZE_1.with(|rc| *rc.borrow()) as usize));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
 pub struct brunsli_BrunsliBitReader {
     #[offset(0)]
@@ -2799,6 +3462,8 @@ pub fn BrunsliBitReaderCanRead_134(
             .offset((num_extra_bytes) as isize)
     } <= { br.with(|__s| __s.end_.clone()) });
 }
+impl brunsli_JPEGScanInfo {}
+impl brunsli_JPEGComponent {}
 pub type brunsli_BrunsliStatus = u32;
 pub const brunsli_BrunsliStatus_BRUNSLI_OK: brunsli_BrunsliStatus = 0;
 pub const brunsli_BrunsliStatus_BRUNSLI_NON_REPRESENTABLE: brunsli_BrunsliStatus = 1;
@@ -2813,7 +3478,8 @@ pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_INPUT: brunsli_BrunsliDecoder
 pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT: brunsli_BrunsliDecoder_Status = 1;
 pub const brunsli_BrunsliDecoder_Status_ERROR: brunsli_BrunsliDecoder_Status = 2;
 pub const brunsli_BrunsliDecoder_Status_DONE: brunsli_BrunsliDecoder_Status = 3;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(TypeTraits, CppRecord, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct brunsli_BrunsliDecoder {
     #[offset(0)]
@@ -2823,29 +3489,34 @@ pub struct brunsli_BrunsliDecoder {
     #[byte_size(8)]
     state_: Option<Value<brunsli_internal_dec_State>>,
 }
-impl DefaultConstructible for brunsli_BrunsliDecoder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), jpg_).write(None);
-        field!((*this), state_).write(None);
-        {
-            let _p: Ptr<_> = {
+impl brunsli_BrunsliDecoder {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, jpg_).write(None);
+        field!(this, state_).write(None);
+        (field_ptr!(this, jpg_)).write(
+            ({
                 let __p = Ptr::alloc(<brunsli_JPEGData>::zero_init());
-                DefaultConstructible::default_constructor(&__p);
+                brunsli_JPEGData::constructor_1(__p.clone());
                 __p
-            };
-            field_ptr!((*this), jpg_).write(_p.to_owned_opt())
-        };
-        {
-            let _p: Ptr<_> = {
+            })
+            .to_owned_opt(),
+        );
+        (field_ptr!(this, state_)).write(
+            ({
                 let __p = Ptr::alloc(<brunsli_internal_dec_State>::zero_init());
-                DefaultConstructible::default_constructor(&__p);
+                brunsli_internal_dec_State::constructor_1(__p.clone());
                 __p
-            };
-            field_ptr!((*this), state_).write(_p.to_owned_opt())
-        };
+            })
+            .to_owned_opt(),
+        );
     }
 }
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+impl brunsli_ComponentStateDC {}
+impl brunsli_ComponentState {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(12)]
 pub struct brunsli_BinaryArithmeticDecoder {
     #[offset(0)]
@@ -2855,37 +3526,67 @@ pub struct brunsli_BinaryArithmeticDecoder {
     #[offset(8)]
     value_: u32,
 }
-impl DefaultConstructible for brunsli_BinaryArithmeticDecoder {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), low_).write(0_u32);
-        field!((*this), high_).write(0_u32);
-        field!((*this), value_).write(0_u32);
+impl brunsli_BinaryArithmeticDecoder {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+    pub fn Init(this: LvalueRef<Self>, mut in_: Ptr<brunsli_WordSource>) {
+        let this = this.as_pointer();
+        field!(this, low_).write(0_u32);
+        field!(this, high_).write(!0_u32);
+        let __rhs = (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32);
+        field!(this, value_).write(__rhs);
+        let __rhs = ({ (this.with(|__s| __s.value_) << 16_u32) } | {
+            (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32)
+        });
+        field!(this, value_).write(__rhs);
+    }
+    pub fn ReadBit(this: LvalueRef<Self>, mut prob: i32, mut in_: Ptr<brunsli_WordSource>) -> i32 {
+        let this = this.as_pointer();
+        let mut diff: u32 = (this.with(|__s| __s.high_)).wrapping_sub(this.with(|__s| __s.low_));
+        let mut split: u32 = (((this.with(|__s| __s.low_) as u64)
+            .wrapping_add((((diff as u64).wrapping_mul((prob as u64))) >> 8_u32)))
+            as u32);
+        let mut bit: i32 = 0_i32;
+        if (this.with(|__s| __s.value_) > split) {
+            field!(this, low_).write((split).wrapping_add(1_u32));
+            bit = 1;
+        } else {
+            field!(this, high_).write(split);
+            bit = 0;
+        }
+        if (((this.with(|__s| __s.low_) ^ this.with(|__s| __s.high_)) >> 16_u32) == 0_u32) {
+            let __rhs = ({ (this.with(|__s| __s.value_) << 16_u32) } | {
+                (({ brunsli_WordSource::GetNextWord(LvalueRef::bind((in_).clone())) }) as u32)
+            });
+            field!(this, value_).write(__rhs);
+            {
+                field!(this, low_).with_mut(|__v| *__v = *__v << 16_u32)
+            };
+            {
+                field!(this, high_).with_mut(|__v| *__v = *__v << 16_u32)
+            };
+            {
+                field!(this, high_).with_mut(|__v| *__v = *__v | 65535_u32)
+            };
+        }
+        return bit;
     }
 }
 impl Default for brunsli_BinaryArithmeticDecoder {
     fn default() -> Self {
         {
-            {
-                let __v: Value<brunsli_BinaryArithmeticDecoder> =
-                    Rc::new(RefCell::new(<brunsli_BinaryArithmeticDecoder>::zero_init()));
-                DefaultConstructible::default_constructor(&__v.as_pointer());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            brunsli_BinaryArithmeticDecoder {
+                low_: 0_u32,
+                high_: 0_u32,
+                value_: 0_u32,
             }
         }
     }
 }
-#[derive(
-    Copy,
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct brunsli_HuffmanCode {
     #[offset(0)]
@@ -2893,17 +3594,9 @@ pub struct brunsli_HuffmanCode {
     #[offset(2)]
     pub value: u16,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    DefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct brunsli_JPEGOutput {
     #[offset(0)]
@@ -2913,16 +3606,33 @@ pub struct brunsli_JPEGOutput {
     #[byte_size(8)]
     data: AnyPtr,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+impl brunsli_JPEGOutput {
+    pub fn constructor_1(
+        this: Ptr<Self>,
+        mut cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>,
+        mut data: AnyPtr,
+    ) {
+        field!(this, cb).write((cb).clone());
+        field!(this, data).write((data).clone());
+    }
+    pub fn Write(this: LvalueRef<Const<Self>>, mut buf: Ptr<u8>, mut len: usize) -> bool {
+        let this = this.as_pointer();
+        if (len == 0_usize) {
+            return true;
+        }
+        let mut bytes_written: usize = ({
+            this.with(|__s| __s.cb.clone()).call(
+                this.with(|__s| __s.data.clone()),
+                (buf).clone(),
+                len,
+            )
+        });
+        return (bytes_written == len);
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(312)]
 pub struct brunsli_internal_dec_ComponentMeta {
     #[offset(0)]
@@ -2952,25 +3662,6 @@ pub struct brunsli_internal_dec_ComponentMeta {
     #[array_len(64)]
     pub quant: Box<[i32]>,
 }
-impl Default for brunsli_internal_dec_ComponentMeta {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_ComponentMeta {
-                context_offset: 0_usize,
-                h_samp: 0_i32,
-                v_samp: 0_i32,
-                context_bits: 0_usize,
-                ac_stride: 0_i32,
-                b_stride: 0_i32,
-                width_in_blocks: 0_i32,
-                height_in_blocks: 0_i32,
-                ac_coeffs: Ptr::<i16>::null(),
-                block_state: Ptr::<u8>::null(),
-                quant: Box::<[i32]>::from(std::array::from_fn::<_, 64, _>(|_| 0_i32)),
-            }
-        }
-    }
-}
 pub type brunsli_internal_dec_Stage = i32;
 pub const brunsli_internal_dec_Stage_SIGNATURE: brunsli_internal_dec_Stage = 0;
 pub const brunsli_internal_dec_Stage_HEADER: brunsli_internal_dec_Stage = 1;
@@ -2988,7 +3679,7 @@ pub const brunsli_internal_dec_SerializationStatus_ERROR: brunsli_internal_dec_S
     2;
 pub const brunsli_internal_dec_SerializationStatus_DONE: brunsli_internal_dec_SerializationStatus =
     3;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg)]
+#[derive(TypeTraits, CppRecord)]
 #[byte_size(96)]
 pub struct brunsli_internal_dec_State {
     #[offset(0)]
@@ -3017,13 +3708,18 @@ pub struct brunsli_internal_dec_State {
     pub is_storage_allocated: bool,
     #[offset(64)]
     #[byte_size(24)]
-    pub meta: Vec<brunsli_internal_dec_ComponentMeta>,
+    pub meta: CxxVector<brunsli_internal_dec_ComponentMeta>,
     #[offset(88)]
     #[byte_size(8)]
     pub internal: Option<Value<brunsli_internal_dec_InternalState>>,
 }
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+impl brunsli_internal_dec_State {}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(16)]
 pub struct brunsli_Arena_brunsli_HuffmanCode_ {
     #[offset(0)]
@@ -3032,52 +3728,55 @@ pub struct brunsli_Arena_brunsli_HuffmanCode_ {
     #[byte_size(8)]
     pub storage: Option<Value<Box<[brunsli_HuffmanCode]>>>,
 }
-impl DefaultConstructible for brunsli_Arena_brunsli_HuffmanCode_ {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), capacity).write(0_usize);
-        field!((*this), storage).write(None);
-    }
-}
-impl Default for brunsli_Arena_brunsli_HuffmanCode_ {
-    fn default() -> Self {
-        {
-            brunsli_Arena_brunsli_HuffmanCode_ {
-                capacity: 0_usize,
-                storage: None,
-            }
+impl brunsli_Arena_brunsli_HuffmanCode_ {
+    pub fn reserve(this: LvalueRef<Self>, mut limit: usize) {
+        let this = this.as_pointer();
+        if (this.with(|__s| __s.capacity) < limit) {
+            field!(this, capacity).write(limit);
+            (field_ptr!(this, storage)).write(
+                (Ptr::alloc_array(
+                    (0..this.with(|__s| __s.capacity))
+                        .map(|_| <brunsli_HuffmanCode>::default())
+                        .collect::<Box<[brunsli_HuffmanCode]>>(),
+                ))
+                .to_owned_opt(),
+            );
         }
     }
+    pub fn reset(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        field!(this, capacity).write(0_usize);
+        (field_ptr!(this, storage)).write(None);
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, capacity).write(0_usize);
+        field!(this, storage).write(None);
+    }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct brunsli_HuffmanDecodingData {
     #[offset(0)]
     #[byte_size(24)]
-    pub table_: Vec<brunsli_HuffmanCode>,
+    pub table_: CxxVector<brunsli_HuffmanCode>,
 }
-impl DefaultConstructible for brunsli_HuffmanDecodingData {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), table_).write(Vec::new());
+impl brunsli_HuffmanDecodingData {
+    pub fn constructor_1(this: Ptr<Self>) {
+        DefaultConstructible::default_constructor((field_ptr!(this, table_)));
     }
 }
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, CppFrom, Destructible, Memberwise, Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
-#[cpp_from(Vec<u8 > , construct_1, value)]
+#[derive(Constructors)]
+#[constructor(constructor_2, Ptr< u8 > , usize )]
+#[constructor(constructor_3, usize)]
 #[byte_size(24)]
 pub struct brunsli_internal_dec_OutputChunk {
     #[offset(0)]
@@ -3087,37 +3786,66 @@ pub struct brunsli_internal_dec_OutputChunk {
     pub len: usize,
     #[offset(16)]
     #[byte_size(8)]
-    pub buffer: Option<Value<Vec<u8>>>,
+    pub buffer: Option<Value<CxxVector<u8>>>,
 }
-impl DefaultConstructible for brunsli_internal_dec_OutputChunk {
-    fn default_constructor(this: &Ptr<Self>) {
-        {
-            brunsli_internal_dec_OutputChunkImpl::construct_3(this, 0_usize);
-        }
+impl brunsli_internal_dec_OutputChunk {
+    pub fn constructor_2(this: Ptr<Self>, mut data: Ptr<u8>, mut size: usize) {
+        field!(this, next).write((data).clone());
+        field!(this, len).write(size);
+        field!(this, buffer).write(None);
+    }
+    pub fn constructor_3(this: Ptr<Self>, mut size: usize) {
+        field!(this, next).write(Ptr::<u8>::null());
+        field!(this, len).write(0_usize);
+        field!(this, buffer).write(None);
+        (field_ptr!(this, buffer)).write(
+            ({
+                let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
+                Constructor::constructor((__p.clone()), ((size),));
+                __p
+            })
+            .to_owned_opt(),
+        );
+        let __rhs =
+            CxxVector::data(((this.with(|__s| __s.buffer.clone())).as_pointer()).bind_lvalue());
+        field!(this, next).write(__rhs);
+        field!(this, len).write(size);
+    }
+    pub fn constructor_4(this: Ptr<Self>, bytes: ParameterObject<CxxInitializerList<u8>>) {
+        let bytes = bytes.as_pointer();
+        field!(this, next).write(Ptr::<u8>::null());
+        field!(this, len).write(0_usize);
+        field!(this, buffer).write(None);
+        (field_ptr!(this, buffer)).write(
+            ({
+                let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
+                Constructor::constructor(
+                    (__p.clone()),
+                    (
+                        ((Rc::new(RefCell::new((*bytes.upgrade().deref()).clone()))).as_pointer())
+                            .bind_parameter_object(),
+                    ),
+                );
+                __p
+            })
+            .to_owned_opt(),
+        );
+        let __rhs =
+            CxxVector::data(((this.with(|__s| __s.buffer.clone())).as_pointer()).bind_lvalue());
+        field!(this, next).write(__rhs);
+        field!(this, len).write(CxxInitializerList::size(
+            ((bytes).clone()).bind_lvalue_const(),
+        ));
     }
 }
-impl Default for brunsli_internal_dec_OutputChunk {
-    fn default() -> Self {
-        {
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_3(&__v.as_pointer(), 0_usize);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        }
+impl Constructor<()> for brunsli_internal_dec_OutputChunk {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        brunsli_internal_dec_OutputChunk::constructor_3(this.clone(), 0_usize);
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(2048)]
 pub struct brunsli_HuffmanCodeTable {
     #[offset(0)]
@@ -3129,20 +3857,12 @@ pub struct brunsli_HuffmanCodeTable {
     #[array_len(256)]
     pub code: Box<[i32]>,
 }
-impl Default for brunsli_HuffmanCodeTable {
-    fn default() -> Self {
-        {
-            brunsli_HuffmanCodeTable {
-                depth: (0..256).map(|_| 0_i32).collect::<Box<[i32]>>(),
-                code: (0..256).map(|_| 0_i32).collect::<Box<[i32]>>(),
-            }
-        }
-    }
-}
-#[derive(
-    Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable, Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(72)]
 pub struct brunsli_internal_dec_BitWriter {
     #[offset(0)]
@@ -3163,30 +3883,23 @@ pub struct brunsli_internal_dec_BitWriter {
     #[offset(64)]
     pub put_bits: i32,
 }
-impl DefaultConstructible for brunsli_internal_dec_BitWriter {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), healthy).write(false);
-        field!((*this), output).write(Ptr::<Vec<brunsli_internal_dec_OutputChunk>>::null());
-        brunsli_internal_dec_OutputChunkImpl::construct_3(&field_ptr!(this, chunk), 0_usize);
-        field!((*this), data).write(Ptr::<u8>::null());
-        field!((*this), pos).write(0_usize);
-        field!((*this), put_buffer).write(0_u64);
-        field!((*this), put_bits).write(0_i32);
+impl brunsli_internal_dec_BitWriter {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, healthy).write(false);
+        field!(this, output).write(Ptr::<Vec<brunsli_internal_dec_OutputChunk>>::null());
+        brunsli_internal_dec_OutputChunk::constructor_3(field_ptr!(this, chunk), 0_usize);
+        field!(this, data).write(Ptr::<u8>::null());
+        field!(this, pos).write(0_usize);
+        field!(this, put_buffer).write(0_u64);
+        field!(this, put_bits).write(0_i32);
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(48)]
 pub struct brunsli_internal_dec_DCTCodingState {
     #[offset(0)]
@@ -3196,28 +3909,16 @@ pub struct brunsli_internal_dec_DCTCodingState {
     pub cur_ac_huff_: Ptr<brunsli_HuffmanCodeTable>,
     #[offset(16)]
     #[byte_size(24)]
-    pub refinement_bits_: Vec<u16>,
+    pub refinement_bits_: CxxVector<u16>,
     #[offset(40)]
     pub refinement_bits_count_: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_DCTCodingState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), eob_run_).write(0_i32);
-        field!((*this), cur_ac_huff_).write(Ptr::<brunsli_HuffmanCodeTable>::null());
-        field!((*this), refinement_bits_).write(Vec::new());
-        field!((*this), refinement_bits_count_).write(0_usize);
-    }
-}
-impl Default for brunsli_internal_dec_DCTCodingState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_DCTCodingState {
-                eob_run_: 0_i32,
-                cur_ac_huff_: Ptr::<brunsli_HuffmanCodeTable>::null(),
-                refinement_bits_: Default::default(),
-                refinement_bits_count_: 0_usize,
-            }
-        }
+impl brunsli_internal_dec_DCTCodingState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, eob_run_).write(0_i32);
+        field!(this, cur_ac_huff_).write(Ptr::<brunsli_HuffmanCodeTable>::null());
+        DefaultConstructible::default_constructor((field_ptr!(this, refinement_bits_)));
+        field!(this, refinement_bits_count_).write(0_usize);
     }
 }
 pub type brunsli_internal_dec_EncodeScanState_Stage = u32;
@@ -3225,8 +3926,12 @@ pub const brunsli_internal_dec_EncodeScanState_Stage_HEAD:
     brunsli_internal_dec_EncodeScanState_Stage = 0;
 pub const brunsli_internal_dec_EncodeScanState_Stage_BODY:
     brunsli_internal_dec_EncodeScanState_Stage = 1;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(184)]
 pub struct brunsli_internal_dec_EncodeScanState {
     #[offset(0)]
@@ -3258,40 +3963,20 @@ pub struct brunsli_internal_dec_EncodeScanState {
     #[offset(176)]
     pub next_reset_point: i32,
 }
-impl DefaultConstructible for brunsli_internal_dec_EncodeScanState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_EncodeScanState_Stage_HEAD);
-        field!((*this), mcu_y).write(0_i32);
-        DefaultConstructible::default_constructor(&field_ptr!(this, bw));
-        field!((*this), last_dc_coeff).write(Box::new([0_i16; 4]));
-        field!((*this), restarts_to_go).write(0_i32);
-        field!((*this), next_restart_marker).write(0_i32);
-        field!((*this), block_scan_index).write(0_i32);
-        DefaultConstructible::default_constructor(&field_ptr!(this, coding_state));
-        field!((*this), extra_zero_runs_pos).write(0_usize);
-        field!((*this), next_extra_zero_run_index).write(0_i32);
-        field!((*this), next_reset_point_pos).write(0_usize);
-        field!((*this), next_reset_point).write(0_i32);
-    }
-}
-impl Default for brunsli_internal_dec_EncodeScanState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_EncodeScanState {
-                stage: brunsli_internal_dec_EncodeScanState_Stage_HEAD,
-                mcu_y: 0_i32,
-                bw: <brunsli_internal_dec_BitWriter>::default(),
-                last_dc_coeff: Box::new([0_i16; 4]),
-                restarts_to_go: 0_i32,
-                next_restart_marker: 0_i32,
-                block_scan_index: 0_i32,
-                coding_state: <brunsli_internal_dec_DCTCodingState>::default(),
-                extra_zero_runs_pos: 0_usize,
-                next_extra_zero_run_index: 0_i32,
-                next_reset_point_pos: 0_usize,
-                next_reset_point: 0_i32,
-            }
-        }
+impl brunsli_internal_dec_EncodeScanState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_EncodeScanState_Stage_HEAD);
+        field!(this, mcu_y).write(0_i32);
+        brunsli_internal_dec_BitWriter::constructor_1(field_ptr!(this, bw));
+        field!(this, last_dc_coeff).write(Box::<[_]>::from([0_i16; 4]));
+        field!(this, restarts_to_go).write(0_i32);
+        field!(this, next_restart_marker).write(0_i32);
+        field!(this, block_scan_index).write(0_i32);
+        brunsli_internal_dec_DCTCodingState::constructor_1(field_ptr!(this, coding_state));
+        field!(this, extra_zero_runs_pos).write(0_usize);
+        field!(this, next_extra_zero_run_index).write(0_i32);
+        field!(this, next_reset_point_pos).write(0_usize);
+        field!(this, next_reset_point).write(0_i32);
     }
 }
 pub type brunsli_internal_dec_SerializationState_Stage = u32;
@@ -3303,8 +3988,10 @@ pub const brunsli_internal_dec_SerializationState_Stage_DONE:
     brunsli_internal_dec_SerializationState_Stage = 2;
 pub const brunsli_internal_dec_SerializationState_Stage_ERROR:
     brunsli_internal_dec_SerializationState_Stage = 3;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(376)]
 pub struct brunsli_internal_dec_SerializationState {
     #[offset(0)]
@@ -3328,10 +4015,10 @@ pub struct brunsli_internal_dec_SerializationState {
     pub scan_index: i32,
     #[offset(120)]
     #[byte_size(24)]
-    pub dc_huff_table: Vec<brunsli_HuffmanCodeTable>,
+    pub dc_huff_table: CxxVector<brunsli_HuffmanCodeTable>,
     #[offset(144)]
     #[byte_size(24)]
-    pub ac_huff_table: Vec<brunsli_HuffmanCodeTable>,
+    pub ac_huff_table: CxxVector<brunsli_HuffmanCodeTable>,
     #[offset(168)]
     #[byte_size(8)]
     pub pad_bits: Ptr<i32>,
@@ -3346,63 +4033,32 @@ pub struct brunsli_internal_dec_SerializationState {
     #[byte_size(184)]
     pub scan_state: brunsli_internal_dec_EncodeScanState,
 }
-impl DefaultConstructible for brunsli_internal_dec_SerializationState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_SerializationState_Stage_INIT);
-        field!((*this), output_queue).write(Vec::new());
-        field!((*this), section_index).write(0_usize);
-        field!((*this), dht_index).write(0);
-        field!((*this), dqt_index).write(0);
-        field!((*this), app_index).write(0);
-        field!((*this), com_index).write(0);
-        field!((*this), data_index).write(0);
-        field!((*this), scan_index).write(0);
-        field!((*this), dc_huff_table).write(Vec::new());
-        field!((*this), ac_huff_table).write(Vec::new());
-        field!((*this), pad_bits).write(Ptr::<i32>::null());
-        field!((*this), pad_bits_end).write(Ptr::<i32>::null());
-        field!((*this), seen_dri_marker).write(false);
-        field!((*this), is_progressive).write(false);
-        DefaultConstructible::default_constructor(&field_ptr!(this, scan_state));
+impl brunsli_internal_dec_SerializationState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_SerializationState_Stage_INIT);
+        field!(this, output_queue).write(Vec::new());
+        field!(this, section_index).write(0_usize);
+        field!(this, dht_index).write(0);
+        field!(this, dqt_index).write(0);
+        field!(this, app_index).write(0);
+        field!(this, com_index).write(0);
+        field!(this, data_index).write(0);
+        field!(this, scan_index).write(0);
+        DefaultConstructible::default_constructor((field_ptr!(this, dc_huff_table)));
+        DefaultConstructible::default_constructor((field_ptr!(this, ac_huff_table)));
+        field!(this, pad_bits).write(Ptr::<i32>::null());
+        field!(this, pad_bits_end).write(Ptr::<i32>::null());
+        field!(this, seen_dri_marker).write(false);
+        field!(this, is_progressive).write(false);
+        brunsli_internal_dec_EncodeScanState::constructor_1(field_ptr!(this, scan_state));
     }
 }
-impl Default for brunsli_internal_dec_SerializationState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_SerializationState {
-                stage: brunsli_internal_dec_SerializationState_Stage_INIT,
-                output_queue: Default::default(),
-                section_index: 0_usize,
-                dht_index: 0,
-                dqt_index: 0,
-                app_index: 0,
-                com_index: 0,
-                data_index: 0,
-                scan_index: 0,
-                dc_huff_table: Default::default(),
-                ac_huff_table: Default::default(),
-                pad_bits: Ptr::<i32>::null(),
-                pad_bits_end: Ptr::<i32>::null(),
-                seen_dri_marker: false,
-                is_progressive: false,
-                scan_state: <brunsli_internal_dec_EncodeScanState>::default(),
-            }
-        }
-    }
-}
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(80)]
 pub struct brunsli_internal_dec_AcDcState {
     #[offset(0)]
@@ -3417,38 +4073,26 @@ pub struct brunsli_internal_dec_AcDcState {
     pub ac_coeffs_order_decoded: bool,
     #[offset(32)]
     #[byte_size(24)]
-    pub ac: Vec<brunsli_ComponentState>,
+    pub ac: CxxVector<brunsli_ComponentState>,
     #[offset(56)]
     #[byte_size(24)]
-    pub dc: Vec<brunsli_ComponentStateDC>,
+    pub dc: CxxVector<brunsli_ComponentStateDC>,
 }
-impl DefaultConstructible for brunsli_internal_dec_AcDcState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), next_mcu_y).write(0);
-        field!((*this), next_component).write(0_usize);
-        field!((*this), next_iy).write(0);
-        field!((*this), next_x).write(0);
-        field!((*this), ac_coeffs_order_decoded).write(false);
-        field!((*this), ac).write(Vec::new());
-        field!((*this), dc).write(Vec::new());
+impl brunsli_internal_dec_AcDcState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, next_mcu_y).write(0);
+        field!(this, next_component).write(0_usize);
+        field!(this, next_iy).write(0);
+        field!(this, next_x).write(0);
+        field!(this, ac_coeffs_order_decoded).write(false);
+        DefaultConstructible::default_constructor((field_ptr!(this, ac)));
+        DefaultConstructible::default_constructor((field_ptr!(this, dc)));
     }
 }
-impl Default for brunsli_internal_dec_AcDcState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_AcDcState {
-                next_mcu_y: 0,
-                next_component: 0_usize,
-                next_iy: 0,
-                next_x: 0,
-                ac_coeffs_order_decoded: false,
-                ac: Default::default(),
-                dc: Default::default(),
-            }
-        }
-    }
-}
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(40)]
 pub struct brunsli_internal_dec_SectionState {
     #[offset(0)]
@@ -3466,15 +4110,9 @@ pub struct brunsli_internal_dec_SectionState {
     #[offset(32)]
     pub projected_end: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_SectionState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), tag).write(0_usize);
-        field!((*this), is_active).write(false);
-        field!((*this), is_section).write(false);
-        field!((*this), tags_met).write(0_u32);
-        field!((*this), remaining).write(0_usize);
-        field!((*this), milestone).write(0_usize);
-        field!((*this), projected_end).write(0_usize);
+impl brunsli_internal_dec_SectionState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for brunsli_internal_dec_SectionState {
@@ -3507,7 +4145,10 @@ pub const brunsli_internal_dec_HeaderState_Stage_ITEM_READ_VALUE:
     brunsli_internal_dec_HeaderState_Stage = 5;
 pub const brunsli_internal_dec_HeaderState_Stage_FINALE: brunsli_internal_dec_HeaderState_Stage = 6;
 pub const brunsli_internal_dec_HeaderState_Stage_DONE: brunsli_internal_dec_HeaderState_Stage = 7;
-#[derive(Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(184)]
 pub struct brunsli_internal_dec_HeaderState {
     #[offset(0)]
@@ -3522,26 +4163,14 @@ pub struct brunsli_internal_dec_HeaderState {
     #[array_len(16)]
     pub varint_values: Box<[u64]>,
 }
-impl DefaultConstructible for brunsli_internal_dec_HeaderState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write((brunsli_internal_dec_HeaderState_Stage_READ_TAG as usize));
-        DefaultConstructible::default_constructor(&field_ptr!(this, section));
-        field!((*this), remaining_skip_length).write(0_usize);
-        field!((*this), varint_values).write(Box::<[u64]>::from(std::array::from_fn::<_, 16, _>(
+impl brunsli_internal_dec_HeaderState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write((brunsli_internal_dec_HeaderState_Stage_READ_TAG as usize));
+        field!(this, section).write(<brunsli_internal_dec_SectionState>::default());
+        field!(this, remaining_skip_length).write(0_usize);
+        field!(this, varint_values).write(Box::<[u64]>::from(std::array::from_fn::<_, 16, _>(
             |_| 0_u64,
         )));
-    }
-}
-impl Default for brunsli_internal_dec_HeaderState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_HeaderState {
-                stage: (brunsli_internal_dec_HeaderState_Stage_READ_TAG as usize),
-                section: <brunsli_internal_dec_SectionState>::default(),
-                remaining_skip_length: 0_usize,
-                varint_values: Box::<[u64]>::from(std::array::from_fn::<_, 16, _>(|_| 0_u64)),
-            }
-        }
     }
 }
 pub type brunsli_internal_dec_FallbackState_Stage = u32;
@@ -3553,41 +4182,24 @@ pub const brunsli_internal_dec_FallbackState_Stage_READ_CONTENTS:
     brunsli_internal_dec_FallbackState_Stage = 2;
 pub const brunsli_internal_dec_FallbackState_Stage_DONE: brunsli_internal_dec_FallbackState_Stage =
     3;
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(32)]
 pub struct brunsli_internal_dec_FallbackState {
     #[offset(0)]
     pub stage: usize,
     #[offset(8)]
     #[byte_size(24)]
-    pub storage: Vec<u8>,
+    pub storage: CxxVector<u8>,
 }
-impl DefaultConstructible for brunsli_internal_dec_FallbackState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write((brunsli_internal_dec_FallbackState_Stage_READ_TAG as usize));
-        field!((*this), storage).write(Vec::new());
-    }
-}
-impl Default for brunsli_internal_dec_FallbackState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_FallbackState {
-                stage: (brunsli_internal_dec_FallbackState_Stage_READ_TAG as usize),
-                storage: Default::default(),
-            }
-        }
+impl brunsli_internal_dec_FallbackState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write((brunsli_internal_dec_FallbackState_Stage_READ_TAG as usize));
+        DefaultConstructible::default_constructor((field_ptr!(this, storage)));
     }
 }
 pub type brunsli_internal_dec_SectionHeaderState_Stage = u32;
@@ -3599,16 +4211,18 @@ pub const brunsli_internal_dec_SectionHeaderState_Stage_ENTER_SECTION:
     brunsli_internal_dec_SectionHeaderState_Stage = 2;
 pub const brunsli_internal_dec_SectionHeaderState_Stage_DONE:
     brunsli_internal_dec_SectionHeaderState_Stage = 3;
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct brunsli_internal_dec_SectionHeaderState {
     #[offset(0)]
     pub stage: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_SectionHeaderState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage)
-            .write((brunsli_internal_dec_SectionHeaderState_Stage_READ_TAG as usize));
+impl brunsli_internal_dec_SectionHeaderState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for brunsli_internal_dec_SectionHeaderState {
@@ -3642,18 +4256,12 @@ pub const brunsli_internal_dec_MetadataState_Stage_READ_LENGTH_LO:
     brunsli_internal_dec_MetadataState_Stage = 4;
 pub const brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE:
     brunsli_internal_dec_MetadataState_Stage = 5;
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Memberwise,
-    CopyConstructible,
-    Movable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
 #[memberwise(copy_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(72)]
 pub struct brunsli_internal_dec_MetadataState {
     #[offset(0)]
@@ -3666,7 +4274,7 @@ pub struct brunsli_internal_dec_MetadataState {
     pub remaining_multibyte_length: usize,
     #[offset(24)]
     #[byte_size(8)]
-    pub multibyte_sink: Ptr<Vec<u8>>,
+    pub multibyte_sink: Ptr<CxxVector<u8>>,
     #[offset(32)]
     pub stage: usize,
     #[offset(40)]
@@ -3682,21 +4290,35 @@ pub struct brunsli_internal_dec_MetadataState {
     #[byte_size(4)]
     pub decompression_stage: brunsli_internal_dec_MetadataDecompressionStage,
 }
-impl DefaultConstructible for brunsli_internal_dec_MetadataState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), short_marker_count).write(0_usize);
-        field!((*this), marker).write(0_u8);
-        field!((*this), length_hi).write(0_u8);
-        field!((*this), remaining_multibyte_length).write(0_usize);
-        field!((*this), multibyte_sink).write(Ptr::<Vec<u8>>::null());
-        field!((*this), stage)
-            .write((brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize));
-        field!((*this), brotli).write(Ptr::null());
-        field!((*this), metadata_size).write(0_usize);
-        field!((*this), decompressed_size).write(0_usize);
-        field!((*this), result).write(brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR);
-        field!((*this), decompression_stage)
-            .write(brunsli_internal_dec_MetadataDecompressionStage_INITIAL);
+impl brunsli_internal_dec_MetadataState {
+    pub fn CanFinish(this: LvalueRef<Self>) -> bool {
+        let this = this.as_pointer();
+        return (this.with(|__s| __s.stage)
+            == (brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize))
+            || (this.with(|__s| __s.stage)
+                == (brunsli_internal_dec_MetadataState_Stage_READ_TAIL as usize));
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
+    }
+}
+impl Default for brunsli_internal_dec_MetadataState {
+    fn default() -> Self {
+        {
+            brunsli_internal_dec_MetadataState {
+                short_marker_count: 0_usize,
+                marker: 0_u8,
+                length_hi: 0_u8,
+                remaining_multibyte_length: 0_usize,
+                multibyte_sink: Ptr::<CxxVector<u8>>::null(),
+                stage: (brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize),
+                brotli: Ptr::null(),
+                metadata_size: 0_usize,
+                decompressed_size: 0_usize,
+                result: brunsli_BrunsliStatus_BRUNSLI_DECOMPRESSION_ERROR,
+                decompression_stage: brunsli_internal_dec_MetadataDecompressionStage_INITIAL,
+            }
+        }
     }
 }
 pub type brunsli_internal_dec_VarintState_Stage = u32;
@@ -3705,7 +4327,10 @@ pub const brunsli_internal_dec_VarintState_Stage_READ_CONTINUATION:
     brunsli_internal_dec_VarintState_Stage = 1;
 pub const brunsli_internal_dec_VarintState_Stage_READ_DATA: brunsli_internal_dec_VarintState_Stage =
     2;
-#[derive(Copy, Clone, Record, ByteRepr, ZeroInitialization, VaArg, FnPtrArg, TriviallyCopyable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(24)]
 pub struct brunsli_internal_dec_VarintState {
     #[offset(0)]
@@ -3715,11 +4340,9 @@ pub struct brunsli_internal_dec_VarintState {
     #[offset(16)]
     pub i: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_VarintState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_VarintState_Stage_INIT);
-        field!((*this), value).write(0_usize);
-        field!((*this), i).write(0_usize);
+impl brunsli_internal_dec_VarintState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        this.write(<Self as Default>::default());
     }
 }
 impl Default for brunsli_internal_dec_VarintState {
@@ -3790,19 +4413,12 @@ pub const brunsli_internal_dec_JpegInternalsState_Stage_READ_INTERMARKER_DATA:
     brunsli_internal_dec_JpegInternalsState_Stage = 136;
 pub const brunsli_internal_dec_JpegInternalsState_Stage_DONE:
     brunsli_internal_dec_JpegInternalsState_Stage = 137;
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(200)]
 pub struct brunsli_internal_dec_JpegInternalsState {
     #[offset(0)]
@@ -3849,56 +4465,28 @@ pub struct brunsli_internal_dec_JpegInternalsState {
     #[offset(192)]
     pub intermarker_length: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_JpegInternalsState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_JpegInternalsState_Stage_INIT);
-        field!((*this), have_dri).write(false);
-        field!((*this), num_scans).write(0_usize);
-        field!((*this), dht_count).write(0_usize);
-        field!((*this), br).write(<brunsli_BrunsliBitReader>::default());
-        field!((*this), is_known_last_huffman_code).write(0_usize);
-        field!((*this), terminal_huffman_code_count).write(0_usize);
-        field!((*this), is_dc_table).write(false);
-        field!((*this), total_count).write(0_usize);
-        field!((*this), space).write(0_usize);
-        field!((*this), max_len).write(0_usize);
-        field!((*this), max_count).write(0_usize);
-        field!((*this), i).write(0_usize);
-        DefaultConstructible::default_constructor(&field_ptr!(this, p));
-        DefaultConstructible::default_constructor(&field_ptr!(this, varint));
-        field!((*this), j).write(0_usize);
-        field!((*this), last_block_idx).write(0_i32);
-        field!((*this), last_num).write(0_i32);
-        field!((*this), num_padding_bits).write(0_usize);
-        field!((*this), intermarker_length).write(0_usize);
-    }
-}
-impl Default for brunsli_internal_dec_JpegInternalsState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_JpegInternalsState {
-                stage: brunsli_internal_dec_JpegInternalsState_Stage_INIT,
-                have_dri: false,
-                num_scans: 0_usize,
-                dht_count: 0_usize,
-                br: <brunsli_BrunsliBitReader>::default(),
-                is_known_last_huffman_code: 0_usize,
-                terminal_huffman_code_count: 0_usize,
-                is_dc_table: false,
-                total_count: 0_usize,
-                space: 0_usize,
-                max_len: 0_usize,
-                max_count: 0_usize,
-                i: 0_usize,
-                p: <brunsli_PermutationCoder>::default(),
-                varint: <brunsli_internal_dec_VarintState>::default(),
-                j: 0_usize,
-                last_block_idx: 0_i32,
-                last_num: 0_i32,
-                num_padding_bits: 0_usize,
-                intermarker_length: 0_usize,
-            }
-        }
+impl brunsli_internal_dec_JpegInternalsState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_INIT);
+        field!(this, have_dri).write(false);
+        field!(this, num_scans).write(0_usize);
+        field!(this, dht_count).write(0_usize);
+        field!(this, br).write(<brunsli_BrunsliBitReader>::default());
+        field!(this, is_known_last_huffman_code).write(0_usize);
+        field!(this, terminal_huffman_code_count).write(0_usize);
+        field!(this, is_dc_table).write(false);
+        field!(this, total_count).write(0_usize);
+        field!(this, space).write(0_usize);
+        field!(this, max_len).write(0_usize);
+        field!(this, max_count).write(0_usize);
+        field!(this, i).write(0_usize);
+        brunsli_PermutationCoder::constructor_1(field_ptr!(this, p));
+        field!(this, varint).write(<brunsli_internal_dec_VarintState>::default());
+        field!(this, j).write(0_usize);
+        field!(this, last_block_idx).write(0_i32);
+        field!(this, last_num).write(0_i32);
+        field!(this, num_padding_bits).write(0_usize);
+        field!(this, intermarker_length).write(0_usize);
     }
 }
 pub type brunsli_internal_dec_QuantDataState_Stage = u32;
@@ -3924,19 +4512,12 @@ pub const brunsli_internal_dec_QuantDataState_Stage_READ_QUANT_IDX:
     brunsli_internal_dec_QuantDataState_Stage = 9;
 pub const brunsli_internal_dec_QuantDataState_Stage_FINISH:
     brunsli_internal_dec_QuantDataState_Stage = 10;
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(120)]
 pub struct brunsli_internal_dec_QuantDataState {
     #[offset(0)]
@@ -3959,36 +4540,19 @@ pub struct brunsli_internal_dec_QuantDataState {
     pub sign: i32,
     #[offset(96)]
     #[byte_size(24)]
-    pub predictor: Vec<u8>,
+    pub predictor: CxxVector<u8>,
 }
-impl DefaultConstructible for brunsli_internal_dec_QuantDataState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_QuantDataState_Stage_INIT);
-        field!((*this), br).write(<brunsli_BrunsliBitReader>::default());
-        field!((*this), i).write(0_usize);
-        field!((*this), j).write(0_usize);
-        field!((*this), data_precision).write(0_u8);
-        DefaultConstructible::default_constructor(&field_ptr!(this, vs));
-        field!((*this), delta).write(0_i32);
-        field!((*this), sign).write(0_i32);
-        field!((*this), predictor).write(Vec::new());
-    }
-}
-impl Default for brunsli_internal_dec_QuantDataState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_QuantDataState {
-                stage: brunsli_internal_dec_QuantDataState_Stage_INIT,
-                br: <brunsli_BrunsliBitReader>::default(),
-                i: 0_usize,
-                j: 0_usize,
-                data_precision: 0_u8,
-                vs: <brunsli_internal_dec_VarintState>::default(),
-                delta: 0_i32,
-                sign: 0_i32,
-                predictor: Default::default(),
-            }
-        }
+impl brunsli_internal_dec_QuantDataState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_QuantDataState_Stage_INIT);
+        field!(this, br).write(<brunsli_BrunsliBitReader>::default());
+        field!(this, i).write(0_usize);
+        field!(this, j).write(0_usize);
+        field!(this, data_precision).write(0_u8);
+        field!(this, vs).write(<brunsli_internal_dec_VarintState>::default());
+        field!(this, delta).write(0_i32);
+        field!(this, sign).write(0_i32);
+        DefaultConstructible::default_constructor((field_ptr!(this, predictor)));
     }
 }
 pub type brunsli_internal_dec_HistogramDataState_Stage = u32;
@@ -4008,8 +4572,12 @@ pub const brunsli_internal_dec_HistogramDataState_Stage_SKIP_CONTENT:
     brunsli_internal_dec_HistogramDataState_Stage = 6;
 pub const brunsli_internal_dec_HistogramDataState_Stage_DONE:
     brunsli_internal_dec_HistogramDataState_Stage = 7;
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(104)]
 pub struct brunsli_internal_dec_HistogramDataState {
     #[offset(0)]
@@ -4026,50 +4594,28 @@ pub struct brunsli_internal_dec_HistogramDataState {
     pub i: usize,
     #[offset(64)]
     #[byte_size(24)]
-    pub counts: Vec<u32>,
+    pub counts: CxxVector<u32>,
     #[offset(88)]
     #[byte_size(16)]
     pub arena: brunsli_Arena_brunsli_HuffmanCode_,
 }
-impl DefaultConstructible for brunsli_internal_dec_HistogramDataState {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_HistogramDataState_Stage_INIT);
-        field!((*this), br).write(<brunsli_BrunsliBitReader>::default());
-        field!((*this), max_run_length_prefix).write(0_usize);
-        field!((*this), entropy).write(None);
-        field!((*this), i).write(0_usize);
-        field!((*this), counts).write(Vec::new());
-        DefaultConstructible::default_constructor(&field_ptr!(this, arena));
+impl brunsli_internal_dec_HistogramDataState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_HistogramDataState_Stage_INIT);
+        field!(this, br).write(<brunsli_BrunsliBitReader>::default());
+        field!(this, max_run_length_prefix).write(0_usize);
+        field!(this, entropy).write(None);
+        field!(this, i).write(0_usize);
+        DefaultConstructible::default_constructor((field_ptr!(this, counts)));
+        brunsli_Arena_brunsli_HuffmanCode_::constructor_1(field_ptr!(this, arena));
     }
 }
-impl Default for brunsli_internal_dec_HistogramDataState {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_HistogramDataState {
-                stage: brunsli_internal_dec_HistogramDataState_Stage_INIT,
-                br: <brunsli_BrunsliBitReader>::default(),
-                max_run_length_prefix: 0_usize,
-                entropy: None,
-                i: 0_usize,
-                counts: Default::default(),
-                arena: <brunsli_Arena_brunsli_HuffmanCode_>::default(),
-            }
-        }
-    }
-}
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(64)]
 pub struct brunsli_internal_dec_Buffer {
     #[offset(0)]
@@ -4078,7 +4624,7 @@ pub struct brunsli_internal_dec_Buffer {
     pub borrowed_len: usize,
     #[offset(16)]
     #[byte_size(24)]
-    pub data: Vec<u8>,
+    pub data: CxxVector<u8>,
     #[offset(40)]
     #[byte_size(8)]
     pub external_data: Ptr<u8>,
@@ -4087,32 +4633,20 @@ pub struct brunsli_internal_dec_Buffer {
     #[offset(56)]
     pub external_len: usize,
 }
-impl DefaultConstructible for brunsli_internal_dec_Buffer {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), data_len).write(0_usize);
-        field!((*this), borrowed_len).write(0_usize);
-        field!((*this), data).write(Vec::new());
-        field!((*this), external_data).write(Ptr::<u8>::null());
-        field!((*this), external_pos).write(0_usize);
-        field!((*this), external_len).write(0_usize);
+impl brunsli_internal_dec_Buffer {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, data_len).write(0_usize);
+        field!(this, borrowed_len).write(0_usize);
+        DefaultConstructible::default_constructor((field_ptr!(this, data)));
+        field!(this, external_data).write(Ptr::<u8>::null());
+        field!(this, external_pos).write(0_usize);
+        field!(this, external_len).write(0_usize);
     }
 }
-impl Default for brunsli_internal_dec_Buffer {
-    fn default() -> Self {
-        {
-            brunsli_internal_dec_Buffer {
-                data_len: 0_usize,
-                borrowed_len: 0_usize,
-                data: Default::default(),
-                external_data: Ptr::<u8>::null(),
-                external_pos: 0_usize,
-                external_len: 0_usize,
-            }
-        }
-    }
-}
-#[derive(Record, ByteRepr, ZeroInitialization, FnPtrArg, Destructible, Memberwise, Swappable)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
 #[memberwise(move_constructor, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 #[byte_size(1416)]
 pub struct brunsli_internal_dec_InternalState {
     #[offset(0)]
@@ -4132,7 +4666,6 @@ pub struct brunsli_internal_dec_InternalState {
     pub section_header: brunsli_internal_dec_SectionHeaderState,
     #[offset(344)]
     #[byte_size(72)]
-    #[destroy]
     pub metadata: brunsli_internal_dec_MetadataState,
     #[offset(416)]
     #[byte_size(200)]
@@ -4145,13 +4678,13 @@ pub struct brunsli_internal_dec_InternalState {
     pub histogram: brunsli_internal_dec_HistogramDataState,
     #[offset(840)]
     #[byte_size(24)]
-    pub context_map_: Vec<u8>,
+    pub context_map_: CxxVector<u8>,
     #[offset(864)]
     #[byte_size(24)]
-    pub entropy_codes_: Vec<brunsli_ANSDecodingData>,
+    pub entropy_codes_: CxxVector<brunsli_ANSDecodingData>,
     #[offset(888)]
     #[byte_size(24)]
-    pub block_state_: Vec<Vec<u8>>,
+    pub block_state_: CxxVector<CxxVector<u8>>,
     #[offset(912)]
     pub is_meta_warm: bool,
     #[offset(913)]
@@ -4183,32 +4716,32 @@ pub struct brunsli_internal_dec_InternalState {
     #[byte_size(376)]
     pub serialization: brunsli_internal_dec_SerializationState,
 }
-impl DefaultConstructible for brunsli_internal_dec_InternalState {
-    fn default_constructor(this: &Ptr<Self>) {
-        DefaultConstructible::default_constructor(&field_ptr!(this, ac_dc));
-        DefaultConstructible::default_constructor(&field_ptr!(this, section));
-        DefaultConstructible::default_constructor(&field_ptr!(this, header));
-        DefaultConstructible::default_constructor(&field_ptr!(this, fallback));
-        DefaultConstructible::default_constructor(&field_ptr!(this, section_header));
-        DefaultConstructible::default_constructor(&field_ptr!(this, metadata));
-        DefaultConstructible::default_constructor(&field_ptr!(this, internals));
-        DefaultConstructible::default_constructor(&field_ptr!(this, quant));
-        DefaultConstructible::default_constructor(&field_ptr!(this, histogram));
-        field!((*this), context_map_).write(Vec::new());
-        field!((*this), entropy_codes_).write(Vec::new());
-        field!((*this), block_state_).write(Vec::new());
-        field!((*this), is_meta_warm).write(false);
-        field!((*this), shallow_histograms).write(false);
-        field!((*this), num_contexts).write(0_usize);
-        field!((*this), num_histograms).write(0_usize);
-        field!((*this), subdecoders_initialized).write(false);
-        DefaultConstructible::default_constructor(&field_ptr!(this, ans_decoder));
-        DefaultConstructible::default_constructor(&field_ptr!(this, bit_reader));
-        DefaultConstructible::default_constructor(&field_ptr!(this, arith_decoder));
-        field!((*this), result).write(brunsli_BrunsliStatus_BRUNSLI_OK);
-        field!((*this), last_stage).write(brunsli_internal_dec_Stage_ERROR);
-        DefaultConstructible::default_constructor(&field_ptr!(this, buffer));
-        DefaultConstructible::default_constructor(&field_ptr!(this, serialization));
+impl brunsli_internal_dec_InternalState {
+    pub fn constructor_1(this: Ptr<Self>) {
+        brunsli_internal_dec_AcDcState::constructor_1(field_ptr!(this, ac_dc));
+        field!(this, section).write(<brunsli_internal_dec_SectionState>::default());
+        brunsli_internal_dec_HeaderState::constructor_1(field_ptr!(this, header));
+        brunsli_internal_dec_FallbackState::constructor_1(field_ptr!(this, fallback));
+        field!(this, section_header).write(<brunsli_internal_dec_SectionHeaderState>::default());
+        field!(this, metadata).write(<brunsli_internal_dec_MetadataState>::default());
+        brunsli_internal_dec_JpegInternalsState::constructor_1(field_ptr!(this, internals));
+        brunsli_internal_dec_QuantDataState::constructor_1(field_ptr!(this, quant));
+        brunsli_internal_dec_HistogramDataState::constructor_1(field_ptr!(this, histogram));
+        DefaultConstructible::default_constructor((field_ptr!(this, context_map_)));
+        DefaultConstructible::default_constructor((field_ptr!(this, entropy_codes_)));
+        DefaultConstructible::default_constructor((field_ptr!(this, block_state_)));
+        field!(this, is_meta_warm).write(false);
+        field!(this, shallow_histograms).write(false);
+        field!(this, num_contexts).write(0_usize);
+        field!(this, num_histograms).write(0_usize);
+        field!(this, subdecoders_initialized).write(false);
+        field!(this, ans_decoder).write(<brunsli_ANSDecoder>::default());
+        field!(this, bit_reader).write(<brunsli_BitSource>::default());
+        field!(this, arith_decoder).write(<brunsli_BinaryArithmeticDecoder>::default());
+        field!(this, result).write(brunsli_BrunsliStatus_BRUNSLI_OK);
+        field!(this, last_stage).write(brunsli_internal_dec_Stage_ERROR);
+        brunsli_internal_dec_Buffer::constructor_1(field_ptr!(this, buffer));
+        brunsli_internal_dec_SerializationState::constructor_1(field_ptr!(this, serialization));
     }
 }
 thread_local!(
@@ -4244,10 +4777,10 @@ pub fn IsBrunsli_139(mut data: Ptr<u8>, mut len: usize) -> bool {
     if (len < kSignatureLen_141.with(|rc| *rc.borrow())) {
         return false;
     }
-    return ((kSignature_140.with(|v| v.decay()))
-        .to_any()
-        .memcmp(&(data).to_any(), kSignatureLen_141.with(|rc| *rc.borrow()))
-        == 0);
+    return (((kSignature_140.with(|v| v.decay())).to_any()).memcmp(
+        &((data).to_any()),
+        (kSignatureLen_141.with(|rc| *rc.borrow())),
+    ) == 0);
 }
 pub fn DivCeil_142(mut a: i32, mut b: i32) -> i32 {
     return (((a + b) - 1) / b);
@@ -4456,68 +4989,155 @@ pub fn DecodeLimitedVarint_146(
     }
     panic!("ub: non-void function does not return a value")
 }
-pub fn GenerateApp0Marker_147(mut app0_status: u8) -> Vec<u8> {
-    let mut app0_marker: Vec<u8> = {
-        let mut __v = Vec::new();
-        let mut __it = AppData_0xe0_62.with(|v| v.decay());
-        while __it != AppData_0xe0_62.with(|v| v.decay()).offset((17) as isize) {
-            __v.push((__it.iter_deref().read()));
-            __it.iter_inc();
+pub fn GenerateApp0Marker_147(__return: Ptr<CxxVector<u8>>, mut app0_status: u8) {
+    object!(app0_marker, (CxxVector<u8>), |app0_marker| {
+        temporary!(__tmp_0: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            DefaultConstructible::default_constructor((app0_marker.clone()));
+            let __pos: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(CxxVector::end(
+                (app0_marker.clone()).bind_lvalue(),
+            )));
+            CxxVector::insert_iterators(
+                (app0_marker.clone()).bind_lvalue(),
+                ParameterObject::bind(__pos.as_pointer()),
+                (temporary!(__tmp_0 = Rc::new(RefCell::new(AppData_0xe0_62.with(|v| v.decay())))))
+                    .bind_parameter_object(),
+                (temporary!(
+                    __tmp_1 = Rc::new(RefCell::new(
+                        AppData_0xe0_62.with(|v| v.decay()).offset((17) as isize)
+                    ))
+                ))
+                .bind_parameter_object(),
+                |__dst, __src| {
+                    let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
+                    __return.write((__arg0.read()));
+                },
+            );
         }
-        __v
-    };
-    app0_marker[9_usize] = (if (((app0_status as u32) & 1_u32) != 0) {
-        2
-    } else {
-        1
-    } as u8);
+    });
+    CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (9_usize)).write(
+        (if (((app0_status as u32) & 1_u32) != 0) {
+            2
+        } else {
+            1
+        } as u8),
+    );
     app0_status = { ((app0_status as i32) >> 1_u32) as u8 };
-    app0_marker[10_usize] = (((app0_status as u32) & 3_u32) as u8);
+    CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (10_usize))
+        .write((((app0_status as u32) & 3_u32) as u8));
     app0_status = { ((app0_status as i32) >> 2_u32) as u8 };
     let mut x_dens: u16 = ({
         let __idx0 = (app0_status) as usize;
         kApp0Densities_46.with(|rc| rc.borrow()[__idx0])
     });
     let __rhs = {
-        app0_marker[13_usize] = (((x_dens as i32) >> 8_u32) as u8);
-        app0_marker[13_usize]
+        match ({ (((x_dens as i32) >> 8_u32) as u8) }, {
+            CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (13_usize))
+        }) {
+            (__tmp_2, __tmp_3) => __tmp_3.with_mut(|__tmp_3| {
+                (*__tmp_3) = __tmp_2;
+                (*__tmp_3)
+            }),
+        }
     };
-    app0_marker[11_usize] = __rhs;
+    CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (11_usize)).write(__rhs);
     let __rhs = {
-        app0_marker[14_usize] = (((x_dens as u32) & 255_u32) as u8);
-        app0_marker[14_usize]
+        match ({ (((x_dens as u32) & 255_u32) as u8) }, {
+            CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (14_usize))
+        }) {
+            (__tmp_4, __tmp_5) => __tmp_5.with_mut(|__tmp_5| {
+                (*__tmp_5) = __tmp_4;
+                (*__tmp_5)
+            }),
+        }
     };
-    app0_marker[12_usize] = __rhs;
-    return std::mem::take(&mut app0_marker);
+    CxxVector::element((app0_marker.as_pointer()).bind_lvalue(), (12_usize)).write(__rhs);
+    MoveConstructible::move_constructor(
+        (__return.clone()),
+        (app0_marker.as_pointer()).bind_rvalue(),
+    );
+    return;
 }
-pub fn GenerateAppMarker_148(mut marker: u8, mut code: u8) -> Vec<u8> {
-    let mut s: Vec<u8> = Vec::new();
+pub fn GenerateAppMarker_148(__return: Ptr<CxxVector<u8>>, mut marker: u8, mut code: u8) {
+    object!(s, (CxxVector<u8>), |s| {
+        DefaultConstructible::default_constructor((s.clone()))
+    });
     if ((marker as i32) == 128) {
         {
-            s = {
-                let mut __v = Vec::new();
-                let mut __it = AppData_0xe2_63.with(|v| v.decay());
-                while __it != AppData_0xe2_63.with(|v| v.decay()).offset((3161) as isize) {
-                    __v.push((__it.iter_deref().read()));
-                    __it.iter_inc();
-                }
-                __v
-            };
+            temporary!(__tmp_7: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_8: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_6: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            MoveAssignable::move_assign(
+                (s.as_pointer()).bind_lvalue(),
+                (temporary!(__tmp_6, {
+                    DefaultConstructible::default_constructor((__tmp_6.as_pointer()));
+                    let __pos: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(
+                        CxxVector::end((__tmp_6.as_pointer()).bind_lvalue()),
+                    ));
+                    CxxVector::insert_iterators(
+                        (__tmp_6.as_pointer()).bind_lvalue(),
+                        ParameterObject::bind(__pos.as_pointer()),
+                        (temporary!(
+                            __tmp_7 = Rc::new(RefCell::new(AppData_0xe2_63.with(|v| v.decay())))
+                        ))
+                        .bind_parameter_object(),
+                        (temporary!(
+                            __tmp_8 = Rc::new(RefCell::new(
+                                AppData_0xe2_63.with(|v| v.decay()).offset((3161) as isize)
+                            ))
+                        ))
+                        .bind_parameter_object(),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
+                            __return.write((__arg0.read()));
+                        },
+                    );
+                }))
+                .bind_rvalue(),
+            )
+            .as_pointer()
         };
-        s[84_usize] = code;
+        CxxVector::element((s.as_pointer()).bind_lvalue(), (84_usize)).write(code);
     } else if ((marker as i32) == 129) {
         {
-            s = {
-                let mut __v = Vec::new();
-                let mut __it = AppData_0xec_64.with(|v| v.decay());
-                while __it != AppData_0xec_64.with(|v| v.decay()).offset((18) as isize) {
-                    __v.push((__it.iter_deref().read()));
-                    __it.iter_inc();
-                }
-                __v
-            };
+            temporary!(__tmp_10: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_11: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_9: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            MoveAssignable::move_assign(
+                (s.as_pointer()).bind_lvalue(),
+                (temporary!(__tmp_9, {
+                    DefaultConstructible::default_constructor((__tmp_9.as_pointer()));
+                    let __pos: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(
+                        CxxVector::end((__tmp_9.as_pointer()).bind_lvalue()),
+                    ));
+                    CxxVector::insert_iterators(
+                        (__tmp_9.as_pointer()).bind_lvalue(),
+                        ParameterObject::bind(__pos.as_pointer()),
+                        (temporary!(
+                            __tmp_10 = Rc::new(RefCell::new(AppData_0xec_64.with(|v| v.decay())))
+                        ))
+                        .bind_parameter_object(),
+                        (temporary!(
+                            __tmp_11 = Rc::new(RefCell::new(
+                                AppData_0xec_64.with(|v| v.decay()).offset((18) as isize)
+                            ))
+                        ))
+                        .bind_parameter_object(),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
+                            __return.write((__arg0.read()));
+                        },
+                    );
+                }))
+                .bind_rvalue(),
+            )
+            .as_pointer()
         };
-        s[15_usize] = code;
+        CxxVector::element((s.as_pointer()).bind_lvalue(), (15_usize)).write(code);
     } else {
         if !((marker as i32) == 130) {
             ({
@@ -4530,19 +5150,44 @@ pub fn GenerateAppMarker_148(mut marker: u8, mut code: u8) -> Vec<u8> {
             'loop_: while true {}
         };
         {
-            s = {
-                let mut __v = Vec::new();
-                let mut __it = AppData_0xee_65.with(|v| v.decay());
-                while __it != AppData_0xee_65.with(|v| v.decay()).offset((15) as isize) {
-                    __v.push((__it.iter_deref().read()));
-                    __it.iter_inc();
-                }
-                __v
-            };
+            temporary!(__tmp_13: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_14: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_12: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            MoveAssignable::move_assign(
+                (s.as_pointer()).bind_lvalue(),
+                (temporary!(__tmp_12, {
+                    DefaultConstructible::default_constructor((__tmp_12.as_pointer()));
+                    let __pos: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(
+                        CxxVector::end((__tmp_12.as_pointer()).bind_lvalue()),
+                    ));
+                    CxxVector::insert_iterators(
+                        (__tmp_12.as_pointer()).bind_lvalue(),
+                        ParameterObject::bind(__pos.as_pointer()),
+                        (temporary!(
+                            __tmp_13 = Rc::new(RefCell::new(AppData_0xee_65.with(|v| v.decay())))
+                        ))
+                        .bind_parameter_object(),
+                        (temporary!(
+                            __tmp_14 = Rc::new(RefCell::new(
+                                AppData_0xee_65.with(|v| v.decay()).offset((15) as isize)
+                            ))
+                        ))
+                        .bind_parameter_object(),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
+                            __return.write((__arg0.read()));
+                        },
+                    );
+                }))
+                .bind_rvalue(),
+            )
+            .as_pointer()
         };
-        s[10_usize] = code;
+        CxxVector::element((s.as_pointer()).bind_lvalue(), (10_usize)).write(code);
     }
-    return std::mem::take(&mut s);
+    MoveConstructible::move_constructor((__return.clone()), (s.as_pointer()).bind_rvalue());
+    return;
 }
 pub fn ProcessMetaData_149(
     mut data: Ptr<u8>,
@@ -4557,9 +5202,20 @@ pub fn ProcessMetaData_149(
                 __v if __v == (brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize) => {
                     field!(state, marker).write((elem!(data, pos.postfix_inc()).read()));
                     if ((state.with(|__s| __s.marker) as i32) == 217) {
-                        field!(jpg, tail_data).with_mut(|__b0| {
-                            (*__b0) = Vec::new();
-                        });
+                        {
+                            temporary!(__tmp_15: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            MoveAssignable::move_assign(
+                                (field_ptr!(jpg, tail_data)).bind_lvalue(),
+                                (temporary!(
+                                    __tmp_15,
+                                    DefaultConstructible::default_constructor(
+                                        (__tmp_15.as_pointer())
+                                    )
+                                ))
+                                .bind_rvalue(),
+                            )
+                            .as_pointer()
+                        };
                         field!(state, stage)
                             .write((brunsli_internal_dec_MetadataState_Stage_READ_TAIL as usize));
                         continue 'loop_;
@@ -4570,15 +5226,21 @@ pub fn ProcessMetaData_149(
                         }) {
                             return false;
                         }
-                        match (Rc::new(RefCell::new(
-                            ({ GenerateApp0Marker_147(state.with(|__s| __s.marker)) }),
-                        ))
-                        .as_pointer(),)
                         {
-                            (__tmp_0,) => MoveConstructible::push_moved(
-                                &field_ref!(jpg, app_data).as_pointer(),
-                                (__tmp_0).clone(),
-                            ),
+                            temporary!(__tmp_16: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            CxxVector::push_back_rvalue(
+                                (field_ptr!(jpg, app_data)).bind_lvalue(),
+                                (temporary!(
+                                    __tmp_16,
+                                    ({
+                                        GenerateApp0Marker_147(
+                                            __tmp_16.as_pointer(),
+                                            state.with(|__s| __s.marker),
+                                        )
+                                    })
+                                ))
+                                .bind_rvalue(),
+                            )
                         };
                         continue 'loop_;
                     } else if ((state.with(|__s| __s.marker) as i32) >= 128)
@@ -4606,7 +5268,7 @@ pub fn ProcessMetaData_149(
                 __v if __v == (brunsli_internal_dec_MetadataState_Stage_READ_TAIL as usize) => {
                     ({
                         Append_71(
-                            (field_ref!(jpg, tail_data).as_pointer()),
+                            (field_ptr!(jpg, tail_data)),
                             data.offset((pos) as isize),
                             data.offset((len) as isize),
                         )
@@ -4616,15 +5278,22 @@ pub fn ProcessMetaData_149(
                 }
                 __v if __v == (brunsli_internal_dec_MetadataState_Stage_READ_CODE as usize) => {
                     let mut code: u8 = (elem!(data, pos.postfix_inc()).read());
-                    match (Rc::new(RefCell::new(
-                        ({ GenerateAppMarker_148(state.with(|__s| __s.marker), code) }),
-                    ))
-                    .as_pointer(),)
                     {
-                        (__tmp_1,) => MoveConstructible::push_moved(
-                            &field_ref!(jpg, app_data).as_pointer(),
-                            (__tmp_1).clone(),
-                        ),
+                        temporary!(__tmp_17: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        CxxVector::push_back_rvalue(
+                            (field_ptr!(jpg, app_data)).bind_lvalue(),
+                            (temporary!(
+                                __tmp_17,
+                                ({
+                                    GenerateAppMarker_148(
+                                        __tmp_17.as_pointer(),
+                                        state.with(|__s| __s.marker),
+                                        code,
+                                    )
+                                })
+                            ))
+                            .bind_rvalue(),
+                        )
                     };
                     field!(state, stage)
                         .write((brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize));
@@ -4650,45 +5319,73 @@ pub fn ProcessMetaData_149(
                     }
                     field!(state, remaining_multibyte_length)
                         .write((marker_len).wrapping_sub(2_usize));
-                    let head: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+                    let head: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
                         state.with(|__s| __s.marker),
                         state.with(|__s| __s.length_hi),
                         lo,
                     ])));
-                    let mut dest: Ptr<Vec<Vec<u8>>> =
+                    let mut dest: Ptr<CxxVector<CxxVector<u8>>> =
                         if ((state.with(|__s| __s.marker) as i32) == 254) {
-                            (field_ref!(jpg, com_data).as_pointer())
+                            (field_ptr!(jpg, com_data))
                         } else {
-                            (field_ref!(jpg, app_data).as_pointer())
+                            (field_ptr!(jpg, app_data))
                         };
                     let mut delta: usize = if ((state.with(|__s| __s.marker) as i32) == 254) {
                         0_usize
                     } else {
                         state.with(|__s| __s.short_marker_count)
                     };
-                    if ({ ((*dest.upgrade().deref()).len() as u64).wrapping_sub((delta as u64)) }
-                        >= { (kBrunsliMultibyteMarkerLimit_24.with(|rc| *rc.borrow()) as u64) })
+                    if ({
+                        (CxxVector::size(((dest).clone()).bind_lvalue_const()) as u64)
+                            .wrapping_sub((delta as u64))
+                    } >= { (kBrunsliMultibyteMarkerLimit_24.with(|rc| *rc.borrow()) as u64) })
                     {
                         return false;
                     }
-                    dest.with_mut(|__v: &mut Vec<Vec<u8>>| {
-                        __v.push({
-                            let mut __tmp_2 = { head.decay().offset((3) as isize) };
-                            let mut __v = Vec::new();
-                            let mut __it = head.decay();
-                            while __it != __tmp_2 {
-                                __v.push((__it.iter_deref().read()));
-                                __it.iter_inc();
-                            }
-                            __v
-                        })
-                    });
-                    field!(state, multibyte_sink).write(
-                        ({
-                            let __n = (*dest.upgrade().deref()).len() - 1;
-                            dest.decay().offset((__n) as isize)
-                        }),
-                    );
+                    {
+                        temporary!(__tmp_18: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_19: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        {
+                            let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
+                                let __v: Value<CxxVector<u8>> =
+                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                {
+                                    DefaultConstructible::default_constructor((__v.as_pointer()));
+                                    let __pos: Value<RandomAccessIterator<u8>> =
+                                        Rc::new(RefCell::new(CxxVector::end(
+                                            (__v.as_pointer()).bind_lvalue(),
+                                        )));
+                                    CxxVector::insert_iterators(
+                                        (__v.as_pointer()).bind_lvalue(),
+                                        ParameterObject::bind(__pos.as_pointer()),
+                                        (temporary!(
+                                            __tmp_18 = Rc::new(RefCell::new(head.decay()))
+                                        ))
+                                        .bind_parameter_object(),
+                                        (temporary!(
+                                            __tmp_19 = Rc::new(RefCell::new(
+                                                head.decay().offset((3) as isize)
+                                            ))
+                                        ))
+                                        .bind_parameter_object(),
+                                        |__dst, __src| {
+                                            let (__return, (__arg0,)) = (__dst, (__src,));
+                                            let __arg0 = __arg0.as_pointer();
+                                            __return.write((__arg0.read()));
+                                        },
+                                    );
+                                };
+                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                            }));
+                            object!(@guard __init);
+                            CxxVector::push_back_rvalue(
+                                ((dest).clone()).bind_lvalue(),
+                                RvalueRef::<CxxVector<u8>>::bind(__init.as_pointer()),
+                            )
+                        }
+                    };
+                    let __rhs = (CxxVector::back(((dest).clone()).bind_lvalue()));
+                    field!(state, multibyte_sink).write(__rhs);
                     field!(state, stage).write(
                         (if (state.with(|__s| __s.remaining_multibyte_length) > 0_usize) {
                             brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE
@@ -4702,17 +5399,31 @@ pub fn ProcessMetaData_149(
                     == (brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE as usize) =>
                 {
                     let mut chunk_size: usize = (({
-                        let __tmp_3: Value<u64> =
-                            Rc::new(RefCell::new(((len).wrapping_sub(pos) as u64)));
-                        let __tmp_4: Value<u64> = Rc::new(RefCell::new(
-                            (state.with(|__s| __s.remaining_multibyte_length) as u64),
-                        ));
-                        (if CppLess::less(&__tmp_3.as_pointer(), &__tmp_4.as_pointer()) {
-                            __tmp_3.as_pointer()
-                        } else {
-                            __tmp_4.as_pointer()
+                        temporary!(__tmp_21: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_22: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        {
+                            temporary!(
+                                __tmp_22 = Rc::new(RefCell::new(
+                                    (state.with(|__s| __s.remaining_multibyte_length) as u64)
+                                ))
+                            );
+                            (match (temporary!(
+                                __tmp_21 = Rc::new(RefCell::new(((len).wrapping_sub(pos) as u64)))
+                            ),)
+                            {
+                                (__tmp_20,) => {
+                                    if LessThanComparable::is_less(
+                                        ((__tmp_20).clone()).clone().bind_lvalue_const(),
+                                        (__tmp_22.as_pointer()).clone().bind_lvalue_const(),
+                                    ) {
+                                        ((__tmp_20).clone())
+                                    } else {
+                                        (__tmp_22.as_pointer())
+                                    }
+                                }
+                            }
+                            .read())
                         }
-                        .read())
                     }) as usize);
                     ({
                         Append_72(
@@ -4744,7 +5455,7 @@ pub fn DecodeHuffmanCode_150(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_BrunsliStatus {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let js: Ptr<brunsli_internal_dec_JpegInternalsState> = field_ptr!(s, internals);
     let mut br: Ptr<brunsli_BrunsliBitReader> = (field_ptr!(js, br));
     'loop_: while true {
@@ -4758,14 +5469,19 @@ pub fn DecodeHuffmanCode_150(
                     }
                     let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as usize);
                     field!(js, is_known_last_huffman_code).write(__rhs);
-                    field!(jpg, huffman_code).with_mut(|__v: &mut Vec<brunsli_JPEGHuffmanCode>| {
-                        __v.push({
+                    {
+                        let __init: Value<brunsli_JPEGHuffmanCode> = Rc::new(RefCell::new({
                             let __v: Value<brunsli_JPEGHuffmanCode> =
-                                Rc::new(RefCell::new(<brunsli_JPEGHuffmanCode>::zero_init()));
-                            DefaultConstructible::default_constructor(&__v.as_pointer());
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            brunsli_JPEGHuffmanCode::constructor_1(__v.as_pointer());
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        })
-                    });
+                        }));
+                        object!(@guard __init);
+                        CxxVector::push_back_rvalue(
+                            (field_ptr!(jpg, huffman_code)).bind_lvalue(),
+                            RvalueRef::<brunsli_JPEGHuffmanCode>::bind(__init.as_pointer()),
+                        )
+                    };
                     field!(js, stage)
                         .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_SIMPLE);
                     continue 'loop_;
@@ -4783,10 +5499,8 @@ pub fn DecodeHuffmanCode_150(
                     }) {
                         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
                     }
-                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> = ({
-                        let __n = (*jpg.upgrade().deref()).huffman_code.len() - 1;
-                        field_ref!(jpg, huffman_code).decay().offset((__n) as isize)
-                    });
+                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> =
+                        (CxxVector::back((field_ptr!(jpg, huffman_code)).bind_lvalue()));
                     let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 2_u32) }) as i32);
                     field!(huff, slot_id).write(__rhs);
                     let __rhs = (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) == 0_u32);
@@ -4810,94 +5524,145 @@ pub fn DecodeHuffmanCode_150(
                             let mut huff_table_idx: i32 =
                                 (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as i32);
                             {
-                                let mut __tmp_5 =
+                                let mut __tmp_23 =
                                     { (field_ref!(huff, counts).decay().offset(1_usize)).to_any() };
-                                __tmp_5.memcpy(
-                                    &(kStockDCHuffmanCodeCounts_54
+                                (__tmp_23).memcpy(
+                                    &((kStockDCHuffmanCodeCounts_54
                                         .with(|v| v.decay())
                                         .offset(huff_table_idx)
                                         .decay())
-                                    .to_any(),
-                                    ::std::mem::size_of::<[i32; 16]>(),
+                                    .to_any()),
+                                    (::std::mem::size_of::<[i32; 16]>()),
                                 );
-                                (__tmp_5).clone()
+                                ((__tmp_23).clone())
                             };
                             {
-                                let mut __tmp_6 =
+                                let mut __tmp_24 =
                                     { (field_ref!(huff, values).decay().offset(0_usize)).to_any() };
-                                __tmp_6.memcpy(
-                                    &(kStockDCHuffmanCodeValues_55
+                                (__tmp_24).memcpy(
+                                    &((kStockDCHuffmanCodeValues_55
                                         .with(|v| v.decay())
                                         .offset(huff_table_idx)
                                         .decay())
-                                    .to_any(),
-                                    ::std::mem::size_of::<[i32; 13]>(),
+                                    .to_any()),
+                                    (::std::mem::size_of::<[i32; 13]>()),
                                 );
-                                (__tmp_6).clone()
+                                ((__tmp_24).clone())
                             };
                         } else {
                             let mut huff_table_idx: i32 =
                                 (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as i32);
                             {
-                                let mut __tmp_7 =
+                                let mut __tmp_25 =
                                     { (field_ref!(huff, counts).decay().offset(1_usize)).to_any() };
-                                __tmp_7.memcpy(
-                                    &(kStockACHuffmanCodeCounts_57
+                                (__tmp_25).memcpy(
+                                    &((kStockACHuffmanCodeCounts_57
                                         .with(|v| v.decay())
                                         .offset(huff_table_idx)
                                         .decay())
-                                    .to_any(),
-                                    ::std::mem::size_of::<[i32; 16]>(),
+                                    .to_any()),
+                                    (::std::mem::size_of::<[i32; 16]>()),
                                 );
-                                (__tmp_7).clone()
+                                ((__tmp_25).clone())
                             };
                             {
-                                let mut __tmp_8 =
+                                let mut __tmp_26 =
                                     { (field_ref!(huff, values).decay().offset(0_usize)).to_any() };
-                                __tmp_8.memcpy(
-                                    &(kStockACHuffmanCodeValues_59
+                                (__tmp_26).memcpy(
+                                    &((kStockACHuffmanCodeValues_59
                                         .with(|v| v.decay())
                                         .offset(huff_table_idx)
                                         .decay())
-                                    .to_any(),
-                                    ::std::mem::size_of::<[i32; 163]>(),
+                                    .to_any()),
+                                    (::std::mem::size_of::<[i32; 163]>()),
                                 );
-                                (__tmp_8).clone()
+                                ((__tmp_26).clone())
                             };
                         }
                         field!(js, stage)
                             .write(brunsli_internal_dec_JpegInternalsState_Stage_HUFFMAN_UPDATE);
                     } else {
-                        ({
-                            brunsli_PermutationCoderImpl::Init(
-                                &field_ptr!(js, p),
-                                if js.with(|__s| __s.is_dc_table) {
-                                    {
-                                        let mut __tmp_9 =
-                                            { kDefaultDCValues_60.with(|v| v.decay()).to_end() };
-                                        let mut __v = Vec::new();
-                                        let mut __it = kDefaultDCValues_60.with(|v| v.decay());
-                                        while __it != __tmp_9 {
-                                            __v.push((__it.iter_deref().read()));
-                                            __it.iter_inc();
-                                        }
-                                        __v
+                        {
+                            temporary!(__tmp_28: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_29: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_30: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_31: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_27: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            ({
+                                temporary!(
+                                    __tmp_27,
+                                    if js.with(|__s| __s.is_dc_table) {
+                                        {
+                                            DefaultConstructible::default_constructor(
+                                                (__tmp_27.as_pointer()),
+                                            );
+                                            let __pos: Value<RandomAccessIterator<u8>> =
+                                                Rc::new(RefCell::new(CxxVector::end(
+                                                    (__tmp_27.as_pointer()).bind_lvalue(),
+                                                )));
+                                            CxxVector::insert_iterators(
+                                                (__tmp_27.as_pointer()).bind_lvalue(),
+                                                ParameterObject::bind(__pos.as_pointer()),
+                                                (temporary!(
+                                                    __tmp_28 = Rc::new(RefCell::new(
+                                                        kDefaultDCValues_60.with(|v| v.decay())
+                                                    ))
+                                                ))
+                                                .bind_parameter_object(),
+                                                (temporary!(
+                                                    __tmp_29 = Rc::new(RefCell::new(
+                                                        (kDefaultDCValues_60.with(|v| v.decay()))
+                                                            .to_end()
+                                                    ))
+                                                ))
+                                                .bind_parameter_object(),
+                                                |__dst, __src| {
+                                                    let (__return, (__arg0,)) = (__dst, (__src,));
+                                                    let __arg0 = __arg0.as_pointer();
+                                                    __return.write((__arg0.read()));
+                                                },
+                                            );
+                                        };
+                                    } else {
+                                        {
+                                            DefaultConstructible::default_constructor(
+                                                (__tmp_27.as_pointer()),
+                                            );
+                                            let __pos: Value<RandomAccessIterator<u8>> =
+                                                Rc::new(RefCell::new(CxxVector::end(
+                                                    (__tmp_27.as_pointer()).bind_lvalue(),
+                                                )));
+                                            CxxVector::insert_iterators(
+                                                (__tmp_27.as_pointer()).bind_lvalue(),
+                                                ParameterObject::bind(__pos.as_pointer()),
+                                                (temporary!(
+                                                    __tmp_30 = Rc::new(RefCell::new(
+                                                        kDefaultACValues_61.with(|v| v.decay())
+                                                    ))
+                                                ))
+                                                .bind_parameter_object(),
+                                                (temporary!(
+                                                    __tmp_31 = Rc::new(RefCell::new(
+                                                        (kDefaultACValues_61.with(|v| v.decay()))
+                                                            .to_end()
+                                                    ))
+                                                ))
+                                                .bind_parameter_object(),
+                                                |__dst, __src| {
+                                                    let (__return, (__arg0,)) = (__dst, (__src,));
+                                                    let __arg0 = __arg0.as_pointer();
+                                                    __return.write((__arg0.read()));
+                                                },
+                                            );
+                                        };
                                     }
-                                } else {
-                                    {
-                                        let mut __tmp_10 =
-                                            { kDefaultACValues_61.with(|v| v.decay()).to_end() };
-                                        let mut __v = Vec::new();
-                                        let mut __it = kDefaultACValues_61.with(|v| v.decay());
-                                        while __it != __tmp_10 {
-                                            __v.push((__it.iter_deref().read()));
-                                            __it.iter_inc();
-                                        }
-                                        __v
-                                    }
-                                },
-                            )
-                        });
+                                );
+                                brunsli_PermutationCoder::Init(
+                                    LvalueRef::bind(field_ptr!(js, p)),
+                                    ParameterObject::bind(__tmp_27.as_pointer()),
+                                )
+                            })
+                        };
                         field!(js, stage).write(
                             brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_MAX_LEN,
                         );
@@ -4940,27 +5705,39 @@ pub fn DecodeHuffmanCode_150(
                     == (brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_COUNT
                         as i32) =>
                 {
-                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> = ({
-                        let __n = (*jpg.upgrade().deref()).huffman_code.len() - 1;
-                        field_ref!(jpg, huffman_code).decay().offset((__n) as isize)
-                    });
+                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> =
+                        (CxxVector::back((field_ptr!(jpg, huffman_code)).bind_lvalue()));
                     if ({ js.with(|__s| __s.i) } <= { js.with(|__s| __s.max_len) }) {
                         let mut shift: usize = (kJpegHuffmanMaxBitLength_7.with(|rc| *rc.borrow())
                             as usize)
                             .wrapping_sub(js.with(|__s| __s.i));
                         let mut count_limit: usize = (({
-                            let __tmp_11: Value<u64> = Rc::new(RefCell::new(
-                                (({ js.with(|__s| __s.space) } >> { shift }) as u64),
-                            ));
-                            let __tmp_12: Value<u64> = Rc::new(RefCell::new(
-                                ((js.with(|__s| __s.max_count))
-                                    .wrapping_sub(js.with(|__s| __s.total_count))
-                                    as u64),
-                            ));
-                            (if CppLess::less(&__tmp_11.as_pointer(), &__tmp_12.as_pointer()) {
-                                __tmp_11.as_pointer()
-                            } else {
-                                __tmp_12.as_pointer()
+                            temporary!(__tmp_33: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            temporary!(__tmp_35: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            (match (
+                                temporary!(
+                                    __tmp_33 = Rc::new(RefCell::new(
+                                        ((js.with(|__s| __s.max_count))
+                                            .wrapping_sub(js.with(|__s| __s.total_count))
+                                            as u64)
+                                    ))
+                                ),
+                                temporary!(
+                                    __tmp_35 = Rc::new(RefCell::new(
+                                        (({ js.with(|__s| __s.space) } >> { shift }) as u64)
+                                    ))
+                                ),
+                            ) {
+                                (__tmp_32, __tmp_34) => {
+                                    if LessThanComparable::is_less(
+                                        ((__tmp_34).clone()).clone().bind_lvalue_const(),
+                                        ((__tmp_32).clone()).clone().bind_lvalue_const(),
+                                    ) {
+                                        ((__tmp_34).clone())
+                                    } else {
+                                        ((__tmp_32).clone())
+                                    }
+                                }
                             }
                             .read())
                         }) as usize);
@@ -5005,13 +5782,12 @@ pub fn DecodeHuffmanCode_150(
                     == (brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_PERMUTATION
                         as i32) =>
                 {
-                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> = ({
-                        let __n = (*jpg.upgrade().deref()).huffman_code.len() - 1;
-                        field_ref!(jpg, huffman_code).decay().offset((__n) as isize)
-                    });
+                    let mut huff: Ptr<brunsli_JPEGHuffmanCode> =
+                        (CxxVector::back((field_ptr!(jpg, huffman_code)).bind_lvalue()));
                     if ({ js.with(|__s| __s.i) } < { js.with(|__s| __s.total_count) }) {
-                        let mut nbits: i32 =
-                            ({ brunsli_PermutationCoderImpl::num_bits(&field_ptr!(js, p)) });
+                        let mut nbits: i32 = ({
+                            brunsli_PermutationCoder::num_bits(LvalueRef::bind(field_ptr!(js, p)))
+                        });
                         if !({
                             DecodeLimitedVarint_145(
                                 (field_ptr!(js, varint)),
@@ -5023,8 +5799,8 @@ pub fn DecodeHuffmanCode_150(
                         }
                         let value: Value<u8> = Rc::new(RefCell::new(0_u8));
                         if !({
-                            brunsli_PermutationCoderImpl::Remove(
-                                &field_ptr!(js, p),
+                            brunsli_PermutationCoder::Remove(
+                                LvalueRef::bind(field_ptr!(js, p)),
                                 js.with(|__s| __s.varint.value),
                                 (value.as_pointer()),
                             )
@@ -5050,21 +5826,18 @@ pub fn DecodeHuffmanCode_150(
                 __v if __v
                     == (brunsli_internal_dec_JpegInternalsState_Stage_HUFFMAN_UPDATE as i32) =>
                 {
-                    if {
-                        let __n = (*jpg.upgrade().deref()).huffman_code.len() - 1;
-                        field_ref!(jpg, huffman_code).decay().offset((__n) as isize)
-                    }
-                    .with(|__s| __s.is_last)
+                    if CxxVector::back((field_ptr!(jpg, huffman_code)).bind_lvalue())
+                        .with(|__s| __s.is_last)
                     {
                         field!(js, terminal_huffman_code_count).with_mut(|__v| __v.postfix_inc());
                     }
                     if (js.with(|__s| __s.is_known_last_huffman_code) != 0) {
-                        ({ brunsli_PermutationCoderImpl::Clear(&field_ptr!(js, p)) });
+                        ({ brunsli_PermutationCoder::Clear(LvalueRef::bind(field_ptr!(js, p))) });
                         return brunsli_BrunsliStatus_BRUNSLI_OK;
                     }
-                    if ({ (*jpg.upgrade().deref()).huffman_code.len() } >= {
-                        (kMaxDHTMarkers_10.with(|rc| *rc.borrow()) as usize)
-                    }) {
+                    if ({ CxxVector::size((field_ptr!(jpg, huffman_code)).bind_lvalue_const()) }
+                        >= { (kMaxDHTMarkers_10.with(|rc| *rc.borrow()) as usize) })
+                    {
                         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
                     }
                     field!(js, stage)
@@ -5085,7 +5858,7 @@ pub fn DecodeScanInfo_151(
 ) -> brunsli_BrunsliStatus {
     let jpg: Value<Ptr<brunsli_JPEGData>> = Rc::new(RefCell::new(jpg));
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let js: Ptr<brunsli_internal_dec_JpegInternalsState> = field_ptr!(s, internals);
     let mut br: Ptr<brunsli_BrunsliBitReader> = (field_ptr!(js, br));
     let maybe_add_zero_run: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
@@ -5100,17 +5873,16 @@ pub fn DecodeScanInfo_151(
                 ));
                 (*info.borrow_mut()).block_idx = js.with(|__s| __s.last_block_idx);
                 (*info.borrow_mut()).num_extra_zero_runs = js.with(|__s| __s.last_num);
-                CopyConstructible::push_copied(
-                    &({
-                        field_ref!(
-                            field_ref!((*jpg.borrow()), scan_info)
-                                .decay()
-                                .offset(js.with(|__s| __s.i)),
-                            extra_zero_runs
-                        )
-                        .as_pointer()
-                    }),
-                    info.as_pointer(),
+                CxxVector::push_back(
+                    (field_ptr!(
+                        CxxVector::element(
+                            ({ field_ptr!((*jpg.borrow()), scan_info) }).bind_lvalue(),
+                            (js.with(|__s| __s.i))
+                        ),
+                        extra_zero_runs
+                    ))
+                    .bind_lvalue(),
+                    (info.as_pointer()).bind_lvalue_const(),
                 );
                 field!(js, last_num).write(0);
             }
@@ -5118,7 +5890,7 @@ pub fn DecodeScanInfo_151(
     )));
     'loop_: while true {
         'switch: {
-            match { ( js.with(|__s| __s . stage ) as i32 )  } { __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+            match { ( js.with(|__s| __s . stage ) as i32 )  } { __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( CxxVector::element(({ field_ptr!((*jpg.borrow()) , scan_info)  }).bind_lvalue(), (js.with(|__s| __s . i ) )) ) ;
 ;
 ;
 if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 22_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
@@ -5135,7 +5907,7 @@ field!(si , num_components) .write( __rhs ) ;
 field!(js, j) .write( 0_usize ) ;
 field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT ) ;
 continue 'loop_ ;
-} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMPONENT as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( CxxVector::element(({ field_ptr!((*jpg.borrow()) , scan_info)  }).bind_lvalue(), (js.with(|__s| __s . i ) )) ) ;
 ;
 ;
 if ({ js.with(|__s| __s . j )  } < { si .with(|__s| __s . num_components )  }) { if ! ( ( { BrunsliBitReaderCanRead_134 ( (br ).clone() , 6_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
@@ -5155,14 +5927,14 @@ field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCA
 field!(js, last_num) .write( 0 ) ;
 field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_ZERO_RUN_CONTINUATION ) ;
 } continue 'loop_ ;
-} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( field_ref!((*jpg.borrow()) , scan_info).decay() .offset(js.with(|__s| __s . i ) ) ) ;
+} }, __v if __v == ( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_DATA as i32 )  => { { let mut si : Ptr< brunsli_JPEGScanInfo > = ( CxxVector::element(({ field_ptr!((*jpg.borrow()) , scan_info)  }).bind_lvalue(), (js.with(|__s| __s . i ) )) ) ;
 ;
 ;
 if ! ( ( { DecodeVarint_144 ( ( field_ptr!(js , varint) ) , (br ).clone() , 28_usize , ) } ) ) { return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
 } let block_idx : Value<i32 > = Rc::new(RefCell::new(( ({ js.with(|__s| __s . last_block_idx )  } + { ( js.with(|__s| __s . varint . value ) as i32 )  }) + 1 ) )) ;
 ;
 ;
-field!(si , reset_points).with_mut(|__v: &mut Vec<i32 >| __v.push((*block_idx.borrow()) )) ;
+{let __init: Value<i32 > = Rc::new(RefCell::new((*block_idx.borrow()) )); object!(@guard __init); CxxVector::push_back_rvalue((field_ptr!(si , reset_points) ).bind_lvalue(), RvalueRef::<i32 >::bind(__init.as_pointer()))} ;
 field!(js, last_block_idx) .write( { (*block_idx.borrow())  } ) ;
 if ( js.with(|__s| __s . last_block_idx ) > ( ( 1 << 30 ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
 } field!(js, stage) .write( brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ) ;
@@ -5196,12 +5968,15 @@ pub fn DecodeCoeffOrder_152(
     mut br: Ptr<brunsli_BitSource>,
     mut in_: Ptr<brunsli_WordSource>,
 ) -> bool {
-    let lehmer: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::new([0_u32; 64])));
+    let lehmer: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u32; 64])));
     {
         let mut i: i32 = 0;
         'loop_: while (i < kDCTBlockSize_3.with(|rc| *rc.borrow())) {
             'for_body: {
-                if !(({ brunsli_BitSourceImpl::ReadBits(&br, 1, (in_).clone()) }) != 0) {
+                if !(({
+                    brunsli_BitSource::ReadBits(LvalueRef::bind((br).clone()), 1, (in_).clone())
+                }) != 0)
+                {
                     break 'for_body;
                 }
                 let mut start: i32 = if (i > 0) { i } else { 1 };
@@ -5212,8 +5987,13 @@ pub fn DecodeCoeffOrder_152(
                         'for_body: {
                             let mut v: u32 = 0_u32;
                             'loop_: while (v <= (kDCTBlockSize_3.with(|rc| *rc.borrow()) as u32)) {
-                                let mut bits: u32 =
-                                    ({ brunsli_BitSourceImpl::ReadBits(&br, 3, (in_).clone()) });
+                                let mut bits: u32 = ({
+                                    brunsli_BitSource::ReadBits(
+                                        LvalueRef::bind((br).clone()),
+                                        3,
+                                        (in_).clone(),
+                                    )
+                                });
                                 v = { (v).wrapping_add(bits) };
                                 if (bits < 7_u32) {
                                     break;
@@ -5287,13 +6067,14 @@ pub fn DecodeNumNonzeros_154(
         'loop_: while (b < kNumNonZeroBits_84.with(|rc| *rc.borrow())) {
             'for_body: {
                 let mut bit: i32 = ({
-                    brunsli_BinaryArithmeticDecoderImpl::ReadBit(
-                        &ac,
-                        (({ brunsli_ProbImpl::get_proba(&bst.offset((ctx) as isize)) }) as i32),
+                    brunsli_BinaryArithmeticDecoder::ReadBit(
+                        LvalueRef::bind((ac).clone()),
+                        (({ brunsli_Prob::get_proba(LvalueRef::bind(bst.offset((ctx) as isize))) })
+                            as i32),
                         (in_).clone(),
                     )
                 });
-                ({ brunsli_ProbImpl::Add(&bst.offset((ctx) as isize), bit) });
+                ({ brunsli_Prob::Add(LvalueRef::bind(bst.offset((ctx) as isize)), bit) });
                 ctx = ((2_usize).wrapping_mul(ctx)).wrapping_add((bit as usize));
             }
             b.prefix_inc();
@@ -5318,23 +6099,26 @@ pub fn EnsureSubdecodersInitialized_155(
     mut in_: Ptr<brunsli_WordSource>,
 ) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     if !(s.with(|__s| __s.subdecoders_initialized)) {
-        ({ brunsli_ANSDecoderImpl::Init(&field_ptr!(s, ans_decoder), (in_).clone()) });
-        ({ brunsli_BitSourceImpl::Init(&field_ptr!(s, bit_reader), (in_).clone()) });
+        ({ brunsli_ANSDecoder::Init(LvalueRef::bind(field_ptr!(s, ans_decoder)), (in_).clone()) });
+        ({ brunsli_BitSource::Init(LvalueRef::bind(field_ptr!(s, bit_reader)), (in_).clone()) });
         ({
-            brunsli_BinaryArithmeticDecoderImpl::Init(&field_ptr!(s, arith_decoder), (in_).clone())
+            brunsli_BinaryArithmeticDecoder::Init(
+                LvalueRef::bind(field_ptr!(s, arith_decoder)),
+                (in_).clone(),
+            )
         });
         field!(s, subdecoders_initialized).write(true);
     }
 }
 pub fn FinalizeSubdecoders_156(mut state: Ptr<brunsli_internal_dec_State>) -> bool {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
-    if !({ brunsli_ANSDecoderImpl::CheckCRC(&field_ptr!(s, ans_decoder)) }) {
+        (state.with(|__s| __s.internal.clone())).as_pointer();
+    if !({ brunsli_ANSDecoder::CheckCRC(LvalueRef::bind(field_ptr!(s, ans_decoder))) }) {
         return false;
     }
-    if !({ brunsli_BitSourceImpl::Finish(&field_ptr!(s, bit_reader)) }) {
+    if !({ brunsli_BitSource::Finish(LvalueRef::bind(field_ptr!(s, bit_reader))) }) {
         return false;
     }
     field!(s, subdecoders_initialized).write(false);
@@ -5344,29 +6128,33 @@ pub fn DecodeDC_157(
     mut state: Ptr<brunsli_internal_dec_State>,
     mut in_: Ptr<brunsli_WordSource>,
 ) -> brunsli_BrunsliStatus {
-    let meta: Ptr<Vec<brunsli_internal_dec_ComponentMeta>> = field_ref!(state, meta).as_pointer();
-    let mut num_components: usize = (*meta.upgrade().deref()).len();
-    let mut mcu_rows: i32 = ({ index!(meta, 0_usize).with(|__s| __s.height_in_blocks) } / {
-        index!(meta, 0_usize).with(|__s| __s.v_samp)
+    let meta: Ptr<CxxVector<brunsli_internal_dec_ComponentMeta>> = field_ptr!(state, meta);
+    let mut num_components: usize = CxxVector::size(((meta).clone()).bind_lvalue_const());
+    let mut mcu_rows: i32 = ({
+        CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (0_usize))
+            .with(|__s| __s.height_in_blocks)
+    } / {
+        CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (0_usize))
+            .with(|__s| __s.v_samp)
     });
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let ac_dc_state: Ptr<brunsli_internal_dec_AcDcState> = field_ptr!(s, ac_dc);
-    let comps: Ptr<Vec<brunsli_ComponentStateDC>> = field_ref!(ac_dc_state, dc).as_pointer();
-    if (*comps.upgrade().deref()).is_empty() {
-        comps.with_mut(|__v: &mut Vec<brunsli_ComponentStateDC>| {
-            __v.resize_with(num_components, || {
-                <brunsli_ComponentStateDC>::default_constructed()
-            })
-        });
+    let comps: Ptr<CxxVector<brunsli_ComponentStateDC>> = field_ptr!(ac_dc_state, dc);
+    if CxxVector::empty(((comps).clone()).bind_lvalue_const()) {
+        CxxVector::resize(((comps).clone()).bind_lvalue(), (num_components));
         {
             let mut c: usize = 0_usize;
             'loop_: while (c < num_components) {
                 'for_body: {
                     ({
-                        brunsli_ComponentStateDCImpl::SetWidth(
-                            &comps.decay().offset(c),
-                            index!(meta, c).with(|__s| __s.width_in_blocks),
+                        brunsli_ComponentStateDC::SetWidth(
+                            LvalueRef::bind(CxxVector::element(
+                                ((comps).clone()).bind_lvalue(),
+                                (c),
+                            )),
+                            CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (c))
+                                .with(|__s| __s.width_in_blocks),
                         )
                     });
                 }
@@ -5374,7 +6162,7 @@ pub fn DecodeDC_157(
             }
         }
     }
-    if !({ brunsli_WordSourceImpl::CanRead(&in_, 5_usize) }) {
+    if !({ brunsli_WordSource::CanRead(LvalueRef::bind((in_).clone()), 5_usize) }) {
         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
     }
     ({ EnsureSubdecodersInitialized_155((state).clone(), (in_).clone()) });
@@ -5390,8 +6178,10 @@ pub fn DecodeDC_157(
                     let mut i: usize = ac_dc_state.with(|__s| __s.next_component);
                     'loop_: while (i < num_components) {
                         'for_body: {
-                            let mut c: Ptr<brunsli_ComponentStateDC> = (comps.decay().offset(i));
-                            let m: Ptr<brunsli_internal_dec_ComponentMeta> = meta.decay().offset(i);
+                            let mut c: Ptr<brunsli_ComponentStateDC> =
+                                (CxxVector::element(((comps).clone()).bind_lvalue(), (i)));
+                            let m: Ptr<brunsli_internal_dec_ComponentMeta> =
+                                CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (i));
                             let mut context_map: Ptr<u8> =
                                 state.with(|__s| __s.context_map.clone()).offset(
                                     ((i).wrapping_mul(kNumAvrgContexts_83.with(|rc| *rc.borrow())))
@@ -5403,10 +6193,14 @@ pub fn DecodeDC_157(
                             let mut y: i32 = ({ ({ mcu_y } * { m.with(|__s| __s.v_samp) }) } + {
                                 ac_dc_state.with(|__s| __s.next_iy)
                             });
-                            let mut prev_sgn: Ptr<i32> =
-                                (field_ref!(c, prev_sign).decay().offset(1_usize));
-                            let mut prev_abs: Ptr<i32> =
-                                (field_ref!(c, prev_abs_coeff).decay().offset(2_usize));
+                            let mut prev_sgn: Ptr<i32> = (CxxVector::element(
+                                (field_ptr!(c, prev_sign)).bind_lvalue(),
+                                (1_usize),
+                            ));
+                            let mut prev_abs: Ptr<i32> = (CxxVector::element(
+                                (field_ptr!(c, prev_abs_coeff)).bind_lvalue(),
+                                (2_usize),
+                            ));
                             {
                                 let mut iy: i32 = ac_dc_state.with(|__s| __s.next_iy);
                                 'loop_: while ({ iy } < { m.with(|__s| __s.v_samp) }) {
@@ -5429,8 +6223,9 @@ pub fn DecodeDC_157(
                                             'loop_: while (x < width) {
                                                 'for_body: {
                                                     if ((!({
-                                                        brunsli_WordSourceImpl::CanRead(
-                                                            &in_, 6_usize,
+                                                        brunsli_WordSource::CanRead(
+                                                            LvalueRef::bind((in_).clone()),
+                                                            6_usize,
                                                         )
                                                     })
                                                         as i64)
@@ -5452,22 +6247,28 @@ pub fn DecodeDC_157(
                                                     }
                                                     let mut is_empty_ctx: i32 = ({
                                                         IsEmptyBlockContext_106(
-                                                            (field_ref!(c, prev_is_nonempty)
-                                                                .decay()
-                                                                .offset(1_usize)),
+                                                            (CxxVector::element(
+                                                                (field_ptr!(c, prev_is_nonempty))
+                                                                    .bind_lvalue(),
+                                                                (1_usize),
+                                                            )),
                                                             x,
                                                         )
                                                     });
                                                     let mut is_empty_p: Ptr<brunsli_Prob> =
-                                                        (field_ref!(c, is_empty_block_prob)
-                                                            .decay()
-                                                            .offset((is_empty_ctx as usize)));
+                                                        (CxxVector::element(
+                                                            (field_ptr!(c, is_empty_block_prob))
+                                                                .bind_lvalue(),
+                                                            (is_empty_ctx as usize),
+                                                        ));
                                                     let mut is_empty_block: bool = !(({
-                                                        brunsli_BinaryArithmeticDecoderImpl::ReadBit(
-                                                            &ac.as_pointer(),
+                                                        brunsli_BinaryArithmeticDecoder::ReadBit(
+                                                            LvalueRef::bind(ac.as_pointer()),
                                                             (({
-                                                                brunsli_ProbImpl::get_proba(
-                                                                    &is_empty_p,
+                                                                brunsli_Prob::get_proba(
+                                                                    LvalueRef::bind(
+                                                                        (is_empty_p).clone(),
+                                                                    ),
                                                                 )
                                                             })
                                                                 as i32),
@@ -5475,15 +6276,15 @@ pub fn DecodeDC_157(
                                                         )
                                                     }) != 0);
                                                     ({
-                                                        brunsli_ProbImpl::Add(
-                                                            &is_empty_p,
+                                                        brunsli_Prob::Add(
+                                                            LvalueRef::bind((is_empty_p).clone()),
                                                             (!(is_empty_block) as i32),
                                                         )
                                                     });
-                                                    vec_elem!(
-                                                        c,
-                                                        prev_is_nonempty,
-                                                        ((x + 1) as usize)
+                                                    CxxVector::element(
+                                                        (field_ptr!(c, prev_is_nonempty))
+                                                            .bind_lvalue(),
+                                                        ((x + 1) as usize),
                                                     )
                                                     .write((!(is_empty_block) as i32));
                                                     block_state.write((is_empty_block as u8));
@@ -5493,11 +6294,25 @@ pub fn DecodeDC_157(
                                                         let mut p_is_zero: Ptr<brunsli_Prob> =
                                                             (field_ptr!(c, is_zero_prob));
                                                         let mut is_zero: i32 = ({
-                                                            brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &p_is_zero , ) } ) as i32 ) , (in_ ).clone() , )
+                                                            brunsli_BinaryArithmeticDecoder::ReadBit(
+                                                                LvalueRef::bind(ac.as_pointer()),
+                                                                (({
+                                                                    brunsli_Prob::get_proba(
+                                                                        LvalueRef::bind(
+                                                                            (p_is_zero).clone(),
+                                                                        ),
+                                                                    )
+                                                                })
+                                                                    as i32),
+                                                                (in_).clone(),
+                                                            )
                                                         });
                                                         ({
-                                                            brunsli_ProbImpl::Add(
-                                                                &p_is_zero, is_zero,
+                                                            brunsli_Prob::Add(
+                                                                LvalueRef::bind(
+                                                                    (p_is_zero).clone(),
+                                                                ),
+                                                                is_zero,
                                                             )
                                                         });
                                                         if !(is_zero != 0) {
@@ -5512,30 +6327,42 @@ pub fn DecodeDC_157(
                                                                     + (elem!(prev_sgn, (x - 1))
                                                                         .read()));
                                                             let mut sign_p: Ptr<brunsli_Prob> =
-                                                                (field_ref!(c, sign_prob)
-                                                                    .decay()
-                                                                    .offset((sign_ctx as usize)));
+                                                                (CxxVector::element(
+                                                                    (field_ptr!(c, sign_prob))
+                                                                        .bind_lvalue(),
+                                                                    (sign_ctx as usize),
+                                                                ));
                                                             sign = ({
-                                                                brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &sign_p , ) } ) as i32 ) , (in_ ).clone() , )
+                                                                brunsli_BinaryArithmeticDecoder :: ReadBit ( LvalueRef::bind(ac .as_pointer() ) , ( ( { brunsli_Prob :: get_proba ( LvalueRef::bind((sign_p ).clone()) , ) } ) as i32 ) , (in_ ).clone() , )
                                                             });
                                                             ({
-                                                                brunsli_ProbImpl::Add(&sign_p, sign)
+                                                                brunsli_Prob::Add(
+                                                                    LvalueRef::bind(
+                                                                        (sign_p).clone(),
+                                                                    ),
+                                                                    sign,
+                                                                )
                                                             });
                                                             let mut entropy_ix: i32 =
                                                                 ((elem!(context_map, avg_ctx)
                                                                     .read())
                                                                     as i32);
                                                             let mut code: i32 = ({
-                                                                brunsli_ANSDecoderImpl::ReadSymbol(
-                                                                    &ans.as_pointer(),
-                                                                    state
-                                                                        .with(|__s| {
-                                                                            __s.entropy_codes
-                                                                                .clone()
-                                                                        })
-                                                                        .offset(
-                                                                            (entropy_ix) as isize,
-                                                                        ),
+                                                                brunsli_ANSDecoder::ReadSymbol(
+                                                                    LvalueRef::bind(
+                                                                        ans.as_pointer(),
+                                                                    ),
+                                                                    LvalueRef::bind(
+                                                                        state
+                                                                            .with(|__s| {
+                                                                                __s.entropy_codes
+                                                                                    .clone()
+                                                                            })
+                                                                            .offset(
+                                                                                (entropy_ix)
+                                                                                    as isize,
+                                                                            ),
+                                                                    ),
                                                                     (in_).clone(),
                                                                 )
                                                             });
@@ -5550,18 +6377,23 @@ pub fn DecodeDC_157(
                                                                         .with(|rc| *rc.borrow()));
                                                                 let mut p_first_extra_bit: Ptr<
                                                                     brunsli_Prob,
-                                                                > = (field_ref!(
-                                                                    c,
-                                                                    first_extra_bit_prob
-                                                                )
-                                                                .decay()
-                                                                .offset((nbits as usize)));
+                                                                > = (CxxVector::element(
+                                                                    (field_ptr!(
+                                                                        c,
+                                                                        first_extra_bit_prob
+                                                                    ))
+                                                                    .bind_lvalue(),
+                                                                    (nbits as usize),
+                                                                ));
                                                                 let mut first_extra_bit: i32 = ({
-                                                                    brunsli_BinaryArithmeticDecoderImpl :: ReadBit ( &ac .as_pointer() , ( ( { brunsli_ProbImpl :: get_proba ( &p_first_extra_bit , ) } ) as i32 ) , (in_ ).clone() , )
+                                                                    brunsli_BinaryArithmeticDecoder :: ReadBit ( LvalueRef::bind(ac .as_pointer() ) , ( ( { brunsli_Prob :: get_proba ( LvalueRef::bind((p_first_extra_bit ).clone()) , ) } ) as i32 ) , (in_ ).clone() , )
                                                                 });
                                                                 ({
-                                                                    brunsli_ProbImpl::Add(
-                                                                        &p_first_extra_bit,
+                                                                    brunsli_Prob::Add(
+                                                                        LvalueRef::bind(
+                                                                            (p_first_extra_bit)
+                                                                                .clone(),
+                                                                        ),
                                                                         first_extra_bit,
                                                                     )
                                                                 });
@@ -5569,7 +6401,13 @@ pub fn DecodeDC_157(
                                                                     (first_extra_bit << nbits);
                                                                 if (nbits > 0) {
                                                                     extra_bits_val |= (({
-                                                                        brunsli_BitSourceImpl :: ReadBits ( &br .as_pointer() , nbits , (in_ ).clone() , )
+                                                                        brunsli_BitSource::ReadBits(
+                                                                            LvalueRef::bind(
+                                                                                br.as_pointer(),
+                                                                            ),
+                                                                            nbits,
+                                                                            (in_).clone(),
+                                                                        )
                                                                     })
                                                                         as i32);
                                                                 }
@@ -5629,8 +6467,8 @@ pub fn DecodeDC_157(
     field!(ac_dc_state, next_component).write(0_usize);
     field!(ac_dc_state, next_iy).write(0);
     field!(ac_dc_state, next_x).write(0);
-    comps.with_mut(|__v: &mut Vec<brunsli_ComponentStateDC>| __v.clear());
-    comps.with_mut(|__v: &mut Vec<brunsli_ComponentStateDC>| __v.shrink_to_fit());
+    CxxVector::clear(((comps).clone()).bind_lvalue());
+    CxxVector::shrink_to_fit(((comps).clone()).bind_lvalue());
     field!(s, ans_decoder).write({ (*ans.borrow()) });
     field!(s, bit_reader).write({ (*br.borrow()) });
     field!(s, arith_decoder).write({ (*ac.borrow()) });
@@ -5651,17 +6489,9 @@ pub fn DecodeEmptyAcBlock_158(mut prev_sgn: Ptr<i32>, mut prev_abs: Ptr<i32>) {
         }
     }
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(184)]
 pub struct brunsli_AcBlockCookie {
     #[offset(0)]
@@ -5733,7 +6563,8 @@ pub struct brunsli_AcBlockCookie {
     #[byte_size(8)]
     pub first_extra_bit_prob: Ptr<brunsli_Prob>,
 }
-pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
+pub fn DecodeAcBlock_159(cookie: LvalueRef<Const<brunsli_AcBlockCookie>>) -> usize {
+    let cookie = cookie.as_pointer();
     let mut c: brunsli_AcBlockCookie = (*cookie.upgrade().deref()).clone();
     let ac: Value<brunsli_BinaryArithmeticDecoder> =
         Rc::new(RefCell::new((*c.ac.upgrade().deref())));
@@ -5777,13 +6608,13 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     .wrapping_add(k);
                     let p: Ptr<brunsli_Prob> = c.is_zero_prob.offset((is_zero_ctx) as isize);
                     is_zero = ({
-                        brunsli_BinaryArithmeticDecoderImpl::ReadBit(
-                            &ac.as_pointer(),
-                            (({ brunsli_ProbImpl::get_proba(&p) }) as i32),
+                        brunsli_BinaryArithmeticDecoder::ReadBit(
+                            LvalueRef::bind(ac.as_pointer()),
+                            (({ brunsli_Prob::get_proba(LvalueRef::bind((p).clone())) }) as i32),
                             (in_).clone(),
                         )
                     });
-                    ({ brunsli_ProbImpl::Add(&p, is_zero) });
+                    ({ brunsli_Prob::Add(LvalueRef::bind((p).clone()), is_zero) });
                 }
                 let mut abs_val: i32 = 0;
                 let mut sign: i32 = 1;
@@ -5839,13 +6670,14 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     let sign_p: Ptr<brunsli_Prob> =
                         c.sign_prob.offset((*sign_ctx.borrow()) as isize);
                     sign = ({
-                        brunsli_BinaryArithmeticDecoderImpl::ReadBit(
-                            &ac.as_pointer(),
-                            (({ brunsli_ProbImpl::get_proba(&sign_p) }) as i32),
+                        brunsli_BinaryArithmeticDecoder::ReadBit(
+                            LvalueRef::bind(ac.as_pointer()),
+                            (({ brunsli_Prob::get_proba(LvalueRef::bind((sign_p).clone())) })
+                                as i32),
                             (in_).clone(),
                         )
                     });
-                    ({ brunsli_ProbImpl::Add(&sign_p, sign) });
+                    ({ brunsli_Prob::Add(LvalueRef::bind((sign_p).clone()), sign) });
                     elem!(c.prev_sgn, k).write((sign + 1));
                     sign = (1 - (2 * sign));
                     let mut z_dens_ctx: usize =
@@ -5855,9 +6687,9 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                     .wrapping_add((*avg_ctx.borrow()));
                     let mut entropy_ix: usize = ((elem!(c.context_map, histo_ix).read()) as usize);
                     let mut code: i32 = ({
-                        brunsli_ANSDecoderImpl::ReadSymbol(
-                            &ans.as_pointer(),
-                            c.entropy_codes.offset((entropy_ix) as isize),
+                        brunsli_ANSDecoder::ReadSymbol(
+                            LvalueRef::bind(ans.as_pointer()),
+                            LvalueRef::bind(c.entropy_codes.offset((entropy_ix) as isize)),
                             (in_).clone(),
                         )
                     });
@@ -5869,20 +6701,21 @@ pub fn DecodeAcBlock_159(cookie: Ptr<brunsli_AcBlockCookie>) -> usize {
                             (((k).wrapping_mul(10_usize)).wrapping_add((nbits as usize))) as isize,
                         );
                         let mut first_extra_bit: i32 = ({
-                            brunsli_BinaryArithmeticDecoderImpl::ReadBit(
-                                &ac.as_pointer(),
-                                (({ brunsli_ProbImpl::get_proba(&p) }) as i32),
+                            brunsli_BinaryArithmeticDecoder::ReadBit(
+                                LvalueRef::bind(ac.as_pointer()),
+                                (({ brunsli_Prob::get_proba(LvalueRef::bind((p).clone())) })
+                                    as i32),
                                 (in_).clone(),
                             )
                         });
-                        ({ brunsli_ProbImpl::Add(&p, first_extra_bit) });
+                        ({ brunsli_Prob::Add(LvalueRef::bind((p).clone()), first_extra_bit) });
                         let mut extra_bits_val: i32 = (first_extra_bit << nbits);
                         if (nbits > 0) {
                             extra_bits_val = {
                                 ((extra_bits_val as u32)
                                     | ({
-                                        brunsli_BitSourceImpl::ReadBits(
-                                            &br.as_pointer(),
+                                        brunsli_BitSource::ReadBits(
+                                            LvalueRef::bind(br.as_pointer()),
                                             nbits,
                                             (in_).clone(),
                                         )
@@ -5914,38 +6747,51 @@ pub fn DecodeAC_160(
     mut state: Ptr<brunsli_internal_dec_State>,
     mut in_: Ptr<brunsli_WordSource>,
 ) -> brunsli_BrunsliStatus {
-    let meta: Ptr<Vec<brunsli_internal_dec_ComponentMeta>> = field_ref!(state, meta).as_pointer();
-    let mut num_components: usize = (*meta.upgrade().deref()).len();
-    let mut mcu_rows: i32 = ({ index!(meta, 0_usize).with(|__s| __s.height_in_blocks) } / {
-        index!(meta, 0_usize).with(|__s| __s.v_samp)
+    let meta: Ptr<CxxVector<brunsli_internal_dec_ComponentMeta>> = field_ptr!(state, meta);
+    let mut num_components: usize = CxxVector::size(((meta).clone()).bind_lvalue_const());
+    let mut mcu_rows: i32 = ({
+        CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (0_usize))
+            .with(|__s| __s.height_in_blocks)
+    } / {
+        CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (0_usize))
+            .with(|__s| __s.v_samp)
     });
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let ac_dc_state: Ptr<brunsli_internal_dec_AcDcState> = field_ptr!(s, ac_dc);
-    let comps: Ptr<Vec<brunsli_ComponentState>> = field_ref!(ac_dc_state, ac).as_pointer();
-    if (*comps.upgrade().deref()).is_empty() {
-        comps.with_mut(|__v: &mut Vec<brunsli_ComponentState>| {
-            __v.resize_with(num_components, || {
-                <brunsli_ComponentState>::default_constructed()
-            })
-        });
+    let comps: Ptr<CxxVector<brunsli_ComponentState>> = field_ptr!(ac_dc_state, ac);
+    if CxxVector::empty(((comps).clone()).bind_lvalue_const()) {
+        CxxVector::resize(((comps).clone()).bind_lvalue(), (num_components));
         {
             let mut c: usize = 0_usize;
             'loop_: while (c < num_components) {
                 'for_body: {
                     ({
-                        brunsli_ComponentStateImpl::SetWidth(
-                            &comps.decay().offset(c),
-                            index!(meta, c).with(|__s| __s.width_in_blocks),
+                        brunsli_ComponentState::SetWidth(
+                            LvalueRef::bind(CxxVector::element(
+                                ((comps).clone()).bind_lvalue(),
+                                (c),
+                            )),
+                            CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (c))
+                                .with(|__s| __s.width_in_blocks),
                         )
                     });
                     ({
                         ComputeACPredictMultipliers_109(
-                            (field_ref!(meta.decay().offset(c), quant)
-                                .decay()
-                                .offset(0_usize)),
-                            array_field_ptr!(comps.decay().offset(c), mult_row),
-                            array_field_ptr!(comps.decay().offset(c), mult_col),
+                            (field_ref!(
+                                CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (c)),
+                                quant
+                            )
+                            .decay()
+                            .offset(0_usize)),
+                            array_field_ptr!(
+                                CxxVector::element(((comps).clone()).bind_lvalue(), (c)),
+                                mult_row
+                            ),
+                            array_field_ptr!(
+                                CxxVector::element(((comps).clone()).bind_lvalue(), (c)),
+                                mult_col
+                            ),
                         )
                     });
                 }
@@ -5953,21 +6799,22 @@ pub fn DecodeAC_160(
             }
         }
     }
-    if !({ brunsli_WordSourceImpl::CanRead(&in_, 5_usize) }) {
+    if !({ brunsli_WordSource::CanRead(LvalueRef::bind((in_).clone()), 5_usize) }) {
         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
     }
     ({ EnsureSubdecodersInitialized_155((state).clone(), (in_).clone()) });
     if !(ac_dc_state.with(|__s| __s.ac_coeffs_order_decoded)) {
         'loop_: while ({ ac_dc_state.with(|__s| __s.next_component) } < { num_components }) {
-            if !({ brunsli_WordSourceImpl::CanRead(&in_, 121_usize) }) {
+            if !({ brunsli_WordSource::CanRead(LvalueRef::bind((in_).clone()), 121_usize) }) {
                 return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
             }
             if !({
                 DecodeCoeffOrder_152(
                     array_field_ptr!(
-                        comps
-                            .decay()
-                            .offset(ac_dc_state.with(|__s| __s.next_component)),
+                        CxxVector::element(
+                            ((comps).clone()).bind_lvalue(),
+                            (ac_dc_state.with(|__s| __s.next_component))
+                        ),
                         order
                     ),
                     (field_ptr!(s, bit_reader)),
@@ -6002,21 +6849,27 @@ pub fn DecodeAC_160(
                     let mut i: usize = ac_dc_state.with(|__s| __s.next_component);
                     'loop_: while (i < num_components) {
                         'for_body: {
-                            let cst: Ptr<brunsli_ComponentState> = comps.decay().offset(i);
-                            let __rhs = field_ref!(cst, prev_num_nonzeros).decay();
+                            let cst: Ptr<brunsli_ComponentState> =
+                                CxxVector::element(((comps).clone()).bind_lvalue(), (i));
+                            let __rhs =
+                                CxxVector::data((field_ptr!(cst, prev_num_nonzeros)).bind_lvalue());
                             (*c.borrow_mut()).prev_num_nonzeros = __rhs;
                             (*c.borrow_mut()).num_nonzero_prob =
                                 array_field_ptr!(cst, num_nonzero_prob);
-                            let __rhs = field_ref!(cst, is_zero_prob).decay();
+                            let __rhs =
+                                CxxVector::data((field_ptr!(cst, is_zero_prob)).bind_lvalue());
                             (*c.borrow_mut()).is_zero_prob = __rhs;
                             (*c.borrow_mut()).order = array_field_ptr!(cst, order);
                             (*c.borrow_mut()).mult_col = array_field_ptr!(cst, mult_col);
                             (*c.borrow_mut()).mult_row = array_field_ptr!(cst, mult_row);
-                            let __rhs = field_ref!(cst, sign_prob).decay();
+                            let __rhs = CxxVector::data((field_ptr!(cst, sign_prob)).bind_lvalue());
                             (*c.borrow_mut()).sign_prob = __rhs;
-                            let __rhs = field_ref!(cst, first_extra_bit_prob).decay();
+                            let __rhs = CxxVector::data(
+                                (field_ptr!(cst, first_extra_bit_prob)).bind_lvalue(),
+                            );
                             (*c.borrow_mut()).first_extra_bit_prob = __rhs;
-                            let m: Ptr<brunsli_internal_dec_ComponentMeta> = meta.decay().offset(i);
+                            let m: Ptr<brunsli_internal_dec_ComponentMeta> =
+                                CxxVector::element_const(((meta).clone()).bind_lvalue_const(), (i));
                             (*c.borrow_mut()).context_map =
                                 state.with(|__s| __s.context_map.clone()).offset(
                                     ((m.with(|__s| __s.context_offset))
@@ -6068,23 +6921,24 @@ pub fn DecodeAC_160(
                                                     as isize,
                                             )
                                             .offset((next_x) as isize);
-                                        (*c.borrow_mut()).prev_sgn =
-                                            (field_ref!(cst, prev_sign).decay().offset(
-                                                (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize),
+                                        let __rhs = (CxxVector::element(
+                                            (field_ptr!(cst, prev_sign)).bind_lvalue(),
+                                            (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize),
+                                        ))
+                                        .offset((block_offset) as isize);
+                                        (*c.borrow_mut()).prev_sgn = __rhs;
+                                        let __rhs = (CxxVector::element(
+                                            (field_ptr!(cst, prev_abs_coeff)).bind_lvalue(),
+                                            (((((({ (*c.borrow()).y } as u32) & 1_u32)
+                                                .wrapping_mul(((width + 3) as u32)))
+                                            .wrapping_add(2_u32))
+                                            .wrapping_mul(
+                                                (kDCTBlockSize_3.with(|rc| *rc.borrow()) as u32),
                                             ))
-                                            .offset((block_offset) as isize);
-                                        (*c.borrow_mut()).prev_abs =
-                                            (field_ref!(cst, prev_abs_coeff).decay().offset(
-                                                (((((({ (*c.borrow()).y } as u32) & 1_u32)
-                                                    .wrapping_mul(((width + 3) as u32)))
-                                                .wrapping_add(2_u32))
-                                                .wrapping_mul(
-                                                    (kDCTBlockSize_3.with(|rc| *rc.borrow())
-                                                        as u32),
-                                                ))
-                                                    as usize),
-                                            ))
-                                            .offset((block_offset) as isize);
+                                                as usize),
+                                        ))
+                                        .offset((block_offset) as isize);
+                                        (*c.borrow_mut()).prev_abs = __rhs;
                                         (*c.borrow_mut()).x = next_x;
                                         'loop_: while ({ (*c.borrow()).x } < width) {
                                             'for_body: {
@@ -6092,8 +6946,9 @@ pub fn DecodeAC_160(
                                                     (((block_state.postfix_inc()).read()) != 0);
                                                 if !(is_empty) {
                                                     if ((!({
-                                                        brunsli_WordSourceImpl::CanRead(
-                                                            &in_, 297_usize,
+                                                        brunsli_WordSource::CanRead(
+                                                            LvalueRef::bind((in_).clone()),
+                                                            297_usize,
                                                         )
                                                     })
                                                         as i64)
@@ -6108,8 +6963,11 @@ pub fn DecodeAC_160(
                                                             .write({ (*c.borrow()).x });
                                                         return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA ;
                                                     }
-                                                    let mut num_nonzeros: usize =
-                                                        ({ DecodeAcBlock_159(c.as_pointer()) });
+                                                    let mut num_nonzeros: usize = ({
+                                                        DecodeAcBlock_159(LvalueRef::bind(
+                                                            c.as_pointer(),
+                                                        ))
+                                                    });
                                                     if !(num_nonzeros
                                                         <= kNumNonZeroTreeSize_85
                                                             .with(|rc| *rc.borrow()))
@@ -6178,8 +7036,8 @@ pub fn DecodeAC_160(
         }
     }
     field!(ac_dc_state, next_mcu_y).write(0);
-    comps.with_mut(|__v: &mut Vec<brunsli_ComponentState>| __v.clear());
-    comps.with_mut(|__v: &mut Vec<brunsli_ComponentState>| __v.shrink_to_fit());
+    CxxVector::clear(((comps).clone()).bind_lvalue());
+    CxxVector::shrink_to_fit(((comps).clone()).bind_lvalue());
     if !({ FinalizeSubdecoders_156((state).clone()) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
     }
@@ -6214,16 +7072,23 @@ pub fn GetBytesAvailable_166(mut state: Ptr<brunsli_internal_dec_State>) -> usiz
 }
 pub fn SkipAvailableBytes_167(mut state: Ptr<brunsli_internal_dec_State>, mut len: usize) -> usize {
     let mut available: usize = ({ GetBytesAvailable_166((state).clone()) });
-    let mut skip_bytes: usize = (({
-        let __tmp_13: Value<u64> = Rc::new(RefCell::new((len as u64)));
-        let __tmp_14: Value<u64> = Rc::new(RefCell::new((available as u64)));
-        (if CppLess::less(&__tmp_13.as_pointer(), &__tmp_14.as_pointer()) {
-            __tmp_13.as_pointer()
-        } else {
-            __tmp_14.as_pointer()
-        }
-        .read())
-    }) as usize);
+    let mut skip_bytes: usize = {
+        temporary!(__tmp_36: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_37: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (({
+            temporary!(__tmp_36 = Rc::new(RefCell::new((len as u64))));
+            temporary!(__tmp_37 = Rc::new(RefCell::new((available as u64))));
+            (if LessThanComparable::is_less(
+                (__tmp_36.as_pointer()).clone().bind_lvalue_const(),
+                (__tmp_37.as_pointer()).clone().bind_lvalue_const(),
+            ) {
+                (__tmp_36.as_pointer())
+            } else {
+                (__tmp_37.as_pointer())
+            }
+            .read())
+        }) as usize)
+    };
     field!(state, pos).write({ (state.with(|__s| __s.pos)).wrapping_add(skip_bytes) });
     return skip_bytes;
 }
@@ -6256,7 +7121,7 @@ pub fn Fail_169(
     mut result: brunsli_BrunsliStatus,
 ) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     field!(s, result).write(result);
     field!(s, last_stage).write(state.with(|__s| __s.stage));
     return brunsli_internal_dec_Stage_ERROR;
@@ -6315,8 +7180,7 @@ pub fn LeaveSection_172(mut section: Ptr<brunsli_internal_dec_SectionState>) {
 }
 pub fn IsOutOfSectionBounds_173(mut state: Ptr<brunsli_internal_dec_State>) -> bool {
     return ({ state.with(|__s| __s.pos) } > {
-        state
-            .with(|__s| __s.internal.clone())
+        (state.with(|__s| __s.internal.clone()))
             .as_pointer()
             .with(|__s| __s.section.projected_end)
     });
@@ -6325,16 +7189,14 @@ pub fn RemainingSectionLength_174(mut state: Ptr<brunsli_internal_dec_State>) ->
     if ({ IsOutOfSectionBounds_173((state).clone()) }) {
         return 0_usize;
     }
-    return (state
-        .with(|__s| __s.internal.clone())
+    return ((state.with(|__s| __s.internal.clone()))
         .as_pointer()
         .with(|__s| __s.section.projected_end))
     .wrapping_sub(state.with(|__s| __s.pos));
 }
 pub fn IsAtSectionBoundary_175(mut state: Ptr<brunsli_internal_dec_State>) -> bool {
     return ({ state.with(|__s| __s.pos) } == {
-        state
-            .with(|__s| __s.internal.clone())
+        (state.with(|__s| __s.internal.clone()))
             .as_pointer()
             .with(|__s| __s.section.projected_end)
     });
@@ -6343,7 +7205,7 @@ pub fn VerifySignature_176(
     mut state: Ptr<brunsli_internal_dec_State>,
 ) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     if !({
         CheckCanRead_161(
             (state).clone(),
@@ -6352,13 +7214,13 @@ pub fn VerifySignature_176(
     }) {
         return ({ Fail_169(state, brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA) });
     }
-    let mut is_signature_ok: bool = ((state
+    let mut is_signature_ok: bool = (((state
         .with(|__s| __s.data.clone())
         .offset((state.with(|__s| __s.pos)) as isize))
-    .to_any()
+    .to_any())
     .memcmp(
-        &(kBrunsliSignature_44.with(|v| v.decay())).to_any(),
-        kBrunsliSignatureSize_43.with(|rc| *rc.borrow()),
+        &((kBrunsliSignature_44.with(|v| v.decay())).to_any()),
+        (kBrunsliSignatureSize_43.with(|rc| *rc.borrow())),
     ) != 0);
     field!(state, pos).write({
         (state.with(|__s| __s.pos)).wrapping_add(kBrunsliSignatureSize_43.with(|rc| *rc.borrow()))
@@ -6377,7 +7239,7 @@ pub fn DecodeHeader_177(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let hs: Ptr<brunsli_internal_dec_HeaderState> = field_ptr!(s, header);
     'loop_: while (hs.with(|__s| __s.stage)
         != (brunsli_internal_dec_HeaderState_Stage_DONE as usize))
@@ -6555,9 +7417,10 @@ pub fn DecodeHeader_177(
                     field!(jpg, height).write((height as i32));
                     let mut num_components: usize =
                         (version_and_comp_count & 3_usize).wrapping_add(1_usize);
-                    field!(jpg, components).with_mut(|__v: &mut Vec<brunsli_JPEGComponent>| {
-                        __v.resize_with(num_components, || <brunsli_JPEGComponent>::default())
-                    });
+                    CxxVector::resize(
+                        (field_ptr!(jpg, components)).bind_lvalue(),
+                        (num_components),
+                    );
                     let mut has_subsampling: bool = (({ hs.with(|__s| __s.section.tags_met) } & {
                         (1_u32 << (kBrunsliHeaderSubsamplingTag_42.with(|rc| *rc.borrow()) as i32))
                     }) != 0);
@@ -6571,10 +7434,14 @@ pub fn DecodeHeader_177(
                     .read()) as usize);
                     {
                         let mut i: usize = 0_usize;
-                        'loop_: while ({ i } < { (*jpg.upgrade().deref()).components.len() }) {
+                        'loop_: while ({ i } < {
+                            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+                        }) {
                             'for_body: {
-                                let mut c: Ptr<brunsli_JPEGComponent> =
-                                    (field_ref!(jpg, components).decay().offset(i));
+                                let mut c: Ptr<brunsli_JPEGComponent> = (CxxVector::element(
+                                    (field_ptr!(jpg, components)).bind_lvalue(),
+                                    (i),
+                                ));
                                 field!(c, v_samp_factor).write(
                                     (((subsampling_code & 15_usize).wrapping_add(1_usize)) as i32),
                                 );
@@ -6628,7 +7495,7 @@ pub fn DecodeMetaDataSection_180(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_BrunsliStatus {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let ms: Ptr<brunsli_internal_dec_MetadataState> = field_ptr!(s, metadata);
     if (ms.with(|__s| __s.decompression_stage)
         == brunsli_internal_dec_MetadataDecompressionStage_DONE)
@@ -6653,7 +7520,9 @@ pub fn DecodeMetaDataSection_180(
             (*data.borrow_mut())[(0) as usize] = __rhs;
             let mut ok: bool =
                 ({ ProcessMetaData_149(data.decay(), 1_usize, (ms).clone(), (jpg).clone()) })
-                    && ({ brunsli_internal_dec_MetadataStateImpl::CanFinish(&ms) });
+                    && ({
+                        brunsli_internal_dec_MetadataState::CanFinish(LvalueRef::bind((ms).clone()))
+                    });
             field!(ms, decompression_stage)
                 .write(brunsli_internal_dec_MetadataDecompressionStage_DONE);
             return if ok {
@@ -6706,7 +7575,7 @@ pub fn DecodeMetaDataSection_180(
                         });
                         'loop_: while true {}
                     };
-                    BrotliDecoderDestroyInstance(ms.with(|__s| __s.brotli.clone()));
+                    BrotliDecoderDestroyInstance((ms.with(|__s| __s.brotli.clone())));
                     field!(ms, brotli).write(Ptr::null());
                     field!(ms, decompression_stage)
                         .write(brunsli_internal_dec_MetadataDecompressionStage_DONE);
@@ -6714,25 +7583,34 @@ pub fn DecodeMetaDataSection_180(
                 }
             )));
         'loop_: while true {
-            let mut available_bytes: usize = ((match (
-                Rc::new(RefCell::new(
-                    (({ GetBytesAvailable_166((state).clone()) }) as u64),
-                ))
-                .as_pointer(),
-                Rc::new(RefCell::new(
-                    (({ RemainingSectionLength_174((state).clone()) }) as u64),
-                ))
-                .as_pointer(),
-            ) {
-                (__tmp_15, __tmp_16) => {
-                    if CppLess::less(&(__tmp_16).clone(), &(__tmp_15).clone()) {
-                        (__tmp_16).clone()
-                    } else {
-                        (__tmp_15).clone()
+            let mut available_bytes: usize = (({
+                temporary!(__tmp_39: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_41: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                (match (
+                    temporary!(
+                        __tmp_39 = Rc::new(RefCell::new(
+                            (({ GetBytesAvailable_166((state).clone(),) }) as u64)
+                        ))
+                    ),
+                    temporary!(
+                        __tmp_41 = Rc::new(RefCell::new(
+                            (({ RemainingSectionLength_174((state).clone(),) }) as u64)
+                        ))
+                    ),
+                ) {
+                    (__tmp_38, __tmp_40) => {
+                        if LessThanComparable::is_less(
+                            ((__tmp_40).clone()).clone().bind_lvalue_const(),
+                            ((__tmp_38).clone()).clone().bind_lvalue_const(),
+                        ) {
+                            ((__tmp_40).clone())
+                        } else {
+                            ((__tmp_38).clone())
+                        }
                     }
                 }
-            }
-            .read()) as usize);
+                .read())
+            }) as usize);
             let available_in: Value<usize> = Rc::new(RefCell::new(available_bytes));
             let next_in: Value<Ptr<u8>> = Rc::new(RefCell::new(
                 state
@@ -6741,12 +7619,12 @@ pub fn DecodeMetaDataSection_180(
             ));
             let available_out: Value<usize> = Rc::new(RefCell::new(0_usize));
             let mut result: BrotliDecoderResult = BrotliDecoderDecompressStream(
-                ms.with(|__s| __s.brotli.clone()),
+                (ms.with(|__s| __s.brotli.clone())),
                 (available_in.as_pointer()),
                 (next_in.as_pointer()),
                 (available_out.as_pointer()),
-                Ptr::<Ptr<u8>>::null(),
-                Ptr::<usize>::null(),
+                (Ptr::<Ptr<u8>>::null()),
+                (Ptr::<usize>::null()),
             );
             if ((result as i32) == ((BROTLI_DECODER_RESULT_ERROR) as i32)) {
                 return ({
@@ -6755,7 +7633,7 @@ pub fn DecodeMetaDataSection_180(
             }
             let chunk_size: Value<usize> = Rc::new(RefCell::new(0_usize));
             let mut chunk_data: Ptr<u8> = BrotliDecoderTakeOutput(
-                ms.with(|__s| __s.brotli.clone()),
+                (ms.with(|__s| __s.brotli.clone())),
                 (chunk_size.as_pointer()),
             );
             field!(ms, decompressed_size).write({
@@ -6797,7 +7675,9 @@ pub fn DecodeMetaDataSection_180(
                             .call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
                     });
                 }
-                if !({ brunsli_internal_dec_MetadataStateImpl::CanFinish(&ms) }) {
+                if !({
+                    brunsli_internal_dec_MetadataState::CanFinish(LvalueRef::bind((ms).clone()))
+                }) {
                     return ({
                         (*finish_decompression.borrow())
                             .call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
@@ -6862,25 +7742,34 @@ pub fn PrepareBitReader_182(
     mut br: Ptr<brunsli_BrunsliBitReader>,
     mut state: Ptr<brunsli_internal_dec_State>,
 ) {
-    let mut chunk_len: usize = ((match (
-        Rc::new(RefCell::new(
-            (({ GetBytesAvailable_166((state).clone()) }) as u64),
-        ))
-        .as_pointer(),
-        Rc::new(RefCell::new(
-            (({ RemainingSectionLength_174((state).clone()) }) as u64),
-        ))
-        .as_pointer(),
-    ) {
-        (__tmp_17, __tmp_18) => {
-            if CppLess::less(&(__tmp_18).clone(), &(__tmp_17).clone()) {
-                (__tmp_18).clone()
-            } else {
-                (__tmp_17).clone()
+    let mut chunk_len: usize = (({
+        temporary!(__tmp_43: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_45: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (match (
+            temporary!(
+                __tmp_43 = Rc::new(RefCell::new(
+                    (({ GetBytesAvailable_166((state).clone(),) }) as u64)
+                ))
+            ),
+            temporary!(
+                __tmp_45 = Rc::new(RefCell::new(
+                    (({ RemainingSectionLength_174((state).clone(),) }) as u64)
+                ))
+            ),
+        ) {
+            (__tmp_42, __tmp_44) => {
+                if LessThanComparable::is_less(
+                    ((__tmp_44).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_42).clone()).clone().bind_lvalue_const(),
+                ) {
+                    ((__tmp_44).clone())
+                } else {
+                    ((__tmp_42).clone())
+                }
             }
         }
-    }
-    .read()) as usize);
+        .read())
+    }) as usize);
     ({
         BrunsliBitReaderResume_128(
             (br).clone(),
@@ -6906,25 +7795,34 @@ pub fn SuspendBitReader_183(
     mut state: Ptr<brunsli_internal_dec_State>,
     mut result: brunsli_BrunsliStatus,
 ) -> brunsli_BrunsliStatus {
-    let mut chunk_len: usize = ((match (
-        Rc::new(RefCell::new(
-            (({ GetBytesAvailable_166((state).clone()) }) as u64),
-        ))
-        .as_pointer(),
-        Rc::new(RefCell::new(
-            (({ RemainingSectionLength_174((state).clone()) }) as u64),
-        ))
-        .as_pointer(),
-    ) {
-        (__tmp_19, __tmp_20) => {
-            if CppLess::less(&(__tmp_20).clone(), &(__tmp_19).clone()) {
-                (__tmp_20).clone()
-            } else {
-                (__tmp_19).clone()
+    let mut chunk_len: usize = (({
+        temporary!(__tmp_47: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_49: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (match (
+            temporary!(
+                __tmp_47 = Rc::new(RefCell::new(
+                    (({ GetBytesAvailable_166((state).clone(),) }) as u64)
+                ))
+            ),
+            temporary!(
+                __tmp_49 = Rc::new(RefCell::new(
+                    (({ RemainingSectionLength_174((state).clone(),) }) as u64)
+                ))
+            ),
+        ) {
+            (__tmp_46, __tmp_48) => {
+                if LessThanComparable::is_less(
+                    ((__tmp_48).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_46).clone()).clone().bind_lvalue_const(),
+                ) {
+                    ((__tmp_48).clone())
+                } else {
+                    ((__tmp_46).clone())
+                }
             }
         }
-    }
-    .read()) as usize);
+        .read())
+    }) as usize);
     let mut unused_bytes: usize = ({ BrunsliBitReaderSuspend_130((br).clone()) });
     let mut consumed_bytes: usize = (chunk_len).wrapping_sub(unused_bytes);
     ({ SkipBytes_165((state).clone(), consumed_bytes) });
@@ -6985,9 +7883,9 @@ pub fn DecodeJPEGInternalsSection_184(
                     ({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 6_u32) }),
                 )) as u8),
             ));
-            CopyConstructible::push_copied(
-                &field_ref!(jpg, marker_order).as_pointer(),
-                marker.as_pointer(),
+            CxxVector::push_back(
+                (field_ptr!(jpg, marker_order)).bind_lvalue(),
+                (marker.as_pointer()).bind_lvalue_const(),
             );
             if (((*marker.borrow()) as i32) == 196) {
                 field!(js, dht_count).with_mut(|__v| {
@@ -7045,12 +7943,10 @@ pub fn DecodeJPEGInternalsSection_184(
             });
         }
         if (js.with(|__s| __s.num_scans) > 0_usize) {
-            {
-                let mut __tmp_21 = { js.with(|__s| __s.num_scans) };
-                field!(jpg, scan_info).with_mut(|__v: &mut Vec<brunsli_JPEGScanInfo>| {
-                    __v.resize_with(__tmp_21, || <brunsli_JPEGScanInfo>::default())
-                })
-            };
+            CxxVector::resize(
+                (field_ptr!(jpg, scan_info)).bind_lvalue(),
+                (js.with(|__s| __s.num_scans)),
+            );
             field!(js, i).write(0_usize);
             field!(js, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_COMMON);
         } else {
@@ -7080,18 +7976,19 @@ pub fn DecodeJPEGInternalsSection_184(
             BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32)
         })
         .wrapping_add(1_u32)) as i32);
-        field!(jpg, quant).with_mut(|__v: &mut Vec<brunsli_JPEGQuantTable>| {
-            __v.resize_with((num_quant_tables as usize), || {
-                <brunsli_JPEGQuantTable>::default()
-            })
-        });
+        CxxVector::resize(
+            (field_ptr!(jpg, quant)).bind_lvalue(),
+            (num_quant_tables as usize),
+        );
         field!(js, i).write(0_usize);
         field!(js, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_READ_QUANT);
     }
     'loop_: while ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_QUANT as i32))
     {
-        if ({ js.with(|__s| __s.i) } >= { (*jpg.upgrade().deref()).quant.len() }) {
+        if ({ js.with(|__s| __s.i) } >= {
+            CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const())
+        }) {
             field!(js, stage)
                 .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_COMP_ID_SCHEME);
             break;
@@ -7101,12 +7998,14 @@ pub fn DecodeJPEGInternalsSection_184(
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
             });
         }
-        let mut q: Ptr<brunsli_JPEGQuantTable> =
-            (field_ref!(jpg, quant).decay().offset(js.with(|__s| __s.i)));
+        let mut q: Ptr<brunsli_JPEGQuantTable> = (CxxVector::element(
+            (field_ptr!(jpg, quant)).bind_lvalue(),
+            (js.with(|__s| __s.i)),
+        ));
         let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as i32);
         field!(q, index).write(__rhs);
         let __rhs = ({ js.with(|__s| __s.i) } == {
-            ((*jpg.upgrade().deref()).quant.len()).wrapping_sub(1_usize)
+            (CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const())).wrapping_sub(1_usize)
         }) || (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) != 0);
         field!(q, is_last).write(__rhs);
         let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 4_u32) }) as i32);
@@ -7135,7 +8034,7 @@ pub fn DecodeJPEGInternalsSection_184(
         }
         let mut comp_ids: i32 =
             (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as i32);
-        if ({ (*jpg.upgrade().deref()).components.len() } < {
+        if ({ CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const()) } < {
             ({
                 let __idx0 = (comp_ids) as usize;
                 kMinRequiredComponents_185.with(|rc| rc.borrow()[__idx0])
@@ -7153,15 +8052,43 @@ pub fn DecodeJPEGInternalsSection_184(
         field!(js, stage)
             .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_NUM_PADDING_BITS);
         if (comp_ids == kComponentIds123_49.with(|rc| *rc.borrow())) {
-            field!(vec_elem!(jpg, components, 0_usize), id).write(1);
-            field!(vec_elem!(jpg, components, 1_usize), id).write(2);
-            field!(vec_elem!(jpg, components, 2_usize), id).write(3);
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (0_usize)),
+                id
+            )
+            .write(1);
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (1_usize)),
+                id
+            )
+            .write(2);
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (2_usize)),
+                id
+            )
+            .write(3);
         } else if (comp_ids == kComponentIdsGray_50.with(|rc| *rc.borrow())) {
-            field!(vec_elem!(jpg, components, 0_usize), id).write(1);
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (0_usize)),
+                id
+            )
+            .write(1);
         } else if (comp_ids == kComponentIdsRGB_51.with(|rc| *rc.borrow())) {
-            field!(vec_elem!(jpg, components, 0_usize), id).write((('R' as i8) as i32));
-            field!(vec_elem!(jpg, components, 1_usize), id).write((('G' as i8) as i32));
-            field!(vec_elem!(jpg, components, 2_usize), id).write((('B' as i8) as i32));
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (0_usize)),
+                id
+            )
+            .write((('R' as i8) as i32));
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (1_usize)),
+                id
+            )
+            .write((('G' as i8) as i32));
+            field!(
+                CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (2_usize)),
+                id
+            )
+            .write((('B' as i8) as i32));
         } else {
             if !(comp_ids == kComponentIdsCustom_52.with(|rc| *rc.borrow())) {
                 ({
@@ -7180,7 +8107,9 @@ pub fn DecodeJPEGInternalsSection_184(
     if ((js.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_JpegInternalsState_Stage_READ_COMP_ID as i32))
     {
-        'loop_: while ({ js.with(|__s| __s.i) } < { (*jpg.upgrade().deref()).components.len() }) {
+        'loop_: while ({ js.with(|__s| __s.i) } < {
+            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        }) {
             if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 8_usize) }) {
                 return ({
                     (*suspend_bit_reader.borrow())
@@ -7188,7 +8117,14 @@ pub fn DecodeJPEGInternalsSection_184(
                 });
             }
             let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 8_u32) }) as i32);
-            field!(vec_elem!(jpg, components, js.with(|__s| __s.i)), id).write(__rhs);
+            field!(
+                CxxVector::element(
+                    (field_ptr!(jpg, components)).bind_lvalue(),
+                    (js.with(|__s| __s.i))
+                ),
+                id
+            )
+            .write(__rhs);
             field!(js, i).with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -7213,7 +8149,7 @@ pub fn DecodeJPEGInternalsSection_184(
         field!(js, num_padding_bits).write(js.with(|__s| __s.varint.value));
         field!(jpg, has_zero_padding_bit).write((js.with(|__s| __s.num_padding_bits) > 0_usize));
         if ({ js.with(|__s| __s.num_padding_bits) } > {
-            (({ PaddingBitsLimit_17((jpg).clone()) }) as usize)
+            (({ PaddingBitsLimit_17(LvalueRef::bind((jpg).clone())) }) as usize)
         }) {
             write!(
                 libcc2rs::cerr(),
@@ -7238,9 +8174,14 @@ pub fn DecodeJPEGInternalsSection_184(
                 });
             }
             {
-                let mut __tmp_22 =
-                    { (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) as i32) };
-                field!(jpg, padding_bits).with_mut(|__v: &mut Vec<i32>| __v.push(__tmp_22))
+                let __init: Value<i32> = Rc::new(RefCell::new(
+                    (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 1_u32) }) as i32),
+                ));
+                object!(@guard __init);
+                CxxVector::push_back_rvalue(
+                    (field_ptr!(jpg, padding_bits)).bind_lvalue(),
+                    RvalueRef::<i32>::bind(__init.as_pointer()),
+                )
             };
             field!(js, i).with_mut(|__v| {
                 __v.prefix_inc();
@@ -7262,10 +8203,15 @@ pub fn DecodeJPEGInternalsSection_184(
                 == (brunsli_internal_dec_JpegInternalsState_Stage_ITERATE_MARKERS as i32) =>
             {
                 {
-                    if ({ js.with(|__s| __s.i) } >= { (*jpg.upgrade().deref()).marker_order.len() })
-                    {
+                    if ({ js.with(|__s| __s.i) } >= {
+                        CxxVector::size((field_ptr!(jpg, marker_order)).bind_lvalue_const())
+                    }) {
                         field!(js, stage).write(brunsli_internal_dec_JpegInternalsState_Stage_DONE);
-                    } else if (((vec_elem!(jpg, marker_order, js.with(|__s| __s.i)).read()) as i32)
+                    } else if (((CxxVector::element(
+                        (field_ptr!(jpg, marker_order)).bind_lvalue(),
+                        (js.with(|__s| __s.i)),
+                    )
+                    .read()) as i32)
                         == 255)
                     {
                         field!(js, stage).write(
@@ -7298,8 +8244,19 @@ pub fn DecodeJPEGInternalsSection_184(
                     }) {
                         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
                     }
-                    field!(jpg, inter_marker_data)
-                        .with_mut(|__v: &mut Vec<Vec<u8>>| __v.push(Vec::new()));
+                    {
+                        let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
+                            let __v: Value<CxxVector<u8>> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            DefaultConstructible::default_constructor((__v.as_pointer()));
+                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                        }));
+                        object!(@guard __init);
+                        CxxVector::push_back_rvalue(
+                            (field_ptr!(jpg, inter_marker_data)).bind_lvalue(),
+                            RvalueRef::<CxxVector<u8>>::bind(__init.as_pointer()),
+                        )
+                    };
                     field!(js, stage)
                         .write(brunsli_internal_dec_JpegInternalsState_Stage_READ_INTERMARKER_DATA);
                     continue 'loop_;
@@ -7309,31 +8266,37 @@ pub fn DecodeJPEGInternalsSection_184(
                 == (brunsli_internal_dec_JpegInternalsState_Stage_READ_INTERMARKER_DATA as i32) =>
             {
                 {
-                    let dest: Ptr<Vec<u8>> = {
-                        let __n = (*jpg.upgrade().deref()).inter_marker_data.len() - 1;
-                        field_ref!(jpg, inter_marker_data)
-                            .decay()
-                            .offset((__n) as isize)
-                    };
+                    let dest: Ptr<CxxVector<u8>> =
+                        CxxVector::back((field_ptr!(jpg, inter_marker_data)).bind_lvalue());
                     let mut piece_limit: usize = ((js.with(|__s| __s.intermarker_length) as u64)
-                        .wrapping_sub(((*dest.upgrade().deref()).len() as u64))
-                        as usize);
+                        .wrapping_sub(
+                            (CxxVector::size(((dest).clone()).bind_lvalue_const()) as u64),
+                        ) as usize);
                     let mut piece_size: usize = (({
-                        let __tmp_24: Value<u64> = Rc::new(RefCell::new((piece_limit as u64)));
-                        (match (Rc::new(RefCell::new(
-                            (({ GetBytesAvailable_166({ (*state.borrow()).clone() }) }) as u64),
-                        ))
-                        .as_pointer(),)
+                        temporary!(__tmp_51: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_52: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         {
-                            (__tmp_23,) => {
-                                if CppLess::less(&(__tmp_23).clone(), &__tmp_24.as_pointer()) {
-                                    (__tmp_23).clone()
-                                } else {
-                                    __tmp_24.as_pointer()
+                            temporary!(__tmp_52 = Rc::new(RefCell::new((piece_limit as u64))));
+                            (match (temporary!(
+                                __tmp_51 = Rc::new(RefCell::new(
+                                    (({ GetBytesAvailable_166({ (*state.borrow()).clone() },) })
+                                        as u64)
+                                ))
+                            ),)
+                            {
+                                (__tmp_50,) => {
+                                    if LessThanComparable::is_less(
+                                        ((__tmp_50).clone()).clone().bind_lvalue_const(),
+                                        (__tmp_52.as_pointer()).clone().bind_lvalue_const(),
+                                    ) {
+                                        ((__tmp_50).clone())
+                                    } else {
+                                        (__tmp_52.as_pointer())
+                                    }
                                 }
                             }
+                            .read())
                         }
-                        .read())
                     }) as usize);
                     ({
                         Append_72(
@@ -7347,7 +8310,7 @@ pub fn DecodeJPEGInternalsSection_184(
                         )
                     });
                     ({ SkipBytes_165({ (*state.borrow()).clone() }, piece_size) });
-                    if ({ (*dest.upgrade().deref()).len() } < {
+                    if ({ CxxVector::size(((dest).clone()).bind_lvalue_const()) } < {
                         js.with(|__s| __s.intermarker_length)
                     }) {
                         if !(({ GetBytesAvailable_166({ (*state.borrow()).clone() }) }) == 0_usize)
@@ -7432,14 +8395,17 @@ pub fn DecodeQuantDataSection_186(
             BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32)
         })
         .wrapping_add(1_u32)) as usize);
-        if ({ (*jpg.upgrade().deref()).quant.len() } != { num_quant_tables }) {
+        if ({ CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const()) } != {
+            num_quant_tables
+        }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
             });
         }
-        field!(qs, predictor).with_mut(|__v: &mut Vec<u8>| {
-            __v.resize_with((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize), || 0_u8)
-        });
+        CxxVector::resize(
+            (field_ptr!(qs, predictor)).bind_lvalue(),
+            (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize),
+        );
         field!(qs, i).write(0_usize);
         field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_READ_STOCK);
     }
@@ -7447,12 +8413,22 @@ pub fn DecodeQuantDataSection_186(
         switch!(match (qs.with(|__s| __s.stage) as i32) {
             __v if __v == (brunsli_internal_dec_QuantDataState_Stage_READ_STOCK as i32) => {
                 {
-                    if ({ qs.with(|__s| __s.i) } >= { (*jpg.upgrade().deref()).quant.len() }) {
-                        Rc::new(RefCell::new(Vec::new()))
-                            .as_pointer()
-                            .swap_with(&field_ref!(qs, predictor).as_pointer(), |__v| {
-                                __v.with_mut(std::mem::take)
-                            });
+                    if ({ qs.with(|__s| __s.i) } >= {
+                        CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const())
+                    }) {
+                        {
+                            temporary!(__tmp_53: Value<CxxVector<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                            Swappable::swap(
+                                (temporary!(
+                                    __tmp_53,
+                                    DefaultConstructible::default_constructor(
+                                        (__tmp_53.as_pointer())
+                                    )
+                                ))
+                                .bind_lvalue(),
+                                (field_ptr!(qs, predictor)).bind_lvalue(),
+                            )
+                        };
                         field!(qs, i).write(0_usize);
                         field!(qs, stage)
                             .write(brunsli_internal_dec_QuantDataState_Stage_READ_QUANT_IDX);
@@ -7471,11 +8447,14 @@ pub fn DecodeQuantDataSection_186(
                         let mut short_code: usize =
                             (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 3_u32) })
                                 as usize);
-                        let mut table: Ptr<i32> = field_ref!(
-                            field_ref!(jpg, quant).decay().offset(qs.with(|__s| __s.i)),
+                        let mut table: Ptr<i32> = (field_ref!(
+                            CxxVector::element(
+                                (field_ptr!(jpg, quant)).bind_lvalue(),
+                                (qs.with(|__s| __s.i))
+                            ),
                             values
                         )
-                        .decay();
+                        .decay());
                         let mut selector: usize = (if (qs.with(|__s| __s.i) > 0_usize) {
                             1
                         } else {
@@ -7520,7 +8499,7 @@ pub fn DecodeQuantDataSection_186(
                         FillQuantMatrix_118(
                             (qs.with(|__s| __s.i) > 0_usize),
                             q_factor,
-                            field_ref!(qs, predictor).decay(),
+                            CxxVector::data((field_ptr!(qs, predictor)).bind_lvalue()),
                         )
                     });
                     field!(qs, j).write(0_usize);
@@ -7600,11 +8579,18 @@ pub fn DecodeQuantDataSection_186(
                         kJPEGNaturalOrder_13.with(|rc| rc.borrow()[__idx0])
                     }) as i32);
                     let mut quant_value: i32 = ({
-                        ((vec_elem!(qs, predictor, (k as usize)).read()) as i32)
+                        ((CxxVector::element(
+                            (field_ptr!(qs, predictor)).bind_lvalue(),
+                            (k as usize),
+                        )
+                        .read()) as i32)
                     } + { qs.with(|__s| __s.delta) });
                     elem!(
                         field_ref!(
-                            field_ref!(jpg, quant).decay().offset(qs.with(|__s| __s.i)),
+                            CxxVector::element(
+                                (field_ptr!(jpg, quant)).bind_lvalue(),
+                                (qs.with(|__s| __s.i))
+                            ),
                             values
                         )
                         .decay(),
@@ -7636,8 +8622,13 @@ pub fn DecodeQuantDataSection_186(
             }
             __v if __v == (brunsli_internal_dec_QuantDataState_Stage_UPDATE as i32) => {
                 {
-                    if ({ vec_elem!(jpg, quant, qs.with(|__s| __s.i)).with(|__s| __s.precision) }
-                        < { (qs.with(|__s| __s.data_precision) as i32) })
+                    if ({
+                        CxxVector::element(
+                            (field_ptr!(jpg, quant)).bind_lvalue(),
+                            (qs.with(|__s| __s.i)),
+                        )
+                        .with(|__s| __s.precision)
+                    } < { (qs.with(|__s| __s.data_precision) as i32) })
                     {
                         return ({
                             (*suspend_bit_reader.borrow())
@@ -7660,13 +8651,16 @@ pub fn DecodeQuantDataSection_186(
     'loop_: while ((qs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_QuantDataState_Stage_READ_QUANT_IDX as i32))
     {
-        if ({ qs.with(|__s| __s.i) } >= { (*jpg.upgrade().deref()).components.len() }) {
+        if ({ qs.with(|__s| __s.i) } >= {
+            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        }) {
             field!(qs, stage).write(brunsli_internal_dec_QuantDataState_Stage_FINISH);
             continue 'loop_;
         }
-        let mut c: Ptr<brunsli_JPEGComponent> = (field_ref!(jpg, components)
-            .decay()
-            .offset(qs.with(|__s| __s.i)));
+        let mut c: Ptr<brunsli_JPEGComponent> = (CxxVector::element(
+            (field_ptr!(jpg, components)).bind_lvalue(),
+            (qs.with(|__s| __s.i)),
+        ));
         if !({ BrunsliBitReaderCanRead_134({ (*br.borrow()).clone() }, 2_usize) }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA)
@@ -7674,8 +8668,9 @@ pub fn DecodeQuantDataSection_186(
         }
         let __rhs = (({ BrunsliBitReaderRead_126({ (*br.borrow()).clone() }, 2_u32) }) as u8);
         field!(c, quant_idx).write(__rhs);
-        if ({ (c.with(|__s| __s.quant_idx) as usize) } >= { (*jpg.upgrade().deref()).quant.len() })
-        {
+        if ({ (c.with(|__s| __s.quant_idx) as usize) } >= {
+            CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const())
+        }) {
             return ({
                 (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
             });
@@ -7719,7 +8714,7 @@ pub fn DecodeHistogramDataSection_187(
         == (brunsli_internal_dec_HistogramDataState_Stage_INIT as i32))
     {
         ({ BrunsliBitReaderInit_127({ (*br.borrow()).clone() }) });
-        if !(!((*jpg.upgrade().deref()).components.is_empty())) {
+        if !(!(CxxVector::empty((field_ptr!(jpg, components)).bind_lvalue_const()))) {
             ({
                 BrunsliDumpAndAbort_79(
                     Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
@@ -7729,9 +8724,16 @@ pub fn DecodeHistogramDataSection_187(
             });
             'loop_: while true {}
         };
-        field!(s, num_contexts).write({ (*jpg.upgrade().deref()).components.len() });
+        field!(s, num_contexts).write(CxxVector::size(
+            (field_ptr!(jpg, components)).bind_lvalue_const(),
+        ));
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_READ_SCHEME);
-        ({ brunsli_Arena_brunsli_HuffmanCode_Impl::reserve(&field_ptr!(hs, arena), 648_usize) });
+        ({
+            brunsli_Arena_brunsli_HuffmanCode_::reserve(
+                LvalueRef::bind(field_ptr!(hs, arena)),
+                648_usize,
+            )
+        });
     }
     ({ PrepareBitReader_182({ (*br.borrow()).clone() }, { (*state.borrow()).clone() }) });
     if ({ ({ RemainingSectionLength_174({ (*state.borrow()).clone() }) }) } <= {
@@ -7752,7 +8754,8 @@ pub fn DecodeHistogramDataSection_187(
     if ((hs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_HistogramDataState_Stage_READ_SCHEME as i32))
     {
-        let mut num_components: usize = (*jpg.upgrade().deref()).components.len();
+        let mut num_components: usize =
+            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const());
         if !(num_components <= 4_usize) {
             ({
                 BrunsliDumpAndAbort_79(
@@ -7786,8 +8789,10 @@ pub fn DecodeHistogramDataSection_187(
                                 .call(brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN)
                         });
                     }
-                    let m: Ptr<brunsli_internal_dec_ComponentMeta> =
-                        field_ref!((*state.borrow()), meta).decay().offset(i);
+                    let m: Ptr<brunsli_internal_dec_ComponentMeta> = CxxVector::element(
+                        ({ field_ptr!((*state.borrow()), meta) }).bind_lvalue(),
+                        (i),
+                    );
                     field!(m, context_bits).write(scheme);
                     field!(m, context_offset).write(s.with(|__s| __s.num_contexts));
                     field!(s, num_contexts).write({
@@ -7828,35 +8833,28 @@ pub fn DecodeHistogramDataSection_187(
         if s.with(|__s| __s.shallow_histograms) {
             field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_SKIP_CONTENT);
         } else {
-            {
-                let mut __tmp_25 = {
-                    (s.with(|__s| __s.num_contexts))
-                        .wrapping_mul(kNumAvrgContexts_83.with(|rc| *rc.borrow()))
-                };
-                field!(s, context_map_)
-                    .with_mut(|__v: &mut Vec<u8>| __v.resize_with(__tmp_25, || 0_u8))
-            };
-            let __rhs = field_ref!(s, context_map_).decay();
+            CxxVector::resize(
+                (field_ptr!(s, context_map_)).bind_lvalue(),
+                ((s.with(|__s| __s.num_contexts))
+                    .wrapping_mul(kNumAvrgContexts_83.with(|rc| *rc.borrow()))),
+            );
+            let __rhs = CxxVector::data((field_ptr!(s, context_map_)).bind_lvalue());
             field!((*state.borrow()), context_map).write(__rhs);
-            {
-                let mut __tmp_26 = { s.with(|__s| __s.num_histograms) };
-                field!(s, entropy_codes_).with_mut(|__v: &mut Vec<brunsli_ANSDecodingData>| {
-                    __v.resize_with(__tmp_26, || <brunsli_ANSDecodingData>::default())
-                })
-            };
-            let __rhs = field_ref!(s, entropy_codes_).decay();
+            CxxVector::resize(
+                (field_ptr!(s, entropy_codes_)).bind_lvalue(),
+                (s.with(|__s| __s.num_histograms)),
+            );
+            let __rhs = CxxVector::data((field_ptr!(s, entropy_codes_)).bind_lvalue());
             field!((*state.borrow()), entropy_codes).write(__rhs);
             if (s.with(|__s| __s.num_histograms) > 1_usize) {
                 field!(hs, stage)
                     .write(brunsli_internal_dec_HistogramDataState_Stage_READ_CONTEXT_MAP_CODE);
             } else {
                 field!(hs, i).write(0_usize);
-                field!(hs, counts).with_mut(|__v: &mut Vec<u32>| {
-                    __v.resize_with(
-                        (kCoeffAlphabetSize_136.with(|rc| *rc.borrow()) as usize),
-                        || 0_u32,
-                    )
-                });
+                CxxVector::resize(
+                    (field_ptr!(hs, counts)).bind_lvalue(),
+                    (kCoeffAlphabetSize_136.with(|rc| *rc.borrow()) as usize),
+                );
                 field!(hs, stage)
                     .write(brunsli_internal_dec_HistogramDataState_Stage_READ_HISTOGRAMS);
             }
@@ -7905,17 +8903,17 @@ pub fn DecodeHistogramDataSection_187(
         }
         let mut alphabet_size: usize = (s.with(|__s| __s.num_histograms))
             .wrapping_add(hs.with(|__s| __s.max_run_length_prefix));
-        {
-            let _p: Ptr<_> = {
+        (field_ptr!(hs, entropy)).write(
+            ({
                 let __p = Ptr::alloc(<brunsli_HuffmanDecodingData>::zero_init());
-                DefaultConstructible::default_constructor(&__p);
+                brunsli_HuffmanDecodingData::constructor_1(__p.clone());
                 __p
-            };
-            field_ptr!(hs, entropy).write(_p.to_owned_opt())
-        };
+            })
+            .to_owned_opt(),
+        );
         if !({
-            brunsli_HuffmanDecodingDataImpl::ReadFromBitStream(
-                &hs.with(|__s| __s.entropy.clone()).as_pointer(),
+            brunsli_HuffmanDecodingData::ReadFromBitStream(
+                LvalueRef::bind((hs.with(|__s| __s.entropy.clone())).as_pointer()),
                 alphabet_size,
                 { (*br.borrow()).clone() },
                 (field_ptr!(hs, arena)),
@@ -7933,10 +8931,10 @@ pub fn DecodeHistogramDataSection_187(
     {
         let mut status: brunsli_BrunsliStatus = ({
             DecodeContextMap_188(
-                hs.with(|__s| __s.entropy.clone()).as_pointer(),
+                LvalueRef::bind((hs.with(|__s| __s.entropy.clone())).as_pointer()),
                 hs.with(|__s| __s.max_run_length_prefix),
                 (field_ptr!(hs, i)),
-                (field_ref!(s, context_map_).as_pointer()),
+                (field_ptr!(s, context_map_)),
                 { (*br.borrow()).clone() },
             )
         });
@@ -7944,12 +8942,10 @@ pub fn DecodeHistogramDataSection_187(
             return ({ (*suspend_bit_reader.borrow()).call(status) });
         }
         field!(hs, i).write(0_usize);
-        field!(hs, counts).with_mut(|__v: &mut Vec<u32>| {
-            __v.resize_with(
-                (kCoeffAlphabetSize_136.with(|rc| *rc.borrow()) as usize),
-                || 0_u32,
-            )
-        });
+        CxxVector::resize(
+            (field_ptr!(hs, counts)).bind_lvalue(),
+            (kCoeffAlphabetSize_136.with(|rc| *rc.borrow()) as usize),
+        );
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_READ_HISTOGRAMS);
     }
     if ((hs.with(|__s| __s.stage) as i32)
@@ -7970,7 +8966,7 @@ pub fn DecodeHistogramDataSection_187(
             if !({
                 ReadHistogram_189(
                     (BRUNSLI_ANS_LOG_TAB_SIZE_0.with(|rc| *rc.borrow()) as u32),
-                    (field_ref!(hs, counts).as_pointer()),
+                    (field_ptr!(hs, counts)),
                     { (*br.borrow()).clone() },
                 )
             }) {
@@ -7979,11 +8975,12 @@ pub fn DecodeHistogramDataSection_187(
                 });
             }
             if !({
-                brunsli_ANSDecodingDataImpl::Init(
-                    &field_ref!(s, entropy_codes_)
-                        .decay()
-                        .offset(hs.with(|__s| __s.i)),
-                    field_ref!(hs, counts).as_pointer(),
+                brunsli_ANSDecodingData::Init(
+                    LvalueRef::bind(CxxVector::element(
+                        (field_ptr!(s, entropy_codes_)).bind_lvalue(),
+                        (hs.with(|__s| __s.i)),
+                    )),
+                    LvalueRef::bind(field_ptr!(hs, counts)),
                 )
             }) {
                 return ({
@@ -7994,12 +8991,18 @@ pub fn DecodeHistogramDataSection_187(
                 __v.prefix_inc();
             });
         }
-        field_ptr!(hs, entropy).write(None);
-        Rc::new(RefCell::new(Vec::new()))
-            .as_pointer()
-            .swap_with(&field_ref!(hs, counts).as_pointer(), |__v| {
-                __v.with_mut(std::mem::take)
-            });
+        (field_ptr!(hs, entropy)).write(None);
+        {
+            temporary!(__tmp_54: Value<CxxVector<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Swappable::swap(
+                (temporary!(
+                    __tmp_54,
+                    DefaultConstructible::default_constructor((__tmp_54.as_pointer()))
+                ))
+                .bind_lvalue(),
+                (field_ptr!(hs, counts)).bind_lvalue(),
+            )
+        };
         ({ (*suspend_bit_reader.borrow()).call(brunsli_BrunsliStatus_BRUNSLI_OK) });
         ({ BrunsliBitReaderFinish_131({ (*br.borrow()).clone() }) });
         if !({ BrunsliBitReaderIsHealthy_132({ (*br.borrow()).clone() }) }) {
@@ -8010,7 +9013,7 @@ pub fn DecodeHistogramDataSection_187(
         }
         field!(hs, stage).write(brunsli_internal_dec_HistogramDataState_Stage_DONE);
     }
-    ({ brunsli_Arena_brunsli_HuffmanCode_Impl::reset(&field_ptr!(hs, arena)) });
+    ({ brunsli_Arena_brunsli_HuffmanCode_::reset(LvalueRef::bind(field_ptr!(hs, arena))) });
     if !((hs.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_HistogramDataState_Stage_DONE as i32))
     {
@@ -8040,20 +9043,27 @@ pub fn DecodeDCDataSection_190(
         });
         'loop_: while true {}
     };
-    let mut chunk_len: usize = (({
-        let __tmp_27: Value<u64> = Rc::new(RefCell::new((limit as u64)));
-        let __tmp_28: Value<u64> = Rc::new(RefCell::new((available as u64)));
-        (if CppLess::less(&__tmp_27.as_pointer(), &__tmp_28.as_pointer()) {
-            __tmp_27.as_pointer()
-        } else {
-            __tmp_28.as_pointer()
-        }
-        .read())
-    }) as usize);
+    let mut chunk_len: usize = {
+        temporary!(__tmp_55: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_56: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (({
+            temporary!(__tmp_55 = Rc::new(RefCell::new((limit as u64))));
+            temporary!(__tmp_56 = Rc::new(RefCell::new((available as u64))));
+            (if LessThanComparable::is_less(
+                (__tmp_55.as_pointer()).clone().bind_lvalue_const(),
+                (__tmp_56.as_pointer()).clone().bind_lvalue_const(),
+            ) {
+                (__tmp_55.as_pointer())
+            } else {
+                (__tmp_56.as_pointer())
+            }
+            .read())
+        }) as usize)
+    };
     let mut is_last_chunk: bool = (chunk_len == limit);
     object!(
         in_,
-        brunsli_WordSource(
+        brunsli_WordSource::constructor_1(
             state
                 .with(|__s| __s.data.clone())
                 .offset((state.with(|__s| __s.pos)) as isize),
@@ -8118,20 +9128,27 @@ pub fn DecodeACDataSection_191(
         });
         'loop_: while true {}
     };
-    let mut chunk_len: usize = (({
-        let __tmp_29: Value<u64> = Rc::new(RefCell::new((limit as u64)));
-        let __tmp_30: Value<u64> = Rc::new(RefCell::new((available as u64)));
-        (if CppLess::less(&__tmp_29.as_pointer(), &__tmp_30.as_pointer()) {
-            __tmp_29.as_pointer()
-        } else {
-            __tmp_30.as_pointer()
-        }
-        .read())
-    }) as usize);
+    let mut chunk_len: usize = {
+        temporary!(__tmp_57: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_58: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (({
+            temporary!(__tmp_57 = Rc::new(RefCell::new((limit as u64))));
+            temporary!(__tmp_58 = Rc::new(RefCell::new((available as u64))));
+            (if LessThanComparable::is_less(
+                (__tmp_57.as_pointer()).clone().bind_lvalue_const(),
+                (__tmp_58.as_pointer()).clone().bind_lvalue_const(),
+            ) {
+                (__tmp_57.as_pointer())
+            } else {
+                (__tmp_58.as_pointer())
+            }
+            .read())
+        }) as usize)
+    };
     let mut is_last_chunk: bool = (chunk_len == limit);
     object!(
         in_,
-        brunsli_WordSource(
+        brunsli_WordSource::constructor_1(
             state
                 .with(|__s| __s.data.clone())
                 .offset((state.with(|__s| __s.pos)) as isize),
@@ -8186,7 +9203,7 @@ pub fn DecodeOriginalJpg_192(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let fs: Ptr<brunsli_internal_dec_FallbackState> = field_ptr!(s, fallback);
     'loop_: while (fs.with(|__s| __s.stage)
         != (brunsli_internal_dec_FallbackState_Stage_DONE as usize))
@@ -8236,7 +9253,7 @@ pub fn DecodeOriginalJpg_192(
                     let mut src: Ptr<u8> = state
                         .with(|__s| __s.data.clone())
                         .offset((state.with(|__s| __s.pos)) as isize);
-                    if (*fs.upgrade().deref()).storage.is_empty() {
+                    if CxxVector::empty((field_ptr!(fs, storage)).bind_lvalue_const()) {
                         if ({ chunk_size } >= { jpg.with(|__s| __s.original_jpg_size) }) {
                             field!(jpg, original_jpg).write((src).clone());
                             ({
@@ -8251,40 +9268,58 @@ pub fn DecodeOriginalJpg_192(
                         }
                     }
                     let mut remaining: usize = ((jpg.with(|__s| __s.original_jpg_size) as u64)
-                        .wrapping_sub(((*fs.upgrade().deref()).storage.len() as u64))
-                        as usize);
-                    let mut to_copy: usize = (({
-                        let __tmp_31: Value<u64> = Rc::new(RefCell::new((remaining as u64)));
-                        let __tmp_32: Value<u64> = Rc::new(RefCell::new((chunk_size as u64)));
-                        (if CppLess::less(&__tmp_31.as_pointer(), &__tmp_32.as_pointer()) {
-                            __tmp_31.as_pointer()
-                        } else {
-                            __tmp_32.as_pointer()
-                        }
-                        .read())
-                    }) as usize);
+                        .wrapping_sub(
+                            (CxxVector::size((field_ptr!(fs, storage)).bind_lvalue_const()) as u64),
+                        ) as usize);
+                    let mut to_copy: usize = {
+                        temporary!(__tmp_59: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        temporary!(__tmp_60: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        (({
+                            temporary!(__tmp_59 = Rc::new(RefCell::new((remaining as u64))));
+                            temporary!(__tmp_60 = Rc::new(RefCell::new((chunk_size as u64))));
+                            (if LessThanComparable::is_less(
+                                (__tmp_59.as_pointer()).clone().bind_lvalue_const(),
+                                (__tmp_60.as_pointer()).clone().bind_lvalue_const(),
+                            ) {
+                                (__tmp_59.as_pointer())
+                            } else {
+                                (__tmp_60.as_pointer())
+                            }
+                            .read())
+                        }) as usize)
+                    };
                     {
-                        let mut __tmp_33 = { field_ref!(fs, storage).decay().end() };
-                        let mut __tmp_34 = { src.offset((to_copy) as isize) };
-                        let start_idx = __tmp_33.index();
-                        let mut temp_vec: Vec<u8> = Vec::new();
-                        let mut __it = (src).clone();
-                        while __it != __tmp_34 {
-                            temp_vec.push((__it.iter_deref().read()));
-                            __it.iter_inc();
+                        temporary!(__tmp_61: Value<RandomAccessIterator<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                        {
+                            let __v: Value<RandomAccessIterator<u8>> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            (__v.as_pointer()).write(CxxVector::insert_iterators(
+                                (field_ptr!(fs, storage)).bind_lvalue(),
+                                (temporary!(
+                                    __tmp_61,
+                                    (__tmp_61.as_pointer()).write(CxxVector::end_const(
+                                        (field_ptr!(fs, storage)).bind_lvalue_const()
+                                    ))
+                                ))
+                                .bind_parameter_object(),
+                                ((Rc::new(RefCell::new((src).clone()))).as_pointer())
+                                    .bind_parameter_object(),
+                                ((Rc::new(RefCell::new(src.offset((to_copy) as isize))))
+                                    .as_pointer())
+                                .bind_parameter_object(),
+                                |__dst, __src| {
+                                    let (__return, (__arg0,)) = (__dst, (__src,));
+                                    let __arg0 = __arg0.as_pointer();
+                                    __return.write((__arg0.read()));
+                                },
+                            ));
                         }
-                        field_ref!(fs, storage)
-                            .as_pointer()
-                            .with_mut(|v: &mut Vec<u8>| {
-                                v.splice(start_idx..start_idx, temp_vec);
-                            });
-                        (__tmp_33).clone()
                     };
                     ({ SkipBytes_165((state).clone(), to_copy) });
-                    if ({ (*fs.upgrade().deref()).storage.len() } == {
+                    if ({ CxxVector::size((field_ptr!(fs, storage)).bind_lvalue_const()) } == {
                         jpg.with(|__s| __s.original_jpg_size)
                     }) {
-                        let __rhs = field_ref!(fs, storage).decay();
+                        let __rhs = CxxVector::data((field_ptr!(fs, storage)).bind_lvalue());
                         field!(jpg, original_jpg).write(__rhs);
                         field!(fs, stage)
                             .write((brunsli_internal_dec_FallbackState_Stage_DONE as usize));
@@ -8305,7 +9340,7 @@ pub fn DecodeOriginalJpg_192(
 }
 pub fn ParseSection_193(mut state: Ptr<brunsli_internal_dec_State>) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let sh: Ptr<brunsli_internal_dec_SectionHeaderState> = field_ptr!(s, section_header);
     let mut result: brunsli_internal_dec_Stage = brunsli_internal_dec_Stage_ERROR;
     'loop_: while (sh.with(|__s| __s.stage)
@@ -8398,32 +9433,41 @@ pub fn ProcessSection_195(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_internal_dec_Stage {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let mut tag_bit: i32 = ((1_u32 << s.with(|__s| __s.section.tag)) as i32);
     let mut is_known_section_tag: bool =
         ((kKnownSectionTags_137.with(|rc| *rc.borrow()) & (tag_bit as u32)) != 0);
     let mut skip_section: bool = (!(is_known_section_tag))
         || (({ state.with(|__s| __s.skip_tags) } & { (tag_bit as u32) }) != 0);
     if skip_section {
-        let mut to_skip: usize = ((match (
-            Rc::new(RefCell::new(
-                (({ GetBytesAvailable_166((state).clone()) }) as u64),
-            ))
-            .as_pointer(),
-            Rc::new(RefCell::new(
-                (({ RemainingSectionLength_174((state).clone()) }) as u64),
-            ))
-            .as_pointer(),
-        ) {
-            (__tmp_35, __tmp_36) => {
-                if CppLess::less(&(__tmp_36).clone(), &(__tmp_35).clone()) {
-                    (__tmp_36).clone()
-                } else {
-                    (__tmp_35).clone()
+        let mut to_skip: usize = (({
+            temporary!(__tmp_63: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_65: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (match (
+                temporary!(
+                    __tmp_63 = Rc::new(RefCell::new(
+                        (({ GetBytesAvailable_166((state).clone(),) }) as u64)
+                    ))
+                ),
+                temporary!(
+                    __tmp_65 = Rc::new(RefCell::new(
+                        (({ RemainingSectionLength_174((state).clone(),) }) as u64)
+                    ))
+                ),
+            ) {
+                (__tmp_62, __tmp_64) => {
+                    if LessThanComparable::is_less(
+                        ((__tmp_64).clone()).clone().bind_lvalue_const(),
+                        ((__tmp_62).clone()).clone().bind_lvalue_const(),
+                    ) {
+                        ((__tmp_64).clone())
+                    } else {
+                        ((__tmp_62).clone())
+                    }
                 }
             }
-        }
-        .read()) as usize);
+            .read())
+        }) as usize);
         field!(state, pos).write({ (state.with(|__s| __s.pos)).wrapping_add(to_skip) });
         if (({ RemainingSectionLength_174((state).clone()) }) != 0_usize) {
             if !(({ GetBytesAvailable_166((state).clone()) }) == 0_usize) {
@@ -8556,27 +9600,33 @@ pub fn ProcessSection_195(
 pub fn UpdateSubsamplingDerivatives_178(mut jpg: Ptr<brunsli_JPEGData>) -> bool {
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { (*jpg.upgrade().deref()).components.len() }) {
+        'loop_: while ({ i } < {
+            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        }) {
             'for_body: {
                 let mut c: Ptr<brunsli_JPEGComponent> =
-                    (field_ref!(jpg, components).decay().offset(i));
-                let __rhs = (if CppLess::less(
-                    &field_ptr!(jpg, max_h_samp_factor),
-                    &field_ptr!(c, h_samp_factor),
+                    (CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (i)));
+                let __rhs = (if LessThanComparable::is_less(
+                    (field_ptr!(jpg, max_h_samp_factor))
+                        .clone()
+                        .bind_lvalue_const(),
+                    (field_ptr!(c, h_samp_factor)).clone().bind_lvalue_const(),
                 ) {
-                    field_ptr!(c, h_samp_factor)
+                    (field_ptr!(c, h_samp_factor))
                 } else {
-                    field_ptr!(jpg, max_h_samp_factor)
+                    (field_ptr!(jpg, max_h_samp_factor))
                 }
                 .read());
                 field!(jpg, max_h_samp_factor).write(__rhs);
-                let __rhs = (if CppLess::less(
-                    &field_ptr!(jpg, max_v_samp_factor),
-                    &field_ptr!(c, v_samp_factor),
+                let __rhs = (if LessThanComparable::is_less(
+                    (field_ptr!(jpg, max_v_samp_factor))
+                        .clone()
+                        .bind_lvalue_const(),
+                    (field_ptr!(c, v_samp_factor)).clone().bind_lvalue_const(),
                 ) {
-                    field_ptr!(c, v_samp_factor)
+                    (field_ptr!(c, v_samp_factor))
                 } else {
-                    field_ptr!(jpg, max_v_samp_factor)
+                    (field_ptr!(jpg, max_v_samp_factor))
                 }
                 .read());
                 field!(jpg, max_v_samp_factor).write(__rhs);
@@ -8600,10 +9650,12 @@ pub fn UpdateSubsamplingDerivatives_178(mut jpg: Ptr<brunsli_JPEGData>) -> bool 
     field!(jpg, MCU_cols).write(__rhs);
     {
         let mut i: usize = 0_usize;
-        'loop_: while ({ i } < { (*jpg.upgrade().deref()).components.len() }) {
+        'loop_: while ({ i } < {
+            CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
+        }) {
             'for_body: {
                 let mut c: Ptr<brunsli_JPEGComponent> =
-                    (field_ref!(jpg, components).decay().offset(i));
+                    (CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (i)));
                 field!(c, width_in_blocks).write(
                     (({ jpg.with(|__s| __s.MCU_cols) } * { c.with(|__s| __s.h_samp_factor) })
                         as u32),
@@ -8646,22 +9698,25 @@ pub fn UpdateSubsamplingDerivatives_178(mut jpg: Ptr<brunsli_JPEGData>) -> bool 
 }
 pub fn PrepareMeta_179(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_internal_dec_State>) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
-    let mut num_components: usize = (*jpg.upgrade().deref()).components.len();
-    field!(s, block_state_)
-        .with_mut(|__v: &mut Vec<Vec<u8>>| __v.resize_with(num_components, || Default::default()));
-    let meta: Ptr<Vec<brunsli_internal_dec_ComponentMeta>> = field_ref!(state, meta).as_pointer();
-    meta.with_mut(|__v: &mut Vec<brunsli_internal_dec_ComponentMeta>| {
-        __v.resize_with(num_components, || {
-            <brunsli_internal_dec_ComponentMeta>::default()
-        })
-    });
+        (state.with(|__s| __s.internal.clone())).as_pointer();
+    let mut num_components: usize =
+        CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const());
+    CxxVector::resize(
+        (field_ptr!(s, block_state_)).bind_lvalue(),
+        (num_components),
+    );
+    let meta: Ptr<CxxVector<brunsli_internal_dec_ComponentMeta>> = field_ptr!(state, meta);
+    CxxVector::resize(((meta).clone()).bind_lvalue(), (num_components));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < num_components) {
             'for_body: {
-                let c: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components).decay().offset(i);
-                let m: Ptr<brunsli_internal_dec_ComponentMeta> = meta.decay().offset(i);
+                let c: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+                    (field_ptr!(jpg, components)).bind_lvalue_const(),
+                    (i),
+                );
+                let m: Ptr<brunsli_internal_dec_ComponentMeta> =
+                    CxxVector::element(((meta).clone()).bind_lvalue(), (i));
                 field!(m, h_samp).write(c.with(|__s| __s.h_samp_factor));
                 field!(m, v_samp).write(c.with(|__s| __s.v_samp_factor));
                 field!(m, width_in_blocks)
@@ -8675,30 +9730,45 @@ pub fn PrepareMeta_179(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_in
 }
 pub fn WarmupMeta_196(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_internal_dec_State>) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
-    let meta: Ptr<Vec<brunsli_internal_dec_ComponentMeta>> = field_ref!(state, meta).as_pointer();
-    let mut num_components: usize = (*meta.upgrade().deref()).len();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
+    let meta: Ptr<CxxVector<brunsli_internal_dec_ComponentMeta>> = field_ptr!(state, meta);
+    let mut num_components: usize = CxxVector::size(((meta).clone()).bind_lvalue_const());
     if !(state.with(|__s| __s.is_storage_allocated)) {
         field!(state, is_storage_allocated).write(true);
         {
             let mut i: usize = 0_usize;
             'loop_: while (i < num_components) {
                 'for_body: {
-                    let mut num_blocks: usize =
-                        (({ index!(meta, i).with(|__s| __s.width_in_blocks) } * {
-                            index!(meta, i).with(|__s| __s.height_in_blocks)
-                        }) as usize);
-                    field!(vec_elem!(jpg, components, i), coeffs).with_mut(|__v: &mut Vec<i16>| {
-                        __v.resize_with(
-                            (num_blocks)
-                                .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)),
-                            || 0_i16,
-                        )
-                    });
-                    vec_elem!(s, block_state_, i)
-                        .with_mut(|__v: &mut Vec<u8>| __v.resize_with(num_blocks, || 0_u8));
-                    let __rhs = field_ref!(s, block_state_).decay().offset(i).decay();
-                    field!(index!(meta, i), block_state).write(__rhs);
+                    let mut num_blocks: usize = (({
+                        CxxVector::element(((meta).clone()).bind_lvalue(), (i))
+                            .with(|__s| __s.width_in_blocks)
+                    } * {
+                        CxxVector::element(((meta).clone()).bind_lvalue(), (i))
+                            .with(|__s| __s.height_in_blocks)
+                    }) as usize);
+                    CxxVector::resize(
+                        (field_ptr!(
+                            CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (i)),
+                            coeffs
+                        ))
+                        .bind_lvalue(),
+                        ((num_blocks)
+                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize))),
+                    );
+                    CxxVector::resize(
+                        (CxxVector::element((field_ptr!(s, block_state_)).bind_lvalue(), (i)))
+                            .bind_lvalue(),
+                        (num_blocks),
+                    );
+                    let __rhs = CxxVector::data(
+                        (CxxVector::element((field_ptr!(s, block_state_)).bind_lvalue(), (i)))
+                            .bind_lvalue(),
+                    );
+                    field!(
+                        CxxVector::element(((meta).clone()).bind_lvalue(), (i)),
+                        block_state
+                    )
+                    .write(__rhs);
                 }
                 i.prefix_inc();
             }
@@ -8710,12 +9780,20 @@ pub fn WarmupMeta_196(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_int
             let mut c: usize = 0_usize;
             'loop_: while (c < num_components) {
                 'for_body: {
-                    let m: Ptr<brunsli_internal_dec_ComponentMeta> = meta.decay().offset(c);
-                    let q: Ptr<brunsli_JPEGQuantTable> = field_ref!(jpg, quant)
-                        .decay()
-                        .offset((vec_elem!(jpg, components, c).with(|__s| __s.quant_idx) as usize));
-                    let __rhs =
-                        field_ref!(field_ref!(jpg, components).decay().offset(c), coeffs).decay();
+                    let m: Ptr<brunsli_internal_dec_ComponentMeta> =
+                        CxxVector::element(((meta).clone()).bind_lvalue(), (c));
+                    let q: Ptr<brunsli_JPEGQuantTable> = CxxVector::element(
+                        (field_ptr!(jpg, quant)).bind_lvalue(),
+                        (CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (c))
+                            .with(|__s| __s.quant_idx) as usize),
+                    );
+                    let __rhs = CxxVector::data(
+                        (field_ptr!(
+                            CxxVector::element((field_ptr!(jpg, components)).bind_lvalue(), (c)),
+                            coeffs
+                        ))
+                        .bind_lvalue(),
+                    );
                     field!(m, ac_coeffs).write(__rhs);
                     field!(m, ac_stride).write(
                         ({ m.with(|__s| __s.width_in_blocks) } * {
@@ -8724,13 +9802,13 @@ pub fn WarmupMeta_196(mut jpg: Ptr<brunsli_JPEGData>, mut state: Ptr<brunsli_int
                     );
                     field!(m, b_stride).write(m.with(|__s| __s.width_in_blocks));
                     {
-                        let mut __tmp_37 = { (field_ref!(m, quant).decay()).to_any() };
-                        __tmp_37.memcpy(
-                            &(field_ref!(q, values).decay()).to_any(),
-                            (kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)
-                                .wrapping_mul((::std::mem::size_of::<i32>() as usize)),
+                        let mut __tmp_66 = { (field_ref!(m, quant).decay()).to_any() };
+                        (__tmp_66).memcpy(
+                            &((field_ref!(q, values).decay()).to_any()),
+                            ((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)
+                                .wrapping_mul((::std::mem::size_of::<i32>() as usize))),
                         );
-                        (__tmp_37).clone()
+                        ((__tmp_66).clone())
                     };
                 }
                 c.prefix_inc();
@@ -8781,8 +9859,7 @@ pub fn DoProcessJpeg_197(
                     return brunsli_BrunsliStatus_BRUNSLI_OK;
                 }
                 __v if __v == brunsli_internal_dec_Stage_ERROR => {
-                    return state
-                        .with(|__s| __s.internal.clone())
+                    return (state.with(|__s| __s.internal.clone()))
                         .as_pointer()
                         .with(|__s| __s.result);
                 }
@@ -8803,7 +9880,7 @@ pub fn DoProcessJpeg_197(
 }
 pub fn ChargeBuffer_198(mut state: Ptr<brunsli_internal_dec_State>) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let b: Ptr<brunsli_internal_dec_Buffer> = field_ptr!(s, buffer);
     field!(b, borrowed_len).write(0_usize);
     field!(b, external_data).write(state.with(|__s| __s.data.clone()));
@@ -8815,7 +9892,7 @@ thread_local!(
 );
 pub fn LoadInput_200(mut state: Ptr<brunsli_internal_dec_State>) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let b: Ptr<brunsli_internal_dec_Buffer> = field_ptr!(s, buffer);
     if (b.with(|__s| __s.data_len) == 0_usize) {
         field!(state, data).write(b.with(|__s| __s.external_data.clone()));
@@ -8835,35 +9912,43 @@ pub fn LoadInput_200(mut state: Ptr<brunsli_internal_dec_State>) {
     };
     let mut available: usize =
         (b.with(|__s| __s.external_len)).wrapping_sub(b.with(|__s| __s.external_pos));
-    let __rhs = (({
-        let __tmp_38: Value<u64> = Rc::new(RefCell::new((available as u64)));
-        let __tmp_39: Value<u64> = Rc::new(RefCell::new(
-            (kBufferMaxReadAhead_199.with(|rc| *rc.borrow()) as u64),
-        ));
-        (if CppLess::less(&__tmp_38.as_pointer(), &__tmp_39.as_pointer()) {
-            __tmp_38.as_pointer()
-        } else {
-            __tmp_39.as_pointer()
-        }
-        .read())
-    }) as usize);
-    field!(b, borrowed_len).write(__rhs);
     {
-        let mut __tmp_40 = {
-            (field_ref!(b, data)
-                .decay()
+        temporary!(__tmp_67: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_68: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        let __rhs = (({
+            temporary!(__tmp_67 = Rc::new(RefCell::new((available as u64))));
+            temporary!(
+                __tmp_68 = Rc::new(RefCell::new(
+                    (kBufferMaxReadAhead_199.with(|rc| *rc.borrow()) as u64)
+                ))
+            );
+            (if LessThanComparable::is_less(
+                (__tmp_67.as_pointer()).clone().bind_lvalue_const(),
+                (__tmp_68.as_pointer()).clone().bind_lvalue_const(),
+            ) {
+                (__tmp_67.as_pointer())
+            } else {
+                (__tmp_68.as_pointer())
+            }
+            .read())
+        }) as usize);
+        field!(b, borrowed_len).write(__rhs)
+    };
+    {
+        let mut __tmp_69 = {
+            (CxxVector::data((field_ptr!(b, data)).bind_lvalue())
                 .offset((b.with(|__s| __s.data_len)) as isize))
             .to_any()
         };
-        __tmp_40.memcpy(
-            &(b.with(|__s| __s.external_data.clone())
+        (__tmp_69).memcpy(
+            &((b.with(|__s| __s.external_data.clone())
                 .offset((b.with(|__s| __s.external_pos)) as isize))
-            .to_any(),
-            b.with(|__s| __s.borrowed_len),
+            .to_any()),
+            (b.with(|__s| __s.borrowed_len)),
         );
-        (__tmp_40).clone()
+        ((__tmp_69).clone())
     };
-    let __rhs = field_ref!(b, data).decay();
+    let __rhs = CxxVector::data((field_ptr!(b, data)).bind_lvalue());
     field!(state, data).write(__rhs);
     field!(state, pos).write(0_usize);
     field!(state, len)
@@ -8874,7 +9959,7 @@ pub fn UnloadInput_201(
     mut result: brunsli_BrunsliStatus,
 ) -> bool {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let b: Ptr<brunsli_internal_dec_Buffer> = field_ptr!(s, buffer);
     if ({ state.with(|__s| __s.data.clone()) } == { b.with(|__s| __s.external_data.clone()) }) {
         field!(b, external_pos).write(state.with(|__s| __s.pos));
@@ -8913,24 +9998,22 @@ pub fn UnloadInput_201(
             });
             'loop_: while true {}
         };
-        if (*b.upgrade().deref()).data.is_empty() {
-            field!(b, data).with_mut(|__v: &mut Vec<u8>| {
-                __v.resize_with(
-                    (2_usize).wrapping_mul(kBufferMaxReadAhead_199.with(|rc| *rc.borrow())),
-                    || 0_u8,
-                )
-            });
+        if CxxVector::empty((field_ptr!(b, data)).bind_lvalue_const()) {
+            CxxVector::resize(
+                (field_ptr!(b, data)).bind_lvalue(),
+                ((2_usize).wrapping_mul(kBufferMaxReadAhead_199.with(|rc| *rc.borrow()))),
+            );
         }
         field!(b, data_len).write(available);
         {
-            let mut __tmp_41 = { (field_ref!(b, data).decay()).to_any() };
-            __tmp_41.memcpy(
-                &(b.with(|__s| __s.external_data.clone())
+            let mut __tmp_70 = { (CxxVector::data((field_ptr!(b, data)).bind_lvalue())).to_any() };
+            (__tmp_70).memcpy(
+                &((b.with(|__s| __s.external_data.clone())
                     .offset((b.with(|__s| __s.external_pos)) as isize))
-                .to_any(),
-                b.with(|__s| __s.data_len),
+                .to_any()),
+                (b.with(|__s| __s.data_len)),
             );
-            (__tmp_41).clone()
+            ((__tmp_70).clone())
         };
         field!(b, external_pos).write({ (b.with(|__s| __s.external_pos)).wrapping_add(available) });
         return false;
@@ -8976,7 +10059,7 @@ pub fn UnloadInput_201(
             (b.with(|__s| __s.external_pos)).wrapping_add(b.with(|__s| __s.borrowed_len))
         });
     }
-    if !(!((*b.upgrade().deref()).data.is_empty())) {
+    if !(!(CxxVector::empty((field_ptr!(b, data)).bind_lvalue_const()))) {
         ({
             BrunsliDumpAndAbort_79(
                 Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
@@ -8988,15 +10071,14 @@ pub fn UnloadInput_201(
     };
     if (state.with(|__s| __s.pos) > 0_usize) && (b.with(|__s| __s.data_len) > 0_usize) {
         {
-            let mut __tmp_42 = { (field_ref!(b, data).decay()).to_any() };
-            __tmp_42.memcpy(
-                &(field_ref!(b, data)
-                    .decay()
+            let mut __tmp_71 = { (CxxVector::data((field_ptr!(b, data)).bind_lvalue())).to_any() };
+            (__tmp_71).memcpy(
+                &((CxxVector::data((field_ptr!(b, data)).bind_lvalue())
                     .offset((state.with(|__s| __s.pos)) as isize))
-                .to_any(),
-                b.with(|__s| __s.data_len),
+                .to_any()),
+                (b.with(|__s| __s.data_len)),
             );
-            (__tmp_42).clone()
+            ((__tmp_71).clone())
         };
     }
     if !({ b.with(|__s| __s.data_len) } <= { kBufferMaxReadAhead_199.with(|rc| *rc.borrow()) }) {
@@ -9013,7 +10095,7 @@ pub fn UnloadInput_201(
 }
 pub fn UnchargeBuffer_202(mut state: Ptr<brunsli_internal_dec_State>) {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     let b: Ptr<brunsli_internal_dec_Buffer> = field_ptr!(s, buffer);
     field!(state, data).write(b.with(|__s| __s.external_data.clone()));
     field!(state, pos).write(b.with(|__s| __s.external_pos));
@@ -9024,7 +10106,7 @@ pub fn ProcessJpeg_203(
     mut jpg: Ptr<brunsli_JPEGData>,
 ) -> brunsli_BrunsliStatus {
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        state.with(|__s| __s.internal.clone()).as_pointer();
+        (state.with(|__s| __s.internal.clone())).as_pointer();
     if ({ state.with(|__s| __s.pos) } > { state.with(|__s| __s.len) }) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_PARAM;
     }
@@ -9075,7 +10157,7 @@ pub fn BrunsliDecodeJpeg_204(
     if !(!(data).is_null()) {
         return brunsli_BrunsliStatus_BRUNSLI_INVALID_PARAM;
     }
-    object!(state, brunsli_internal_dec_State);
+    object!(state, brunsli_internal_dec_State::constructor_1());
     (*state.borrow_mut()).data = (data).clone();
     (*state.borrow_mut()).len = len;
     return ({ ProcessJpeg_203((state.as_pointer()), jpg) });
@@ -9084,15 +10166,15 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
     if !(!(data).is_null()) {
         return (brunsli_BrunsliStatus_BRUNSLI_INVALID_PARAM as usize);
     }
-    object!(state, brunsli_internal_dec_State);
+    object!(state, brunsli_internal_dec_State::constructor_1());
     (*state.borrow_mut()).data = (data).clone();
     (*state.borrow_mut()).len = len;
     (*state.borrow_mut()).skip_tags =
         !(1_u32 << (kBrunsliHistogramDataTag_35.with(|rc| *rc.borrow()) as i32));
     let s: Ptr<brunsli_internal_dec_InternalState> =
-        { (*state.borrow()).internal.clone() }.as_pointer();
+        ({ (*state.borrow()).internal.clone() }).as_pointer();
     field!(s, shallow_histograms).write(true);
-    object!(jpg, brunsli_JPEGData);
+    object!(jpg, brunsli_JPEGData::constructor_1());
     let mut status: brunsli_BrunsliStatus =
         ({ ProcessJpeg_203((state.as_pointer()), (jpg.as_pointer())) });
     if ((status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
@@ -9103,10 +10185,14 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
     let mut component_state_size: usize = 0_usize;
     {
         let mut i: usize = 0_usize;
-        'loop_: while (i < (*jpg.borrow()).components.len()) {
+        'loop_: while (i < CxxVector::size(
+            (field_ptr!(jpg.as_pointer(), components)).bind_lvalue_const(),
+        )) {
             'for_body: {
-                let c: Ptr<brunsli_JPEGComponent> =
-                    field_ref!(jpg.as_pointer(), components).decay().offset(i);
+                let c: Ptr<brunsli_JPEGComponent> = CxxVector::element(
+                    (field_ptr!(jpg.as_pointer(), components)).bind_lvalue(),
+                    (i),
+                );
                 total_num_blocks =
                     { (total_num_blocks).wrapping_add((c.with(|__s| __s.num_blocks) as usize)) };
                 component_state_size = {
@@ -9139,22 +10225,167 @@ pub fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: Ptr<u8>, mut len: usi
         (((1_u32 << 16_u32) as usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))
             as usize),
     );
-    return ((((out_size).wrapping_add(jpeg_data_size) as u64).wrapping_add({
-        let __tmp_43: Value<u64> = Rc::new(RefCell::new((decode_peak as u64)));
-        let __tmp_44: Value<u64> = Rc::new(RefCell::new((jpeg_writer_size as u64)));
-        (if CppLess::less(&__tmp_43.as_pointer(), &__tmp_44.as_pointer()) {
-            __tmp_44.as_pointer()
-        } else {
-            __tmp_43.as_pointer()
-        }
-        .read())
-    })) as usize);
+    {
+        temporary!(__tmp_72: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_73: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        return ((((out_size).wrapping_add(jpeg_data_size) as u64).wrapping_add({
+            temporary!(__tmp_72 = Rc::new(RefCell::new((decode_peak as u64))));
+            temporary!(__tmp_73 = Rc::new(RefCell::new((jpeg_writer_size as u64))));
+            (if LessThanComparable::is_less(
+                (__tmp_72.as_pointer()).clone().bind_lvalue_const(),
+                (__tmp_73.as_pointer()).clone().bind_lvalue_const(),
+            ) {
+                (__tmp_73.as_pointer())
+            } else {
+                (__tmp_72.as_pointer())
+            }
+            .read())
+        })) as usize);
+    };
 }
+impl brunsli_BrunsliDecoder {}
 impl Destructible for brunsli_BrunsliDecoder {
-    fn destroy(this: &Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, state_)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, jpg_)));
+    }
+}
+impl brunsli_BrunsliDecoder {
+    pub fn Decode(
+        this: LvalueRef<Self>,
+        mut available_in: Ptr<usize>,
+        mut next_in: Ptr<Ptr<u8>>,
+        mut available_out: Ptr<usize>,
+        mut next_out: Ptr<Ptr<u8>>,
+    ) -> brunsli_BrunsliDecoder_Status {
+        let this = this.as_pointer();
+        let mut jpg: Ptr<brunsli_JPEGData> = (this.with(|__s| __s.jpg_.clone())).as_pointer();
+        if !(!(jpg).is_null()) {
+            ({
+                BrunsliDumpAndAbort_79(
+                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                    2511,
+                    Ptr::<i8>::from_string_literal(b"Decode"),
+                )
+            });
+            'loop_: while true {}
+        };
+        let mut state: Ptr<brunsli_internal_dec_State> =
+            (this.with(|__s| __s.state_.clone())).as_pointer();
+        if !(!(state).is_null()) {
+            ({
+                BrunsliDumpAndAbort_79(
+                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                    2513,
+                    Ptr::<i8>::from_string_literal(b"Decode"),
+                )
+            });
+            'loop_: while true {}
+        };
+        field!(state, data).write((next_in.read()));
+        field!(state, pos).write(0_usize);
+        field!(state, len).write((available_in.read()));
+        let mut parse_status: brunsli_BrunsliStatus =
+            ({ ProcessJpeg_203((state).clone(), (jpg).clone()) });
+        let mut consumed_bytes: usize = state.with(|__s| __s.pos);
+        available_in.write({ (available_in.read()).wrapping_sub(consumed_bytes) });
+        {
+            let _ptr = next_in.clone();
+            _ptr.write(_ptr.read() + consumed_bytes)
+        };
+        if ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32))
+            && ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))
+        {
+            return brunsli_BrunsliDecoder_Status_ERROR;
+        }
+        if !((available_in.read()) == 0_usize) {
+            ({
+                BrunsliDumpAndAbort_79(
+                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                    2529,
+                    Ptr::<i8>::from_string_literal(b"Decode"),
+                )
+            });
+            'loop_: while true {}
+        };
+        let mut serialization_status: brunsli_internal_dec_SerializationStatus = ({
+            SerializeJpeg_206(
+                (state).clone(),
+                LvalueRef::bind((jpg).clone()),
+                (available_out).clone(),
+                (next_out).clone(),
+            )
+        });
+        if (serialization_status == brunsli_internal_dec_SerializationStatus_ERROR) {
+            return brunsli_BrunsliDecoder_Status_ERROR;
+        }
+        'switch: {
+            match { serialization_status } {
+                __v if __v == brunsli_internal_dec_SerializationStatus_DONE => {
+                    if !((parse_status as i32) == (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
+                        ({
+                            BrunsliDumpAndAbort_79(
+                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                                2540,
+                                Ptr::<i8>::from_string_literal(b"Decode"),
+                            )
+                        });
+                        'loop_: while true {}
+                    };
+                    return brunsli_BrunsliDecoder_Status_DONE;
+                }
+                __v if __v == brunsli_internal_dec_SerializationStatus_NEEDS_MORE_INPUT => {
+                    if !((parse_status as i32)
+                        == (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))
+                    {
+                        ({
+                            BrunsliDumpAndAbort_79(
+                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                                2545,
+                                Ptr::<i8>::from_string_literal(b"Decode"),
+                            )
+                        });
+                        'loop_: while true {}
+                    };
+                    return brunsli_BrunsliDecoder_Status_NEEDS_MORE_INPUT;
+                }
+                __v if __v == brunsli_internal_dec_SerializationStatus_NEEDS_MORE_OUTPUT => {
+                    if !((available_out.read()) == 0_usize) {
+                        ({
+                            BrunsliDumpAndAbort_79(
+                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                                2551,
+                                Ptr::<i8>::from_string_literal(b"Decode"),
+                            )
+                        });
+                        'loop_: while true {}
+                    };
+                    return brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT;
+                }
+                __v if __v == brunsli_internal_dec_SerializationStatus_ERROR => {
+                    return brunsli_BrunsliDecoder_Status_ERROR;
+                }
+                _ => {
+                    {
+                        ({
+                            BrunsliDumpAndAbort_79(
+                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
+                                2559,
+                                Ptr::<i8>::from_string_literal(b"Decode"),
+                            )
+                        });
+                        'loop_: while true {}
+                    };
+                    return brunsli_BrunsliDecoder_Status_ERROR;
+                }
+            }
+        };
+        panic!("ub: non-void function does not return a value")
+    }
 }
 thread_local!(
-    static kSignature_140: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
+    static kSignature_140: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         10_u8, 4_u8, 66_u8, 210_u8, 213_u8, 78_u8,
     ])));
 );
@@ -9167,7 +10398,9 @@ thread_local!(
 );
 thread_local!(
     static kMinRequiredComponents_185: Value<Box<[usize]>> =
-        Rc::new(RefCell::new(Box::new([3_usize, 1_usize, 3_usize, 0_usize])));
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            3_usize, 1_usize, 3_usize, 0_usize,
+        ])));
 );
 pub fn MoveToFront_207(mut v: Ptr<u8>, mut index: u8) {
     let mut value: u8 = (elem!(v, index).read());
@@ -9207,15 +10440,16 @@ pub fn InverseMoveToFrontTransform_208(mut v: Ptr<u8>, mut v_len: usize) {
     }
 }
 pub fn DecodeContextMap_188(
-    entropy: Ptr<brunsli_HuffmanDecodingData>,
+    entropy: LvalueRef<Const<brunsli_HuffmanDecodingData>>,
     mut max_run_length_prefix: usize,
     mut index: Ptr<usize>,
-    mut context_map: Ptr<Vec<u8>>,
+    mut context_map: Ptr<CxxVector<u8>>,
     mut br: Ptr<brunsli_BrunsliBitReader>,
 ) -> brunsli_BrunsliStatus {
+    let entropy = entropy.as_pointer();
     let i: Ptr<usize> = (index).clone();
-    let mut map: Ptr<u8> = context_map.decay();
-    let mut length: usize = (*context_map.upgrade().deref()).len();
+    let mut map: Ptr<u8> = CxxVector::data(((context_map).clone()).bind_lvalue());
+    let mut length: usize = CxxVector::size(((context_map).clone()).bind_lvalue_const());
     'loop_: while ({ (i.read()) } < { length }) {
         if !({
             BrunsliBitReaderCanRead_134(
@@ -9225,8 +10459,12 @@ pub fn DecodeContextMap_188(
         }) {
             return brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA;
         }
-        let mut code: u32 =
-            (({ brunsli_HuffmanDecodingDataImpl::ReadSymbol(&entropy, (br).clone()) }) as u32);
+        let mut code: u32 = (({
+            brunsli_HuffmanDecodingData::ReadSymbol(
+                LvalueRef::bind((entropy).clone()),
+                (br).clone(),
+            )
+        }) as u32);
         if (code == 0_u32) {
             elem!(map, (i.read())).write(0_u8);
             i.with_mut(|__v| {
@@ -9266,7 +10504,7 @@ pub fn GetPopulationCountPrecision_209(mut logcount: u32) -> u32 {
     return (((logcount).wrapping_add(1_u32)) >> 1);
 }
 thread_local!(
-    pub static kLengthTree_210: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kLengthTree_210: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_i8,
         2_i8,
         3_i8,
@@ -9301,7 +10539,7 @@ thread_local!(
     ])));
 );
 thread_local!(
-    pub static kLogCountTree_211: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::new([
+    pub static kLogCountTree_211: Value<Box<[i8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_i8,
         2_i8,
         3_i8,
@@ -9341,10 +10579,10 @@ pub fn ReadShortHuffmanCode_212(mut br: Ptr<brunsli_BrunsliBitReader>, mut tree:
 }
 pub fn ReadHistogram_189(
     mut precision_bits: u32,
-    mut counts: Ptr<Vec<u32>>,
+    mut counts: Ptr<CxxVector<u32>>,
     mut br: Ptr<brunsli_BrunsliBitReader>,
 ) -> bool {
-    if !(!((*counts.upgrade().deref()).is_empty())) {
+    if !(!(CxxVector::empty(((counts).clone()).bind_lvalue_const()))) {
         ({
             BrunsliDumpAndAbort_79(
                 Ptr::<i8>::from_string_literal(b"histogram_decode.cc"),
@@ -9355,17 +10593,43 @@ pub fn ReadHistogram_189(
         'loop_: while true {}
     };
     let mut space: u32 = (1_u32 << precision_bits);
-    let mut length: usize = (*counts.upgrade().deref()).len();
+    let mut length: usize = CxxVector::size(((counts).clone()).bind_lvalue_const());
     {
-        let mut __tmp_0 = { counts.decay().begin() };
-        let mut __tmp_1 = { counts.decay().end() };
-        let mut __it = (__tmp_0).clone();
-        while __it != __tmp_1 {
-            __it.iter_deref().write(Clone::clone(&0));
-            __it.iter_inc();
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(__tmp_1 = Rc::new(RefCell::new(0))),) {
+            (__tmp_0,) => {
+                let __it = (temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer())
+                        .write(CxxVector::begin(((counts).clone()).bind_lvalue()))
+                ))
+                .bind_parameter_object();
+                let __last = (temporary!(
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(CxxVector::end(((counts).clone()).bind_lvalue()))
+                ))
+                .bind_parameter_object();
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) {
+                    {
+                        let (__lhs, __arg0) = (
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
+                                .as_pointer(),
+                            ((__tmp_0).clone()).clone().bind_lvalue_const(),
+                        );
+                        let __arg0 = __arg0.as_pointer();
+                        __lhs.write(((__arg0.read()) as u32));
+                    };
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
+                }
+            }
         }
     };
-    let mut histogram: Ptr<u32> = counts.decay();
+    let mut histogram: Ptr<u32> = CxxVector::data(((counts).clone()).bind_lvalue());
     let mut simple_code: i32 = (({ BrunsliBitReaderRead_126((br).clone(), 1_u32) }) as i32);
     if (simple_code == 1) {
         let mut max_bits_counter: usize = (length).wrapping_sub(1_usize);
@@ -9474,14 +10738,21 @@ pub fn ReadHistogram_189(
     }
     return ({ BrunsliBitReaderIsHealthy_132(br) });
 }
+impl brunsli_Arena_brunsli_HuffmanCode_ {
+    pub fn data(this: LvalueRef<Self>) -> Ptr<brunsli_HuffmanCode> {
+        let this = this.as_pointer();
+        return (this.with(|__s| __s.storage.clone())).decay();
+    }
+}
 thread_local!(
     pub static kCodeLengthCodes_213: Value<i32> = Rc::new(RefCell::new(18));
 );
 thread_local!(
-    pub static kCodeLengthCodeOrder_214: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::new([
-        1_u8, 2_u8, 3_u8, 4_u8, 0_u8, 5_u8, 17_u8, 6_u8, 16_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8,
-        12_u8, 13_u8, 14_u8, 15_u8,
-    ])));
+    pub static kCodeLengthCodeOrder_214: Value<Box<[u8]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            1_u8, 2_u8, 3_u8, 4_u8, 0_u8, 5_u8, 17_u8, 6_u8, 16_u8, 7_u8, 8_u8, 9_u8, 10_u8, 11_u8,
+            12_u8, 13_u8, 14_u8, 15_u8,
+        ])));
 );
 thread_local!(
     pub static kDefaultCodeLength_215: Value<u8> = Rc::new(RefCell::new(8_u8));
@@ -9506,7 +10777,7 @@ pub fn ReadHuffmanCodeLengths_217(
             .map(|_| <brunsli_HuffmanCode>::default())
             .collect::<Box<[brunsli_HuffmanCode]>>(),
     ));
-    let counts: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([0_u16; 16])));
+    let counts: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u16; 16])));
     {
         let mut i: i32 = 0;
         'loop_: while (i < kCodeLengthCodes_213.with(|rc| *rc.borrow())) {
@@ -9571,8 +10842,8 @@ pub fn ReadHuffmanCodeLengths_217(
             }
             {
                 let mut __tmp_0 = { (code_lengths.offset((symbol) as isize)).to_any() };
-                __tmp_0.memset((repeat_code_len as i32) as u8, repeat_delta);
-                (__tmp_0).clone()
+                (__tmp_0).memset((repeat_code_len as i32) as u8, (repeat_delta));
+                ((__tmp_0).clone())
             };
             symbol = { (symbol).wrapping_add(repeat_delta) };
             if ((repeat_code_len as i32) != 0) {
@@ -9586,8 +10857,8 @@ pub fn ReadHuffmanCodeLengths_217(
     }
     {
         let mut __tmp_1 = { (code_lengths.offset((symbol) as isize)).to_any() };
-        __tmp_1.memset((0) as u8, ((num_symbols).wrapping_sub(symbol)));
-        (__tmp_1).clone()
+        (__tmp_1).memset((0) as u8, ((num_symbols).wrapping_sub(symbol)));
+        ((__tmp_1).clone())
     };
     return ({ BrunsliBitReaderIsHealthy_132(br) });
 }
@@ -9603,7 +10874,7 @@ pub fn ReadSimpleCode_219(
     } as u32);
     let mut num_symbols: usize =
         ((({ BrunsliBitReaderRead_126((br).clone(), 2_u32) }).wrapping_add(1_u32)) as usize);
-    let symbols: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([0_u16; 4])));
+    let symbols: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u16; 4])));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < num_symbols) {
@@ -9836,18 +11107,200 @@ pub fn ReadSimpleCode_219(
     'loop_: while (table_size != (goal_size as usize)) {
         {
             let mut __tmp_2 = { (table.offset((table_size) as isize)).to_any() };
-            __tmp_2.memcpy(
-                &(table.offset((0) as isize)).to_any(),
+            (__tmp_2).memcpy(
+                &((table.offset((0) as isize)).to_any()),
                 ((table_size as u64).wrapping_mul((4usize as u64)) as usize),
             );
-            (__tmp_2).clone()
+            ((__tmp_2).clone())
         };
         table_size <<= 1;
     }
     return ({ BrunsliBitReaderIsHealthy_132(br) });
 }
+impl brunsli_HuffmanDecodingData {
+    pub fn ReadFromBitStream(
+        this: LvalueRef<Self>,
+        mut alphabet_size: usize,
+        mut br: Ptr<brunsli_BrunsliBitReader>,
+        mut arena: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
+    ) -> bool {
+        let this = this.as_pointer();
+        object!(
+            local_arena,
+            brunsli_Arena_brunsli_HuffmanCode_::constructor_1()
+        );
+        if (arena).is_null() {
+            arena = (local_arena.as_pointer());
+        }
+        if (alphabet_size > ((1 << kMaxHuffmanBits_22.with(|rc| *rc.borrow())) as usize)) {
+            return false;
+        }
+        object!(code_lengths, (CxxVector<u8>), |code_lengths| {
+            Constructor::constructor(
+                (code_lengths.clone()),
+                (
+                    (alphabet_size),
+                    ((Rc::new(RefCell::new(0_u8))).as_pointer()).bind_lvalue_const(),
+                ),
+            )
+        });
+        let mut simple_code_or_skip: u32 = ({ BrunsliBitReaderRead_126((br).clone(), 2_u32) });
+        if (simple_code_or_skip == 1_u32) {
+            CxxVector::resize(
+                (field_ptr!(this, table_)).bind_lvalue(),
+                ((1_u32 << kHuffmanTableBits_21.with(|rc| *rc.borrow())) as usize),
+            );
+            return ({
+                ReadSimpleCode_219(
+                    (alphabet_size as u16),
+                    br,
+                    CxxVector::data((field_ptr!(this, table_)).bind_lvalue()),
+                )
+            });
+        }
+        let code_length_code_lengths: Value<Box<[u8]>> =
+            Rc::new(RefCell::new(Box::<[_]>::from([0_u8; 18])));
+        let mut space: i32 = 32;
+        let mut num_codes: i32 = 0;
+        {
+            let mut i: usize = (simple_code_or_skip as usize);
+            'loop_: while (i < (kCodeLengthCodes_213.with(|rc| *rc.borrow()) as usize))
+                && (space > 0)
+            {
+                'for_body: {
+                    let mut code_len_idx: i32 = (({
+                        let __idx0 = (i) as usize;
+                        kCodeLengthCodeOrder_214.with(|rc| rc.borrow()[__idx0])
+                    }) as i32);
+                    let mut p: Ptr<brunsli_HuffmanCode> = huff_220.with(|v| v.decay());
+                    let mut v: u8 = 0_u8;
+                    p += ({ BrunsliBitReaderGet_124((br).clone(), 4_u32) });
+                    ({ BrunsliBitReaderDrop_125((br).clone(), (p.with(|__s| __s.bits) as u32)) });
+                    v = (p.with(|__s| __s.value) as u8);
+                    (*code_length_code_lengths.borrow_mut())[(code_len_idx) as usize] = v;
+                    if ((v as i32) != 0) {
+                        space = { ((space as u32).wrapping_sub((32_u32 >> (v as i32)))) as i32 };
+                        num_codes.prefix_inc();
+                    }
+                }
+                i.prefix_inc();
+            }
+        }
+        let mut ok: bool = ((num_codes == 1) || (space == 0))
+            && ({
+                ReadHuffmanCodeLengths_217(
+                    code_length_code_lengths.decay(),
+                    alphabet_size,
+                    (CxxVector::element((code_lengths.as_pointer()).bind_lvalue(), (0_usize))),
+                    (br).clone(),
+                )
+            });
+        if (!(ok)) || (!({ BrunsliBitReaderIsHealthy_132((br).clone()) })) {
+            return false;
+        }
+        let counts: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::<[_]>::from([0_u16; 16])));
+        {
+            let mut i: usize = 0_usize;
+            'loop_: while (i < alphabet_size) {
+                'for_body: {
+                    (*counts.borrow_mut())[(CxxVector::element(
+                        (code_lengths.as_pointer()).bind_lvalue(),
+                        (i),
+                    )
+                    .read()) as usize]
+                        .prefix_inc();
+                }
+                i.prefix_inc();
+            }
+        }
+        ({
+            brunsli_Arena_brunsli_HuffmanCode_::reserve(
+                LvalueRef::bind((arena).clone()),
+                (alphabet_size).wrapping_add(376_usize),
+            )
+        });
+        let mut table_size: u32 = ({
+            BuildHuffmanTable_218(
+                ({ brunsli_Arena_brunsli_HuffmanCode_::data(LvalueRef::bind((arena).clone())) }),
+                (kHuffmanTableBits_21.with(|rc| *rc.borrow()) as usize),
+                (CxxVector::element((code_lengths.as_pointer()).bind_lvalue(), (0_usize))),
+                alphabet_size,
+                (counts.decay().offset(0)),
+            )
+        });
+        {
+            temporary!(__tmp_4: Value<Ptr< brunsli_HuffmanCode > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<Ptr< brunsli_HuffmanCode > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<CxxVector<brunsli_HuffmanCode> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            MoveAssignable::move_assign(
+                (field_ptr!(this, table_)).bind_lvalue(),
+                (temporary!(__tmp_3, {
+                    DefaultConstructible::default_constructor((__tmp_3.as_pointer()));
+                    let __pos: Value<RandomAccessIterator<brunsli_HuffmanCode>> = Rc::new(
+                        RefCell::new(CxxVector::end((__tmp_3.as_pointer()).bind_lvalue())),
+                    );
+                    CxxVector::insert_iterators(
+                        (__tmp_3.as_pointer()).bind_lvalue(),
+                        ParameterObject::bind(__pos.as_pointer()),
+                        (temporary!(
+                            __tmp_4 = Rc::new(RefCell::new(
+                                ({
+                                    brunsli_Arena_brunsli_HuffmanCode_::data(LvalueRef::bind(
+                                        (arena).clone(),
+                                    ))
+                                })
+                            ))
+                        ))
+                        .bind_parameter_object(),
+                        (temporary!(
+                            __tmp_5 = Rc::new(RefCell::new(
+                                ({
+                                    brunsli_Arena_brunsli_HuffmanCode_::data(LvalueRef::bind(
+                                        (arena).clone(),
+                                    ))
+                                })
+                                .offset((table_size) as isize)
+                            ))
+                        ))
+                        .bind_parameter_object(),
+                        |__dst, __src| {
+                            let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
+                            __return.write((*__arg0.upgrade().deref()));
+                        },
+                    );
+                }))
+                .bind_rvalue(),
+            )
+            .as_pointer()
+        };
+        return (table_size > 0_u32);
+    }
+}
+impl brunsli_HuffmanDecodingData {
+    pub fn ReadSymbol(this: LvalueRef<Const<Self>>, mut br: Ptr<brunsli_BrunsliBitReader>) -> u16 {
+        let this = this.as_pointer();
+        let mut n_bits: u32 = 0_u32;
+        let mut table: Ptr<brunsli_HuffmanCode> =
+            CxxVector::data_const((field_ptr!(this, table_)).bind_lvalue_const());
+        table += ({
+            BrunsliBitReaderGet_124((br).clone(), kHuffmanTableBits_21.with(|rc| *rc.borrow()))
+        });
+        n_bits = (table.with(|__s| __s.bits) as u32);
+        if (n_bits > kHuffmanTableBits_21.with(|rc| *rc.borrow())) {
+            ({
+                BrunsliBitReaderDrop_125((br).clone(), kHuffmanTableBits_21.with(|rc| *rc.borrow()))
+            });
+            n_bits = { (n_bits).wrapping_sub(kHuffmanTableBits_21.with(|rc| *rc.borrow())) };
+            table += (table.with(|__s| __s.value) as i32);
+            table += ({ BrunsliBitReaderGet_124((br).clone(), n_bits) });
+        }
+        ({ BrunsliBitReaderDrop_125((br).clone(), (table.with(|__s| __s.bits) as u32)) });
+        return table.with(|__s| __s.value);
+    }
+}
 thread_local!(
-    static huff_220: Value<Box<[brunsli_HuffmanCode]>> = Rc::new(RefCell::new(Box::new([
+    static huff_220: Value<Box<[brunsli_HuffmanCode]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         brunsli_HuffmanCode {
             bits: 2_u8,
             value: 0_u16,
@@ -9969,9 +11422,10 @@ pub fn BuildHuffmanTable_218(
     if (code_lengths_size > ((1_u32 << kMaxHuffmanBits_22.with(|rc| *rc.borrow())) as usize)) {
         return 0_u32;
     }
-    let sorted_storage: Value<Vec<u16>> =
-        Rc::new(RefCell::new(Vec::from_fn(code_lengths_size, |_| 0_u16)));
-    let mut sorted: Ptr<u16> = sorted_storage.decay();
+    object!(sorted_storage, (CxxVector<u16>), |sorted_storage| {
+        Constructor::constructor((sorted_storage.clone()), ((code_lengths_size),))
+    });
+    let mut sorted: Ptr<u16> = CxxVector::data((sorted_storage.as_pointer()).bind_lvalue());
     {
         let mut sum: u16 = 0_u16;
         len = 1_usize;
@@ -10041,11 +11495,11 @@ pub fn BuildHuffmanTable_218(
     'loop_: while (total_size != table_size) {
         {
             let mut __tmp_0 = { (table.offset((table_size) as isize)).to_any() };
-            __tmp_0.memcpy(
-                &(table.offset((0) as isize)).to_any(),
-                (table_size as usize).wrapping_mul((4usize as usize)),
+            (__tmp_0).memcpy(
+                &((table.offset((0) as isize)).to_any()),
+                ((table_size as usize).wrapping_mul((4usize as usize))),
             );
-            (__tmp_0).clone()
+            ((__tmp_0).clone())
         };
         table_size <<= 1;
     }
@@ -10097,6 +11551,18 @@ pub fn BuildHuffmanTable_218(
     }
     return (total_size as u32);
 }
+impl brunsli_internal_dec_OutputChunk {
+    pub fn constructor_1_1(this: Ptr<Self>, bytes: LvalueRef<Const<CxxVector<u8>>>) {
+        let bytes = bytes.as_pointer();
+        field!(this, next).write(Ptr::<u8>::null());
+        field!(this, len).write(CxxVector::size(((bytes).clone()).bind_lvalue_const()));
+        field!(this, buffer).write(None);
+        let mut src: AnyPtr =
+            (CxxVector::data_const(((bytes).clone()).bind_lvalue_const())).to_any();
+        field!(this, next).write(src.reinterpret_cast::<u8>());
+    }
+}
+impl brunsli_internal_dec_OutputChunk {}
 thread_local!(
     pub static kJpegPrecision_224: Value<i32> = Rc::new(RefCell::new(8));
 );
@@ -10114,52 +11580,59 @@ pub fn BitWriterInit_228(
     mut output_queue: Ptr<Vec<brunsli_internal_dec_OutputChunk>>,
 ) {
     field!(bw, output).write((output_queue).clone());
-    ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-            let __v: Value<brunsli_internal_dec_OutputChunk> =
-                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-            brunsli_internal_dec_OutputChunkImpl::construct_3(
-                &__v.as_pointer(),
-                kBitWriterChunkSize_225.with(|rc| *rc.borrow()),
+    {
+        temporary!(__tmp_0: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_0,
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __tmp_0.as_pointer(),
+                    kBitWriterChunkSize_225.with(|rc| *rc.borrow())
+                )
             );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        assign!(*field_ptr!(bw, chunk) = Moved(_arg0))
-    });
+            assign!(*field_ptr!(bw, chunk) = RvalueRef(__tmp_0))
+        })
+    };
     field!(bw, pos).write(0_usize);
     field!(bw, put_buffer).write(0_u64);
     field!(bw, put_bits).write(64);
     field!(bw, healthy).write(true);
-    let __rhs = bw.with(|__s| __s.chunk.buffer.clone()).as_pointer().decay();
+    let __rhs =
+        CxxVector::data(((bw.with(|__s| __s.chunk.buffer.clone())).as_pointer()).bind_lvalue());
     field!(bw, data).write(__rhs);
 }
 pub fn SwapBuffer_229(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
-        let mut __tmp_0 = {
+        let mut __tmp_1 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(field_ptr!(bw, chunk)));
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                    __v.as_pointer(),
+                    RvalueRef::bind(field_ptr!(bw, chunk)),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         bw.with(|__s| __s.output.clone())
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_0))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_1))
     };
-    ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-            let __v: Value<brunsli_internal_dec_OutputChunk> =
-                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-            brunsli_internal_dec_OutputChunkImpl::construct_3(
-                &__v.as_pointer(),
-                kBitWriterChunkSize_225.with(|rc| *rc.borrow()),
+    {
+        temporary!(__tmp_2: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_2,
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __tmp_2.as_pointer(),
+                    kBitWriterChunkSize_225.with(|rc| *rc.borrow())
+                )
             );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        assign!(*field_ptr!(bw, chunk) = Moved(_arg0))
-    });
-    let __rhs = bw.with(|__s| __s.chunk.buffer.clone()).as_pointer().decay();
+            assign!(*field_ptr!(bw, chunk) = RvalueRef(__tmp_2))
+        })
+    };
+    let __rhs =
+        CxxVector::data(((bw.with(|__s| __s.chunk.buffer.clone())).as_pointer()).bind_lvalue());
     field!(bw, data).write(__rhs);
     field!(bw, pos).write(0_usize);
 }
@@ -10350,40 +11823,42 @@ pub fn BitWriterFinish_236(mut bw: Ptr<brunsli_internal_dec_BitWriter>) {
     }
     field!(field!(bw, chunk), len).write(bw.with(|__s| __s.pos));
     {
-        let mut __tmp_1 = {
+        let mut __tmp_3 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(field_ptr!(bw, chunk)));
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                    __v.as_pointer(),
+                    RvalueRef::bind(field_ptr!(bw, chunk)),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         bw.with(|__s| __s.output.clone())
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_1))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_3))
     };
-    ({
-        let _arg0: Value<brunsli_internal_dec_OutputChunk> =
-            Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-        brunsli_internal_dec_OutputChunkImpl::construct_2(
-            &_arg0.as_pointer(),
-            Ptr::<u8>::null(),
-            0_usize,
-        );
-        assign!(*field_ptr!(bw, chunk) = Moved(_arg0))
-    });
+    {
+        temporary!(__tmp_4: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_4,
+                brunsli_internal_dec_OutputChunk::constructor_2(
+                    __tmp_4.as_pointer(),
+                    Ptr::<u8>::null(),
+                    0_usize
+                )
+            );
+            assign!(*field_ptr!(bw, chunk) = RvalueRef(__tmp_4))
+        })
+    };
     field!(bw, data).write(Ptr::<u8>::null());
     field!(bw, pos).write(0_usize);
 }
 pub fn DCTCodingStateInit_237(mut s: Ptr<brunsli_internal_dec_DCTCodingState>) {
     field!(s, eob_run_).write(0);
     field!(s, cur_ac_huff_).write(Ptr::<brunsli_HuffmanCodeTable>::null());
-    field!(s, refinement_bits_).with_mut(|__v: &mut Vec<u16>| __v.clear());
-    field!(s, refinement_bits_).with_mut(|__b0| {
-        if 64_usize > (*__b0).capacity() as usize {
-            let len_0 = (*__b0).len();
-            (*__b0).reserve_exact(64_usize - len_0 as usize);
-        }
-    });
+    CxxVector::clear((field_ptr!(s, refinement_bits_)).bind_lvalue());
+    CxxVector::reserve((field_ptr!(s, refinement_bits_)).bind_lvalue(), (64_usize));
     field!(s, refinement_bits_count_).write(0_usize);
 }
 pub fn Flush_238(
@@ -10420,7 +11895,8 @@ pub fn Flush_238(
                     WriteBits_233(
                         (bw).clone(),
                         16,
-                        ((vec_elem!(s, refinement_bits_, i).read()) as u64),
+                        ((CxxVector::element((field_ptr!(s, refinement_bits_)).bind_lvalue(), (i))
+                            .read()) as u64),
                     )
                 });
             }
@@ -10430,18 +11906,14 @@ pub fn Flush_238(
     let mut tail: usize = (s.with(|__s| __s.refinement_bits_count_) & 15_usize);
     if (tail != 0) {
         ({
-            WriteBits_233((bw).clone(), (tail as i32), {
-                (({
-                    let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
-                    field_ref!(s, refinement_bits_)
-                        .decay()
-                        .offset((__n) as isize)
-                }
-                .read()) as u64)
-            })
+            WriteBits_233(
+                (bw).clone(),
+                (tail as i32),
+                ((CxxVector::back((field_ptr!(s, refinement_bits_)).bind_lvalue()).read()) as u64),
+            )
         });
     }
-    field!(s, refinement_bits_).with_mut(|__v: &mut Vec<u16>| __v.clear());
+    CxxVector::clear((field_ptr!(s, refinement_bits_)).bind_lvalue());
     field!(s, refinement_bits_count_).write(0_usize);
 }
 pub fn BufferEndOfBand_239(
@@ -10472,69 +11944,67 @@ pub fn BufferEndOfBand_239(
         let mut tail: usize = (s.with(|__s| __s.refinement_bits_count_) & 15_usize);
         if (tail != 0) {
             let mut stuff_bits_count: usize = (({
-                let __tmp_2: Value<u64> = Rc::new(RefCell::new((new_bits_count as u64)));
-                let __tmp_3: Value<u64> =
-                    Rc::new(RefCell::new(((16_usize).wrapping_sub(tail) as u64)));
-                (if CppLess::less(&__tmp_2.as_pointer(), &__tmp_3.as_pointer()) {
-                    __tmp_2.as_pointer()
-                } else {
-                    __tmp_3.as_pointer()
+                temporary!(__tmp_6: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_7: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                {
+                    temporary!(__tmp_7 = Rc::new(RefCell::new((new_bits_count as u64))));
+                    (match (temporary!(
+                        __tmp_6 = Rc::new(RefCell::new(((16_usize).wrapping_sub(tail) as u64)))
+                    ),)
+                    {
+                        (__tmp_5,) => {
+                            if LessThanComparable::is_less(
+                                (__tmp_7.as_pointer()).clone().bind_lvalue_const(),
+                                ((__tmp_5).clone()).clone().bind_lvalue_const(),
+                            ) {
+                                (__tmp_7.as_pointer())
+                            } else {
+                                ((__tmp_5).clone())
+                            }
+                        }
+                    }
+                    .read())
                 }
-                .read())
             }) as usize);
             let mut stuff_bits: u16 =
                 ((new_bits >> ((new_bits_count).wrapping_sub(stuff_bits_count))) as u16);
             stuff_bits = {
                 ((stuff_bits as u32) & ((1_u32 << stuff_bits_count).wrapping_sub(1_u32))) as u16
             };
-            {
-                let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
-                field_ref!(s, refinement_bits_)
-                    .decay()
-                    .offset((__n) as isize)
-            }
-            .write({
-                (({
-                    ({
-                        (({
-                            let __n = (*s.upgrade().deref()).refinement_bits_.len() - 1;
-                            field_ref!(s, refinement_bits_)
-                                .decay()
-                                .offset((__n) as isize)
-                        }
-                        .read()) as i32)
-                    } << { stuff_bits_count })
-                } | { (stuff_bits as i32) }) as u16)
-            });
+            let __rhs = (({
+                ({
+                    ((CxxVector::back((field_ptr!(s, refinement_bits_)).bind_lvalue()).read())
+                        as i32)
+                } << { stuff_bits_count })
+            } | { (stuff_bits as i32) }) as u16);
+            CxxVector::back((field_ptr!(s, refinement_bits_)).bind_lvalue()).write(__rhs);
             new_bits_count = { (new_bits_count).wrapping_sub(stuff_bits_count) };
             field!(s, refinement_bits_count_).write({
                 (s.with(|__s| __s.refinement_bits_count_)).wrapping_add(stuff_bits_count)
             });
         }
         'loop_: while (new_bits_count >= 16_usize) {
-            ({
-                let __tmp_4: Value<u16> = Rc::new(RefCell::new(
+            CxxVector::push_back_rvalue(
+                (field_ptr!(s, refinement_bits_)).bind_lvalue(),
+                ((Rc::new(RefCell::new(
                     ((new_bits >> ((new_bits_count).wrapping_sub(16_usize))) as u16),
-                ));
-                MoveConstructible::push_moved(
-                    &field_ref!(s, refinement_bits_).as_pointer(),
-                    __tmp_4.as_pointer(),
-                )
-            });
+                )))
+                .as_pointer())
+                .bind_rvalue(),
+            );
             new_bits_count = { (new_bits_count).wrapping_sub(16_usize) };
             field!(s, refinement_bits_count_)
                 .write({ (s.with(|__s| __s.refinement_bits_count_)).wrapping_add(16_usize) });
         }
         if (new_bits_count != 0) {
-            ({
-                let __tmp_5: Value<u16> = Rc::new(RefCell::new(
+            CxxVector::push_back_rvalue(
+                (field_ptr!(s, refinement_bits_)).bind_lvalue(),
+                ((Rc::new(RefCell::new(
                     ((new_bits & (((1_u32 << new_bits_count).wrapping_sub(1_u32)) as u64)) as u16),
-                ));
-                MoveConstructible::push_moved(
-                    &field_ref!(s, refinement_bits_).as_pointer(),
-                    __tmp_5.as_pointer(),
-                )
-            });
+                )))
+                .as_pointer())
+                .bind_rvalue(),
+            );
             field!(s, refinement_bits_count_)
                 .write({ (s.with(|__s| __s.refinement_bits_count_)).wrapping_add(new_bits_count) });
         }
@@ -10550,9 +12020,10 @@ pub fn BufferEndOfBand_239(
     return true;
 }
 pub fn BuildHuffmanCodeTable_240(
-    huff: Ptr<brunsli_JPEGHuffmanCode>,
+    huff: LvalueRef<Const<brunsli_JPEGHuffmanCode>>,
     mut table: Ptr<brunsli_HuffmanCodeTable>,
 ) -> bool {
+    let huff = huff.as_pointer();
     let mut huff_code: [i32; 256] = [0_i32; 256];
     let mut huff_size: [u32; 257] = [0_u32; 257];
     let mut p: i32 = 0;
@@ -10599,103 +12070,137 @@ pub fn BuildHuffmanCodeTable_240(
     return true;
 }
 pub fn EncodeSOI_241(mut state: Ptr<brunsli_internal_dec_SerializationState>) -> bool {
-    field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __tmp_6: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_1(
-                    &__v.as_pointer(),
-                    Vec::from([255_u8, 216_u8]),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(__tmp_6.as_pointer()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
+    {
+        temporary!(__tmp_10: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_9: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
+            __v.push(
+                ({
+                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_8,
+                            brunsli_internal_dec_OutputChunk::constructor_4(
+                                __tmp_8.as_pointer(),
+                                ParameterObject::bind(temporary!(
+                                    __tmp_9 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        (temporary!(
+                                            __tmp_10 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                                255_u8, 216_u8,
+                                            ])))
+                                        )
+                                        .decay()),
+                                        2
+                                    )))
+                                ))
+                            )
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )
         })
-    });
+    };
     return true;
 }
 pub fn EncodeEOI_242(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
-    field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __tmp_7: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_1(
-                    &__v.as_pointer(),
-                    Vec::from([255_u8, 217_u8]),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(__tmp_7.as_pointer()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        })
-    });
+    let jpg = jpg.as_pointer();
     {
-        let mut __tmp_8 = {
+        temporary!(__tmp_13: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_12: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_11: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
+            __v.push(
+                ({
+                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_11,
+                            brunsli_internal_dec_OutputChunk::constructor_4(
+                                __tmp_11.as_pointer(),
+                                ParameterObject::bind(temporary!(
+                                    __tmp_12 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        (temporary!(
+                                            __tmp_13 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                                255_u8, 217_u8,
+                                            ])))
+                                        )
+                                        .decay()),
+                                        2
+                                    )))
+                                ))
+                            )
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )
+        })
+    };
+    {
+        let mut __tmp_14 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_4(
-                    &__v.as_pointer(),
-                    field_ref!(jpg, tail_data).as_pointer(),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_1_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(field_ptr!(jpg, tail_data)),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_8))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_14))
     };
     return true;
 }
 pub fn EncodeSOF_243(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut marker: u8,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     if ((marker as i32) <= 194) {
         field!(state, is_progressive).write(((marker as i32) == 194));
     }
-    let mut n_comps: usize = (*jpg.upgrade().deref()).components.len();
+    let mut n_comps: usize = CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const());
     let mut marker_len: usize = (8_usize).wrapping_add((3_usize).wrapping_mul(n_comps));
     {
-        let mut __tmp_9 = {
+        let mut __tmp_15 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_3(
-                    &__v.as_pointer(),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __v.as_pointer(),
                     (marker_len).wrapping_add(2_usize),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_9))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_15))
     };
-    let mut data: Ptr<u8> = ({
-        {
-            let __n = (*state.upgrade().deref()).output_queue.len() - 1;
-            field_ref!(state, output_queue)
-                .decay()
-                .offset((__n) as isize)
-        }
-        .with(|__s| __s.buffer.clone())
-    })
-    .as_pointer()
-    .decay();
+    let mut data: Ptr<u8> = CxxVector::data(
+        (({
+            {
+                let __n = ((*state.upgrade().deref()).output_queue).len() - 1;
+                field_ref!(state, output_queue)
+                    .decay()
+                    .offset((__n) as isize)
+            }
+            .with(|__s| __s.buffer.clone())
+        })
+        .as_pointer())
+        .bind_lvalue(),
+    );
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(marker);
@@ -10711,20 +12216,46 @@ pub fn EncodeSOF_243(
         let mut i: usize = 0_usize;
         'loop_: while (i < n_comps) {
             'for_body: {
-                elem!(data, pos.postfix_inc())
-                    .write((vec_elem!(jpg, components, i).with(|__s| __s.id) as u8));
                 elem!(data, pos.postfix_inc()).write(
-                    (({ (vec_elem!(jpg, components, i).with(|__s| __s.h_samp_factor) << 4_u32) }
-                        | { (vec_elem!(jpg, components, i).with(|__s| __s.v_samp_factor)) })
-                        as u8),
+                    (CxxVector::element_const(
+                        (field_ptr!(jpg, components)).bind_lvalue_const(),
+                        (i),
+                    )
+                    .with(|__s| __s.id) as u8),
                 );
-                let mut quant_idx: usize =
-                    (vec_elem!(jpg, components, i).with(|__s| __s.quant_idx) as usize);
-                if ({ quant_idx } >= { (*jpg.upgrade().deref()).quant.len() }) {
+                elem!(data, pos.postfix_inc()).write(
+                    (({
+                        (CxxVector::element_const(
+                            (field_ptr!(jpg, components)).bind_lvalue_const(),
+                            (i),
+                        )
+                        .with(|__s| __s.h_samp_factor)
+                            << 4_u32)
+                    } | {
+                        (CxxVector::element_const(
+                            (field_ptr!(jpg, components)).bind_lvalue_const(),
+                            (i),
+                        )
+                        .with(|__s| __s.v_samp_factor))
+                    }) as u8),
+                );
+                let mut quant_idx: usize = (CxxVector::element_const(
+                    (field_ptr!(jpg, components)).bind_lvalue_const(),
+                    (i),
+                )
+                .with(|__s| __s.quant_idx) as usize);
+                if ({ quant_idx } >= {
+                    CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const())
+                }) {
                     return false;
                 }
-                elem!(data, pos.postfix_inc())
-                    .write((vec_elem!(jpg, quant, quant_idx).with(|__s| __s.index) as u8));
+                elem!(data, pos.postfix_inc()).write(
+                    (CxxVector::element_const(
+                        (field_ptr!(jpg, quant)).bind_lvalue_const(),
+                        (quant_idx),
+                    )
+                    .with(|__s| __s.index) as u8),
+                );
             }
             i.prefix_inc();
         }
@@ -10732,38 +12263,42 @@ pub fn EncodeSOF_243(
     return true;
 }
 pub fn EncodeSOS_244(
-    jpg: Ptr<brunsli_JPEGData>,
-    scan_info: Ptr<brunsli_JPEGScanInfo>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
+    scan_info: LvalueRef<Const<brunsli_JPEGScanInfo>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
+    let scan_info = scan_info.as_pointer();
     let mut n_scans: usize = scan_info.with(|__s| __s.num_components);
     let mut marker_len: usize = (6_usize).wrapping_add((2_usize).wrapping_mul(n_scans));
     {
-        let mut __tmp_10 = {
+        let mut __tmp_16 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_3(
-                    &__v.as_pointer(),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __v.as_pointer(),
                     (marker_len).wrapping_add(2_usize),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_10))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_16))
     };
-    let mut data: Ptr<u8> = ({
-        {
-            let __n = (*state.upgrade().deref()).output_queue.len() - 1;
-            field_ref!(state, output_queue)
-                .decay()
-                .offset((__n) as isize)
-        }
-        .with(|__s| __s.buffer.clone())
-    })
-    .as_pointer()
-    .decay();
+    let mut data: Ptr<u8> = CxxVector::data(
+        (({
+            {
+                let __n = ((*state.upgrade().deref()).output_queue).len() - 1;
+                field_ref!(state, output_queue)
+                    .decay()
+                    .offset((__n) as isize)
+            }
+            .with(|__s| __s.buffer.clone())
+        })
+        .as_pointer())
+        .bind_lvalue(),
+    );
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(218_u8);
@@ -10777,13 +12312,16 @@ pub fn EncodeSOS_244(
                 let si: Ptr<brunsli_JPEGComponentScanInfo> =
                     field_ref!(scan_info, components).decay().offset(i);
                 if ({ (si.with(|__s| __s.comp_idx) as usize) } >= {
-                    (*jpg.upgrade().deref()).components.len()
+                    CxxVector::size((field_ptr!(jpg, components)).bind_lvalue_const())
                 }) {
                     return false;
                 }
                 elem!(data, pos.postfix_inc()).write(
-                    (vec_elem!(jpg, components, (si.with(|__s| __s.comp_idx) as usize))
-                        .with(|__s| __s.id) as u8),
+                    (CxxVector::element_const(
+                        (field_ptr!(jpg, components)).bind_lvalue_const(),
+                        (si.with(|__s| __s.comp_idx) as usize),
+                    )
+                    .with(|__s| __s.id) as u8),
                 );
                 elem!(data, pos.postfix_inc()).write(
                     (({ (si.with(|__s| __s.dc_tbl_idx) << 4_u32) } + {
@@ -10802,17 +12340,18 @@ pub fn EncodeSOS_244(
     return true;
 }
 pub fn EncodeDHT_245(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
-    let huffman_code: Ptr<Vec<brunsli_JPEGHuffmanCode>> =
-        field_ref!(jpg, huffman_code).as_pointer();
+    let jpg = jpg.as_pointer();
+    let huffman_code: Ptr<CxxVector<brunsli_JPEGHuffmanCode>> = field_ptr!(jpg, huffman_code);
     let mut marker_len: usize = 2_usize;
     {
         let mut i: usize = (state.with(|__s| __s.dht_index) as usize);
-        'loop_: while ({ i } < { (*huffman_code.upgrade().deref()).len() }) {
+        'loop_: while ({ i } < { CxxVector::size(((huffman_code).clone()).bind_lvalue_const()) }) {
             'for_body: {
-                let huff: Ptr<brunsli_JPEGHuffmanCode> = huffman_code.decay().offset(i);
+                let huff: Ptr<brunsli_JPEGHuffmanCode> =
+                    CxxVector::element_const(((huffman_code).clone()).bind_lvalue_const(), (i));
                 marker_len = {
                     (marker_len)
                         .wrapping_add((kJpegHuffmanMaxBitLength_7.with(|rc| *rc.borrow()) as usize))
@@ -10838,31 +12377,33 @@ pub fn EncodeDHT_245(
         }
     }
     {
-        let mut __tmp_11 = {
+        let mut __tmp_17 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_3(
-                    &__v.as_pointer(),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __v.as_pointer(),
                     (marker_len).wrapping_add(2_usize),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_11))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_17))
     };
-    let mut data: Ptr<u8> = ({
-        {
-            let __n = (*state.upgrade().deref()).output_queue.len() - 1;
-            field_ref!(state, output_queue)
-                .decay()
-                .offset((__n) as isize)
-        }
-        .with(|__s| __s.buffer.clone())
-    })
-    .as_pointer()
-    .decay();
+    let mut data: Ptr<u8> = CxxVector::data(
+        (({
+            {
+                let __n = ((*state.upgrade().deref()).output_queue).len() - 1;
+                field_ref!(state, output_queue)
+                    .decay()
+                    .offset((__n) as isize)
+            }
+            .with(|__s| __s.buffer.clone())
+        })
+        .as_pointer())
+        .bind_lvalue(),
+    );
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(196_u8);
@@ -10871,19 +12412,26 @@ pub fn EncodeDHT_245(
     'loop_: while true {
         let mut huffman_code_index: usize =
             (field!(state, dht_index).with_mut(|__v| __v.postfix_inc()) as usize);
-        if ({ huffman_code_index } >= { (*huffman_code.upgrade().deref()).len() }) {
+        if ({ huffman_code_index } >= {
+            CxxVector::size(((huffman_code).clone()).bind_lvalue_const())
+        }) {
             return false;
         }
-        let huff: Ptr<brunsli_JPEGHuffmanCode> = huffman_code.decay().offset(huffman_code_index);
+        let huff: Ptr<brunsli_JPEGHuffmanCode> = CxxVector::element_const(
+            ((huffman_code).clone()).bind_lvalue_const(),
+            (huffman_code_index),
+        );
         let mut index: usize = (huff.with(|__s| __s.slot_id) as usize);
         let mut huff_table: Ptr<brunsli_HuffmanCodeTable> = Ptr::<brunsli_HuffmanCodeTable>::null();
         if ((index & 16_usize) != 0) {
             index = { (index).wrapping_sub(16_usize) };
-            huff_table = (field_ref!(state, ac_huff_table).decay().offset(index));
+            huff_table =
+                (CxxVector::element((field_ptr!(state, ac_huff_table)).bind_lvalue(), (index)));
         } else {
-            huff_table = (field_ref!(state, dc_huff_table).decay().offset(index));
+            huff_table =
+                (CxxVector::element((field_ptr!(state, dc_huff_table)).bind_lvalue(), (index)));
         }
-        if !({ BuildHuffmanCodeTable_240((huff).clone(), (huff_table).clone()) }) {
+        if !({ BuildHuffmanCodeTable_240(LvalueRef::bind((huff).clone()), (huff_table).clone()) }) {
             return false;
         }
         let mut total_count: usize = 0_usize;
@@ -10938,15 +12486,17 @@ pub fn EncodeDHT_245(
     return true;
 }
 pub fn EncodeDQT_246(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     let mut marker_len: i32 = 2;
     {
         let mut i: usize = (state.with(|__s| __s.dqt_index) as usize);
-        'loop_: while ({ i } < { (*jpg.upgrade().deref()).quant.len() }) {
+        'loop_: while ({ i } < { CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const()) }) {
             'for_body: {
-                let table: Ptr<brunsli_JPEGQuantTable> = field_ref!(jpg, quant).decay().offset(i);
+                let table: Ptr<brunsli_JPEGQuantTable> =
+                    CxxVector::element_const((field_ptr!(jpg, quant)).bind_lvalue_const(), (i));
                 marker_len += (1
                     + ({
                         (if (table.with(|__s| __s.precision) != 0) {
@@ -10963,31 +12513,33 @@ pub fn EncodeDQT_246(
         }
     }
     {
-        let mut __tmp_12 = {
+        let mut __tmp_18 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_3(
-                    &__v.as_pointer(),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_3(
+                    __v.as_pointer(),
                     ((marker_len + 2) as usize),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_12))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_18))
     };
-    let mut data: Ptr<u8> = ({
-        {
-            let __n = (*state.upgrade().deref()).output_queue.len() - 1;
-            field_ref!(state, output_queue)
-                .decay()
-                .offset((__n) as isize)
-        }
-        .with(|__s| __s.buffer.clone())
-    })
-    .as_pointer()
-    .decay();
+    let mut data: Ptr<u8> = CxxVector::data(
+        (({
+            {
+                let __n = ((*state.upgrade().deref()).output_queue).len() - 1;
+                field_ref!(state, output_queue)
+                    .decay()
+                    .offset((__n) as isize)
+            }
+            .with(|__s| __s.buffer.clone())
+        })
+        .as_pointer())
+        .bind_lvalue(),
+    );
     let mut pos: usize = 0_usize;
     elem!(data, pos.postfix_inc()).write(255_u8);
     elem!(data, pos.postfix_inc()).write(219_u8);
@@ -10995,10 +12547,11 @@ pub fn EncodeDQT_246(
     elem!(data, pos.postfix_inc()).write((((marker_len as u32) & 255_u32) as u8));
     'loop_: while true {
         let mut idx: usize = (field!(state, dqt_index).with_mut(|__v| __v.postfix_inc()) as usize);
-        if ({ idx } >= { (*jpg.upgrade().deref()).quant.len() }) {
+        if ({ idx } >= { CxxVector::size((field_ptr!(jpg, quant)).bind_lvalue_const()) }) {
             return false;
         }
-        let table: Ptr<brunsli_JPEGQuantTable> = field_ref!(jpg, quant).decay().offset(idx);
+        let table: Ptr<brunsli_JPEGQuantTable> =
+            CxxVector::element_const((field_ptr!(jpg, quant)).bind_lvalue_const(), (idx));
         elem!(data, pos.postfix_inc()).write(
             (({ (table.with(|__s| __s.precision) << 4_u32) } + { table.with(|__s| __s.index) })
                 as u8),
@@ -11028,28 +12581,50 @@ pub fn EncodeDQT_246(
     return true;
 }
 pub fn EncodeDRI_247(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     field!(state, seen_dri_marker).write(true);
     object!(
         dri_marker,
-        brunsli_internal_dec_OutputChunk::construct_1(Vec::from([
-            255_u8,
-            221_u8,
-            0_u8,
-            4_u8,
-            ((jpg.with(|__s| __s.restart_interval) >> 8) as u8),
-            ((jpg.with(|__s| __s.restart_interval) & 255) as u8),
-        ]))
+        (brunsli_internal_dec_OutputChunk),
+        |dri_marker| {
+            temporary!(__tmp_20: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..6).map(|_| ZeroInitialization::zero_init()).collect())));
+            temporary!(__tmp_19: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            brunsli_internal_dec_OutputChunk::constructor_4(
+                dri_marker.clone(),
+                ParameterObject::bind(temporary!(
+                    __tmp_19 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        (temporary!(
+                            __tmp_20 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                255_u8,
+                                221_u8,
+                                0_u8,
+                                4_u8,
+                                ((jpg.with(|__s| __s.restart_interval) >> 8) as u8),
+                                ((jpg.with(|__s| __s.restart_interval) & 255) as u8),
+                            ])))
+                        )
+                        .decay()),
+                        6
+                    )))
+                )),
+            )
+        }
     );
     field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __v: Value<brunsli_internal_dec_OutputChunk> =
-                Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-            ConstructFrom::construct_from(&__v.as_pointer(), Moved(dri_marker.as_pointer()));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
+        __v.push(
+            ({
+                let __v: Value<brunsli_internal_dec_OutputChunk> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                    __v.as_pointer(),
+                    RvalueRef::bind(dri_marker.as_pointer()),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
+        )
     });
     return true;
 }
@@ -11057,151 +12632,209 @@ pub fn EncodeRestart_248(
     mut marker: u8,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
-    field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __tmp_13: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_1(
-                    &__v.as_pointer(),
-                    Vec::from([255_u8, marker]),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(__tmp_13.as_pointer()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
+    {
+        temporary!(__tmp_23: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_22: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
+            __v.push(
+                ({
+                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_21,
+                            brunsli_internal_dec_OutputChunk::constructor_4(
+                                __tmp_21.as_pointer(),
+                                ParameterObject::bind(temporary!(
+                                    __tmp_22 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        (temporary!(
+                                            __tmp_23 = Rc::new(RefCell::new(Box::<[_]>::from([
+                                                255_u8, marker,
+                                            ])))
+                                        )
+                                        .decay()),
+                                        2
+                                    )))
+                                ))
+                            )
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )
         })
-    });
+    };
     return true;
 }
 pub fn EncodeAPP_249(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut marker: u8,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     let mut app_index: usize =
         (field!(state, app_index).with_mut(|__v| __v.postfix_inc()) as usize);
-    if ({ app_index } >= { (*jpg.upgrade().deref()).app_data.len() }) {
+    if ({ app_index } >= { CxxVector::size((field_ptr!(jpg, app_data)).bind_lvalue_const()) }) {
         return false;
     }
-    field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __tmp_14: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_1(
-                    &__v.as_pointer(),
-                    Vec::from([255_u8]),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(__tmp_14.as_pointer()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        })
-    });
     {
-        let mut __tmp_15 = {
+        temporary!(__tmp_26: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_25: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_24: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
+            __v.push(
+                ({
+                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_24,
+                            brunsli_internal_dec_OutputChunk::constructor_4(
+                                __tmp_24.as_pointer(),
+                                ParameterObject::bind(temporary!(
+                                    __tmp_25 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        (temporary!(
+                                            __tmp_26 =
+                                                Rc::new(RefCell::new(Box::<[_]>::from([255_u8,])))
+                                        )
+                                        .decay()),
+                                        1
+                                    )))
+                                ))
+                            )
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )
+        })
+    };
+    {
+        let mut __tmp_27 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_4(
-                    &__v.as_pointer(),
-                    field_ref!(jpg, app_data).decay().offset(app_index),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_1_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(CxxVector::element_const(
+                        (field_ptr!(jpg, app_data)).bind_lvalue_const(),
+                        (app_index),
+                    )),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_15))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_27))
     };
     return true;
 }
 pub fn EncodeCOM_250(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     let mut com_index: usize =
         (field!(state, com_index).with_mut(|__v| __v.postfix_inc()) as usize);
-    if ({ com_index } >= { (*jpg.upgrade().deref()).com_data.len() }) {
+    if ({ com_index } >= { CxxVector::size((field_ptr!(jpg, com_data)).bind_lvalue_const()) }) {
         return false;
     }
-    field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-        __v.push({
-            let __tmp_16: Value<brunsli_internal_dec_OutputChunk> = Rc::new(RefCell::new({
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_1(
-                    &__v.as_pointer(),
-                    Vec::from([255_u8]),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }));
-            {
-                let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                ConstructFrom::construct_from(&__v.as_pointer(), Moved(__tmp_16.as_pointer()));
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        })
-    });
     {
-        let mut __tmp_17 = {
+        temporary!(__tmp_30: Value<Box<[ u8 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_29: Value<CxxInitializerList<u8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_28: Value<brunsli_internal_dec_OutputChunk > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        field!(state, output_queue).with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
+            __v.push(
+                ({
+                    let __v: Value<brunsli_internal_dec_OutputChunk> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                        __v.as_pointer(),
+                        RvalueRef::bind(temporary!(
+                            __tmp_28,
+                            brunsli_internal_dec_OutputChunk::constructor_4(
+                                __tmp_28.as_pointer(),
+                                ParameterObject::bind(temporary!(
+                                    __tmp_29 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                        (temporary!(
+                                            __tmp_30 =
+                                                Rc::new(RefCell::new(Box::<[_]>::from([255_u8,])))
+                                        )
+                                        .decay()),
+                                        1
+                                    )))
+                                ))
+                            )
+                        )),
+                    );
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                }),
+            )
+        })
+    };
+    {
+        let mut __tmp_31 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_4(
-                    &__v.as_pointer(),
-                    field_ref!(jpg, com_data).decay().offset(com_index),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_1_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(CxxVector::element_const(
+                        (field_ptr!(jpg, com_data)).bind_lvalue_const(),
+                        (com_index),
+                    )),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_17))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_31))
     };
     return true;
 }
 pub fn EncodeInterMarkerData_251(
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> bool {
+    let jpg = jpg.as_pointer();
     let mut index: usize = (field!(state, data_index).with_mut(|__v| __v.postfix_inc()) as usize);
-    if ({ index } >= { (*jpg.upgrade().deref()).inter_marker_data.len() }) {
+    if ({ index } >= { CxxVector::size((field_ptr!(jpg, inter_marker_data)).bind_lvalue_const()) })
+    {
         return false;
     }
     {
-        let mut __tmp_18 = {
+        let mut __tmp_32 = {
             {
                 let __v: Value<brunsli_internal_dec_OutputChunk> =
-                    Rc::new(RefCell::new(<brunsli_internal_dec_OutputChunk>::zero_init()));
-                brunsli_internal_dec_OutputChunkImpl::construct_4(
-                    &__v.as_pointer(),
-                    field_ref!(jpg, inter_marker_data).decay().offset(index),
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                brunsli_internal_dec_OutputChunk::constructor_1_1(
+                    __v.as_pointer(),
+                    LvalueRef::bind(CxxVector::element_const(
+                        (field_ptr!(jpg, inter_marker_data)).bind_lvalue_const(),
+                        (index),
+                    )),
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
         field!(state, output_queue)
-            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_18))
+            .with_mut(|__v: &mut Vec<brunsli_internal_dec_OutputChunk>| __v.push(__tmp_32))
     };
     return true;
 }
 pub fn EncodeDCTBlockSequential_252(
     mut coeffs: Ptr<i16>,
-    dc_huff: Ptr<brunsli_HuffmanCodeTable>,
-    ac_huff: Ptr<brunsli_HuffmanCodeTable>,
+    dc_huff: LvalueRef<Const<brunsli_HuffmanCodeTable>>,
+    ac_huff: LvalueRef<Const<brunsli_HuffmanCodeTable>>,
     mut num_zero_runs: i32,
     mut last_dc_coeff: Ptr<i16>,
     mut bw: Ptr<brunsli_internal_dec_BitWriter>,
 ) -> bool {
+    let dc_huff = dc_huff.as_pointer();
+    let ac_huff = ac_huff.as_pointer();
     let mut temp2: i16 = 0_i16;
     let mut temp: i16 = 0_i16;
     temp2 = (elem!(coeffs, 0).read());
@@ -11320,8 +12953,8 @@ pub fn EncodeDCTBlockSequential_252(
 }
 pub fn EncodeDCTBlockProgressive_253(
     mut coeffs: Ptr<i16>,
-    dc_huff: Ptr<brunsli_HuffmanCodeTable>,
-    ac_huff: Ptr<brunsli_HuffmanCodeTable>,
+    dc_huff: LvalueRef<Const<brunsli_HuffmanCodeTable>>,
+    ac_huff: LvalueRef<Const<brunsli_HuffmanCodeTable>>,
     mut Ss: i32,
     mut Se: i32,
     mut Al: i32,
@@ -11330,6 +12963,8 @@ pub fn EncodeDCTBlockProgressive_253(
     mut last_dc_coeff: Ptr<i16>,
     mut bw: Ptr<brunsli_internal_dec_BitWriter>,
 ) -> bool {
+    let dc_huff = dc_huff.as_pointer();
+    let ac_huff = ac_huff.as_pointer();
     let mut eob_run_allowed: bool = (Ss > 0);
     let mut temp2: i16 = 0_i16;
     let mut temp: i16 = 0_i16;
@@ -11470,13 +13105,14 @@ pub fn EncodeDCTBlockProgressive_253(
 }
 pub fn EncodeRefinementBits_254(
     mut coeffs: Ptr<i16>,
-    ac_huff: Ptr<brunsli_HuffmanCodeTable>,
+    ac_huff: LvalueRef<Const<brunsli_HuffmanCodeTable>>,
     mut Ss: i32,
     mut Se: i32,
     mut Al: i32,
     mut coding_state: Ptr<brunsli_internal_dec_DCTCodingState>,
     mut bw: Ptr<brunsli_internal_dec_BitWriter>,
 ) -> bool {
+    let ac_huff = ac_huff.as_pointer();
     let mut eob_run_allowed: bool = (Ss > 0);
     if (Ss == 0) {
         ({
@@ -11619,13 +13255,16 @@ pub fn EncodeRefinementBits_254(
     return true;
 }
 pub fn DoEncodeScan_255(
-    jpg: Ptr<brunsli_JPEGData>,
-    parsing_state: Ptr<brunsli_internal_dec_State>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
+    parsing_state: LvalueRef<Const<brunsli_internal_dec_State>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> brunsli_internal_dec_SerializationStatus {
-    let scan_info: Ptr<brunsli_JPEGScanInfo> = field_ref!(jpg, scan_info)
-        .decay()
-        .offset((state.with(|__s| __s.scan_index) as usize));
+    let jpg = jpg.as_pointer();
+    let parsing_state = parsing_state.as_pointer();
+    let scan_info: Ptr<brunsli_JPEGScanInfo> = CxxVector::element_const(
+        (field_ptr!(jpg, scan_info)).bind_lvalue_const(),
+        (state.with(|__s| __s.scan_index) as usize),
+    );
     let ss: Ptr<brunsli_internal_dec_EncodeScanState> = field_ptr!(state, scan_state);
     let mut restart_interval: i32 = if state.with(|__s| __s.seen_dri_marker) {
         jpg.with(|__s| __s.restart_interval)
@@ -11639,12 +13278,11 @@ pub fn DoEncodeScan_255(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.extra_zero_runs_pos) } < {
-                (*scan_info.upgrade().deref()).extra_zero_runs.len()
+                CxxVector::size((field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const())
             }) {
-                return vec_elem!(
-                    scan_info,
-                    extra_zero_runs,
-                    ss.with(|__s| __s.extra_zero_runs_pos)
+                return CxxVector::element_const(
+                    (field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const(),
+                    (ss.with(|__s| __s.extra_zero_runs_pos)),
                 )
                 .with(|__s| __s.block_idx);
             } else {
@@ -11660,12 +13298,11 @@ pub fn DoEncodeScan_255(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.next_reset_point_pos) } < {
-                (*scan_info.upgrade().deref()).reset_points.len()
+                CxxVector::size((field_ptr!(scan_info, reset_points)).bind_lvalue_const())
             }) {
-                return (vec_elem!(
-                    scan_info,
-                    reset_points,
-                    field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())
+                return (CxxVector::element_const(
+                    (field_ptr!(scan_info, reset_points)).bind_lvalue_const(),
+                    (field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())),
                 )
                 .read());
             } else {
@@ -11677,7 +13314,13 @@ pub fn DoEncodeScan_255(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
+        if !({
+            EncodeSOS_244(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((scan_info).clone()),
+                (state).clone(),
+            )
+        }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -11698,9 +13341,9 @@ pub fn DoEncodeScan_255(
         field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
-            let mut __tmp_19 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-            __tmp_19.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-            (__tmp_19).clone()
+            let mut __tmp_33 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
+            (__tmp_33).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+            ((__tmp_33).clone())
         };
         field!(ss, stage).write(brunsli_internal_dec_EncodeScanState_Stage_BODY);
     }
@@ -11719,7 +13362,8 @@ pub fn DoEncodeScan_255(
         'loop_: while true {}
     };
     let mut is_interleaved: bool = (scan_info.with(|__s| __s.num_components) > 1_usize);
-    let base_component: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components).decay().offset(
+    let base_component: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+        (field_ptr!(jpg, components)).bind_lvalue_const(),
         (elem!(field_ref!(scan_info, components).decay(), 0_usize).with(|__s| __s.comp_idx)
             as usize),
     );
@@ -11780,8 +13424,7 @@ pub fn DoEncodeScan_255(
         MCU_rows
     } else {
         ({
-            parsing_state
-                .with(|__s| __s.internal.clone())
+            (parsing_state.with(|__s| __s.internal.clone()))
                 .as_pointer()
                 .with(|__s| __s.ac_dc.next_mcu_y)
         } * { v_group })
@@ -11817,10 +13460,10 @@ pub fn DoEncodeScan_255(
                             };
                             field!(ss, restarts_to_go).write(restart_interval);
                             {
-                                let mut __tmp_20 =
+                                let mut __tmp_34 =
                                     { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-                                __tmp_20.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-                                (__tmp_20).clone()
+                                (__tmp_34).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+                                ((__tmp_34).clone())
                             };
                         }
                         {
@@ -11829,17 +13472,18 @@ pub fn DoEncodeScan_255(
                                 'for_body: {
                                     let si: Ptr<brunsli_JPEGComponentScanInfo> =
                                         field_ref!(scan_info, components).decay().offset(i);
-                                    let c: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components)
-                                        .decay()
-                                        .offset((si.with(|__s| __s.comp_idx) as usize));
-                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, dc_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.dc_tbl_idx) as usize));
-                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, ac_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.ac_tbl_idx) as usize));
+                                    let c: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+                                        (field_ptr!(jpg, components)).bind_lvalue_const(),
+                                        (si.with(|__s| __s.comp_idx) as usize),
+                                    );
+                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, dc_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.dc_tbl_idx) as usize),
+                                    );
+                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, ac_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.ac_tbl_idx) as usize),
+                                    );
                                     let mut n_blocks_y: i32 = if is_interleaved {
                                         c.with(|__s| __s.v_samp_factor)
                                     } else {
@@ -11900,11 +13544,15 @@ pub fn DoEncodeScan_255(
                                                                 })
                                                             }) {
                                                                 num_zero_runs =
-                                                                    vec_elem!(
-                                                                        scan_info,
-                                                                        extra_zero_runs,
-                                                                        ss.with(|__s| __s
-                                                                            .extra_zero_runs_pos)
+                                                                    CxxVector::element_const(
+                                                                        (field_ptr!(
+                                                                            scan_info,
+                                                                            extra_zero_runs
+                                                                        ))
+                                                                        .bind_lvalue_const(),
+                                                                        (ss.with(|__s| {
+                                                                            __s.extra_zero_runs_pos
+                                                                        })),
                                                                     )
                                                                     .with(|__s| {
                                                                         __s.num_extra_zero_runs
@@ -11926,18 +13574,22 @@ pub fn DoEncodeScan_255(
                                                                 .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
-                                                                (field_ref!(c, coeffs)
-                                                                    .decay()
-                                                                    .offset(
-                                                                        ((block_idx << 6) as usize),
-                                                                    ));
+                                                                (CxxVector::element_const(
+                                                                    (field_ptr!(c, coeffs))
+                                                                        .bind_lvalue_const(),
+                                                                    ((block_idx << 6) as usize),
+                                                                ));
                                                             let mut ok: bool = false;
                                                             {
                                                                 ok = ({
                                                                     EncodeDCTBlockSequential_252(
                                                                         (coeffs).clone(),
-                                                                        (dc_huff).clone(),
-                                                                        (ac_huff).clone(),
+                                                                        LvalueRef::bind(
+                                                                            (dc_huff).clone(),
+                                                                        ),
+                                                                        LvalueRef::bind(
+                                                                            (ac_huff).clone(),
+                                                                        ),
                                                                         num_zero_runs,
                                                                         array_field_ptr!(
                                                                             ss,
@@ -12011,13 +13663,16 @@ pub fn DoEncodeScan_255(
     return brunsli_internal_dec_SerializationStatus_DONE;
 }
 pub fn DoEncodeScan_256(
-    jpg: Ptr<brunsli_JPEGData>,
-    parsing_state: Ptr<brunsli_internal_dec_State>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
+    parsing_state: LvalueRef<Const<brunsli_internal_dec_State>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> brunsli_internal_dec_SerializationStatus {
-    let scan_info: Ptr<brunsli_JPEGScanInfo> = field_ref!(jpg, scan_info)
-        .decay()
-        .offset((state.with(|__s| __s.scan_index) as usize));
+    let jpg = jpg.as_pointer();
+    let parsing_state = parsing_state.as_pointer();
+    let scan_info: Ptr<brunsli_JPEGScanInfo> = CxxVector::element_const(
+        (field_ptr!(jpg, scan_info)).bind_lvalue_const(),
+        (state.with(|__s| __s.scan_index) as usize),
+    );
     let ss: Ptr<brunsli_internal_dec_EncodeScanState> = field_ptr!(state, scan_state);
     let mut restart_interval: i32 = if state.with(|__s| __s.seen_dri_marker) {
         jpg.with(|__s| __s.restart_interval)
@@ -12031,12 +13686,11 @@ pub fn DoEncodeScan_256(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.extra_zero_runs_pos) } < {
-                (*scan_info.upgrade().deref()).extra_zero_runs.len()
+                CxxVector::size((field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const())
             }) {
-                return vec_elem!(
-                    scan_info,
-                    extra_zero_runs,
-                    ss.with(|__s| __s.extra_zero_runs_pos)
+                return CxxVector::element_const(
+                    (field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const(),
+                    (ss.with(|__s| __s.extra_zero_runs_pos)),
                 )
                 .with(|__s| __s.block_idx);
             } else {
@@ -12052,12 +13706,11 @@ pub fn DoEncodeScan_256(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.next_reset_point_pos) } < {
-                (*scan_info.upgrade().deref()).reset_points.len()
+                CxxVector::size((field_ptr!(scan_info, reset_points)).bind_lvalue_const())
             }) {
-                return (vec_elem!(
-                    scan_info,
-                    reset_points,
-                    field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())
+                return (CxxVector::element_const(
+                    (field_ptr!(scan_info, reset_points)).bind_lvalue_const(),
+                    (field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())),
                 )
                 .read());
             } else {
@@ -12069,7 +13722,13 @@ pub fn DoEncodeScan_256(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
+        if !({
+            EncodeSOS_244(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((scan_info).clone()),
+                (state).clone(),
+            )
+        }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -12090,9 +13749,9 @@ pub fn DoEncodeScan_256(
         field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
-            let mut __tmp_21 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-            __tmp_21.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-            (__tmp_21).clone()
+            let mut __tmp_35 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
+            (__tmp_35).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+            ((__tmp_35).clone())
         };
         field!(ss, stage).write(brunsli_internal_dec_EncodeScanState_Stage_BODY);
     }
@@ -12111,7 +13770,8 @@ pub fn DoEncodeScan_256(
         'loop_: while true {}
     };
     let mut is_interleaved: bool = (scan_info.with(|__s| __s.num_components) > 1_usize);
-    let base_component: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components).decay().offset(
+    let base_component: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+        (field_ptr!(jpg, components)).bind_lvalue_const(),
         (elem!(field_ref!(scan_info, components).decay(), 0_usize).with(|__s| __s.comp_idx)
             as usize),
     );
@@ -12172,8 +13832,7 @@ pub fn DoEncodeScan_256(
         MCU_rows
     } else {
         ({
-            parsing_state
-                .with(|__s| __s.internal.clone())
+            (parsing_state.with(|__s| __s.internal.clone()))
                 .as_pointer()
                 .with(|__s| __s.ac_dc.next_mcu_y)
         } * { v_group })
@@ -12209,10 +13868,10 @@ pub fn DoEncodeScan_256(
                             };
                             field!(ss, restarts_to_go).write(restart_interval);
                             {
-                                let mut __tmp_22 =
+                                let mut __tmp_36 =
                                     { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-                                __tmp_22.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-                                (__tmp_22).clone()
+                                (__tmp_36).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+                                ((__tmp_36).clone())
                             };
                         }
                         {
@@ -12221,17 +13880,18 @@ pub fn DoEncodeScan_256(
                                 'for_body: {
                                     let si: Ptr<brunsli_JPEGComponentScanInfo> =
                                         field_ref!(scan_info, components).decay().offset(i);
-                                    let c: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components)
-                                        .decay()
-                                        .offset((si.with(|__s| __s.comp_idx) as usize));
-                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, dc_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.dc_tbl_idx) as usize));
-                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, ac_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.ac_tbl_idx) as usize));
+                                    let c: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+                                        (field_ptr!(jpg, components)).bind_lvalue_const(),
+                                        (si.with(|__s| __s.comp_idx) as usize),
+                                    );
+                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, dc_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.dc_tbl_idx) as usize),
+                                    );
+                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, ac_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.ac_tbl_idx) as usize),
+                                    );
                                     let mut n_blocks_y: i32 = if is_interleaved {
                                         c.with(|__s| __s.v_samp_factor)
                                     } else {
@@ -12292,11 +13952,15 @@ pub fn DoEncodeScan_256(
                                                                 })
                                                             }) {
                                                                 num_zero_runs =
-                                                                    vec_elem!(
-                                                                        scan_info,
-                                                                        extra_zero_runs,
-                                                                        ss.with(|__s| __s
-                                                                            .extra_zero_runs_pos)
+                                                                    CxxVector::element_const(
+                                                                        (field_ptr!(
+                                                                            scan_info,
+                                                                            extra_zero_runs
+                                                                        ))
+                                                                        .bind_lvalue_const(),
+                                                                        (ss.with(|__s| {
+                                                                            __s.extra_zero_runs_pos
+                                                                        })),
                                                                     )
                                                                     .with(|__s| {
                                                                         __s.num_extra_zero_runs
@@ -12318,16 +13982,16 @@ pub fn DoEncodeScan_256(
                                                                 .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
-                                                                (field_ref!(c, coeffs)
-                                                                    .decay()
-                                                                    .offset(
-                                                                        ((block_idx << 6) as usize),
-                                                                    ));
+                                                                (CxxVector::element_const(
+                                                                    (field_ptr!(c, coeffs))
+                                                                        .bind_lvalue_const(),
+                                                                    ((block_idx << 6) as usize),
+                                                                ));
                                                             let mut ok: bool = false;
                                                             {
                                                                 {
                                                                     ok = ({
-                                                                        EncodeDCTBlockProgressive_253 ( (coeffs ).clone() , (dc_huff ).clone() , (ac_huff ).clone() , Ss , Se , Al , num_zero_runs , (coding_state ).clone() , array_field_ptr!(ss , last_dc_coeff) . offset ( ( ( si.with(|__s| __s . comp_idx ) as i32 ) ) as isize ) , (bw ).clone() , )
+                                                                        EncodeDCTBlockProgressive_253 ( (coeffs ).clone() , LvalueRef ::bind ( (dc_huff ).clone() ) , LvalueRef ::bind ( (ac_huff ).clone() ) , Ss , Se , Al , num_zero_runs , (coding_state ).clone() , array_field_ptr!(ss , last_dc_coeff) . offset ( ( ( si.with(|__s| __s . comp_idx ) as i32 ) ) as isize ) , (bw ).clone() , )
                                                                     });
                                                                 }
                                                             }
@@ -12388,13 +14052,16 @@ pub fn DoEncodeScan_256(
     return brunsli_internal_dec_SerializationStatus_DONE;
 }
 pub fn DoEncodeScan_257(
-    jpg: Ptr<brunsli_JPEGData>,
-    parsing_state: Ptr<brunsli_internal_dec_State>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
+    parsing_state: LvalueRef<Const<brunsli_internal_dec_State>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> brunsli_internal_dec_SerializationStatus {
-    let scan_info: Ptr<brunsli_JPEGScanInfo> = field_ref!(jpg, scan_info)
-        .decay()
-        .offset((state.with(|__s| __s.scan_index) as usize));
+    let jpg = jpg.as_pointer();
+    let parsing_state = parsing_state.as_pointer();
+    let scan_info: Ptr<brunsli_JPEGScanInfo> = CxxVector::element_const(
+        (field_ptr!(jpg, scan_info)).bind_lvalue_const(),
+        (state.with(|__s| __s.scan_index) as usize),
+    );
     let ss: Ptr<brunsli_internal_dec_EncodeScanState> = field_ptr!(state, scan_state);
     let mut restart_interval: i32 = if state.with(|__s| __s.seen_dri_marker) {
         jpg.with(|__s| __s.restart_interval)
@@ -12408,12 +14075,11 @@ pub fn DoEncodeScan_257(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.extra_zero_runs_pos) } < {
-                (*scan_info.upgrade().deref()).extra_zero_runs.len()
+                CxxVector::size((field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const())
             }) {
-                return vec_elem!(
-                    scan_info,
-                    extra_zero_runs,
-                    ss.with(|__s| __s.extra_zero_runs_pos)
+                return CxxVector::element_const(
+                    (field_ptr!(scan_info, extra_zero_runs)).bind_lvalue_const(),
+                    (ss.with(|__s| __s.extra_zero_runs_pos)),
                 )
                 .with(|__s| __s.block_idx);
             } else {
@@ -12429,12 +14095,11 @@ pub fn DoEncodeScan_257(
         },
         || -> i32 {
             if ({ ss.with(|__s| __s.next_reset_point_pos) } < {
-                (*scan_info.upgrade().deref()).reset_points.len()
+                CxxVector::size((field_ptr!(scan_info, reset_points)).bind_lvalue_const())
             }) {
-                return (vec_elem!(
-                    scan_info,
-                    reset_points,
-                    field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())
+                return (CxxVector::element_const(
+                    (field_ptr!(scan_info, reset_points)).bind_lvalue_const(),
+                    (field!(ss, next_reset_point_pos).with_mut(|__v| __v.postfix_inc())),
                 )
                 .read());
             } else {
@@ -12446,7 +14111,13 @@ pub fn DoEncodeScan_257(
     if ((ss.with(|__s| __s.stage) as i32)
         == (brunsli_internal_dec_EncodeScanState_Stage_HEAD as i32))
     {
-        if !({ EncodeSOS_244((jpg).clone(), (scan_info).clone(), (state).clone()) }) {
+        if !({
+            EncodeSOS_244(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((scan_info).clone()),
+                (state).clone(),
+            )
+        }) {
             return brunsli_internal_dec_SerializationStatus_ERROR;
         }
         ({
@@ -12467,9 +14138,9 @@ pub fn DoEncodeScan_257(
         field!(ss, next_reset_point).write(__rhs);
         field!(ss, mcu_y).write(0);
         {
-            let mut __tmp_23 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-            __tmp_23.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-            (__tmp_23).clone()
+            let mut __tmp_37 = { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
+            (__tmp_37).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+            ((__tmp_37).clone())
         };
         field!(ss, stage).write(brunsli_internal_dec_EncodeScanState_Stage_BODY);
     }
@@ -12488,7 +14159,8 @@ pub fn DoEncodeScan_257(
         'loop_: while true {}
     };
     let mut is_interleaved: bool = (scan_info.with(|__s| __s.num_components) > 1_usize);
-    let base_component: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components).decay().offset(
+    let base_component: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+        (field_ptr!(jpg, components)).bind_lvalue_const(),
         (elem!(field_ref!(scan_info, components).decay(), 0_usize).with(|__s| __s.comp_idx)
             as usize),
     );
@@ -12549,8 +14221,7 @@ pub fn DoEncodeScan_257(
         MCU_rows
     } else {
         ({
-            parsing_state
-                .with(|__s| __s.internal.clone())
+            (parsing_state.with(|__s| __s.internal.clone()))
                 .as_pointer()
                 .with(|__s| __s.ac_dc.next_mcu_y)
         } * { v_group })
@@ -12586,10 +14257,10 @@ pub fn DoEncodeScan_257(
                             };
                             field!(ss, restarts_to_go).write(restart_interval);
                             {
-                                let mut __tmp_24 =
+                                let mut __tmp_38 =
                                     { (array_field_ptr!(ss, last_dc_coeff)).to_any() };
-                                __tmp_24.memset((0) as u8, ::std::mem::size_of::<[i16; 4]>());
-                                (__tmp_24).clone()
+                                (__tmp_38).memset((0) as u8, (::std::mem::size_of::<[i16; 4]>()));
+                                ((__tmp_38).clone())
                             };
                         }
                         {
@@ -12598,17 +14269,18 @@ pub fn DoEncodeScan_257(
                                 'for_body: {
                                     let si: Ptr<brunsli_JPEGComponentScanInfo> =
                                         field_ref!(scan_info, components).decay().offset(i);
-                                    let c: Ptr<brunsli_JPEGComponent> = field_ref!(jpg, components)
-                                        .decay()
-                                        .offset((si.with(|__s| __s.comp_idx) as usize));
-                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, dc_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.dc_tbl_idx) as usize));
-                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> =
-                                        field_ref!(state, ac_huff_table)
-                                            .decay()
-                                            .offset((si.with(|__s| __s.ac_tbl_idx) as usize));
+                                    let c: Ptr<brunsli_JPEGComponent> = CxxVector::element_const(
+                                        (field_ptr!(jpg, components)).bind_lvalue_const(),
+                                        (si.with(|__s| __s.comp_idx) as usize),
+                                    );
+                                    let dc_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, dc_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.dc_tbl_idx) as usize),
+                                    );
+                                    let ac_huff: Ptr<brunsli_HuffmanCodeTable> = CxxVector::element(
+                                        (field_ptr!(state, ac_huff_table)).bind_lvalue(),
+                                        (si.with(|__s| __s.ac_tbl_idx) as usize),
+                                    );
                                     let mut n_blocks_y: i32 = if is_interleaved {
                                         c.with(|__s| __s.v_samp_factor)
                                     } else {
@@ -12669,11 +14341,15 @@ pub fn DoEncodeScan_257(
                                                                 })
                                                             }) {
                                                                 num_zero_runs =
-                                                                    vec_elem!(
-                                                                        scan_info,
-                                                                        extra_zero_runs,
-                                                                        ss.with(|__s| __s
-                                                                            .extra_zero_runs_pos)
+                                                                    CxxVector::element_const(
+                                                                        (field_ptr!(
+                                                                            scan_info,
+                                                                            extra_zero_runs
+                                                                        ))
+                                                                        .bind_lvalue_const(),
+                                                                        (ss.with(|__s| {
+                                                                            __s.extra_zero_runs_pos
+                                                                        })),
                                                                     )
                                                                     .with(|__s| {
                                                                         __s.num_extra_zero_runs
@@ -12695,18 +14371,20 @@ pub fn DoEncodeScan_257(
                                                                 .write(__rhs);
                                                             }
                                                             let mut coeffs: Ptr<i16> =
-                                                                (field_ref!(c, coeffs)
-                                                                    .decay()
-                                                                    .offset(
-                                                                        ((block_idx << 6) as usize),
-                                                                    ));
+                                                                (CxxVector::element_const(
+                                                                    (field_ptr!(c, coeffs))
+                                                                        .bind_lvalue_const(),
+                                                                    ((block_idx << 6) as usize),
+                                                                ));
                                                             let mut ok: bool = false;
                                                             {
                                                                 {
                                                                     ok = ({
                                                                         EncodeRefinementBits_254(
                                                                             (coeffs).clone(),
-                                                                            (ac_huff).clone(),
+                                                                            LvalueRef::bind(
+                                                                                (ac_huff).clone(),
+                                                                            ),
                                                                             Ss,
                                                                             Se,
                                                                             Al,
@@ -12773,13 +14451,16 @@ pub fn DoEncodeScan_257(
     return brunsli_internal_dec_SerializationStatus_DONE;
 }
 pub fn EncodeScan_258(
-    jpg: Ptr<brunsli_JPEGData>,
-    parsing_state: Ptr<brunsli_internal_dec_State>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
+    parsing_state: LvalueRef<Const<brunsli_internal_dec_State>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
 ) -> brunsli_internal_dec_SerializationStatus {
-    let scan_info: Ptr<brunsli_JPEGScanInfo> = field_ref!(jpg, scan_info)
-        .decay()
-        .offset((state.with(|__s| __s.scan_index) as usize));
+    let jpg = jpg.as_pointer();
+    let parsing_state = parsing_state.as_pointer();
+    let scan_info: Ptr<brunsli_JPEGScanInfo> = CxxVector::element_const(
+        (field_ptr!(jpg, scan_info)).bind_lvalue_const(),
+        (state.with(|__s| __s.scan_index) as usize),
+    );
     let mut is_progressive: bool = state.with(|__s| __s.is_progressive);
     let mut Al: i32 = if is_progressive {
         scan_info.with(|__s| __s.Al)
@@ -12804,20 +14485,40 @@ pub fn EncodeScan_258(
     let mut need_sequential: bool =
         (!(is_progressive)) || ((((Ah == 0) && (Al == 0)) && (Ss == 0)) && (Se == 63));
     if need_sequential {
-        return ({ DoEncodeScan_255((jpg).clone(), (parsing_state).clone(), state) });
+        return ({
+            DoEncodeScan_255(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((parsing_state).clone()),
+                state,
+            )
+        });
     } else if (Ah == 0) {
-        return ({ DoEncodeScan_256((jpg).clone(), (parsing_state).clone(), state) });
+        return ({
+            DoEncodeScan_256(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((parsing_state).clone()),
+                state,
+            )
+        });
     } else {
-        return ({ DoEncodeScan_257((jpg).clone(), (parsing_state).clone(), state) });
+        return ({
+            DoEncodeScan_257(
+                LvalueRef::bind((jpg).clone()),
+                LvalueRef::bind((parsing_state).clone()),
+                state,
+            )
+        });
     }
     panic!("ub: non-void function does not return a value")
 }
 pub fn SerializeSection_259(
     mut marker: u8,
-    parsing_state: Ptr<brunsli_internal_dec_State>,
+    parsing_state: LvalueRef<Const<brunsli_internal_dec_State>>,
     mut state: Ptr<brunsli_internal_dec_SerializationState>,
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
 ) -> brunsli_internal_dec_SerializationStatus {
+    let parsing_state = parsing_state.as_pointer();
+    let jpg = jpg.as_pointer();
     let to_status: Value<FnPtr<fn(bool) -> brunsli_internal_dec_SerializationStatus>> =
         Rc::new(RefCell::new(FnPtr::<
             fn(bool) -> brunsli_internal_dec_SerializationStatus,
@@ -12836,11 +14537,15 @@ pub fn SerializeSection_259(
         match { (marker as i32) } {
             __v if __v == 192 || __v == 193 || __v == 194 || __v == 201 || __v == 202 => {
                 return ({
-                    (*to_status.borrow()).call(({ EncodeSOF_243((jpg).clone(), marker, state) }))
+                    (*to_status.borrow())
+                        .call(({ EncodeSOF_243(LvalueRef::bind((jpg).clone()), marker, state) }))
                 });
             }
             __v if __v == 196 => {
-                return ({ (*to_status.borrow()).call(({ EncodeDHT_245((jpg).clone(), state) })) });
+                return ({
+                    (*to_status.borrow())
+                        .call(({ EncodeDHT_245(LvalueRef::bind((jpg).clone()), state) }))
+                });
             }
             __v if __v == 208
                 || __v == 209
@@ -12854,16 +14559,31 @@ pub fn SerializeSection_259(
                 return ({ (*to_status.borrow()).call(({ EncodeRestart_248(marker, state) })) });
             }
             __v if __v == 217 => {
-                return ({ (*to_status.borrow()).call(({ EncodeEOI_242((jpg).clone(), state) })) });
+                return ({
+                    (*to_status.borrow())
+                        .call(({ EncodeEOI_242(LvalueRef::bind((jpg).clone()), state) }))
+                });
             }
             __v if __v == 218 => {
-                return ({ EncodeScan_258((jpg).clone(), (parsing_state).clone(), state) });
+                return ({
+                    EncodeScan_258(
+                        LvalueRef::bind((jpg).clone()),
+                        LvalueRef::bind((parsing_state).clone()),
+                        state,
+                    )
+                });
             }
             __v if __v == 219 => {
-                return ({ (*to_status.borrow()).call(({ EncodeDQT_246((jpg).clone(), state) })) });
+                return ({
+                    (*to_status.borrow())
+                        .call(({ EncodeDQT_246(LvalueRef::bind((jpg).clone()), state) }))
+                });
             }
             __v if __v == 221 => {
-                return ({ (*to_status.borrow()).call(({ EncodeDRI_247((jpg).clone(), state) })) });
+                return ({
+                    (*to_status.borrow())
+                        .call(({ EncodeDRI_247(LvalueRef::bind((jpg).clone()), state) }))
+                });
             }
             __v if __v == 224
                 || __v == 225
@@ -12883,16 +14603,21 @@ pub fn SerializeSection_259(
                 || __v == 239 =>
             {
                 return ({
-                    (*to_status.borrow()).call(({ EncodeAPP_249((jpg).clone(), marker, state) }))
+                    (*to_status.borrow())
+                        .call(({ EncodeAPP_249(LvalueRef::bind((jpg).clone()), marker, state) }))
                 });
             }
             __v if __v == 254 => {
-                return ({ (*to_status.borrow()).call(({ EncodeCOM_250((jpg).clone(), state) })) });
+                return ({
+                    (*to_status.borrow())
+                        .call(({ EncodeCOM_250(LvalueRef::bind((jpg).clone()), state) }))
+                });
             }
             __v if __v == 255 => {
                 return ({
-                    (*to_status.borrow())
-                        .call(({ EncodeInterMarkerData_251((jpg).clone(), state) }))
+                    (*to_status.borrow()).call(
+                        ({ EncodeInterMarkerData_251(LvalueRef::bind((jpg).clone()), state) }),
+                    )
                 });
             }
             _ => {
@@ -12912,21 +14637,28 @@ pub fn PushOutput_260(
             return;
         }
         let chunk: Ptr<brunsli_internal_dec_OutputChunk> = in_.decay();
-        let mut to_copy: usize = (({
-            let __tmp_25: Value<u64> = Rc::new(RefCell::new((chunk.with(|__s| __s.len) as u64)));
-            let __tmp_26: Value<u64> = Rc::new(RefCell::new(((available_out.read()) as u64)));
-            (if CppLess::less(&__tmp_25.as_pointer(), &__tmp_26.as_pointer()) {
-                __tmp_25.as_pointer()
-            } else {
-                __tmp_26.as_pointer()
-            }
-            .read())
-        }) as usize);
+        let mut to_copy: usize = {
+            temporary!(__tmp_39: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_40: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (({
+                temporary!(__tmp_39 = Rc::new(RefCell::new((chunk.with(|__s| __s.len) as u64))));
+                temporary!(__tmp_40 = Rc::new(RefCell::new(((available_out.read()) as u64))));
+                (if LessThanComparable::is_less(
+                    (__tmp_39.as_pointer()).clone().bind_lvalue_const(),
+                    (__tmp_40.as_pointer()).clone().bind_lvalue_const(),
+                ) {
+                    (__tmp_39.as_pointer())
+                } else {
+                    (__tmp_40.as_pointer())
+                }
+                .read())
+            }) as usize)
+        };
         if (to_copy > 0_usize) {
             {
-                let mut __tmp_27 = { (next_out.read()).to_any() };
-                __tmp_27.memcpy(&(chunk.with(|__s| __s.next.clone())).to_any(), to_copy);
-                (__tmp_27).clone()
+                let mut __tmp_41 = { (next_out.read()).to_any() };
+                (__tmp_41).memcpy(&((chunk.with(|__s| __s.next.clone())).to_any()), (to_copy));
+                ((__tmp_41).clone())
             };
             {
                 let _ptr = next_out.clone();
@@ -12944,18 +14676,26 @@ pub fn PushOutput_260(
         }
     }
 }
-pub fn WriteJpeg_261(jpg: Ptr<brunsli_JPEGData>, out: brunsli_JPEGOutput) -> bool {
+pub fn WriteJpeg_261(jpg: LvalueRef<Const<brunsli_JPEGData>>, out: brunsli_JPEGOutput) -> bool {
+    let jpg = jpg.as_pointer();
     let out: Value<brunsli_JPEGOutput> = Rc::new(RefCell::new(out));
-    object!(state, brunsli_internal_dec_State);
+    object!(state, brunsli_internal_dec_State::constructor_1());
     (*state.borrow_mut()).stage = brunsli_internal_dec_Stage_DONE;
-    let buffer: Value<Vec<u8>> = Rc::new(RefCell::new(Vec::from_fn(16384_usize, |_| 0_u8)));
+    object!(buffer, (CxxVector<u8>), |buffer| Constructor::constructor(
+        (buffer.clone()),
+        ((16384_usize),)
+    ));
     'loop_: while true {
-        let next_out: Value<Ptr<u8>> = Rc::new(RefCell::new(buffer.decay()));
-        let available_out: Value<usize> = Rc::new(RefCell::new((*buffer.borrow()).len()));
+        let next_out: Value<Ptr<u8>> = Rc::new(RefCell::new(CxxVector::data(
+            (buffer.as_pointer()).bind_lvalue(),
+        )));
+        let available_out: Value<usize> = Rc::new(RefCell::new(CxxVector::size(
+            (buffer.as_pointer()).bind_lvalue_const(),
+        )));
         let mut status: brunsli_internal_dec_SerializationStatus = ({
             SerializeJpeg_206(
                 (state.as_pointer()),
-                (jpg).clone(),
+                LvalueRef::bind((jpg).clone()),
                 (available_out.as_pointer()),
                 (next_out.as_pointer()),
             )
@@ -12965,10 +14705,16 @@ pub fn WriteJpeg_261(jpg: Ptr<brunsli_JPEGData>, out: brunsli_JPEGOutput) -> boo
         {
             return false;
         }
-        let mut to_write: usize = (((*buffer.borrow()).len() as u64)
-            .wrapping_sub(((*available_out.borrow()) as u64))
-            as usize);
-        if !({ brunsli_JPEGOutputImpl::Write(&out.as_pointer(), buffer.decay(), to_write) }) {
+        let mut to_write: usize =
+            ((CxxVector::size((buffer.as_pointer()).bind_lvalue_const()) as u64)
+                .wrapping_sub(((*available_out.borrow()) as u64)) as usize);
+        if !({
+            brunsli_JPEGOutput::Write(
+                LvalueRef::bind(out.as_pointer()),
+                CxxVector::data((buffer.as_pointer()).bind_lvalue()),
+                to_write,
+            )
+        }) {
             return false;
         }
         if (status == brunsli_internal_dec_SerializationStatus_DONE) {
@@ -12979,14 +14725,15 @@ pub fn WriteJpeg_261(jpg: Ptr<brunsli_JPEGData>, out: brunsli_JPEGOutput) -> boo
 }
 pub fn SerializeJpeg_206(
     mut state: Ptr<brunsli_internal_dec_State>,
-    jpg: Ptr<brunsli_JPEGData>,
+    jpg: LvalueRef<Const<brunsli_JPEGData>>,
     available_out: Ptr<usize>,
     next_out: Ptr<Ptr<u8>>,
 ) -> brunsli_internal_dec_SerializationStatus {
+    let jpg = jpg.as_pointer();
     let available_out: Value<Ptr<usize>> = Rc::new(RefCell::new(available_out));
     let next_out: Value<Ptr<Ptr<u8>>> = Rc::new(RefCell::new(next_out));
     let ss: Ptr<brunsli_internal_dec_SerializationState> = field_ptr!(
-        state.with(|__s| __s.internal.clone()).as_pointer(),
+        (state.with(|__s| __s.internal.clone())).as_pointer(),
         serialization
     );
     let maybe_push_output: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
@@ -13041,14 +14788,12 @@ pub fn SerializeJpeg_206(
                             break;
                         }
                         {
-                            let mut __tmp_28 = {
+                            let mut __tmp_42 = {
                                 {
                                     let __v: Value<brunsli_internal_dec_OutputChunk> =
-                                        Rc::new(RefCell::new(
-                                            <brunsli_internal_dec_OutputChunk>::zero_init(),
-                                        ));
-                                    brunsli_internal_dec_OutputChunkImpl::construct_2(
-                                        &__v.as_pointer(),
+                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                    brunsli_internal_dec_OutputChunk::constructor_2(
+                                        __v.as_pointer(),
                                         jpg.with(|__s| __s.original_jpg.clone()),
                                         jpg.with(|__s| __s.original_jpg_size),
                                     );
@@ -13057,7 +14802,7 @@ pub fn SerializeJpeg_206(
                             };
                             field!(ss, output_queue).with_mut(
                                 |__v: &mut Vec<brunsli_internal_dec_OutputChunk>| {
-                                    __v.push(__tmp_28)
+                                    __v.push(__tmp_42)
                                 },
                             )
                         };
@@ -13071,33 +14816,27 @@ pub fn SerializeJpeg_206(
                             .write(brunsli_internal_dec_SerializationState_Stage_ERROR);
                         break;
                     }
-                    if (*jpg.upgrade().deref()).marker_order.is_empty() {
+                    if CxxVector::empty((field_ptr!(jpg, marker_order)).bind_lvalue_const()) {
                         field!(ss, stage)
                             .write(brunsli_internal_dec_SerializationState_Stage_ERROR);
                         break;
                     }
-                    field!(ss, dc_huff_table).with_mut(
-                        |__v: &mut Vec<brunsli_HuffmanCodeTable>| {
-                            __v.resize_with(
-                                (kMaxHuffmanTables_6.with(|rc| *rc.borrow()) as usize),
-                                || <brunsli_HuffmanCodeTable>::default(),
-                            )
-                        },
+                    CxxVector::resize(
+                        (field_ptr!(ss, dc_huff_table)).bind_lvalue(),
+                        (kMaxHuffmanTables_6.with(|rc| *rc.borrow()) as usize),
                     );
-                    field!(ss, ac_huff_table).with_mut(
-                        |__v: &mut Vec<brunsli_HuffmanCodeTable>| {
-                            __v.resize_with(
-                                (kMaxHuffmanTables_6.with(|rc| *rc.borrow()) as usize),
-                                || <brunsli_HuffmanCodeTable>::default(),
-                            )
-                        },
+                    CxxVector::resize(
+                        (field_ptr!(ss, ac_huff_table)).bind_lvalue(),
+                        (kMaxHuffmanTables_6.with(|rc| *rc.borrow()) as usize),
                     );
                     if jpg.with(|__s| __s.has_zero_padding_bit) {
-                        field!(ss, pad_bits).write(field_ref!(jpg, padding_bits).decay());
-                        field!(ss, pad_bits_end).write({
-                            ss.with(|__s| __s.pad_bits.clone())
-                                .offset(((*jpg.upgrade().deref()).padding_bits.len()) as isize)
-                        });
+                        field!(ss, pad_bits).write(CxxVector::data_const(
+                            (field_ptr!(jpg, padding_bits)).bind_lvalue_const(),
+                        ));
+                        field!(ss, pad_bits_end).write(ss.with(|__s| __s.pad_bits.clone()).offset(
+                            (CxxVector::size((field_ptr!(jpg, padding_bits)).bind_lvalue_const()))
+                                as isize,
+                        ));
                     }
                     ({ EncodeSOI_241((ss).clone()) });
                     ({ (*maybe_push_output.borrow()).call() });
@@ -13111,15 +14850,23 @@ pub fn SerializeJpeg_206(
             {
                 {
                     if ({ ss.with(|__s| __s.section_index) } >= {
-                        (*jpg.upgrade().deref()).marker_order.len()
+                        CxxVector::size((field_ptr!(jpg, marker_order)).bind_lvalue_const())
                     }) {
                         field!(ss, stage).write(brunsli_internal_dec_SerializationState_Stage_DONE);
                         break;
                     }
-                    let mut marker: u8 =
-                        (vec_elem!(jpg, marker_order, ss.with(|__s| __s.section_index)).read());
+                    let mut marker: u8 = (CxxVector::element_const(
+                        (field_ptr!(jpg, marker_order)).bind_lvalue_const(),
+                        (ss.with(|__s| __s.section_index)),
+                    )
+                    .read());
                     let mut status: brunsli_internal_dec_SerializationStatus = ({
-                        SerializeSection_259(marker, (state).clone(), (ss).clone(), (jpg).clone())
+                        SerializeSection_259(
+                            marker,
+                            LvalueRef::bind((state).clone()),
+                            (ss).clone(),
+                            LvalueRef::bind((jpg).clone()),
+                        )
                     });
                     if (status == brunsli_internal_dec_SerializationStatus_ERROR) {
                         {}
@@ -13153,7 +14900,7 @@ pub fn SerializeJpeg_206(
             }
             __v if __v == (brunsli_internal_dec_SerializationState_Stage_DONE as i32) => {
                 {
-                    if !((*ss.upgrade().deref()).output_queue.is_empty()) {
+                    if !(((*ss.upgrade().deref()).output_queue).is_empty()) {
                         return brunsli_internal_dec_SerializationStatus_NEEDS_MORE_OUTPUT;
                     } else {
                         return brunsli_internal_dec_SerializationStatus_DONE;
@@ -13167,65 +14914,72 @@ pub fn SerializeJpeg_206(
     }
     panic!("ub: non-void function does not return a value")
 }
-impl DefaultConstructible for brunsli_internal_dec_State {
-    fn default_constructor(this: &Ptr<Self>) {
-        field!((*this), stage).write(brunsli_internal_dec_Stage_SIGNATURE);
-        field!((*this), tags_met).write(0_u32);
-        field!((*this), skip_tags).write(0_u32);
-        field!((*this), data).write(Ptr::<u8>::null());
-        field!((*this), len).write(0_usize);
-        field!((*this), pos).write(0_usize);
-        field!((*this), context_map).write(Ptr::<u8>::null());
-        field!((*this), entropy_codes).write(Ptr::<brunsli_ANSDecodingData>::null());
-        field!((*this), use_legacy_context_model).write(false);
-        field!((*this), is_storage_allocated).write(false);
-        field!((*this), meta).write(Vec::new());
-        field!((*this), internal).write(
-            {
+impl brunsli_internal_dec_State {
+    pub fn constructor_1(this: Ptr<Self>) {
+        field!(this, stage).write(brunsli_internal_dec_Stage_SIGNATURE);
+        field!(this, tags_met).write(0_u32);
+        field!(this, skip_tags).write(0_u32);
+        field!(this, data).write(Ptr::<u8>::null());
+        field!(this, len).write(0_usize);
+        field!(this, pos).write(0_usize);
+        field!(this, context_map).write(Ptr::<u8>::null());
+        field!(this, entropy_codes).write(Ptr::<brunsli_ANSDecodingData>::null());
+        field!(this, use_legacy_context_model).write(false);
+        field!(this, is_storage_allocated).write(false);
+        DefaultConstructible::default_constructor((field_ptr!(this, meta)));
+        field!(this, internal).write(
+            ({
                 let __p = Ptr::alloc(<brunsli_internal_dec_InternalState>::zero_init());
-                DefaultConstructible::default_constructor(&__p);
+                brunsli_internal_dec_InternalState::constructor_1(__p.clone());
                 __p
-            }
+            })
             .to_owned_opt(),
         );
     }
-}
-impl MoveConstructible for brunsli_internal_dec_State {
-    fn move_constructor(this: &Ptr<Self>, _a0: Ptr<brunsli_internal_dec_State>) {
-        field!((*this), stage).write({ (*_a0.upgrade().deref()).stage });
-        field!((*this), tags_met).write({ (*_a0.upgrade().deref()).tags_met });
-        field!((*this), skip_tags).write({ (*_a0.upgrade().deref()).skip_tags });
-        field!((*this), data).write({ (*_a0.upgrade().deref()).data.clone() });
-        field!((*this), len).write({ (*_a0.upgrade().deref()).len });
-        field!((*this), pos).write({ (*_a0.upgrade().deref()).pos });
-        field!((*this), context_map).write({ (*_a0.upgrade().deref()).context_map.clone() });
-        field!((*this), entropy_codes).write({ (*_a0.upgrade().deref()).entropy_codes.clone() });
-        field!((*this), use_legacy_context_model)
+    pub fn constructor_2(this: Ptr<Self>, _a0: RvalueRef<brunsli_internal_dec_State>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, stage).write({ (*_a0.upgrade().deref()).stage });
+        field!(this, tags_met).write({ (*_a0.upgrade().deref()).tags_met });
+        field!(this, skip_tags).write({ (*_a0.upgrade().deref()).skip_tags });
+        field!(this, data).write({ (*_a0.upgrade().deref()).data.clone() });
+        field!(this, len).write({ (*_a0.upgrade().deref()).len });
+        field!(this, pos).write({ (*_a0.upgrade().deref()).pos });
+        field!(this, context_map).write({ (*_a0.upgrade().deref()).context_map.clone() });
+        field!(this, entropy_codes).write({ (*_a0.upgrade().deref()).entropy_codes.clone() });
+        field!(this, use_legacy_context_model)
             .write({ (*_a0.upgrade().deref()).use_legacy_context_model });
-        field!((*this), is_storage_allocated)
-            .write({ (*_a0.upgrade().deref()).is_storage_allocated });
-        field!((*this), meta).write(field!(_a0, meta).with_mut(std::mem::take));
-        field!((*this), internal)
+        field!(this, is_storage_allocated).write({ (*_a0.upgrade().deref()).is_storage_allocated });
+        MoveConstructible::move_constructor(
+            (field_ptr!(this, meta)),
+            (field_ptr!(_a0, meta)).bind_rvalue(),
+        );
+        field!(this, internal)
             .write(field!(_a0, internal).with_mut(
                 |__v: &mut Option<Value<brunsli_internal_dec_InternalState>>| __v.take(),
             ));
     }
 }
+impl brunsli_internal_dec_State {}
+impl brunsli_internal_dec_State {}
 impl Destructible for brunsli_internal_dec_State {
-    fn destroy(this: &Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, internal)));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, meta)));
+    }
 }
 impl Destructible for brunsli_internal_dec_MetadataState {
-    fn destroy(this: &Ptr<Self>) {
-        if !(((*this).with(|__s| __s.brotli.clone())).is_null()) {
-            BrotliDecoderDestroyInstance((*this).with(|__s| __s.brotli.clone()));
-            field!((*this), brotli).write(Ptr::null());
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+        if !((this.with(|__s| __s.brotli.clone())).is_null()) {
+            BrotliDecoderDestroyInstance((this.with(|__s| __s.brotli.clone())));
+            field!(this, brotli).write(Ptr::null());
         }
     }
 }
 pub fn HasSection_194(mut state: Ptr<brunsli_internal_dec_State>, mut tag: u32) -> bool {
     return (({
-        state
-            .with(|__s| __s.internal.clone())
+        (state.with(|__s| __s.internal.clone()))
             .as_pointer()
             .with(|__s| __s.section.tags_met)
     } & { (1_u32 << tag) })
@@ -13235,14 +14989,13 @@ pub fn StringWriter_262(mut data: AnyPtr, mut buf: Ptr<u8>, mut count: usize) ->
     let mut output: Ptr<Vec<i8>> = data.reinterpret_cast::<Vec<i8>>();
     output.with_mut(|__b0| {
         (*__b0).pop();
-        buf.reinterpret_cast::<i8>()
-            .with_slice(count, |__s| (*__b0).extend_from_slice(__s));
+        (buf.reinterpret_cast::<i8>()).with_slice((count), |__s| (*__b0).extend_from_slice(__s));
         (*__b0).push(0);
     });
     return count;
 }
 pub fn ReadFileInternal_263(mut file: Ptr<CFile>, mut content: Ptr<Vec<i8>>) -> bool {
-    if (match file.with_mut(|__v: &mut CFile| __v.seek(0_i64, ::libc::SEEK_END)) {
+    if (match file.with_mut(|__v: &mut CFile| __v.seek((0_i64), (::libc::SEEK_END))) {
         -1 => -1,
         _ => 0,
     } != 0)
@@ -13250,12 +15003,12 @@ pub fn ReadFileInternal_263(mut file: Ptr<CFile>, mut content: Ptr<Vec<i8>>) -> 
         fprintf!(libcc2rs::c_stderr(), b"Failed to seek end of input file.\n");
         return false;
     }
-    let mut input_size: i32 = ((file.with(|__f| __f.tell())) as i32);
+    let mut input_size: i32 = (((file).with(|__f| __f.tell())) as i32);
     if (input_size == 0) {
         fprintf!(libcc2rs::c_stderr(), b"Input file is empty.\n");
         return false;
     }
-    if (match file.with_mut(|__v: &mut CFile| __v.seek(0_i64, ::libc::SEEK_SET)) {
+    if (match file.with_mut(|__v: &mut CFile| __v.seek((0_i64), (::libc::SEEK_SET))) {
         -1 => -1,
         _ => 0,
     } != 0)
@@ -13273,22 +15026,22 @@ pub fn ReadFileInternal_263(mut file: Ptr<CFile>, mut content: Ptr<Vec<i8>>) -> 
     });
     let mut read_pos: usize = 0_usize;
     'loop_: while ({ read_pos } < { ((*content.upgrade().deref()).len() - 1) }) {
-        let mut bytes_read: usize = libcc2rs::fread_refcount(
+        let mut bytes_read: usize = libcc2rs::c_fread(
             ({
                 ({
-                    if read_pos >= (*content.upgrade().deref()).len() - 1 {
+                    if (read_pos) >= (*content.upgrade().deref()).len() - 1 {
                         panic!("out of bounds access")
                     }
                     content.decay().offset((read_pos) as isize)
                 })
                 .to_any()
             }),
-            1_usize,
+            (1_usize),
             ({
                 ((((*content.upgrade().deref()).len() - 1) as u64).wrapping_sub((read_pos as u64))
                     as usize)
             }),
-            (file).clone(),
+            ((file).clone()),
         );
         if (bytes_read == 0_usize) {
             fprintf!(libcc2rs::c_stderr(), b"Failed to read input file\n");
@@ -13298,10 +15051,11 @@ pub fn ReadFileInternal_263(mut file: Ptr<CFile>, mut content: Ptr<Vec<i8>>) -> 
     }
     return true;
 }
-pub fn ReadFile_264(file_name: Ptr<Vec<i8>>, mut content: Ptr<Vec<i8>>) -> bool {
+pub fn ReadFile_264(file_name: LvalueRef<Const<Vec<i8>>>, mut content: Ptr<Vec<i8>>) -> bool {
+    let file_name = file_name.as_pointer();
     let mut file: Ptr<CFile> = match CFile::open(
-        &file_name.decay().to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"rb").to_c_u8_bytes(),
+        &(file_name.decay()).to_c_u8_bytes(),
+        &(Ptr::<i8>::from_string_literal(b"rb")).to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -13312,8 +15066,8 @@ pub fn ReadFile_264(file_name: Ptr<Vec<i8>>, mut content: Ptr<Vec<i8>>) -> bool 
     }
     let mut ok: bool = ({ ReadFileInternal_263((file).clone(), (content).clone()) });
     if ({
-        let __r = file.with(|__f| __f.close());
-        file.delete();
+        let __r = (file).with(|__f| __f.close());
+        (file).delete();
         __r
     } != 0)
     {
@@ -13324,17 +15078,18 @@ pub fn ReadFile_264(file_name: Ptr<Vec<i8>>, mut content: Ptr<Vec<i8>>) -> bool 
     }
     return ok;
 }
-pub fn WriteFileInternal_265(mut file: Ptr<CFile>, content: Ptr<Vec<i8>>) -> bool {
+pub fn WriteFileInternal_265(mut file: Ptr<CFile>, content: LvalueRef<Const<Vec<i8>>>) -> bool {
+    let content = content.as_pointer();
     let mut write_pos: usize = 0_usize;
     'loop_: while ({ write_pos } < { ((*content.upgrade().deref()).len() - 1) }) {
-        let mut bytes_written: usize = libcc2rs::fwrite_refcount(
-            (content.decay().offset(write_pos)).to_any(),
-            1_usize,
+        let mut bytes_written: usize = libcc2rs::c_fwrite(
+            ((content.decay().offset(write_pos)).to_any()),
+            (1_usize),
             ({
                 ((((*content.upgrade().deref()).len() - 1) as u64).wrapping_sub((write_pos as u64))
                     as usize)
             }),
-            (file).clone(),
+            ((file).clone()),
         );
         if (bytes_written == 0_usize) {
             fprintf!(libcc2rs::c_stderr(), b"Failed to write output.\n");
@@ -13344,10 +15099,15 @@ pub fn WriteFileInternal_265(mut file: Ptr<CFile>, content: Ptr<Vec<i8>>) -> boo
     }
     return true;
 }
-pub fn WriteFile_266(file_name: Ptr<Vec<i8>>, content: Ptr<Vec<i8>>) -> bool {
+pub fn WriteFile_266(
+    file_name: LvalueRef<Const<Vec<i8>>>,
+    content: LvalueRef<Const<Vec<i8>>>,
+) -> bool {
+    let file_name = file_name.as_pointer();
+    let content = content.as_pointer();
     let mut file: Ptr<CFile> = match CFile::open(
-        &file_name.decay().to_c_u8_bytes(),
-        &Ptr::<i8>::from_string_literal(b"wb").to_c_u8_bytes(),
+        &(file_name.decay()).to_c_u8_bytes(),
+        &(Ptr::<i8>::from_string_literal(b"wb")).to_c_u8_bytes(),
     ) {
         Some(__f) => Ptr::alloc(__f),
         None => Ptr::null(),
@@ -13356,10 +15116,11 @@ pub fn WriteFile_266(file_name: Ptr<Vec<i8>>, content: Ptr<Vec<i8>>) -> bool {
         fprintf!(libcc2rs::c_stderr(), b"Failed to open file for writing.\n");
         return false;
     }
-    let mut ok: bool = ({ WriteFileInternal_265((file).clone(), (content).clone()) });
+    let mut ok: bool =
+        ({ WriteFileInternal_265((file).clone(), LvalueRef::bind((content).clone())) });
     if ({
-        let __r = file.with(|__f| __f.close());
-        file.delete();
+        let __r = (file).with(|__f| __f.close());
+        (file).delete();
         __r
     } != 0)
     {
@@ -13370,16 +15131,28 @@ pub fn WriteFile_266(file_name: Ptr<Vec<i8>>, content: Ptr<Vec<i8>>) -> bool {
     }
     return ok;
 }
-pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> bool {
+pub fn ProcessFile_267(
+    file_name: LvalueRef<Const<Vec<i8>>>,
+    outfile_name: LvalueRef<Const<Vec<i8>>>,
+) -> bool {
+    let file_name = file_name.as_pointer();
+    let outfile_name = outfile_name.as_pointer();
     let input: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let mut ok: bool = ({ ReadFile_264((file_name).clone(), (input.as_pointer())) });
+    let _dtor_input = std::mem::DropGuard::new(input.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
+    let mut ok: bool =
+        ({ ReadFile_264(LvalueRef::bind((file_name).clone()), (input.as_pointer())) });
     if !(ok) {
         return false;
     }
     let output: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
+    let _dtor_output = std::mem::DropGuard::new(output.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     {
-        object!(jpg, brunsli_JPEGData);
-        let mut input_data: Ptr<u8> = input.decay().reinterpret_cast::<u8>();
+        object!(jpg, brunsli_JPEGData::constructor_1());
+        let mut input_data: Ptr<u8> = (input.decay()).reinterpret_cast::<u8>();
         let mut status: brunsli_BrunsliStatus = ({
             BrunsliDecodeJpeg_204(
                 (input_data).clone(),
@@ -13401,18 +15174,27 @@ pub fn ProcessFile_267(file_name: Ptr<Vec<i8>>, outfile_name: Ptr<Vec<i8>>) -> b
         }
         object!(
             writer,
-            brunsli_JPEGOutput(
+            brunsli_JPEGOutput::constructor_1(
                 FnPtr::<fn(AnyPtr, Ptr<u8>, usize) -> usize>::new(StringWriter_262),
                 (output.as_pointer()).to_any()
             )
         );
-        ok = ({ WriteJpeg_261(jpg.as_pointer(), { (*writer.borrow()).clone() }) });
+        ok = ({
+            WriteJpeg_261(LvalueRef::bind(jpg.as_pointer()), {
+                (*writer.borrow()).clone()
+            })
+        });
         if !(ok) {
             fprintf!(libcc2rs::c_stderr(), b"Failed to serialize JPEG data.\n");
             return false;
         }
     }
-    ok = ({ WriteFile_266((outfile_name).clone(), output.as_pointer()) });
+    ok = ({
+        WriteFile_266(
+            LvalueRef::bind((outfile_name).clone()),
+            LvalueRef::bind(output.as_pointer()),
+        )
+    });
     return ok;
 }
 pub fn main() {
@@ -13447,6 +15229,9 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         __bytes.push(0);
         __bytes
     }));
+    let _dtor_file_name = std::mem::DropGuard::new(file_name.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     if (*file_name.borrow()).len() <= 1 {
         fprintf!(libcc2rs::c_stderr(), b"Empty input file name.\n");
         return 1;
@@ -13455,7 +15240,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         {
             let mut r = ({ (*file_name.borrow()).clone() });
             r.pop();
-            Ptr::<i8>::from_string_literal(b".jpg").with_c_str(|__s| r.extend_from_slice(__s));
+            (Ptr::<i8>::from_string_literal(b".jpg")).with_c_str(|__s| r.extend_from_slice(__s));
             r.push(0);
             r
         }
@@ -13466,976 +15251,25 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
             __bytes
         }
     }));
-    let mut ok: bool = ({ ProcessFile_267(file_name.as_pointer(), outfile_name.as_pointer()) });
+    let _dtor_outfile_name = std::mem::DropGuard::new(outfile_name.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
+    let mut ok: bool = ({
+        ProcessFile_267(
+            LvalueRef::bind(file_name.as_pointer()),
+            LvalueRef::bind(outfile_name.as_pointer()),
+        )
+    });
     return if ok { 0 } else { 1 };
 }
-pub trait brunsli_ANSDecoderImpl {
-    fn Init(&self, in_: Ptr<brunsli_WordSource>);
-    fn ReadSymbol(&self, code: Ptr<brunsli_ANSDecodingData>, in_: Ptr<brunsli_WordSource>) -> i32;
-    fn CheckCRC(&self) -> bool;
-}
-impl brunsli_ANSDecoderImpl for Ptr<brunsli_ANSDecoder> {
-    fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
-        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
-        field!((*self), state_).write(__rhs);
-        let __rhs = ({ ((*self).with(|__s| __s.state_) << 16_u32) } | {
-            (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
-        });
-        field!((*self), state_).write(__rhs);
-    }
-    fn ReadSymbol(
-        &self,
-        code: Ptr<brunsli_ANSDecodingData>,
-        mut in_: Ptr<brunsli_WordSource>,
-    ) -> i32 {
-        let mut res: u32 = ((*self).with(|__s| __s.state_)
-            & ((BRUNSLI_ANS_TAB_SIZE_1.with(|rc| *rc.borrow()) - 1) as u32));
-        let s: Ptr<brunsli_ANSSymbolInfo> = array_field_ptr!(code, map_).offset((res) as isize);
-        field!((*self), state_).write(
-            ((s.with(|__s| __s.freq_) as u32).wrapping_mul(
-                ((*self).with(|__s| __s.state_)
-                    >> BRUNSLI_ANS_LOG_TAB_SIZE_0.with(|rc| *rc.borrow())),
-            ))
-            .wrapping_add((s.with(|__s| __s.offset_) as u32)),
-        );
-        if ((*self).with(|__s| __s.state_) < (1_u32 << 16_u32)) {
-            let __rhs = ({ ((*self).with(|__s| __s.state_) << 16_u32) } | {
-                (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
-            });
-            field!((*self), state_).write(__rhs);
-        }
-        return (s.with(|__s| __s.symbol_) as i32);
-    }
-    fn CheckCRC(&self) -> bool {
-        return ((*self).with(|__s| __s.state_) == (19_u32 << 16_u32));
+impl Constructor<()> for brunsli_internal_dec_State {
+    fn constructor(this: Ptr<Self>, _: ()) {
+        unreachable!("brunsli_internal_dec_State::default_constructor is never defined")
     }
 }
-pub trait brunsli_ANSDecodingDataImpl {
-    fn Init(&self, counts: Ptr<Vec<u32>>) -> bool;
-}
-impl brunsli_ANSDecodingDataImpl for Ptr<brunsli_ANSDecodingData> {
-    fn Init(&self, counts: Ptr<Vec<u32>>) -> bool {
-        let mut pos: usize = 0_usize;
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while ({ i } < { (*counts.upgrade().deref()).len() }) {
-                'for_body: {
-                    {
-                        let mut j: usize = 0_usize;
-                        'loop_: while ({ j } < { ((index!(counts, i).read()) as usize) }) {
-                            'for_body: {
-                                field!(array_elem!((*self), map_, pos), symbol_).write((i as u8));
-                                field!(array_elem!((*self), map_, pos), freq_)
-                                    .write(((index!(counts, i).read()) as u16));
-                                field!(array_elem!((*self), map_, pos), offset_).write((j as u16));
-                            }
-                            {
-                                j.prefix_inc();
-                                pos.prefix_inc()
-                            };
-                        }
-                    }
-                }
-                i.prefix_inc();
-            }
-        }
-        return (pos == (BRUNSLI_ANS_TAB_SIZE_1.with(|rc| *rc.borrow()) as usize));
-    }
-}
-pub trait brunsli_Arena_brunsli_HuffmanCode_Impl {
-    fn reserve(&self, limit: usize);
-    fn data(&self) -> Ptr<brunsli_HuffmanCode> {
-        unimplemented!()
-    }
-    fn reset(&self);
-}
-impl brunsli_Arena_brunsli_HuffmanCode_Impl for Ptr<brunsli_Arena_brunsli_HuffmanCode_> {
-    fn reserve(&self, mut limit: usize) {
-        if ((*self).with(|__s| __s.capacity) < limit) {
-            field!((*self), capacity).write(limit);
-            field_ptr!((*self), storage).write(
-                Ptr::alloc_array(
-                    (0..(*self).with(|__s| __s.capacity))
-                        .map(|_| <brunsli_HuffmanCode>::default())
-                        .collect::<Box<[brunsli_HuffmanCode]>>(),
-                )
-                .to_owned_opt(),
-            );
-        }
-    }
-    fn reset(&self) {
-        field!((*self), capacity).write(0_usize);
-        field_ptr!((*self), storage).write(None);
-    }
-    fn data(&self) -> Ptr<brunsli_HuffmanCode> {
-        return (*self).with(|__s| __s.storage.clone()).decay();
-    }
-}
-pub trait brunsli_BinaryArithmeticDecoderImpl {
-    fn Init(&self, in_: Ptr<brunsli_WordSource>);
-    fn ReadBit(&self, prob: i32, in_: Ptr<brunsli_WordSource>) -> i32;
-}
-impl brunsli_BinaryArithmeticDecoderImpl for Ptr<brunsli_BinaryArithmeticDecoder> {
-    fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
-        field!((*self), low_).write(0_u32);
-        field!((*self), high_).write(!0_u32);
-        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
-        field!((*self), value_).write(__rhs);
-        let __rhs = ({ ((*self).with(|__s| __s.value_) << 16_u32) } | {
-            (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
-        });
-        field!((*self), value_).write(__rhs);
-    }
-    fn ReadBit(&self, mut prob: i32, mut in_: Ptr<brunsli_WordSource>) -> i32 {
-        let mut diff: u32 =
-            ((*self).with(|__s| __s.high_)).wrapping_sub((*self).with(|__s| __s.low_));
-        let mut split: u32 = ((((*self).with(|__s| __s.low_) as u64)
-            .wrapping_add((((diff as u64).wrapping_mul((prob as u64))) >> 8_u32)))
-            as u32);
-        let mut bit: i32 = 0_i32;
-        if ((*self).with(|__s| __s.value_) > split) {
-            field!((*self), low_).write((split).wrapping_add(1_u32));
-            bit = 1;
-        } else {
-            field!((*self), high_).write(split);
-            bit = 0;
-        }
-        if ((((*self).with(|__s| __s.low_) ^ (*self).with(|__s| __s.high_)) >> 16_u32) == 0_u32) {
-            let __rhs = ({ ((*self).with(|__s| __s.value_) << 16_u32) } | {
-                (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32)
-            });
-            field!((*self), value_).write(__rhs);
-            {
-                field!((*self), low_).with_mut(|__v| *__v = *__v << 16_u32)
-            };
-            {
-                field!((*self), high_).with_mut(|__v| *__v = *__v << 16_u32)
-            };
-            {
-                field!((*self), high_).with_mut(|__v| *__v = *__v | 65535_u32)
-            };
-        }
-        return bit;
-    }
-}
-pub trait brunsli_BitSourceImpl {
-    fn Init(&self, in_: Ptr<brunsli_WordSource>);
-    fn ReadBits(&self, nbits: i32, in_: Ptr<brunsli_WordSource>) -> u32;
-    fn Finish(&self) -> bool;
-}
-impl brunsli_BitSourceImpl for Ptr<brunsli_BitSource> {
-    fn Init(&self, mut in_: Ptr<brunsli_WordSource>) {
-        let __rhs = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
-        field!((*self), val_).write(__rhs);
-        field!((*self), bit_pos_).write(0);
-    }
-    fn ReadBits(&self, mut nbits: i32, mut in_: Ptr<brunsli_WordSource>) -> u32 {
-        if (((*self).with(|__s| __s.bit_pos_) + nbits) > 16) {
-            let mut new_bits: u32 = (({ brunsli_WordSourceImpl::GetNextWord(&in_) }) as u32);
-            {
-                field!((*self), val_).with_mut(|__v| *__v = *__v | (new_bits << 16))
-            };
-        }
-        let mut result: u32 = (((*self).with(|__s| __s.val_) >> (*self).with(|__s| __s.bit_pos_))
-            & (({
-                let __idx0 = (nbits) as usize;
-                kBitMask_120.with(|rc| rc.borrow()[__idx0])
-            }) as u32));
-        {
-            field!((*self), bit_pos_).with_mut(|__v| *__v = *__v + nbits)
-        };
-        if ((*self).with(|__s| __s.bit_pos_) > 16) {
-            {
-                field!((*self), bit_pos_).with_mut(|__v| *__v = *__v - 16)
-            };
-            {
-                field!((*self), val_).with_mut(|__v| *__v = *__v >> 16)
-            };
-        }
-        return result;
-    }
-    fn Finish(&self) -> bool {
-        let mut n_bits: usize = ((16 - (*self).with(|__s| __s.bit_pos_)) as usize);
-        if (n_bits > 0_usize) {
-            let mut padding_bits: i32 = ((((*self).with(|__s| __s.val_)
-                >> (*self).with(|__s| __s.bit_pos_))
-                & (({
-                    let __idx0 = (n_bits) as usize;
-                    kBitMask_120.with(|rc| rc.borrow()[__idx0])
-                }) as u32)) as i32);
-            if (padding_bits != 0) {
-                return false;
-            }
-        }
-        return true;
-    }
-}
-pub trait brunsli_BrunsliDecoderImpl {
-    fn Decode(
-        &self,
-        available_in: Ptr<usize>,
-        next_in: Ptr<Ptr<u8>>,
-        available_out: Ptr<usize>,
-        next_out: Ptr<Ptr<u8>>,
-    ) -> brunsli_BrunsliDecoder_Status;
-}
-impl brunsli_BrunsliDecoderImpl for Ptr<brunsli_BrunsliDecoder> {
-    fn Decode(
-        &self,
-        mut available_in: Ptr<usize>,
-        mut next_in: Ptr<Ptr<u8>>,
-        mut available_out: Ptr<usize>,
-        mut next_out: Ptr<Ptr<u8>>,
-    ) -> brunsli_BrunsliDecoder_Status {
-        let mut jpg: Ptr<brunsli_JPEGData> = (*self).with(|__s| __s.jpg_.clone()).as_pointer();
-        if !(!(jpg).is_null()) {
-            ({
-                BrunsliDumpAndAbort_79(
-                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                    2511,
-                    Ptr::<i8>::from_string_literal(b"Decode"),
-                )
-            });
-            'loop_: while true {}
-        };
-        let mut state: Ptr<brunsli_internal_dec_State> =
-            (*self).with(|__s| __s.state_.clone()).as_pointer();
-        if !(!(state).is_null()) {
-            ({
-                BrunsliDumpAndAbort_79(
-                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                    2513,
-                    Ptr::<i8>::from_string_literal(b"Decode"),
-                )
-            });
-            'loop_: while true {}
-        };
-        field!(state, data).write((next_in.read()));
-        field!(state, pos).write(0_usize);
-        field!(state, len).write((available_in.read()));
-        let mut parse_status: brunsli_BrunsliStatus =
-            ({ ProcessJpeg_203((state).clone(), (jpg).clone()) });
-        let mut consumed_bytes: usize = state.with(|__s| __s.pos);
-        available_in.write({ (available_in.read()).wrapping_sub(consumed_bytes) });
-        {
-            let _ptr = next_in.clone();
-            _ptr.write(_ptr.read() + consumed_bytes)
-        };
-        if ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_OK as i32))
-            && ((parse_status as i32) != (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))
-        {
-            return brunsli_BrunsliDecoder_Status_ERROR;
-        }
-        if !((available_in.read()) == 0_usize) {
-            ({
-                BrunsliDumpAndAbort_79(
-                    Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                    2529,
-                    Ptr::<i8>::from_string_literal(b"Decode"),
-                )
-            });
-            'loop_: while true {}
-        };
-        let mut serialization_status: brunsli_internal_dec_SerializationStatus = ({
-            SerializeJpeg_206(
-                (state).clone(),
-                (jpg).clone(),
-                (available_out).clone(),
-                (next_out).clone(),
-            )
-        });
-        if (serialization_status == brunsli_internal_dec_SerializationStatus_ERROR) {
-            return brunsli_BrunsliDecoder_Status_ERROR;
-        }
-        'switch: {
-            match { serialization_status } {
-                __v if __v == brunsli_internal_dec_SerializationStatus_DONE => {
-                    if !((parse_status as i32) == (brunsli_BrunsliStatus_BRUNSLI_OK as i32)) {
-                        ({
-                            BrunsliDumpAndAbort_79(
-                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                                2540,
-                                Ptr::<i8>::from_string_literal(b"Decode"),
-                            )
-                        });
-                        'loop_: while true {}
-                    };
-                    return brunsli_BrunsliDecoder_Status_DONE;
-                }
-                __v if __v == brunsli_internal_dec_SerializationStatus_NEEDS_MORE_INPUT => {
-                    if !((parse_status as i32)
-                        == (brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA as i32))
-                    {
-                        ({
-                            BrunsliDumpAndAbort_79(
-                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                                2545,
-                                Ptr::<i8>::from_string_literal(b"Decode"),
-                            )
-                        });
-                        'loop_: while true {}
-                    };
-                    return brunsli_BrunsliDecoder_Status_NEEDS_MORE_INPUT;
-                }
-                __v if __v == brunsli_internal_dec_SerializationStatus_NEEDS_MORE_OUTPUT => {
-                    if !((available_out.read()) == 0_usize) {
-                        ({
-                            BrunsliDumpAndAbort_79(
-                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                                2551,
-                                Ptr::<i8>::from_string_literal(b"Decode"),
-                            )
-                        });
-                        'loop_: while true {}
-                    };
-                    return brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT;
-                }
-                __v if __v == brunsli_internal_dec_SerializationStatus_ERROR => {
-                    return brunsli_BrunsliDecoder_Status_ERROR;
-                }
-                _ => {
-                    {
-                        ({
-                            BrunsliDumpAndAbort_79(
-                                Ptr::<i8>::from_string_literal(b"brunsli_decode.cc"),
-                                2559,
-                                Ptr::<i8>::from_string_literal(b"Decode"),
-                            )
-                        });
-                        'loop_: while true {}
-                    };
-                    return brunsli_BrunsliDecoder_Status_ERROR;
-                }
-            }
-        };
-        panic!("ub: non-void function does not return a value")
-    }
-}
-pub trait brunsli_ComponentStateImpl {
-    fn SetWidth(&self, w: i32);
-    fn InitAll(&self);
-}
-impl brunsli_ComponentStateImpl for Ptr<brunsli_ComponentState> {
-    fn SetWidth(&self, mut w: i32) {
-        field!((*self), width).write(w);
-        ({
-            let __tmp_5: Value<i32> = Rc::new(RefCell::new(1));
-            field!((*self), prev_is_nonempty).with_mut(|__v: &mut Vec<i32>| {
-                __v.resize_with(((w + 1) as usize), || {
-                    copy_constructed(__tmp_5.as_pointer().clone())
-                })
-            })
-        });
-        field!((*self), prev_num_nonzeros)
-            .with_mut(|__v: &mut Vec<u8>| __v.resize_with((w as usize), || 0_u8));
-        field!((*self), prev_abs_coeff).with_mut(|__v: &mut Vec<i32>| {
-            __v.resize_with(
-                (((kDCTBlockSize_3.with(|rc| *rc.borrow()) * 2) * (w + 3)) as usize),
-                || 0_i32,
-            )
-        });
-        field!((*self), prev_sign).with_mut(|__v: &mut Vec<i32>| {
-            __v.resize_with(
-                ((kDCTBlockSize_3.with(|rc| *rc.borrow()) * (w + 1)) as usize),
-                || 0_i32,
-            )
-        });
-    }
-    fn InitAll(&self) {
-        {
-            let mut i: i32 = 0;
-            'loop_: while (i < (kNumNonzeroBuckets_90.with(|rc| *rc.borrow()) as i32)) {
-                'for_body: {
-                    {
-                        let mut k: i32 = 0;
-                        'loop_: while (k < kDCTBlockSize_3.with(|rc| *rc.borrow())) {
-                            'for_body: {
-                                let mut v: i32 = ((({
-                                    let __idx0 = (k) as usize;
-                                    kInitProb_110.with(|rc| rc.borrow()[__idx0])
-                                }) as i32)
-                                    + (9 * (i - 7)));
-                                if !(v <= 255) {
-                                    ({
-                                        BrunsliDumpAndAbort_79(
-                                            Ptr::<i8>::from_string_literal(b"context.cc"),
-                                            227,
-                                            Ptr::<i8>::from_string_literal(b"InitAll"),
-                                        )
-                                    });
-                                    'loop_: while true {}
-                                };
-                                ({
-                                    brunsli_ProbImpl::Init(
-                                        &field_ref!((*self), is_zero_prob).decay().offset(
-                                            (((i * kDCTBlockSize_3.with(|rc| *rc.borrow())) + k)
-                                                as usize),
-                                        ),
-                                        (v as u8),
-                                    )
-                                });
-                            }
-                            k.prefix_inc();
-                        }
-                    }
-                }
-                i.prefix_inc();
-            }
-        }
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < (*(*self).upgrade().deref()).sign_prob.len()) {
-                'for_body: {
-                    if (i
-                        < (kMaxAverageContext_82.with(|rc| *rc.borrow()))
-                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)))
-                    {
-                        ({
-                            brunsli_ProbImpl::Init(
-                                &field_ref!((*self), sign_prob).decay().offset(i),
-                                108_u8,
-                            )
-                        });
-                    } else if (i
-                        < (((kMaxAverageContext_82.with(|rc| *rc.borrow())).wrapping_add(1_usize))
-                            as usize)
-                            .wrapping_mul((kDCTBlockSize_3.with(|rc| *rc.borrow()) as usize)))
-                    {
-                        ({
-                            brunsli_ProbImpl::Init(
-                                &field_ref!((*self), sign_prob).decay().offset(i),
-                                128_u8,
-                            )
-                        });
-                    } else {
-                        ({
-                            brunsli_ProbImpl::Init(
-                                &field_ref!((*self), sign_prob).decay().offset(i),
-                                148_u8,
-                            )
-                        });
-                    }
-                }
-                i.prefix_inc();
-            }
-        }
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < (*(*self).upgrade().deref()).first_extra_bit_prob.len()) {
-                'for_body: {
-                    ({
-                        brunsli_ProbImpl::Init(
-                            &field_ref!((*self), first_extra_bit_prob).decay().offset(i),
-                            158_u8,
-                        )
-                    });
-                }
-                i.prefix_inc();
-            }
-        }
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < kNumNonZeroContextCount_88.with(|rc| *rc.borrow())) {
-                'for_body: {
-                    let mut non_zero_probs: Ptr<brunsli_Prob> =
-                        array_field_ptr!((*self), num_nonzero_prob).offset(
-                            ((i).wrapping_mul(kNumNonZeroTreeSize_85.with(|rc| *rc.borrow())))
-                                as isize,
-                        );
-                    {
-                        let mut j: usize = 0_usize;
-                        'loop_: while (j < kNumNonZeroTreeSize_85.with(|rc| *rc.borrow())) {
-                            'for_body: {
-                                ({
-                                    brunsli_ProbImpl::Init(
-                                        &non_zero_probs.offset((j) as isize),
-                                        ({
-                                            let __idx0 = (i) as usize;
-                                            let __idx1 = (j) as usize;
-                                            kInitProbNonzero_111
-                                                .with(|rc| rc.borrow()[__idx0][__idx1])
-                                        }),
-                                    )
-                                });
-                            }
-                            j.prefix_inc();
-                        }
-                    }
-                }
-                i.prefix_inc();
-            }
-        }
-    }
-}
-pub trait brunsli_ComponentStateDCImpl {
-    fn SetWidth(&self, w: i32);
-    fn InitAll(&self);
-}
-impl brunsli_ComponentStateDCImpl for Ptr<brunsli_ComponentStateDC> {
-    fn SetWidth(&self, mut w: i32) {
-        field!((*self), width).write(w);
-        ({
-            let __tmp_4: Value<i32> = Rc::new(RefCell::new(1));
-            field!((*self), prev_is_nonempty).with_mut(|__v: &mut Vec<i32>| {
-                __v.resize_with(((w + 1) as usize), || {
-                    copy_constructed(__tmp_4.as_pointer().clone())
-                })
-            })
-        });
-        field!((*self), prev_abs_coeff)
-            .with_mut(|__v: &mut Vec<i32>| __v.resize_with(((w + 3) as usize), || 0_i32));
-        field!((*self), prev_sign)
-            .with_mut(|__v: &mut Vec<i32>| __v.resize_with(((w + 1) as usize), || 0_i32));
-    }
-    fn InitAll(&self) {
-        ({ brunsli_ProbImpl::Init(&field_ptr!((*self), is_zero_prob), 135_u8) });
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < (*(*self).upgrade().deref()).sign_prob.len()) {
-                'for_body: {
-                    ({
-                        brunsli_ProbImpl::Init(
-                            &field_ref!((*self), sign_prob).decay().offset(i),
-                            128_u8,
-                        )
-                    });
-                }
-                i.prefix_inc();
-            }
-        }
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < (*(*self).upgrade().deref()).is_empty_block_prob.len()) {
-                'for_body: {
-                    ({
-                        brunsli_ProbImpl::Init(
-                            &field_ref!((*self), is_empty_block_prob).decay().offset(i),
-                            74_u8,
-                        )
-                    });
-                }
-                i.prefix_inc();
-            }
-        }
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < (*(*self).upgrade().deref()).first_extra_bit_prob.len()) {
-                'for_body: {
-                    ({
-                        brunsli_ProbImpl::Init(
-                            &field_ref!((*self), first_extra_bit_prob).decay().offset(i),
-                            150_u8,
-                        )
-                    });
-                }
-                i.prefix_inc();
-            }
-        }
-    }
-}
-pub trait brunsli_HuffmanDecodingDataImpl {
-    fn ReadFromBitStream(
-        &self,
-        mut alphabet_size: usize,
-        mut br: Ptr<brunsli_BrunsliBitReader>,
-        mut arena: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
-    ) -> bool {
-        unimplemented!()
-    }
-    fn ReadSymbol(&self, mut br: Ptr<brunsli_BrunsliBitReader>) -> u16 {
-        unimplemented!()
-    }
-}
-impl brunsli_HuffmanDecodingDataImpl for Ptr<brunsli_HuffmanDecodingData> {
-    fn ReadFromBitStream(
-        &self,
-        mut alphabet_size: usize,
-        mut br: Ptr<brunsli_BrunsliBitReader>,
-        mut arena: Ptr<brunsli_Arena_brunsli_HuffmanCode_>,
-    ) -> bool {
-        object!(local_arena, brunsli_Arena_brunsli_HuffmanCode_);
-        if (arena).is_null() {
-            arena = (local_arena.as_pointer());
-        }
-        if (alphabet_size > ((1 << kMaxHuffmanBits_22.with(|rc| *rc.borrow())) as usize)) {
-            return false;
-        }
-        let code_lengths: Value<Vec<u8>> = Rc::new(RefCell::new(
-            (0..alphabet_size)
-                .map(|_| copy_constructed(Rc::new(RefCell::new(0_u8)).as_pointer().clone()))
-                .collect(),
-        ));
-        let mut simple_code_or_skip: u32 = ({ BrunsliBitReaderRead_126((br).clone(), 2_u32) });
-        if (simple_code_or_skip == 1_u32) {
-            field!((*self), table_).with_mut(|__v: &mut Vec<brunsli_HuffmanCode>| {
-                __v.resize_with(
-                    ((1_u32 << kHuffmanTableBits_21.with(|rc| *rc.borrow())) as usize),
-                    || <brunsli_HuffmanCode>::default(),
-                )
-            });
-            return ({
-                ReadSimpleCode_219(
-                    (alphabet_size as u16),
-                    br,
-                    field_ref!((*self), table_).decay(),
-                )
-            });
-        }
-        let code_length_code_lengths: Value<Box<[u8]>> =
-            Rc::new(RefCell::new(Box::new([0_u8; 18])));
-        let mut space: i32 = 32;
-        let mut num_codes: i32 = 0;
-        {
-            let mut i: usize = (simple_code_or_skip as usize);
-            'loop_: while (i < (kCodeLengthCodes_213.with(|rc| *rc.borrow()) as usize))
-                && (space > 0)
-            {
-                'for_body: {
-                    let mut code_len_idx: i32 = (({
-                        let __idx0 = (i) as usize;
-                        kCodeLengthCodeOrder_214.with(|rc| rc.borrow()[__idx0])
-                    }) as i32);
-                    let mut p: Ptr<brunsli_HuffmanCode> = huff_220.with(|v| v.decay());
-                    let mut v: u8 = 0_u8;
-                    p += ({ BrunsliBitReaderGet_124((br).clone(), 4_u32) });
-                    ({ BrunsliBitReaderDrop_125((br).clone(), (p.with(|__s| __s.bits) as u32)) });
-                    v = (p.with(|__s| __s.value) as u8);
-                    (*code_length_code_lengths.borrow_mut())[(code_len_idx) as usize] = v;
-                    if ((v as i32) != 0) {
-                        space = { ((space as u32).wrapping_sub((32_u32 >> (v as i32)))) as i32 };
-                        num_codes.prefix_inc();
-                    }
-                }
-                i.prefix_inc();
-            }
-        }
-        let mut ok: bool = ((num_codes == 1) || (space == 0))
-            && ({
-                ReadHuffmanCodeLengths_217(
-                    code_length_code_lengths.decay(),
-                    alphabet_size,
-                    (code_lengths.decay().offset(0_usize)),
-                    (br).clone(),
-                )
-            });
-        if (!(ok)) || (!({ BrunsliBitReaderIsHealthy_132((br).clone()) })) {
-            return false;
-        }
-        let counts: Value<Box<[u16]>> = Rc::new(RefCell::new(Box::new([0_u16; 16])));
-        {
-            let mut i: usize = 0_usize;
-            'loop_: while (i < alphabet_size) {
-                'for_body: {
-                    (*counts.borrow_mut())[({ (*code_lengths.borrow())[i] }) as usize].prefix_inc();
-                }
-                i.prefix_inc();
-            }
-        }
-        ({
-            brunsli_Arena_brunsli_HuffmanCode_Impl::reserve(
-                &arena,
-                (alphabet_size).wrapping_add(376_usize),
-            )
-        });
-        let mut table_size: u32 = ({
-            BuildHuffmanTable_218(
-                ({ brunsli_Arena_brunsli_HuffmanCode_Impl::data(&arena) }),
-                (kHuffmanTableBits_21.with(|rc| *rc.borrow()) as usize),
-                (code_lengths.decay().offset(0_usize)),
-                alphabet_size,
-                (counts.decay().offset(0)),
-            )
-        });
-        field!((*self), table_).with_mut(|__b0| {
-            (*__b0) = {
-                let mut __tmp_3 = { ({ brunsli_Arena_brunsli_HuffmanCode_Impl::data(&arena) }) };
-                let mut __tmp_4 = {
-                    ({ brunsli_Arena_brunsli_HuffmanCode_Impl::data(&arena) })
-                        .offset((table_size) as isize)
-                };
-                let mut __v = Vec::new();
-                let mut __it = (__tmp_3).clone();
-                while __it != __tmp_4 {
-                    __v.push(
-                        <brunsli_HuffmanCode as CppFrom<brunsli_HuffmanCode>>::cpp_from(
-                            __it.iter_deref(),
-                        ),
-                    );
-                    __it.iter_inc();
-                }
-                __v
-            };
-        });
-        return (table_size > 0_u32);
-    }
-    fn ReadSymbol(&self, mut br: Ptr<brunsli_BrunsliBitReader>) -> u16 {
-        let mut n_bits: u32 = 0_u32;
-        let mut table: Ptr<brunsli_HuffmanCode> = field_ref!((*self), table_).decay();
-        table += ({
-            BrunsliBitReaderGet_124((br).clone(), kHuffmanTableBits_21.with(|rc| *rc.borrow()))
-        });
-        n_bits = (table.with(|__s| __s.bits) as u32);
-        if (n_bits > kHuffmanTableBits_21.with(|rc| *rc.borrow())) {
-            ({
-                BrunsliBitReaderDrop_125((br).clone(), kHuffmanTableBits_21.with(|rc| *rc.borrow()))
-            });
-            n_bits = { (n_bits).wrapping_sub(kHuffmanTableBits_21.with(|rc| *rc.borrow())) };
-            table += (table.with(|__s| __s.value) as i32);
-            table += ({ BrunsliBitReaderGet_124((br).clone(), n_bits) });
-        }
-        ({ BrunsliBitReaderDrop_125((br).clone(), (table.with(|__s| __s.bits) as u32)) });
-        return table.with(|__s| __s.value);
-    }
-}
-pub trait brunsli_JPEGOutputImpl {
-    fn construct(&self, cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>, data: AnyPtr);
-    fn Write(&self, buf: Ptr<u8>, len: usize) -> bool;
-}
-impl brunsli_JPEGOutputImpl for Ptr<brunsli_JPEGOutput> {
-    fn construct(&self, mut cb: FnPtr<fn(AnyPtr, Ptr<u8>, usize) -> usize>, mut data: AnyPtr) {
-        field!((*self), cb).write((cb).clone());
-        field!((*self), data).write((data).clone());
-    }
-    fn Write(&self, mut buf: Ptr<u8>, mut len: usize) -> bool {
-        if (len == 0_usize) {
-            return true;
-        }
-        let mut bytes_written: usize = ({
-            (*self).with(|__s| __s.cb.clone()).call(
-                (*self).with(|__s| __s.data.clone()),
-                (buf).clone(),
-                len,
-            )
-        });
-        return (bytes_written == len);
-    }
-}
-pub trait brunsli_PermutationCoderImpl {
-    fn Init(&self, values: Vec<u8>);
-    fn Clear(&self);
-    fn num_bits(&self) -> i32;
-    fn Remove(&self, code: usize, value: Ptr<u8>) -> bool;
-    fn RemoveValue(&self, value: u8, code: Ptr<i32>, nbits: Ptr<i32>) -> bool;
-}
-impl brunsli_PermutationCoderImpl for Ptr<brunsli_PermutationCoder> {
-    fn Init(&self, mut values: Vec<u8>) {
-        field!((*self), values_).with_mut(|__b0| {
-            (*__b0) = std::mem::take(&mut values);
-        });
-    }
-    fn Clear(&self) {
-        Rc::new(RefCell::new(Vec::new()))
-            .as_pointer()
-            .swap_with(&field_ref!((*self), values_).as_pointer(), |__v| {
-                __v.with_mut(std::mem::take)
-            });
-    }
-    fn num_bits(&self) -> i32 {
-        let mut num_values: u32 = (((*(*self).upgrade().deref()).values_.len()) as u32);
-        if !(num_values > 0_u32) {
-            ({
-                BrunsliDumpAndAbort_79(
-                    Ptr::<i8>::from_string_literal(b"lehmer_code.cc"),
-                    51,
-                    Ptr::<i8>::from_string_literal(b"num_bits"),
-                )
-            });
-            'loop_: while true {}
-        };
-        if (num_values <= 1_u32) {
-            return 0;
-        }
-        return (({ Log2FloorNonZero_74((num_values).wrapping_sub(1_u32)) }) + 1);
-    }
-    fn Remove(&self, mut code: usize, mut value: Ptr<u8>) -> bool {
-        if (code >= (*(*self).upgrade().deref()).values_.len()) {
-            return false;
-        }
-        value.write((vec_elem!((*self), values_, code).read()));
-        {
-            let mut __tmp_0 = {
-                <RandomAccessIterator<u8>>::from(
-                    field_ref!((*self), values_)
-                        .decay()
-                        .begin()
-                        .iter_add((code as isize)),
-                )
-            };
-            field_ref!((*self), values_)
-                .as_pointer()
-                .with_mut(|__v: &mut Vec<u8>| __v.remove(__tmp_0.index()));
-            (__tmp_0).clone()
-        };
-        return true;
-    }
-    fn RemoveValue(&self, value: u8, mut code: Ptr<i32>, mut nbits: Ptr<i32>) -> bool {
-        let value: Value<u8> = Rc::new(RefCell::new(value));
-        let it: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new({
-            let mut __tmp_1 = { field_ref!((*self), values_).decay().begin() };
-            let mut __tmp_2 = { field_ref!((*self), values_).decay().end() };
-            let mut __it = (__tmp_1).clone();
-            while __it != __tmp_2 && !CppEq::equal(&__it.iter_deref(), &value.as_pointer()) {
-                __it.iter_inc();
-            }
-            __it
-        }));
-        if (*it.borrow()) == field_ref!((*self), values_).decay().end() {
-            return false;
-        }
-        let __rhs =
-            (((*it.borrow()).iter_distance(&field_ref!((*self), values_).decay().begin())) as i32);
-        code.write(__rhs);
-        let __rhs = ({ brunsli_PermutationCoderImpl::num_bits(self) });
-        nbits.write(__rhs);
-        {
-            let mut __tmp_3 = { <RandomAccessIterator<u8>>::from(({ (*it.borrow()).clone() })) };
-            field_ref!((*self), values_)
-                .as_pointer()
-                .with_mut(|__v: &mut Vec<u8>| __v.remove(__tmp_3.index()));
-            (__tmp_3).clone()
-        };
-        return true;
-    }
-}
-pub trait brunsli_ProbImpl {
-    fn Init(&self, probability: u8);
-    fn Add(&self, val: i32);
-    fn get_proba(&self) -> u8;
-}
-impl brunsli_ProbImpl for Ptr<brunsli_Prob> {
-    fn Init(&self, mut probability: u8) {
-        field!((*self), prob8).write(probability);
-        field!((*self), total).write(kInitProbCount_81.with(|rc| *rc.borrow()));
-        field!((*self), count).write(
-            (((kInitProbCount_81.with(|rc| *rc.borrow()) as i32) * (probability as i32)) as u16),
-        );
-    }
-    fn Add(&self, mut val: i32) {
-        field!((*self), total).with_mut(|__v| {
-            __v.prefix_inc();
-        });
-        if (val == 0) {
-            field!((*self), count).write({ (((*self).with(|__s| __s.count) as i32) + 256) as u16 });
-        } else {
-            field!((*self), count).with_mut(|__v| {
-                __v.prefix_inc();
-            });
-        }
-        let __rhs = ({
-            FastDivide_78(
-                ((*self).with(|__s| __s.count) as u32),
-                (*self).with(|__s| __s.total),
-            )
-        });
-        field!((*self), prob8).write(__rhs);
-        if (((*self).with(|__s| __s.total) as i32)
-            == (kNormalizeThreshold_76.with(|rc| *rc.borrow()) as i32))
-        {
-            field!((*self), count).write({ (((*self).with(|__s| __s.count) as i32) >> 1) as u16 });
-            field!((*self), total)
-                .write((((kNormalizeThreshold_76.with(|rc| *rc.borrow()) as i32) >> 1) as u8));
-        }
-    }
-    fn get_proba(&self) -> u8 {
-        return (*self).with(|__s| __s.prob8);
-    }
-}
-pub trait brunsli_WordSourceImpl {
-    fn construct(&self, data: Ptr<u8>, len: usize, optimistic: bool);
-    fn GetNextWord(&self) -> u16;
-    fn CanRead(&self, n: usize) -> bool;
-}
-impl brunsli_WordSourceImpl for Ptr<brunsli_WordSource> {
-    fn construct(&self, mut data: Ptr<u8>, mut len: usize, mut optimistic: bool) {
-        field!((*self), data_).write((data).clone());
-        field!((*self), len_).write((len & (!1 as usize)));
-        field!((*self), pos_).write(0_usize);
-        field!((*self), error_).write(false);
-        field!((*self), optimistic_).write(optimistic);
-    }
-    fn GetNextWord(&self) -> u16 {
-        let mut val: u16 = 0_u16;
-        if ((*self).with(|__s| __s.pos_) < (*self).with(|__s| __s.len_)) {
-            val = ({
-                BrunsliUnalignedRead16_66(
-                    ((*self)
-                        .with(|__s| __s.data_.clone())
-                        .offset(((*self).with(|__s| __s.pos_)) as isize))
-                    .to_any(),
-                )
-            });
-        } else {
-            field!((*self), error_).write(true);
-        }
-        field!((*self), pos_).write({ ((*self).with(|__s| __s.pos_)).wrapping_add(2_usize) });
-        return val;
-    }
-    fn CanRead(&self, mut n: usize) -> bool {
-        if (*self).with(|__s| __s.optimistic_) {
-            return true;
-        }
-        let mut delta: usize = (2_usize).wrapping_mul(n);
-        let mut projected_end: usize = ((*self).with(|__s| __s.pos_)).wrapping_add(delta);
-        if (projected_end < (*self).with(|__s| __s.pos_)) {
-            return false;
-        }
-        return (projected_end <= (*self).with(|__s| __s.len_));
-    }
-}
-pub trait brunsli_internal_dec_MetadataStateImpl {
-    fn CanFinish(&self) -> bool;
-}
-impl brunsli_internal_dec_MetadataStateImpl for Ptr<brunsli_internal_dec_MetadataState> {
-    fn CanFinish(&self) -> bool {
-        return ((*self).with(|__s| __s.stage)
-            == (brunsli_internal_dec_MetadataState_Stage_READ_MARKER as usize))
-            || ((*self).with(|__s| __s.stage)
-                == (brunsli_internal_dec_MetadataState_Stage_READ_TAIL as usize));
-    }
-}
-pub trait brunsli_internal_dec_OutputChunkImpl {
-    fn construct_2(&self, data: Ptr<u8>, size: usize);
-    fn construct_3(&self, size: usize);
-    fn construct_1(&self, bytes: Vec<u8>);
-    fn construct_4(&self, bytes: Ptr<Vec<u8>>);
-}
-impl brunsli_internal_dec_OutputChunkImpl for Ptr<brunsli_internal_dec_OutputChunk> {
-    fn construct_2(&self, mut data: Ptr<u8>, mut size: usize) {
-        field!((*self), next).write((data).clone());
-        field!((*self), len).write(size);
-        field!((*self), buffer).write(None);
-    }
-    fn construct_3(&self, mut size: usize) {
-        field!((*self), next).write(Ptr::<u8>::null());
-        field!((*self), len).write(0_usize);
-        field!((*self), buffer).write(None);
-        {
-            let _p: Ptr<_> = Ptr::alloc(Vec::from_fn(size, |_| 0_u8));
-            field_ptr!((*self), buffer).write(_p.to_owned_opt())
-        };
-        let __rhs = (*self).with(|__s| __s.buffer.clone()).as_pointer().decay();
-        field!((*self), next).write(__rhs);
-        field!((*self), len).write(size);
-    }
-    fn construct_1(&self, bytes: Vec<u8>) {
-        let bytes: Value<Vec<u8>> = Rc::new(RefCell::new(bytes));
-        field!((*self), next).write(Ptr::<u8>::null());
-        field!((*self), len).write(0_usize);
-        field!((*self), buffer).write(None);
-        {
-            let _p: Ptr<_> = Ptr::alloc(({ (*bytes.borrow()).clone() }));
-            field_ptr!((*self), buffer).write(_p.to_owned_opt())
-        };
-        let __rhs = (*self).with(|__s| __s.buffer.clone()).as_pointer().decay();
-        field!((*self), next).write(__rhs);
-        field!((*self), len).write({ (*bytes.borrow()).len() });
-    }
-    fn construct_4(&self, bytes: Ptr<Vec<u8>>) {
-        field!((*self), next).write(Ptr::<u8>::null());
-        field!((*self), len).write((*bytes.upgrade().deref()).len());
-        field!((*self), buffer).write(None);
-        let mut src: AnyPtr = (bytes.decay()).to_any();
-        field!((*self), next).write(src.reinterpret_cast::<u8>());
+impl Constructor<(RvalueRef<Self>,)> for brunsli_internal_dec_State {
+    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
+        unreachable!("brunsli_internal_dec_State::move_constructor is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {

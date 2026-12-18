@@ -17,14 +17,17 @@ fn main_0() -> i32 {
         let mut k: i32 = 0;
         'loop_: while (k < 35) {
             'for_body: {
-                let mut array: Option<Value<Box<[i32]>>> = Some(Rc::new(RefCell::new(
-                    (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-                )));
+                let array: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
+                    RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
+                ))));
+                let _dtor_array = std::mem::DropGuard::new(array.clone(), |__p| {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+                });
                 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
-                            array.decay().offset((i as usize)).write(i);
+                            ({ (*array.borrow()).decay().offset((i as usize)) }).write(i);
                         }
                         i.prefix_inc();
                     }
@@ -33,7 +36,8 @@ fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
-                            sum += ((array.decay().offset((i as usize)).read()) as i64);
+                            sum += ((({ (*array.borrow()).decay().offset((i as usize)) }).read())
+                                as i64);
                         }
                         i.prefix_inc();
                     }

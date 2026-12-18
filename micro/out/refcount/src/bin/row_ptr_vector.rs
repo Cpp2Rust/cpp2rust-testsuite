@@ -30,22 +30,37 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 2000;
-    let grid: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
+    object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
+        DefaultConstructible::default_constructor((grid.clone()))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
-                    (__tmp_0,) => {
-                        MoveConstructible::push_moved(&grid.as_pointer(), (__tmp_0).clone())
-                    }
+                {
+                    temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (grid.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((__tmp_0.as_pointer()), ((N as usize),))
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
                 {
                     let mut j: i32 = 0;
                     'loop_: while (j < N) {
                         'for_body: {
-                            index!(elem!(grid.decay(), (i as usize)), (j as usize))
-                                .write(((i * j) % 7));
+                            CxxVector::element(
+                                (CxxVector::element(
+                                    (grid.as_pointer()).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                .bind_lvalue(),
+                                (j as usize),
+                            )
+                            .write(((i * j) % 7));
                         }
                         j.prefix_inc();
                     }
@@ -63,8 +78,14 @@ fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
-                            let mut p: Ptr<i32> =
-                                (grid.decay().offset((i as usize)).decay().offset(0_usize));
+                            let mut p: Ptr<i32> = (CxxVector::element(
+                                (CxxVector::element(
+                                    (grid.as_pointer()).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                .bind_lvalue(),
+                                (0_usize),
+                            ));
                             ({ smooth_0((p).clone(), N) });
                             out += ({ sum_1((p).clone(), p.offset((N) as isize)) });
                         }

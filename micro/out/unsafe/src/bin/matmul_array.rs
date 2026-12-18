@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -90,13 +91,11 @@ unsafe fn main_0() -> i32 {
                         i.prefix_inc();
                     }
                 }
-                (unsafe {
-                    matmul_1(
-                        (a.as_mut_ptr()).cast_const(),
-                        (b.as_mut_ptr()).cast_const(),
-                        c.as_mut_ptr(),
-                    )
-                });
+                matmul_1(
+                    (a.as_mut_ptr()).cast_const(),
+                    (b.as_mut_ptr()).cast_const(),
+                    c.as_mut_ptr(),
+                );
                 {
                     let mut i: i32 = 0;
                     'loop_: while ((i) < (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0))) {

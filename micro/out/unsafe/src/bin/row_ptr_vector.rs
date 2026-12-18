@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -33,19 +34,33 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 2000;
-    let mut grid: Vec<Vec<i32>> = Vec::new();
+    object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
+        DefaultConstructible::default_constructor((grid))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                match ((&mut Vec::from_fn((N as usize), |_| 0_i32) as *mut Vec<i32>),) {
-                    (__tmp_0,) => grid.push_moved(__tmp_0),
+                {
+                    temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
+                    CxxVector::push_back_rvalue(
+                        (&mut grid).bind_lvalue(),
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((&raw mut __tmp_0), ((N as usize),))
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
                 {
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (N)) {
                         'for_body: {
-                            grid[(i as usize)][(j as usize)] = (((i) * (j)) % (7));
+                            (*CxxVector::element(
+                                (&mut *CxxVector::element((&mut grid).bind_lvalue(), (i as usize)))
+                                    .bind_lvalue(),
+                                (j as usize),
+                            )) = (((i) * (j)) % (7));
                         }
                         j.prefix_inc();
                     }
@@ -63,9 +78,13 @@ unsafe fn main_0() -> i32 {
                     let mut i: i32 = 0;
                     'loop_: while ((i) < (N)) {
                         'for_body: {
-                            let mut p: *mut i32 = (&mut grid[(i as usize)][(0_usize)] as *mut i32);
-                            (unsafe { smooth_0(p, N) });
-                            out += (unsafe {
+                            let mut p: *mut i32 = (&mut (*CxxVector::element(
+                                (&mut *CxxVector::element((&mut grid).bind_lvalue(), (i as usize)))
+                                    .bind_lvalue(),
+                                (0_usize),
+                            )) as *mut i32);
+                            smooth_0(p, N);
+                            out += ({
                                 let _p: *const i32 = (p).cast_const();
                                 let _end: *const i32 = (p.offset((N) as isize)).cast_const();
                                 sum_1(_p, _end)

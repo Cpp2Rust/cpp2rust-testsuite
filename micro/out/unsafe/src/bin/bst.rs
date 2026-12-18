@@ -1,22 +1,16 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct node_t {
     pub left: *mut node_t,
     pub right: *mut node_t,
@@ -24,9 +18,9 @@ pub struct node_t {
 }
 pub unsafe fn find_0(mut node: *mut node_t, mut value: i32) -> *mut node_t {
     if ((value) < ((*node).value)) && (!(((*node).left).is_null())) {
-        return (unsafe { find_0((*node).left, value) });
+        return find_0((*node).left, value);
     } else if ((value) > ((*node).value)) && (!(((*node).right).is_null())) {
-        return (unsafe { find_0((*node).right, value) });
+        return find_0((*node).right, value);
     } else if ((value) == ((*node).value)) {
         return node;
     }
@@ -37,9 +31,9 @@ pub unsafe fn insert_1(mut node: *mut node_t, mut new_node: *mut node_t) -> *mut
         return new_node;
     }
     if (((*new_node).value) < ((*node).value)) {
-        (*node).left = (unsafe { insert_1((*node).left, new_node) });
+        (*node).left = insert_1((*node).left, new_node);
     } else if (((*new_node).value) > ((*node).value)) {
-        (*node).right = (unsafe { insert_1((*node).right, new_node) });
+        (*node).right = insert_1((*node).right, new_node);
     }
     return node;
 }
@@ -60,16 +54,14 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (unsafe {
-                    insert_1(
-                        tree,
-                        (Box::leak(Box::new(node_t {
-                            left: std::ptr::null_mut(),
-                            right: std::ptr::null_mut(),
-                            value: i,
-                        })) as *mut node_t),
-                    )
-                });
+                insert_1(
+                    tree,
+                    (Box::leak(Box::new(node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: i,
+                    })) as *mut node_t),
+                );
             }
             i.prefix_inc();
         }
@@ -82,7 +74,7 @@ unsafe fn main_0() -> i32 {
                     (*libcc2rs::cout_unsafe()),
                     "Value: {:}, Found: {:}\n",
                     i,
-                    (*(unsafe { find_0(tree, i,) })).value,
+                    (*find_0(tree, i,)).value,
                 );
             }
             i.prefix_inc();

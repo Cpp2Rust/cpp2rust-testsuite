@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -10,8 +11,7 @@ pub unsafe fn fib_0(mut n: u64) -> u64 {
     return if ((n) == (0_u64)) || ((n) == (1_u64)) {
         n
     } else {
-        (unsafe { fib_0((n).wrapping_sub(1_u64)) })
-            .wrapping_add((unsafe { fib_0((n).wrapping_sub(2_u64)) }))
+        (fib_0((n).wrapping_sub(1_u64))).wrapping_add(fib_0((n).wrapping_sub(2_u64)))
     };
 }
 pub fn main() {
@@ -21,11 +21,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    write!(
-        (*libcc2rs::cout_unsafe()),
-        "{:}\n",
-        (unsafe { fib_0(46_u64,) }),
-    );
+    write!((*libcc2rs::cout_unsafe()), "{:}\n", fib_0(46_u64,),);
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

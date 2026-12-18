@@ -6,7 +6,15 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn matmul_0(a: Ptr<Vec<Vec<i32>>>, b: Ptr<Vec<Vec<i32>>>, c: Ptr<Vec<Vec<i32>>>, mut n: i32) {
+pub fn matmul_0(
+    a: LvalueRef<Const<CxxVector<CxxVector<i32>>>>,
+    b: LvalueRef<Const<CxxVector<CxxVector<i32>>>>,
+    c: LvalueRef<CxxVector<CxxVector<i32>>>,
+    mut n: i32,
+) {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
+    let c = c.as_pointer();
     {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
@@ -21,14 +29,35 @@ pub fn matmul_0(a: Ptr<Vec<Vec<i32>>>, b: Ptr<Vec<Vec<i32>>>, c: Ptr<Vec<Vec<i32
                                     'for_body: {
                                         {
                                             let __rhs = ({
-                                                (index!(index!(a, (i as usize)), (k as usize))
-                                                    .read())
+                                                (CxxVector::element_const(
+                                                    (CxxVector::element_const(
+                                                        ((a).clone()).bind_lvalue_const(),
+                                                        (i as usize),
+                                                    ))
+                                                    .bind_lvalue_const(),
+                                                    (k as usize),
+                                                )
+                                                .read())
                                             } * {
-                                                (index!(index!(b, (k as usize)), (j as usize))
-                                                    .read())
+                                                (CxxVector::element_const(
+                                                    (CxxVector::element_const(
+                                                        ((b).clone()).bind_lvalue_const(),
+                                                        (k as usize),
+                                                    ))
+                                                    .bind_lvalue_const(),
+                                                    (j as usize),
+                                                )
+                                                .read())
                                             });
-                                            index!(index!(c, (i as usize)), (j as usize))
-                                                .with_mut(|__v| *__v = *__v + __rhs)
+                                            CxxVector::element(
+                                                (CxxVector::element(
+                                                    ((c).clone()).bind_lvalue(),
+                                                    (i as usize),
+                                                ))
+                                                .bind_lvalue(),
+                                                (j as usize),
+                                            )
+                                            .with_mut(|__v| *__v = *__v + __rhs)
                                         };
                                     }
                                     j.prefix_inc();
@@ -49,26 +78,54 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 400;
-    let a: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
-    let b: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
+    object!(a, (CxxVector<CxxVector<i32>>), |a| {
+        DefaultConstructible::default_constructor((a.clone()))
+    });
+    object!(b, (CxxVector<CxxVector<i32>>), |b| {
+        DefaultConstructible::default_constructor((b.clone()))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
-                    (__tmp_0,) => MoveConstructible::push_moved(&a.as_pointer(), (__tmp_0).clone()),
+                {
+                    temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (a.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_0,
+                            Constructor::constructor((__tmp_0.as_pointer()), ((N as usize),))
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
-                match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32))).as_pointer(),) {
-                    (__tmp_1,) => MoveConstructible::push_moved(&b.as_pointer(), (__tmp_1).clone()),
+                {
+                    temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (b.as_pointer()).bind_lvalue(),
+                        (temporary!(
+                            __tmp_1,
+                            Constructor::constructor((__tmp_1.as_pointer()), ((N as usize),))
+                        ))
+                        .bind_rvalue(),
+                    )
                 };
                 {
                     let mut j: i32 = 0;
                     'loop_: while (j < N) {
                         'for_body: {
-                            index!(elem!(a.decay(), (i as usize)), (j as usize))
-                                .write(((i + j) % 7));
-                            index!(elem!(b.decay(), (i as usize)), (j as usize))
-                                .write(((i * j) % 5));
+                            CxxVector::element(
+                                (CxxVector::element((a.as_pointer()).bind_lvalue(), (i as usize)))
+                                    .bind_lvalue(),
+                                (j as usize),
+                            )
+                            .write(((i + j) % 7));
+                            CxxVector::element(
+                                (CxxVector::element((b.as_pointer()).bind_lvalue(), (i as usize)))
+                                    .bind_lvalue(),
+                                (j as usize),
+                            )
+                            .write(((i * j) % 5));
                         }
                         j.prefix_inc();
                     }
@@ -82,24 +139,39 @@ fn main_0() -> i32 {
         let mut r: i32 = 0;
         'loop_: while (r < 5) {
             'for_body: {
-                let c: Value<Vec<Vec<i32>>> = Rc::new(RefCell::new(Vec::new()));
+                object!(c, (CxxVector<CxxVector<i32>>), |c| {
+                    DefaultConstructible::default_constructor((c.clone()))
+                });
                 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
                         'for_body: {
-                            match (Rc::new(RefCell::new(Vec::from_fn((N as usize), |_| 0_i32)))
-                                .as_pointer(),)
                             {
-                                (__tmp_2,) => MoveConstructible::push_moved(
-                                    &c.as_pointer(),
-                                    (__tmp_2).clone(),
-                                ),
+                                temporary!(__tmp_2: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                CxxVector::push_back_rvalue(
+                                    (c.as_pointer()).bind_lvalue(),
+                                    (temporary!(
+                                        __tmp_2,
+                                        Constructor::constructor(
+                                            (__tmp_2.as_pointer()),
+                                            ((N as usize),)
+                                        )
+                                    ))
+                                    .bind_rvalue(),
+                                )
                             };
                         }
                         i.prefix_inc();
                     }
                 }
-                ({ matmul_0(a.as_pointer(), b.as_pointer(), c.as_pointer(), N) });
+                ({
+                    matmul_0(
+                        LvalueRef::bind(a.as_pointer()),
+                        LvalueRef::bind(b.as_pointer()),
+                        LvalueRef::bind(c.as_pointer()),
+                        N,
+                    )
+                });
                 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
@@ -108,10 +180,16 @@ fn main_0() -> i32 {
                                 let mut j: i32 = 0;
                                 'loop_: while (j < N) {
                                     'for_body: {
-                                        sum +=
-                                            ((index!(elem!(c.decay(), (i as usize)), (j as usize))
-                                                .read())
-                                                as i64);
+                                        sum += ((CxxVector::element(
+                                            (CxxVector::element(
+                                                (c.as_pointer()).bind_lvalue(),
+                                                (i as usize),
+                                            ))
+                                            .bind_lvalue(),
+                                            (j as usize),
+                                        )
+                                        .read())
+                                            as i64);
                                     }
                                     j.prefix_inc();
                                 }

@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -216,169 +217,201 @@ pub static mut kKnownTags_8: std::cell::LazyCell<[u32; 63]> = std::cell::LazyCel
     ]
 });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
+#[constructor(constructor_1, *const u8 , usize )]
 pub struct woff2_Buffer {
     buffer_: *const u8,
     length_: usize,
     offset_: usize,
 }
 impl woff2_Buffer {
-    pub unsafe fn construct(&mut self, mut data: *const u8, mut len: usize) {
-        (&raw mut self.buffer_).write(data);
-        (&raw mut self.length_).write(len);
-        (&raw mut self.offset_).write(0_usize);
+    pub unsafe fn constructor_1(this: *mut Self, mut data: *const u8, mut len: usize) {
+        (&raw mut (*this).buffer_).write(data);
+        (&raw mut (*this).length_).write(len);
+        (&raw mut (*this).offset_).write(0_usize);
     }
-    pub unsafe fn Skip(&mut self, mut n_bytes: usize) -> bool {
-        return (unsafe { woff2_Buffer::Read(self, std::ptr::null_mut(), n_bytes) });
+    pub unsafe fn Skip(this: LvalueRef<Self>, mut n_bytes: usize) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        return woff2_Buffer::Read(LvalueRef::bind(this), std::ptr::null_mut(), n_bytes);
     }
-    pub unsafe fn Read(&mut self, mut data: *mut u8, mut n_bytes: usize) -> bool {
+    pub unsafe fn Read(this: LvalueRef<Self>, mut data: *mut u8, mut n_bytes: usize) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
         if ((n_bytes) > ((((1024) * (1024)) * (1024)) as usize)) {
             return false;
         }
-        if (((self.offset_).wrapping_add(n_bytes)) > (self.length_))
-            || ((self.offset_) > ((self.length_).wrapping_sub(n_bytes)))
+        if ((((*this).offset_).wrapping_add(n_bytes)) > ((*this).length_))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(n_bytes)))
         {
             return false;
         }
         if !(data).is_null() {
             {
                 let mut __tmp_0 = { (data as *mut ::libc::c_void) };
-                let mut __tmp_1 =
-                    { (self.buffer_.offset((self.offset_) as isize) as *const ::libc::c_void) };
-                if n_bytes != 0 {
-                    ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, n_bytes)
+                let mut __tmp_1 = {
+                    ((*this).buffer_.offset(((*this).offset_) as isize) as *const ::libc::c_void)
+                };
+                if (n_bytes) != 0 {
+                    ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (n_bytes))
                 }
-                __tmp_0
+                (__tmp_0)
             };
         }
-        self.offset_ = (self.offset_).wrapping_add(n_bytes);
+        (*this).offset_ = ((*this).offset_).wrapping_add(n_bytes);
         return true;
     }
-    pub unsafe fn ReadU8(&mut self, mut value: *mut u8) -> bool {
-        if ((self.length_) < (1_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(1_usize)))
+    pub unsafe fn ReadU8(this: LvalueRef<Self>, mut value: *mut u8) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (1_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(1_usize)))
         {
             return false;
         }
-        (*value) = (*self.buffer_.offset((self.offset_) as isize));
-        self.offset_.prefix_inc();
+        (*value) = (*(*this).buffer_.offset(((*this).offset_) as isize));
+        (*this).offset_.prefix_inc();
         return true;
     }
-    pub unsafe fn ReadU16(&mut self, mut value: *mut u16) -> bool {
-        if ((self.length_) < (2_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(2_usize)))
+    pub unsafe fn ReadU16(this: LvalueRef<Self>, mut value: *mut u16) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (2_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(2_usize)))
         {
             return false;
         }
         {
             let mut __tmp_2 = { (value as *mut ::libc::c_void) };
             let mut __tmp_3 =
-                { (self.buffer_.offset((self.offset_) as isize) as *const ::libc::c_void) };
-            if ::std::mem::size_of::<u16>() != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, ::std::mem::size_of::<u16>())
+                { ((*this).buffer_.offset(((*this).offset_) as isize) as *const ::libc::c_void) };
+            if (::std::mem::size_of::<u16>()) != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    (__tmp_3),
+                    (__tmp_2),
+                    (::std::mem::size_of::<u16>()),
+                )
             }
-            __tmp_2
+            (__tmp_2)
         };
         (*value) = u16::from_be((*value));
-        self.offset_ = (self.offset_).wrapping_add(2_usize);
+        (*this).offset_ = ((*this).offset_).wrapping_add(2_usize);
         return true;
     }
-    pub unsafe fn ReadS16(&mut self, mut value: *mut i16) -> bool {
-        return (unsafe { woff2_Buffer::ReadU16(self, (value as *mut u16)) });
+    pub unsafe fn ReadS16(this: LvalueRef<Self>, mut value: *mut i16) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        return woff2_Buffer::ReadU16(LvalueRef::bind(this), (value as *mut u16));
     }
-    pub unsafe fn ReadU24(&mut self, mut value: *mut u32) -> bool {
-        if ((self.length_) < (3_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(3_usize)))
+    pub unsafe fn ReadU24(this: LvalueRef<Self>, mut value: *mut u32) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (3_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(3_usize)))
         {
             return false;
         }
-        (*value) = (((((*self.buffer_.offset((self.offset_) as isize)) as u32) << (16))
-            | (((*self
+        (*value) = (((((*(*this).buffer_.offset(((*this).offset_) as isize)) as u32) << (16))
+            | (((*(*this)
                 .buffer_
-                .offset(((self.offset_).wrapping_add(1_usize)) as isize))
+                .offset((((*this).offset_).wrapping_add(1_usize)) as isize))
                 as u32)
                 << (8)))
-            | ((*self
+            | ((*(*this)
                 .buffer_
-                .offset(((self.offset_).wrapping_add(2_usize)) as isize)) as u32));
-        self.offset_ = (self.offset_).wrapping_add(3_usize);
+                .offset((((*this).offset_).wrapping_add(2_usize)) as isize))
+                as u32));
+        (*this).offset_ = ((*this).offset_).wrapping_add(3_usize);
         return true;
     }
-    pub unsafe fn ReadU32(&mut self, mut value: *mut u32) -> bool {
-        if ((self.length_) < (4_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(4_usize)))
+    pub unsafe fn ReadU32(this: LvalueRef<Self>, mut value: *mut u32) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (4_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(4_usize)))
         {
             return false;
         }
         {
             let mut __tmp_4 = { (value as *mut ::libc::c_void) };
             let mut __tmp_5 =
-                { (self.buffer_.offset((self.offset_) as isize) as *const ::libc::c_void) };
-            if ::std::mem::size_of::<u32>() != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_5, __tmp_4, ::std::mem::size_of::<u32>())
+                { ((*this).buffer_.offset(((*this).offset_) as isize) as *const ::libc::c_void) };
+            if (::std::mem::size_of::<u32>()) != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    (__tmp_5),
+                    (__tmp_4),
+                    (::std::mem::size_of::<u32>()),
+                )
             }
-            __tmp_4
+            (__tmp_4)
         };
         (*value) = u32::from_be((*value));
-        self.offset_ = (self.offset_).wrapping_add(4_usize);
+        (*this).offset_ = ((*this).offset_).wrapping_add(4_usize);
         return true;
     }
-    pub unsafe fn ReadS32(&mut self, mut value: *mut i32) -> bool {
-        return (unsafe { woff2_Buffer::ReadU32(self, (value as *mut u32)) });
+    pub unsafe fn ReadS32(this: LvalueRef<Self>, mut value: *mut i32) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        return woff2_Buffer::ReadU32(LvalueRef::bind(this), (value as *mut u32));
     }
-    pub unsafe fn ReadTag(&mut self, mut value: *mut u32) -> bool {
-        if ((self.length_) < (4_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(4_usize)))
+    pub unsafe fn ReadTag(this: LvalueRef<Self>, mut value: *mut u32) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (4_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(4_usize)))
         {
             return false;
         }
         {
             let mut __tmp_6 = { (value as *mut ::libc::c_void) };
             let mut __tmp_7 =
-                { (self.buffer_.offset((self.offset_) as isize) as *const ::libc::c_void) };
-            if ::std::mem::size_of::<u32>() != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_7, __tmp_6, ::std::mem::size_of::<u32>())
+                { ((*this).buffer_.offset(((*this).offset_) as isize) as *const ::libc::c_void) };
+            if (::std::mem::size_of::<u32>()) != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    (__tmp_7),
+                    (__tmp_6),
+                    (::std::mem::size_of::<u32>()),
+                )
             }
-            __tmp_6
+            (__tmp_6)
         };
-        self.offset_ = (self.offset_).wrapping_add(4_usize);
+        (*this).offset_ = ((*this).offset_).wrapping_add(4_usize);
         return true;
     }
-    pub unsafe fn ReadR64(&mut self, mut value: *mut u64) -> bool {
-        if ((self.length_) < (8_usize)) || ((self.offset_) > ((self.length_).wrapping_sub(8_usize)))
+    pub unsafe fn ReadR64(this: LvalueRef<Self>, mut value: *mut u64) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if (((*this).length_) < (8_usize))
+            || (((*this).offset_) > (((*this).length_).wrapping_sub(8_usize)))
         {
             return false;
         }
         {
             let mut __tmp_8 = { (value as *mut ::libc::c_void) };
             let mut __tmp_9 =
-                { (self.buffer_.offset((self.offset_) as isize) as *const ::libc::c_void) };
-            if ::std::mem::size_of::<u64>() != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_9, __tmp_8, ::std::mem::size_of::<u64>())
+                { ((*this).buffer_.offset(((*this).offset_) as isize) as *const ::libc::c_void) };
+            if (::std::mem::size_of::<u64>()) != 0 {
+                ::std::ptr::copy_nonoverlapping(
+                    (__tmp_9),
+                    (__tmp_8),
+                    (::std::mem::size_of::<u64>()),
+                )
             }
-            __tmp_8
+            (__tmp_8)
         };
-        self.offset_ = (self.offset_).wrapping_add(8_usize);
+        (*this).offset_ = ((*this).offset_).wrapping_add(8_usize);
         return true;
     }
-    pub unsafe fn buffer(&self) -> *const u8 {
-        return self.buffer_;
+    pub unsafe fn buffer(this: LvalueRef<Const<Self>>) -> *const u8 {
+        let this = (this.as_ptr() as *const woff2_Buffer);
+        return (*this).buffer_;
     }
-    pub unsafe fn offset(&self) -> usize {
-        return self.offset_;
+    pub unsafe fn offset(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const woff2_Buffer);
+        return (*this).offset_;
     }
-    pub unsafe fn length(&self) -> usize {
-        return self.length_;
+    pub unsafe fn length(this: LvalueRef<Const<Self>>) -> usize {
+        let this = (this.as_ptr() as *const woff2_Buffer);
+        return (*this).length_;
     }
-    pub unsafe fn set_offset(&mut self, mut newoffset: usize) -> bool {
-        if ((newoffset) > (self.length_)) {
+    pub unsafe fn set_offset(this: LvalueRef<Self>, mut newoffset: usize) -> bool {
+        let this = (this.as_ptr() as *mut woff2_Buffer);
+        if ((newoffset) > ((*this).length_)) {
             return false;
         }
-        self.offset_ = newoffset;
+        (*this).offset_ = newoffset;
         return true;
     }
 }
@@ -393,61 +426,61 @@ pub unsafe fn Size255UShort_9(mut value: u16) -> usize {
     }
     return result;
 }
-pub unsafe fn Write255UShort_10(mut out: *mut Vec<u8>, mut value: i32) {
+pub unsafe fn Write255UShort_10(mut out: *mut CxxVector<u8>, mut value: i32) {
     if ((value) < (253)) {
-        {
-            let mut __tmp_10: u8 = (value as u8);
-            (*out).push_moved(&mut __tmp_10)
-        };
+        CxxVector::push_back_rvalue((out).bind_lvalue(), (&mut (value as u8)).bind_rvalue());
     } else if ((value) < (506)) {
-        {
-            let mut __tmp_11: u8 = 255_u8;
-            (*out).push_moved(&mut __tmp_11)
-        };
-        {
-            let mut __tmp_12: u8 = (((value) - (253)) as u8);
-            (*out).push_moved(&mut __tmp_12)
-        };
+        CxxVector::push_back_rvalue((out).bind_lvalue(), (&mut (255_u8)).bind_rvalue());
+        CxxVector::push_back_rvalue(
+            (out).bind_lvalue(),
+            (&mut (((value) - (253)) as u8)).bind_rvalue(),
+        );
     } else if ((value) < (762)) {
-        {
-            let mut __tmp_13: u8 = 254_u8;
-            (*out).push_moved(&mut __tmp_13)
-        };
-        {
-            let mut __tmp_14: u8 = (((value) - (506)) as u8);
-            (*out).push_moved(&mut __tmp_14)
-        };
+        CxxVector::push_back_rvalue((out).bind_lvalue(), (&mut (254_u8)).bind_rvalue());
+        CxxVector::push_back_rvalue(
+            (out).bind_lvalue(),
+            (&mut (((value) - (506)) as u8)).bind_rvalue(),
+        );
     } else {
-        {
-            let mut __tmp_15: u8 = 253_u8;
-            (*out).push_moved(&mut __tmp_15)
-        };
-        {
-            let mut __tmp_16: u8 = (((value) >> (8)) as u8);
-            (*out).push_moved(&mut __tmp_16)
-        };
-        {
-            let mut __tmp_17: u8 = (((value) & (255)) as u8);
-            (*out).push_moved(&mut __tmp_17)
-        };
+        CxxVector::push_back_rvalue((out).bind_lvalue(), (&mut (253_u8)).bind_rvalue());
+        CxxVector::push_back_rvalue(
+            (out).bind_lvalue(),
+            (&mut (((value) >> (8)) as u8)).bind_rvalue(),
+        );
+        CxxVector::push_back_rvalue(
+            (out).bind_lvalue(),
+            (&mut (((value) & (255)) as u8)).bind_rvalue(),
+        );
     }
 }
 pub unsafe fn Store255UShort_11(mut val: i32, mut offset: *mut usize, mut dst: *mut u8) {
-    let mut packed: Vec<u8> = Vec::new();
-    (unsafe { Write255UShort_10((&mut packed as *mut Vec<u8>), val) });
-    'loop_: for packed_byte in IterRange::new(packed.begin(), packed.end()) {
-        let mut packed_byte: u8 = (*packed_byte.iter_deref());
-        (*dst.offset(((*offset).postfix_inc()) as isize)) = packed_byte;
+    object!(packed, (CxxVector<u8>), |packed| {
+        DefaultConstructible::default_constructor((packed))
+    });
+    Write255UShort_10((&mut packed as *mut CxxVector<u8>), val);
+    {
+        object!(__begin1, (RandomAccessIterator<u8>), |__begin1| (__begin1)
+            .write(CxxVector::begin((&mut packed).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<u8>), |__end1| (__end1)
+            .write(CxxVector::end((&mut packed).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let mut packed_byte: u8 =
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            (*dst.offset(((*offset).postfix_inc()) as isize)) = packed_byte;
+        }
     }
 }
 pub unsafe fn Read255UShort_12(mut buf: *mut woff2_Buffer, mut value: *mut u32) -> bool {
     let mut code: u8 = 0_u8;
-    if !(unsafe { woff2_Buffer::ReadU8(&mut (*buf), (&mut code as *mut u8)) }) {
+    if !(woff2_Buffer::ReadU8(LvalueRef::bind(&raw mut (*buf)), (&mut code as *mut u8))) {
         return false;
     }
     if ((code as i32) == (*std::cell::LazyCell::force_mut(&mut *&raw mut kWordCode_13))) {
         let mut result: u16 = 0_u16;
-        if !(unsafe { woff2_Buffer::ReadU16(&mut (*buf), (&mut result as *mut u16)) }) {
+        if !(woff2_Buffer::ReadU16(LvalueRef::bind(&raw mut (*buf)), (&mut result as *mut u16))) {
             return false;
         }
         (*value) = (result as u32);
@@ -456,7 +489,7 @@ pub unsafe fn Read255UShort_12(mut buf: *mut woff2_Buffer, mut value: *mut u32) 
         == (*std::cell::LazyCell::force_mut(&mut *&raw mut kOneMoreByteCode1_15)))
     {
         let mut result: u8 = 0_u8;
-        if !(unsafe { woff2_Buffer::ReadU8(&mut (*buf), (&mut result as *mut u8)) }) {
+        if !(woff2_Buffer::ReadU8(LvalueRef::bind(&raw mut (*buf)), (&mut result as *mut u8))) {
             return false;
         }
         (*value) = (((result as i32)
@@ -467,7 +500,7 @@ pub unsafe fn Read255UShort_12(mut buf: *mut woff2_Buffer, mut value: *mut u32) 
         == (*std::cell::LazyCell::force_mut(&mut *&raw mut kOneMoreByteCode2_14)))
     {
         let mut result: u8 = 0_u8;
-        if !(unsafe { woff2_Buffer::ReadU8(&mut (*buf), (&mut result as *mut u8)) }) {
+        if !(woff2_Buffer::ReadU8(LvalueRef::bind(&raw mut (*buf)), (&mut result as *mut u8))) {
             return false;
         }
         (*value) = (((result as i32)
@@ -487,7 +520,8 @@ pub unsafe fn ReadBase128_17(mut buf: *mut woff2_Buffer, mut value: *mut u32) ->
         'loop_: while ((i) < (5_usize)) {
             'for_body: {
                 let mut code: u8 = 0_u8;
-                if !(unsafe { woff2_Buffer::ReadU8(&mut (*buf), (&mut code as *mut u8)) }) {
+                if !(woff2_Buffer::ReadU8(LvalueRef::bind(&raw mut (*buf)), (&mut code as *mut u8)))
+                {
                     return false;
                 }
                 if ((i) == (0_usize)) && ((code as i32) == (128)) {
@@ -518,7 +552,7 @@ pub unsafe fn Base128Size_18(mut n: usize) -> usize {
     return size;
 }
 pub unsafe fn StoreBase128_19(mut len: usize, mut offset: *mut usize, mut dst: *mut u8) {
-    let mut size: usize = (unsafe { Base128Size_18(len) });
+    let mut size: usize = Base128Size_18(len);
     {
         let mut i: usize = 0_usize;
         'loop_: while ((i) < (size)) {
@@ -552,32 +586,18 @@ pub static mut kSfntHeaderSize_23: std::cell::LazyCell<usize> =
 pub static mut kSfntEntrySize_24: std::cell::LazyCell<usize> =
     std::cell::LazyCell::new(|| unsafe { 16_usize });
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct woff2_Point {
     pub x: i32,
     pub y: i32,
     pub on_curve: bool,
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct woff2_Table {
     pub tag: u32,
     pub flags: u32,
@@ -589,42 +609,26 @@ pub struct woff2_Table {
     pub dst_data: *const u8,
 }
 impl woff2_Table {
-    pub unsafe fn operator_lt(&self, other: *const woff2_Table) -> bool {
-        return ((self.tag) < ((*other).tag));
+    pub unsafe fn operator_lt(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<woff2_Table>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const woff2_Table);
+        let other = (other.as_ptr() as *const woff2_Table);
+        return (((*this).tag) < ((*other).tag));
     }
 }
-impl std::cmp::Ord for woff2_Table {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        unsafe {
-            if woff2_Table::operator_lt(self, other as *const woff2_Table) {
-                std::cmp::Ordering::Less
-            } else if woff2_Table::operator_lt(other, self as *const woff2_Table) {
-                std::cmp::Ordering::Greater
-            } else {
-                std::cmp::Ordering::Equal
-            }
-        }
-    }
-}
-impl std::cmp::PartialOrd for woff2_Table {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(other))
-    }
-}
-impl std::cmp::PartialEq for woff2_Table {
-    fn eq(&self, other: &Self) -> bool {
-        unsafe {
-            !(woff2_Table::operator_lt(self, other as *const woff2_Table))
-                && !(woff2_Table::operator_lt(other, self as *const woff2_Table))
-        }
-    }
-}
-impl std::cmp::Eq for woff2_Table {}
+operators!(
+    woff2_Table,
+    is_less = |__lhs, __rhs| {
+        woff2_Table::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
+);
 pub unsafe fn Log2Floor_25(mut n: u32) -> i32 {
     return if ((n) == (0_u32)) {
         -1_i32
     } else {
-        ((31) ^ (n.leading_zeros() as i32))
+        ((31) ^ ((n).leading_zeros() as i32))
     };
 }
 pub unsafe fn ComputeULongSum_26(mut buf: *const u8, mut size: usize) -> u32 {
@@ -674,90 +678,72 @@ pub unsafe fn CollectionHeaderSize_27(mut header_version: u32, mut num_fonts: u3
     return size;
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 pub struct woff2_Font_Table {
     pub tag: u32,
     pub checksum: u32,
     pub offset: u32,
     pub length: u32,
     pub data: *const u8,
-    pub buffer: Vec<u8>,
+    pub buffer: CxxVector<u8>,
     pub reuse_of: *mut woff2_Font_Table,
     pub flag_byte: u8,
 }
-impl DefaultConstructibleUnsafe for woff2_Font_Table {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.tag).write(0_u32);
-        (&raw mut self.checksum).write(0_u32);
-        (&raw mut self.offset).write(0_u32);
-        (&raw mut self.length).write(0_u32);
-        (&raw mut self.data).write(std::ptr::null());
-        (&raw mut self.buffer).write(Vec::new());
-        (&raw mut self.reuse_of).write(std::ptr::null_mut());
-        (&raw mut self.flag_byte).write(0_u8);
+impl woff2_Font_Table {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).tag).write(0_u32);
+        (&raw mut (*this).checksum).write(0_u32);
+        (&raw mut (*this).offset).write(0_u32);
+        (&raw mut (*this).length).write(0_u32);
+        (&raw mut (*this).data).write(std::ptr::null());
+        DefaultConstructible::default_constructor((&raw mut (*this).buffer));
+        (&raw mut (*this).reuse_of).write(std::ptr::null_mut());
+        (&raw mut (*this).flag_byte).write(0_u8);
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 pub struct woff2_Font {
     pub flavor: u32,
     pub num_tables: u16,
-    pub tables: UnsafeMap<u32, (u32, woff2_Font_Table)>,
+    pub tables: Map<u32, (u32, woff2_Font_Table)>,
 }
-impl DefaultConstructibleUnsafe for woff2_Font {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.flavor).write(0_u32);
-        (&raw mut self.num_tables).write(0_u16);
-        (&raw mut self.tables).write(UnsafeMap::new());
+impl woff2_Font {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).flavor).write(0_u32);
+        (&raw mut (*this).num_tables).write(0_u16);
+        (&raw mut (*this).tables).write(Map::new());
     }
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 pub struct woff2_FontCollection {
     pub flavor: u32,
     pub header_version: u32,
-    pub tables: UnsafeMap<u32, (u32, *mut woff2_Font_Table)>,
-    pub fonts: Vec<woff2_Font>,
+    pub tables: Map<u32, (u32, *mut woff2_Font_Table)>,
+    pub fonts: CxxVector<woff2_Font>,
 }
-impl DefaultConstructibleUnsafe for woff2_FontCollection {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.flavor).write(0_u32);
-        (&raw mut self.header_version).write(0_u32);
-        (&raw mut self.tables).write(UnsafeMap::new());
-        (&raw mut self.fonts).write(Vec::new());
+impl woff2_FontCollection {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).flavor).write(0_u32);
+        (&raw mut (*this).header_version).write(0_u32);
+        (&raw mut (*this).tables).write(Map::new());
+        DefaultConstructible::default_constructor((&raw mut (*this).fonts));
     }
 }
 pub unsafe fn StoreU32_28(mut dst: *mut u8, mut offset: usize, mut x: u32) -> usize {
@@ -792,104 +778,261 @@ pub unsafe fn StoreBytes_32(
         let mut __tmp_0 =
             { ((&mut (*dst.offset((*offset) as isize)) as *mut u8) as *mut ::libc::c_void) };
         let mut __tmp_1 = { (data as *const ::libc::c_void) };
-        if len != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, len)
+        if (len) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (len))
         }
-        __tmp_0
+        (__tmp_0)
     };
     (*offset) = (*offset).wrapping_add(len);
 }
 impl woff2_Font {
-    pub unsafe fn FindTable_2(&mut self, mut tag: u32) -> *mut woff2_Font_Table {
-        let mut it: UnsafeBidirectionalIterator<(u32, woff2_Font_Table)> = self.tables.find(&tag);
-        return if it == self.tables.end() {
+    pub unsafe fn FindTable_2(this: LvalueRef<Self>, mut tag: u32) -> *mut woff2_Font_Table {
+        let this = (this.as_ptr() as *mut woff2_Font);
+        object!(it, (BidirectionalIterator<(u32, woff2_Font_Table)>), |it| {
+            (it).write(((*this).tables).find(&(tag)))
+        });
+        return if {
+            temporary!(__tmp_2: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+            Cpp17EqualityComparable::is_equal(
+                (&mut it).bind_lvalue_const(),
+                (temporary!(__tmp_2, (&raw mut __tmp_2).write(((*this).tables).end())))
+                    .bind_lvalue_const(),
+            )
+        } {
             std::ptr::null_mut()
         } else {
-            (&mut (*it.iter_deref()).1 as *mut woff2_Font_Table)
+            (&mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
+                as *mut woff2_Font_Table)
         };
     }
 }
 impl woff2_Font {
-    pub unsafe fn FindTable_3(&self, mut tag: u32) -> *const woff2_Font_Table {
-        let mut it: UnsafeBidirectionalIterator<(u32, woff2_Font_Table)> = self.tables.find(&tag);
-        return if it == self.tables.end() {
+    pub unsafe fn FindTable_3(
+        this: LvalueRef<Const<Self>>,
+        mut tag: u32,
+    ) -> *const woff2_Font_Table {
+        let this = (this.as_ptr() as *const woff2_Font);
+        object!(it, (BidirectionalIterator<(u32, woff2_Font_Table)>), |it| {
+            (it).write(((*this).tables).find(&(tag)))
+        });
+        return if {
+            temporary!(__tmp_3: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+            Cpp17EqualityComparable::is_equal(
+                (&mut it).bind_lvalue_const(),
+                (temporary!(__tmp_3, (&raw mut __tmp_3).write(((*this).tables).end())))
+                    .bind_lvalue_const(),
+            )
+        } {
             std::ptr::null()
         } else {
-            (&(*it.iter_deref()).1 as *const woff2_Font_Table)
+            (&(*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
+                as *const woff2_Font_Table)
         };
     }
 }
 impl woff2_Font {
-    pub unsafe fn OutputOrderedTags(&self) -> Vec<u32> {
-        let mut output_order: Vec<u32> = Vec::new();
-        'loop_: for i in IterRange::new(self.tables.begin(), self.tables.end()) {
-            let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-            let table: *const woff2_Font_Table = &(*i).1;
-            if ((((*table).tag) & (2155905152_u32)) != 0) {
-                continue 'loop_;
+    pub unsafe fn OutputOrderedTags(this: LvalueRef<Const<Self>>, __return: *mut CxxVector<u32>) {
+        let this = (this.as_ptr() as *const woff2_Font);
+        object!(output_order, (CxxVector<u32>), |output_order| {
+            DefaultConstructible::default_constructor((output_order))
+        });
+        {
+            object!(
+                __begin1,
+                (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                |__begin1| (__begin1).write(((*this).tables).begin())
+            );
+            object!(
+                __end1,
+                (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                |__end1| (__end1).write(((*this).tables).end())
+            );
+            'loop_: for _ in Iterator::new(
+                (&mut __begin1).bind_lvalue(),
+                (&mut __end1).bind_lvalue_const(),
+            ) {
+                let i: *const (u32, woff2_Font_Table) =
+                    &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                let table: *const woff2_Font_Table = &(*i).1;
+                if ((((*table).tag) & (2155905152_u32)) != 0) {
+                    continue 'loop_;
+                }
+                CxxVector::push_back(
+                    (&mut output_order).bind_lvalue(),
+                    (&(*table).tag).bind_lvalue_const(),
+                );
             }
-            output_order.push_copied(&(*table).tag);
         }
-        let mut glyf_loc: UnsafeRandomAccessIterator<u32> = {
-            let mut __tmp_2 = { output_order.begin() };
-            let mut __tmp_3 = { output_order.end() };
-            let mut __it = (__tmp_2).clone();
-            while __it != __tmp_3
-                && *__it.iter_deref()
-                    != (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0))
+        object!(glyf_loc, (RandomAccessIterator<u32>), |glyf_loc| {
+            temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_5: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
             {
-                __it.iter_inc();
-            }
-            __it
-        };
-        let mut loca_loc: UnsafeRandomAccessIterator<u32> = {
-            let mut __tmp_4 = { output_order.begin() };
-            let mut __tmp_5 = { output_order.end() };
-            let mut __it = (__tmp_4).clone();
-            while __it != __tmp_5
-                && *__it.iter_deref()
-                    != (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2))
-            {
-                __it.iter_inc();
-            }
-            __it
-        };
-        if (glyf_loc != output_order.end()) && (loca_loc != output_order.end()) {
-            {
-                let mut __tmp_6 = { <UnsafeRandomAccessIterator<u32>>::from((loca_loc).clone()) };
-                let pos = __tmp_6
-                    .iter_distance(&UnsafeRandomAccessIterator::Vec(output_order.as_mut_ptr()))
-                    as usize;
-                output_order.remove(pos);
-                (__tmp_6).clone()
-            };
-            {
-                let pos = <UnsafeRandomAccessIterator<u32>>::from(
-                    {
-                        let mut __tmp_7 = { output_order.begin() };
-                        let mut __tmp_8 = { output_order.end() };
-                        let mut __it = (__tmp_7).clone();
-                        while __it != __tmp_8
-                            && *__it.iter_deref()
-                                != (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0))
-                        {
-                            __it.iter_inc();
-                        }
-                        __it
-                    }
-                    .iter_add(1_isize),
-                )
-                .iter_distance(&UnsafeRandomAccessIterator::Vec(output_order.as_mut_ptr()))
-                    as usize;
-                UnsafeRandomAccessIterator::Vec(output_order.insert_mut(
-                    pos,
-                    copy_constructed_unsafe(
-                        &(*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-                    ),
+                let __it = (temporary!(
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::begin((&mut output_order).bind_lvalue()))
                 ))
+                .bind_parameter_object()
+                .as_ptr();
+                let __last = (temporary!(
+                    __tmp_5,
+                    (&raw mut __tmp_5).write(CxxVector::end((&mut output_order).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                while NotEqualComparable::is_not_equal(
+                    __it.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
+                    (&(*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)))
+                        .bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                }
+                MoveConstructible::move_constructor((glyf_loc), __it.bind_rvalue());
+            }
+        });
+        object!(loca_loc, (RandomAccessIterator<u32>), |loca_loc| {
+            temporary!(__tmp_6: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_7: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+            {
+                let __it = (temporary!(
+                    __tmp_6,
+                    (&raw mut __tmp_6).write(CxxVector::begin((&mut output_order).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                let __last = (temporary!(
+                    __tmp_7,
+                    (&raw mut __tmp_7).write(CxxVector::end((&mut output_order).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                while NotEqualComparable::is_not_equal(
+                    __it.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
+                    (&(*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)))
+                        .bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                }
+                MoveConstructible::move_constructor((loca_loc), __it.bind_rvalue());
+            }
+        });
+        if {
+            temporary!(__tmp_8: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_9: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+            (NotEqualComparable::is_not_equal(
+                (&mut glyf_loc).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_8,
+                    (&raw mut __tmp_8).write(CxxVector::end((&mut output_order).bind_lvalue()))
+                ))
+                .bind_lvalue_const(),
+            )) && (NotEqualComparable::is_not_equal(
+                (&mut loca_loc).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_9,
+                    (&raw mut __tmp_9).write(CxxVector::end((&mut output_order).bind_lvalue()))
+                ))
+                .bind_lvalue_const(),
+            ))
+        } {
+            {
+                temporary!(__tmp_10: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                {
+                    let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::erase(
+                        (&mut output_order).bind_lvalue(),
+                        (temporary!(
+                            __tmp_10,
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_10),
+                                (&mut loca_loc).bind_lvalue_const()
+                            )
+                        ))
+                        .bind_parameter_object(),
+                    ));
+                }
+            };
+            {
+                temporary!(__tmp_14: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_15: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_13: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_12: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                temporary!(__tmp_11: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                {
+                    let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::insert(
+                        (&mut output_order).bind_lvalue(),
+                        (temporary!(
+                            __tmp_11,
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_11),
+                                (temporary!(
+                                    __tmp_12,
+                                    Addition::addition(
+                                        (&raw mut __tmp_12),
+                                        (temporary!(__tmp_13, {
+                                            let __it = (temporary!(
+                                                __tmp_14,
+                                                (&raw mut __tmp_14).write(CxxVector::begin(
+                                                    (&mut output_order).bind_lvalue()
+                                                ))
+                                            ))
+                                            .bind_parameter_object()
+                                            .as_ptr();
+                                            let __last = (temporary!(
+                                                __tmp_15,
+                                                (&raw mut __tmp_15).write(CxxVector::end(
+                                                    (&mut output_order).bind_lvalue()
+                                                ))
+                                            ))
+                                            .bind_parameter_object()
+                                            .as_ptr();
+                                            while NotEqualComparable::is_not_equal(
+                                                __it.bind_lvalue_const(),
+                                                __last.bind_lvalue_const(),
+                                            ) && !Cpp17EqualityComparable::is_equal(
+                                                Indirection::indirection(__it.bind_lvalue_const())
+                                                    .as_ptr()
+                                                    .bind_lvalue_const(),
+                                                (&(*std::cell::LazyCell::force_mut(
+                                                    &mut *&raw mut kGlyfTableTag_0,
+                                                )))
+                                                    .bind_lvalue_const(),
+                                            ) {
+                                                PrefixIncrement::prefix_increment(
+                                                    __it.bind_lvalue(),
+                                                );
+                                            }
+                                            MoveConstructible::move_constructor(
+                                                (&raw mut __tmp_13),
+                                                __it.bind_rvalue(),
+                                            );
+                                        }))
+                                        .bind_lvalue_const(),
+                                        (&(1_isize)).bind_lvalue_const()
+                                    )
+                                ))
+                                .bind_lvalue_const()
+                            )
+                        ))
+                        .bind_parameter_object(),
+                        (&(*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)))
+                            .bind_lvalue_const(),
+                    ));
+                }
             };
         }
-        return std::mem::take(&mut output_order);
+        MoveConstructible::move_constructor((__return), (&mut output_order).bind_rvalue());
+        return;
     }
 }
 pub unsafe fn ReadTrueTypeFont_33(
@@ -898,28 +1041,37 @@ pub unsafe fn ReadTrueTypeFont_33(
     mut len: usize,
     mut font: *mut woff2_Font,
 ) -> bool {
-    if (!(unsafe { woff2_Buffer::ReadU16(&mut (*file), (&mut (*font).num_tables as *mut u16)) }))
-        || (!(unsafe { woff2_Buffer::Skip(&mut (*file), 6_usize) }))
+    if (!(woff2_Buffer::ReadU16(
+        LvalueRef::bind(&raw mut (*file)),
+        (&mut (*font).num_tables as *mut u16),
+    ))) || (!(woff2_Buffer::Skip(LvalueRef::bind(&raw mut (*file)), 6_usize)))
     {
         return false;
     }
-    let mut intervals: UnsafeMap<u32, (u32, u32)> = UnsafeMap::new();
+    let mut intervals: Map<u32, (u32, u32)> = Map::new();
+    let _dtor_intervals = std::mem::DropGuard::new(&raw mut intervals, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         let mut i: u16 = 0_u16;
         'loop_: while ((i as i32) < ((*font).num_tables as i32)) {
             'for_body: {
-                object_unsafe!(table, woff2_Font_Table);
+                object!(table, woff2_Font_Table::constructor_1());
                 table.flag_byte = 0_u8;
                 table.reuse_of = std::ptr::null_mut();
-                if (((!(unsafe {
-                    woff2_Buffer::ReadU32(&mut (*file), (&mut table.tag as *mut u32))
-                })) || (!(unsafe {
-                    woff2_Buffer::ReadU32(&mut (*file), (&mut table.checksum as *mut u32))
-                }))) || (!(unsafe {
-                    woff2_Buffer::ReadU32(&mut (*file), (&mut table.offset as *mut u32))
-                }))) || (!(unsafe {
-                    woff2_Buffer::ReadU32(&mut (*file), (&mut table.length as *mut u32))
-                })) {
+                if (((!(woff2_Buffer::ReadU32(
+                    LvalueRef::bind(&raw mut (*file)),
+                    (&mut table.tag as *mut u32),
+                ))) || (!(woff2_Buffer::ReadU32(
+                    LvalueRef::bind(&raw mut (*file)),
+                    (&mut table.checksum as *mut u32),
+                )))) || (!(woff2_Buffer::ReadU32(
+                    LvalueRef::bind(&raw mut (*file)),
+                    (&mut table.offset as *mut u32),
+                )))) || (!(woff2_Buffer::ReadU32(
+                    LvalueRef::bind(&raw mut (*file)),
+                    (&mut table.length as *mut u32),
+                ))) {
                     return false;
                 }
                 if ((((table.offset) & (3_u32)) != (0_u32)) || ((table.length as usize) > (len)))
@@ -927,17 +1079,29 @@ pub unsafe fn ReadTrueTypeFont_33(
                 {
                     return false;
                 }
-                (*intervals.subscript(&table.offset, || 0_u32)) = table.length;
+                (*(intervals).subscript(&(table.offset), || 0_u32)) = table.length;
                 table.data = data.offset((table.offset) as isize);
-                if (*font).tables.find(&table.tag) != (*font).tables.end() {
+                if {
+                    temporary!(__tmp_16: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_17: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+                    NotEqualComparable::is_not_equal(
+                        (temporary!(
+                            __tmp_16,
+                            (&raw mut __tmp_16).write(((*font).tables).find(&(table.tag)))
+                        ))
+                        .bind_lvalue_const(),
+                        (temporary!(__tmp_17, (&raw mut __tmp_17).write(((*font).tables).end())))
+                            .bind_lvalue_const(),
+                    )
+                } {
                     return false;
                 }
-                (unsafe {
+                ({
                     let _arg0: *const woff2_Font_Table = &table;
-                    assign_unsafe!(
-                        (*(*font)
-                            .tables
-                            .subscript(&table.tag, || <woff2_Font_Table>::default())) = *_arg0
+                    assign!(
+                        (*((*font).tables).subscript(&(table.tag), || {
+                            <woff2_Font_Table>::default_constructed()
+                        })) = *_arg0
                     )
                 });
             }
@@ -947,19 +1111,29 @@ pub unsafe fn ReadTrueTypeFont_33(
     let mut last_offset: u32 = (((12_u64 as u64)
         .wrapping_add((16_u64 as u64).wrapping_mul(((*font).num_tables as u64))))
         as u32);
-    'loop_: for i in IterRange::new(intervals.begin(), intervals.end()) {
-        let i: *const (u32, u32) = &(*i.iter_deref());
-        if (((*i).0) < (last_offset)) || ((((*i).0).wrapping_add((*i).1)) < ((*i).0)) {
-            return false;
+    {
+        object!(__begin1, (BidirectionalIterator<(u32, u32)>), |__begin1| {
+            (__begin1).write((intervals).begin())
+        });
+        object!(__end1, (BidirectionalIterator<(u32, u32)>), |__end1| {
+            (__end1).write((intervals).end())
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let i: *const (u32, u32) =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if (((*i).0) < (last_offset)) || ((((*i).0).wrapping_add((*i).1)) < ((*i).0)) {
+                return false;
+            }
+            last_offset = ((*i).0).wrapping_add((*i).1);
         }
-        last_offset = ((*i).0).wrapping_add((*i).1);
     }
-    let mut head_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    })
+    let mut head_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    ))
     .cast_const();
     if (!((head_table).is_null())) && (((*head_table).length) < (52_u32)) {
         return false;
@@ -971,25 +1145,56 @@ pub unsafe fn ReadCollectionFont_34(
     mut data: *const u8,
     mut len: usize,
     mut font: *mut woff2_Font,
-    mut all_tables: *mut UnsafeMap<u32, (u32, *mut woff2_Font_Table)>,
+    mut all_tables: *mut Map<u32, (u32, *mut woff2_Font_Table)>,
 ) -> bool {
-    if !(unsafe { woff2_Buffer::ReadU32(&mut (*file), (&mut (*font).flavor as *mut u32)) }) {
+    if !(woff2_Buffer::ReadU32(
+        LvalueRef::bind(&raw mut (*file)),
+        (&mut (*font).flavor as *mut u32),
+    )) {
         return false;
     }
-    if !(unsafe { ReadTrueTypeFont_33(file, data, len, font) }) {
+    if !(ReadTrueTypeFont_33(file, data, len, font)) {
         return false;
-    };
-    'loop_: for entry in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let entry: *mut (u32, woff2_Font_Table) = &mut (*entry.iter_deref());
-        let table: *mut woff2_Font_Table = &mut (*entry).1;
-        if (*all_tables).find(&(*table).offset) == (*all_tables).end() {
-            (*(*all_tables).subscript(&(*table).offset, || std::ptr::null_mut())) =
-                (unsafe { woff2_Font::FindTable_2(&mut (*font), (*table).tag) });
-        } else {
-            (*table).reuse_of =
-                (*(*all_tables).subscript(&(*table).offset, || std::ptr::null_mut()));
-            if (((*table).tag) != ((*(*table).reuse_of).tag)) {
-                return false;
+    }
+    {
+        object!(
+            __begin1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin1| (__begin1).write(((*font).tables).begin())
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end1| (__end1).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let entry: *mut (u32, woff2_Font_Table) =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let table: *mut woff2_Font_Table = &mut (*entry).1;
+            if {
+                temporary!(__tmp_18: BidirectionalIterator<(u32, *mut woff2_Font_Table)> = ZeroInitialization::zero_init());
+                temporary!(__tmp_19: BidirectionalIterator<(u32, *mut woff2_Font_Table)> = ZeroInitialization::zero_init());
+                Cpp17EqualityComparable::is_equal(
+                    (temporary!(
+                        __tmp_18,
+                        (&raw mut __tmp_18).write((*all_tables).find(&((*table).offset)))
+                    ))
+                    .bind_lvalue_const(),
+                    (temporary!(__tmp_19, (&raw mut __tmp_19).write((*all_tables).end())))
+                        .bind_lvalue_const(),
+                )
+            } {
+                (*(*all_tables).subscript(&((*table).offset), || std::ptr::null_mut())) =
+                    woff2_Font::FindTable_2(LvalueRef::bind(&raw mut (*font)), (*table).tag);
+            } else {
+                (*table).reuse_of =
+                    (*(*all_tables).subscript(&((*table).offset), || std::ptr::null_mut()));
+                if (((*table).tag) != ((*(*table).reuse_of).tag)) {
+                    return false;
+                }
             }
         }
     }
@@ -1002,136 +1207,241 @@ pub unsafe fn ReadTrueTypeCollection_35(
     mut font_collection: *mut woff2_FontCollection,
 ) -> bool {
     let mut num_fonts: u32 = 0_u32;
-    if (!(unsafe {
-        woff2_Buffer::ReadU32(
-            &mut (*file),
-            (&mut (*font_collection).header_version as *mut u32),
-        )
-    })) || (!(unsafe { woff2_Buffer::ReadU32(&mut (*file), (&mut num_fonts as *mut u32)) }))
-    {
+    if (!(woff2_Buffer::ReadU32(
+        LvalueRef::bind(&raw mut (*file)),
+        (&mut (*font_collection).header_version as *mut u32),
+    ))) || (!(woff2_Buffer::ReadU32(
+        LvalueRef::bind(&raw mut (*file)),
+        (&mut num_fonts as *mut u32),
+    ))) {
         return false;
     }
-    let mut offsets: Vec<u32> = Vec::new();
+    object!(offsets, (CxxVector<u32>), |offsets| {
+        DefaultConstructible::default_constructor((offsets))
+    });
     {
         let mut i: usize = 0_usize;
         'loop_: while ((i) < (num_fonts as usize)) {
             'for_body: {
                 let mut offset: u32 = 0_u32;
-                if !(unsafe { woff2_Buffer::ReadU32(&mut (*file), (&mut offset as *mut u32)) }) {
+                if !(woff2_Buffer::ReadU32(
+                    LvalueRef::bind(&raw mut (*file)),
+                    (&mut offset as *mut u32),
+                )) {
                     return false;
                 }
-                offsets.push_copied(&mut offset);
+                CxxVector::push_back(
+                    (&mut offsets).bind_lvalue(),
+                    (&mut offset).bind_lvalue_const(),
+                );
             }
             i.postfix_inc();
         }
     }
-    (*font_collection)
-        .fonts
-        .resize_with(offsets.len(), || <woff2_Font>::default());
-    let mut font_it: UnsafeRandomAccessIterator<woff2_Font> = (*font_collection).fonts.begin();
-    let mut all_tables: UnsafeMap<u32, (u32, *mut woff2_Font_Table)> = UnsafeMap::new();
-    'loop_: for offset in IterRange::new(offsets.begin(), offsets.end()) {
-        let offset: u32 = (*offset.iter_deref());
-        if !(unsafe { woff2_Buffer::set_offset(&mut (*file), (offset as usize)) }) {
-            return false;
-        }
-        let font: *mut woff2_Font = &mut (*font_it.iter_post_inc().iter_deref());
-        if !(unsafe {
-            ReadCollectionFont_34(
+    CxxVector::resize(
+        (&mut (*font_collection).fonts).bind_lvalue(),
+        (CxxVector::size((&mut offsets).bind_lvalue_const())),
+    );
+    object!(font_it, (RandomAccessIterator<woff2_Font>), |font_it| {
+        (font_it).write(CxxVector::begin(
+            (&mut (*font_collection).fonts).bind_lvalue(),
+        ))
+    });
+    let mut all_tables: Map<u32, (u32, *mut woff2_Font_Table)> = Map::new();
+    let _dtor_all_tables = std::mem::DropGuard::new(&raw mut all_tables, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
+    {
+        object!(__begin1, (RandomAccessIterator<u32>), |__begin1| (__begin1)
+            .write(CxxVector::begin((&mut offsets).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<u32>), |__end1| (__end1)
+            .write(CxxVector::end((&mut offsets).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let offset: u32 =
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if !(woff2_Buffer::set_offset(LvalueRef::bind(&raw mut (*file)), (offset as usize))) {
+                return false;
+            }
+            let font: *mut woff2_Font = {
+                temporary!(__tmp_20: RandomAccessIterator<woff2_Font> = ZeroInitialization::zero_init());
+                &mut (*Indirection::indirection(
+                    (temporary!(
+                        __tmp_20,
+                        PostfixIncrement::postfix_increment(
+                            (&raw mut __tmp_20),
+                            (&mut font_it).bind_lvalue()
+                        )
+                    ))
+                    .bind_lvalue_const(),
+                )
+                .as_ptr())
+            };
+            if !(ReadCollectionFont_34(
                 file,
                 data,
                 len,
                 (font),
-                (&mut all_tables as *mut UnsafeMap<u32, (u32, *mut woff2_Font_Table)>),
-            )
-        }) {
-            return false;
+                (&mut all_tables as *mut Map<u32, (u32, *mut woff2_Font_Table)>),
+            )) {
+                return false;
+            }
         }
     }
     return true;
 }
 pub unsafe fn ReadFont_36(mut data: *const u8, mut len: usize, mut font: *mut woff2_Font) -> bool {
-    object_unsafe!(file, woff2_Buffer(data, len));
-    if !(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut (*font).flavor as *mut u32)) }) {
+    object!(file, woff2_Buffer::constructor_1(data, len));
+    if !(woff2_Buffer::ReadU32(
+        LvalueRef::bind(&raw mut file),
+        (&mut (*font).flavor as *mut u32),
+    )) {
         return false;
     }
     if (((*font).flavor) == (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22))) {
         return false;
     }
-    return (unsafe { ReadTrueTypeFont_33((&mut file as *mut woff2_Buffer), data, len, font) });
+    return ReadTrueTypeFont_33((&mut file as *mut woff2_Buffer), data, len, font);
 }
 pub unsafe fn ReadFontCollection_37(
     mut data: *const u8,
     mut len: usize,
     mut font_collection: *mut woff2_FontCollection,
 ) -> bool {
-    object_unsafe!(file, woff2_Buffer(data, len));
-    if !(unsafe { woff2_Buffer::ReadU32(&mut file, (&mut (*font_collection).flavor as *mut u32)) })
-    {
+    object!(file, woff2_Buffer::constructor_1(data, len));
+    if !(woff2_Buffer::ReadU32(
+        LvalueRef::bind(&raw mut file),
+        (&mut (*font_collection).flavor as *mut u32),
+    )) {
         return false;
     }
     if (((*font_collection).flavor)
         != (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
-        (*font_collection)
-            .fonts
-            .resize_with(1_usize, || <woff2_Font>::default());
-        let font: *mut woff2_Font = &mut (&mut (*font_collection)).fonts[(0_usize)];
+        CxxVector::resize((&mut (*font_collection).fonts).bind_lvalue(), (1_usize));
+        let font: *mut woff2_Font =
+            &mut (*CxxVector::element((&mut (*font_collection).fonts).bind_lvalue(), (0_usize)));
         (*font).flavor = (*font_collection).flavor;
-        return (unsafe {
-            ReadTrueTypeFont_33((&mut file as *mut woff2_Buffer), data, len, (font))
-        });
+        return ReadTrueTypeFont_33((&mut file as *mut woff2_Buffer), data, len, (font));
     }
-    return (unsafe {
-        ReadTrueTypeCollection_35((&mut file as *mut woff2_Buffer), data, len, font_collection)
-    });
+    return ReadTrueTypeCollection_35((&mut file as *mut woff2_Buffer), data, len, font_collection);
 }
-pub unsafe fn FontFileSize_38(font: *const woff2_Font) -> usize {
+pub unsafe fn FontFileSize_38(font: LvalueRef<Const<woff2_Font>>) -> usize {
+    let font = (font.as_ptr() as *const woff2_Font);
     let mut max_offset: usize = (((12_u64 as u64)
         .wrapping_add((16_u64 as u64).wrapping_mul(((*font).num_tables as u64))))
         as usize);
-    'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-        let table: *const woff2_Font_Table = &(*i).1;
-        let mut padding_size: usize =
-            ((((4_u32).wrapping_sub((((*table).length) & (3_u32)))) & (3_u32)) as usize);
-        let mut end_offset: usize = ((padding_size).wrapping_add(((*table).offset as usize)))
-            .wrapping_add(((*table).length as usize));
-        max_offset = (({
-            let mut __tmp_9: u64 = (max_offset as u64);
-            let mut __tmp_10: u64 = (end_offset as u64);
-            (*{
-                let __a: *const _ = &mut __tmp_9;
-                let __b: *const _ = &mut __tmp_10;
-                if *__a < *__b { __b } else { __a }
-            })
-        }) as usize);
+    {
+        object!(
+            __begin1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin1| (__begin1).write(((*font).tables).begin())
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end1| (__end1).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let i: *const (u32, woff2_Font_Table) =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let table: *const woff2_Font_Table = &(*i).1;
+            let mut padding_size: usize =
+                ((((4_u32).wrapping_sub((((*table).length) & (3_u32)))) & (3_u32)) as usize);
+            let mut end_offset: usize = ((padding_size).wrapping_add(((*table).offset as usize)))
+                .wrapping_add(((*table).length as usize));
+            {
+                temporary!(__tmp_21: u64 = ZeroInitialization::zero_init());
+                temporary!(__tmp_22: u64 = ZeroInitialization::zero_init());
+                max_offset = (({
+                    temporary!(__tmp_21 = (max_offset as u64));
+                    temporary!(__tmp_22 = (end_offset as u64));
+                    (*{
+                        let __a: *const _ = (&mut __tmp_21);
+                        let __b: *const _ = (&mut __tmp_22);
+                        if LessThanComparable::is_less(
+                            __a.bind_lvalue_const(),
+                            __b.bind_lvalue_const(),
+                        ) {
+                            __b
+                        } else {
+                            __a
+                        }
+                    })
+                }) as usize)
+            };
+        }
     }
     return max_offset;
 }
-pub unsafe fn FontCollectionFileSize_39(font_collection: *const woff2_FontCollection) -> usize {
+pub unsafe fn FontCollectionFileSize_39(
+    font_collection: LvalueRef<Const<woff2_FontCollection>>,
+) -> usize {
+    let font_collection = (font_collection.as_ptr() as *const woff2_FontCollection);
     let mut max_offset: usize = 0_usize;
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *const woff2_Font = &(*font.iter_deref());
-        max_offset = (({
-            let mut __tmp_12: u64 = (max_offset as u64);
-            (*match ((&mut ((unsafe { FontFileSize_38(font) }) as u64) as *const u64),) {
-                (__tmp_11,) => {
-                    let __a: *const _ = &mut __tmp_12;
-                    let __b: *const _ = __tmp_11;
-                    if *__a < *__b { __b } else { __a }
-                }
-            })
-        }) as usize);
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin_const(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+            ))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end_const(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *const woff2_Font =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            {
+                temporary!(__tmp_24: u64 = ZeroInitialization::zero_init());
+                temporary!(__tmp_25: u64 = ZeroInitialization::zero_init());
+                max_offset = (({
+                    temporary!(__tmp_25 = (max_offset as u64));
+                    (*match ((temporary!(
+                        __tmp_24 = (FontFileSize_38(LvalueRef::bind(font),) as u64)
+                    ) as *const u64),)
+                    {
+                        (__tmp_23,) => {
+                            let __a: *const _ = (&mut __tmp_25);
+                            let __b: *const _ = (__tmp_23);
+                            if LessThanComparable::is_less(
+                                __a.bind_lvalue_const(),
+                                __b.bind_lvalue_const(),
+                            ) {
+                                __b
+                            } else {
+                                __a
+                            }
+                        }
+                    })
+                }) as usize)
+            };
+        }
     }
     return max_offset;
 }
-pub unsafe fn WriteFont_40(font: *const woff2_Font, mut dst: *mut u8, mut dst_size: usize) -> bool {
+pub unsafe fn WriteFont_40(
+    font: LvalueRef<Const<woff2_Font>>,
+    mut dst: *mut u8,
+    mut dst_size: usize,
+) -> bool {
+    let font = (font.as_ptr() as *const woff2_Font);
     let mut offset: usize = 0_usize;
-    return (unsafe { WriteFont_41(font, (&mut offset as *mut usize), dst, dst_size) });
+    return WriteFont_41(
+        LvalueRef::bind(font),
+        (&mut offset as *mut usize),
+        dst,
+        dst_size,
+    );
 }
 pub unsafe fn WriteTableRecord_42(
     mut table: *const woff2_Font_Table,
@@ -1145,38 +1455,39 @@ pub unsafe fn WriteTableRecord_42(
     {
         return false;
     }
-    if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
+    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
         table = ((*table).reuse_of).cast_const();
     }
-    (unsafe { StoreU32_30((*table).tag, offset, dst) });
-    (unsafe { StoreU32_30((*table).checksum, offset, dst) });
-    (unsafe { StoreU32_30((*table).offset, offset, dst) });
-    (unsafe { StoreU32_30((*table).length, offset, dst) });
+    StoreU32_30((*table).tag, offset, dst);
+    StoreU32_30((*table).checksum, offset, dst);
+    StoreU32_30((*table).offset, offset, dst);
+    StoreU32_30((*table).length, offset, dst);
     return true;
 }
 pub unsafe fn WriteTable_43(
-    table: *const woff2_Font_Table,
+    table: LvalueRef<Const<woff2_Font_Table>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
     mut dst_size: usize,
 ) -> bool {
-    if !(unsafe { WriteTableRecord_42((table), offset, dst, dst_size) }) {
+    let table = (table.as_ptr() as *const woff2_Font_Table);
+    if !(WriteTableRecord_42((table), offset, dst, dst_size)) {
         return false;
     }
-    if !(unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
+    if !(woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table)))) {
         if ((((*table).offset).wrapping_add((*table).length)) < ((*table).offset))
             || ((dst_size) < ((((*table).offset).wrapping_add((*table).length)) as usize))
         {
             return false;
         }
         {
-            let mut __tmp_13 = { (dst.offset(((*table).offset) as isize) as *mut ::libc::c_void) };
-            let mut __tmp_14 = { ((*table).data as *const ::libc::c_void) };
-            let mut __tmp_15 = { ((*table).length as usize) };
-            if __tmp_15 != 0 {
-                ::std::ptr::copy_nonoverlapping(__tmp_14, __tmp_13, __tmp_15)
+            let mut __tmp_26 = { (dst.offset(((*table).offset) as isize) as *mut ::libc::c_void) };
+            let mut __tmp_27 = { ((*table).data as *const ::libc::c_void) };
+            let mut __tmp_28 = { ((*table).length as usize) };
+            if (__tmp_28) != 0 {
+                ::std::ptr::copy_nonoverlapping((__tmp_27), (__tmp_26), (__tmp_28))
             }
-            __tmp_13
+            (__tmp_26)
         };
         let mut padding_size: usize =
             ((((4_u32).wrapping_sub((((*table).length) & (3_u32)))) & (3_u32)) as usize);
@@ -1190,34 +1501,35 @@ pub unsafe fn WriteTable_43(
             return false;
         }
         {
-            let mut __tmp_16 = {
+            let mut __tmp_29 = {
                 (dst.offset(((*table).offset) as isize)
                     .offset(((*table).length) as isize) as *mut ::libc::c_void)
             };
-            let byte_0 = __tmp_16 as *mut u8;
-            for offset in 0..padding_size {
-                *byte_0.offset(offset as isize) = 0 as u8;
+            let byte_0 = (__tmp_29) as *mut u8;
+            for offset in 0..(padding_size) {
+                *byte_0.offset(offset as isize) = (0) as u8;
             }
-            __tmp_16
+            (__tmp_29)
         };
     }
     return true;
 }
 pub unsafe fn WriteFont_41(
-    font: *const woff2_Font,
+    font: LvalueRef<Const<woff2_Font>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
     mut dst_size: usize,
 ) -> bool {
+    let font = (font.as_ptr() as *const woff2_Font);
     if ((dst_size as u64)
         < ((12_u64 as u64).wrapping_add((16_u64 as u64).wrapping_mul(((*font).num_tables as u64)))))
     {
         return false;
     }
-    (unsafe { StoreU32_30((*font).flavor, offset, dst) });
-    (unsafe { Store16_31(((*font).num_tables as i32), offset, dst) });
+    StoreU32_30((*font).flavor, offset, dst);
+    Store16_31(((*font).num_tables as i32), offset, dst);
     let mut max_pow2: u16 = (if ((*font).num_tables != 0) {
-        (unsafe { Log2Floor_25(((*font).num_tables as u32)) })
+        Log2Floor_25(((*font).num_tables as u32))
     } else {
         0
     } as u16);
@@ -1228,78 +1540,100 @@ pub unsafe fn WriteFont_41(
     } as u16);
     let mut range_shift: u16 =
         (((((*font).num_tables as i32) << (4)) - (search_range as i32)) as u16);
-    (unsafe { Store16_31((search_range as i32), offset, dst) });
-    (unsafe { Store16_31((max_pow2 as i32), offset, dst) });
-    (unsafe { Store16_31((range_shift as i32), offset, dst) });
-    'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-        if !(unsafe { WriteTable_43(&(*i).1, offset, dst, dst_size) }) {
-            return false;
+    Store16_31((search_range as i32), offset, dst);
+    Store16_31((max_pow2 as i32), offset, dst);
+    Store16_31((range_shift as i32), offset, dst);
+    {
+        object!(
+            __begin1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin1| (__begin1).write(((*font).tables).begin())
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end1| (__end1).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let i: *const (u32, woff2_Font_Table) =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if !(WriteTable_43(LvalueRef::bind(&(*i).1), offset, dst, dst_size)) {
+                return false;
+            }
         }
     }
     return true;
 }
 pub unsafe fn WriteFontCollection_44(
-    font_collection: *const woff2_FontCollection,
+    font_collection: LvalueRef<Const<woff2_FontCollection>>,
     mut dst: *mut u8,
     mut dst_size: usize,
 ) -> bool {
+    let font_collection = (font_collection.as_ptr() as *const woff2_FontCollection);
     let mut offset: usize = 0_usize;
     if (((*font_collection).flavor)
         != (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
-        return (unsafe {
-            WriteFont_41(
-                &(&(*font_collection)).fonts[(0_usize)],
-                (&mut offset as *mut usize),
-                dst,
-                dst_size,
-            )
-        });
+        return WriteFont_41(
+            LvalueRef::bind(
+                &(*CxxVector::element_const(
+                    (&(*font_collection).fonts).bind_lvalue_const(),
+                    (0_usize),
+                )),
+            ),
+            (&mut offset as *mut usize),
+            dst,
+            dst_size,
+        );
     }
-    (unsafe {
-        StoreU32_30(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)),
-            (&mut offset as *mut usize),
-            dst,
-        )
-    });
-    (unsafe {
-        StoreU32_30(
-            (*font_collection).header_version,
-            (&mut offset as *mut usize),
-            dst,
-        )
-    });
-    (unsafe {
-        StoreU32_30(
-            (((*font_collection).fonts.len()) as u32),
-            (&mut offset as *mut usize),
-            dst,
-        )
-    });
+    StoreU32_30(
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)),
+        (&mut offset as *mut usize),
+        dst,
+    );
+    StoreU32_30(
+        (*font_collection).header_version,
+        (&mut offset as *mut usize),
+        dst,
+    );
+    StoreU32_30(
+        ((CxxVector::size((&(*font_collection).fonts).bind_lvalue_const())) as u32),
+        (&mut offset as *mut usize),
+        dst,
+    );
     let mut offset_table: usize = offset;
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < ((*font_collection).fonts.len())) {
+        'loop_: while ((i) < (CxxVector::size((&(*font_collection).fonts).bind_lvalue_const()))) {
             'for_body: {
-                (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), dst) });
+                StoreU32_30(0_u32, (&mut offset as *mut usize), dst);
             }
             i.postfix_inc();
         }
     }
     if (((*font_collection).header_version) == (131072_u32)) {
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), dst) });
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), dst) });
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), dst) });
+        StoreU32_30(0_u32, (&mut offset as *mut usize), dst);
+        StoreU32_30(0_u32, (&mut offset as *mut usize), dst);
+        StoreU32_30(0_u32, (&mut offset as *mut usize), dst);
     }
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < ((*font_collection).fonts.len())) {
+        'loop_: while ((i) < (CxxVector::size((&(*font_collection).fonts).bind_lvalue_const()))) {
             'for_body: {
-                let font: *const woff2_Font = &(&(*font_collection)).fonts[(i)];
-                (unsafe { StoreU32_30((offset as u32), (&mut offset_table as *mut usize), dst) });
-                if !(unsafe { WriteFont_41(font, (&mut offset as *mut usize), dst, dst_size) }) {
+                let font: *const woff2_Font = &(*CxxVector::element_const(
+                    (&(*font_collection).fonts).bind_lvalue_const(),
+                    (i),
+                ));
+                StoreU32_30((offset as u32), (&mut offset_table as *mut usize), dst);
+                if !(WriteFont_41(
+                    LvalueRef::bind(font),
+                    (&mut offset as *mut usize),
+                    dst,
+                    dst_size,
+                )) {
                     return false;
                 }
             }
@@ -1308,24 +1642,21 @@ pub unsafe fn WriteFontCollection_44(
     }
     return true;
 }
-pub unsafe fn NumGlyphs_45(font: *const woff2_Font) -> i32 {
-    let mut head_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
-    let mut loca_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-        )
-    });
+pub unsafe fn NumGlyphs_45(font: LvalueRef<Const<woff2_Font>>) -> i32 {
+    let font = (font.as_ptr() as *const woff2_Font);
+    let mut head_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
+    let mut loca_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+    );
     if (((head_table).is_null()) || ((loca_table).is_null())) || (((*head_table).length) < (52_u32))
     {
         return 0;
     }
-    let mut index_fmt: i32 = (unsafe { IndexFormat_46(font) });
+    let mut index_fmt: i32 = IndexFormat_46(LvalueRef::bind(font));
     let mut loca_record_size: i32 = (if ((index_fmt) == (0)) { 2 } else { 4 });
     if (((*loca_table).length) < (loca_record_size as u32)) {
         return 0;
@@ -1333,67 +1664,68 @@ pub unsafe fn NumGlyphs_45(font: *const woff2_Font) -> i32 {
     return (((((*loca_table).length).wrapping_div((loca_record_size as u32))).wrapping_sub(1_u32))
         as i32);
 }
-pub unsafe fn IndexFormat_46(font: *const woff2_Font) -> i32 {
-    let mut head_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
+pub unsafe fn IndexFormat_46(font: LvalueRef<Const<woff2_Font>>) -> i32 {
+    let font = (font.as_ptr() as *const woff2_Font);
+    let mut head_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
     if (head_table).is_null() {
         return 0;
     }
     return ((*(*head_table).data.offset((51) as isize)) as i32);
 }
 impl woff2_Font_Table {
-    pub unsafe fn IsReused(&self) -> bool {
-        return !((self.reuse_of).is_null());
+    pub unsafe fn IsReused(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const woff2_Font_Table);
+        return !(((*this).reuse_of).is_null());
     }
 }
 pub unsafe fn GetGlyphData_47(
-    font: *const woff2_Font,
+    font: LvalueRef<Const<woff2_Font>>,
     mut glyph_index: i32,
     mut glyph_data: *mut *const u8,
     mut glyph_size: *mut usize,
 ) -> bool {
+    let font = (font.as_ptr() as *const woff2_Font);
     if ((glyph_index) < (0)) {
         return false;
     }
-    let mut head_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
-    let mut loca_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-        )
-    });
-    let mut glyf_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_3(
-            &(*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-        )
-    });
+    let mut head_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
+    let mut loca_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+    );
+    let mut glyf_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+        LvalueRef::bind(&raw const (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+    );
     if ((((head_table).is_null()) || ((loca_table).is_null())) || ((glyf_table).is_null()))
         || (((*head_table).length) < (52_u32))
     {
         return false;
     }
-    let mut index_fmt: i32 = (unsafe { IndexFormat_46(font) });
-    object_unsafe!(
+    let mut index_fmt: i32 = IndexFormat_46(LvalueRef::bind(font));
+    object!(
         loca_buf,
-        woff2_Buffer((*loca_table).data, ((*loca_table).length as usize))
+        woff2_Buffer::constructor_1((*loca_table).data, ((*loca_table).length as usize))
     );
     if ((index_fmt) == (0)) {
         let mut offset1: u16 = 0_u16;
         let mut offset2: u16 = 0_u16;
-        if ((((!(unsafe { woff2_Buffer::Skip(&mut loca_buf, (((2) * (glyph_index)) as usize)) }))
-            || (!(unsafe { woff2_Buffer::ReadU16(&mut loca_buf, (&mut offset1 as *mut u16)) })))
-            || (!(unsafe { woff2_Buffer::ReadU16(&mut loca_buf, (&mut offset2 as *mut u16)) })))
-            || ((offset2 as i32) < (offset1 as i32)))
+        if ((((!(woff2_Buffer::Skip(
+            LvalueRef::bind(&raw mut loca_buf),
+            (((2) * (glyph_index)) as usize),
+        ))) || (!(woff2_Buffer::ReadU16(
+            LvalueRef::bind(&raw mut loca_buf),
+            (&mut offset1 as *mut u16),
+        )))) || (!(woff2_Buffer::ReadU16(
+            LvalueRef::bind(&raw mut loca_buf),
+            (&mut offset2 as *mut u16),
+        )))) || ((offset2 as i32) < (offset1 as i32)))
             || ((((2) * (offset2 as i32)) as u32) > ((*glyf_table).length))
         {
             return false;
@@ -1403,10 +1735,16 @@ pub unsafe fn GetGlyphData_47(
     } else {
         let mut offset1: u32 = 0_u32;
         let mut offset2: u32 = 0_u32;
-        if ((((!(unsafe { woff2_Buffer::Skip(&mut loca_buf, (((4) * (glyph_index)) as usize)) }))
-            || (!(unsafe { woff2_Buffer::ReadU32(&mut loca_buf, (&mut offset1 as *mut u32)) })))
-            || (!(unsafe { woff2_Buffer::ReadU32(&mut loca_buf, (&mut offset2 as *mut u32)) })))
-            || ((offset2) < (offset1)))
+        if ((((!(woff2_Buffer::Skip(
+            LvalueRef::bind(&raw mut loca_buf),
+            (((4) * (glyph_index)) as usize),
+        ))) || (!(woff2_Buffer::ReadU32(
+            LvalueRef::bind(&raw mut loca_buf),
+            (&mut offset1 as *mut u32),
+        )))) || (!(woff2_Buffer::ReadU32(
+            LvalueRef::bind(&raw mut loca_buf),
+            (&mut offset2 as *mut u32),
+        )))) || ((offset2) < (offset1)))
             || ((offset2) > ((*glyf_table).length))
         {
             return false;
@@ -1417,43 +1755,60 @@ pub unsafe fn GetGlyphData_47(
     return true;
 }
 pub unsafe fn RemoveDigitalSignature_48(mut font: *mut woff2_Font) -> bool {
-    let mut it: UnsafeBidirectionalIterator<(u32, woff2_Font_Table)> = (*font)
-        .tables
-        .find(&(*std::cell::LazyCell::force_mut(&mut *&raw mut kDsigTableTag_3)));
-    if it != (*font).tables.end() {
-        (*font).tables.erase(&(it).clone());
-        (*font).num_tables = (((*font).tables.len()) as u16);
+    object!(it, (BidirectionalIterator<(u32, woff2_Font_Table)>), |it| {
+        (it).write(
+            ((*font).tables)
+                .find(&(*std::cell::LazyCell::force_mut(&mut *&raw mut kDsigTableTag_3))),
+        )
+    });
+    if {
+        temporary!(__tmp_30: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+        NotEqualComparable::is_not_equal(
+            (&mut it).bind_lvalue_const(),
+            (temporary!(__tmp_30, (&raw mut __tmp_30).write(((*font).tables).end())))
+                .bind_lvalue_const(),
+        )
+    } {
+        {
+            temporary!(__tmp_31: BidirectionalIterator<(u32, woff2_Font_Table)> = ZeroInitialization::zero_init());
+            {
+                let mut __v: BidirectionalIterator<(u32, woff2_Font_Table)> =
+                    ZeroInitialization::zero_init();
+                (&raw mut __v).write(
+                    ((*font).tables).erase(
+                        &*(temporary!(
+                            __tmp_31,
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_31),
+                                (&mut it).bind_lvalue_const()
+                            )
+                        ))
+                        .bind_parameter_object()
+                        .as_ptr(),
+                    ),
+                );
+            }
+        };
+        (*font).num_tables = ((((*font).tables).len()) as u16);
     }
     return true;
 }
 #[repr(C)]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    TriviallyDefaultConstructibleUnsafe,
-    TriviallyCopyableUnsafe,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct woff2_Glyph_Point {
     pub x: i32,
     pub y: i32,
     pub on_curve: bool,
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 pub struct woff2_Glyph {
     pub x_min: i16,
     pub x_max: i16,
@@ -1462,35 +1817,24 @@ pub struct woff2_Glyph {
     pub instructions_size: u16,
     pub instructions_data: *const u8,
     pub overlap_simple_flag_set: bool,
-    pub contours: Vec<Vec<woff2_Glyph_Point>>,
+    pub contours: CxxVector<CxxVector<woff2_Glyph_Point>>,
     pub composite_data: *const u8,
     pub composite_data_size: u32,
     pub have_instructions: bool,
 }
-impl DefaultConstructibleUnsafe for woff2_Glyph {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.x_min).write(0_i16);
-        (&raw mut self.x_max).write(0_i16);
-        (&raw mut self.y_min).write(0_i16);
-        (&raw mut self.y_max).write(0_i16);
-        (&raw mut self.instructions_size).write(0_u16);
-        (&raw mut self.instructions_data).write(std::ptr::null());
-        (&raw mut self.overlap_simple_flag_set).write(false);
-        (&raw mut self.contours).write(Vec::new());
-        (&raw mut self.composite_data).write(std::ptr::null());
-        (&raw mut self.composite_data_size).write(0_u32);
-        (&raw mut self.have_instructions).write(false);
-    }
-}
-impl Default for woff2_Glyph {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: woff2_Glyph = <woff2_Glyph>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
-                __v
-            }
-        }
+impl woff2_Glyph {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).x_min).write(0_i16);
+        (&raw mut (*this).x_max).write(0_i16);
+        (&raw mut (*this).y_min).write(0_i16);
+        (&raw mut (*this).y_max).write(0_i16);
+        (&raw mut (*this).instructions_size).write(0_u16);
+        (&raw mut (*this).instructions_data).write(std::ptr::null());
+        (&raw mut (*this).overlap_simple_flag_set).write(false);
+        DefaultConstructible::default_constructor((&raw mut (*this).contours));
+        (&raw mut (*this).composite_data).write(std::ptr::null());
+        (&raw mut (*this).composite_data_size).write(0_u32);
+        (&raw mut (*this).have_instructions).write(false);
     }
 }
 pub static mut kFLAG_ONCURVE_49: std::cell::LazyCell<i32> =
@@ -1524,16 +1868,22 @@ pub unsafe fn ReadCompositeGlyphData_62(
     mut glyph: *mut woff2_Glyph,
 ) -> bool {
     (*glyph).have_instructions = false;
-    (*glyph).composite_data = (unsafe { woff2_Buffer::buffer(&(*(buffer).cast_const())) })
-        .offset((unsafe { woff2_Buffer::offset(&(*(buffer).cast_const())) }) as isize);
-    let mut start_offset: usize = (unsafe { woff2_Buffer::offset(&(*(buffer).cast_const())) });
+    (*glyph).composite_data = woff2_Buffer::buffer(LvalueRef::bind(
+        &raw const (*(buffer).cast_const()),
+    ))
+    .offset((woff2_Buffer::offset(LvalueRef::bind(&raw const (*(buffer).cast_const())))) as isize);
+    let mut start_offset: usize =
+        woff2_Buffer::offset(LvalueRef::bind(&raw const (*(buffer).cast_const())));
     let mut flags: u16 =
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_MORE_COMPONENTS_58)) as u16);
     'loop_: while (((flags as i32)
         & (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_MORE_COMPONENTS_58)))
         != 0)
     {
-        if !(unsafe { woff2_Buffer::ReadU16(&mut (*buffer), (&mut flags as *mut u16)) }) {
+        if !(woff2_Buffer::ReadU16(
+            LvalueRef::bind(&raw mut (*buffer)),
+            (&mut flags as *mut u16),
+        )) {
             return false;
         }
         (*glyph).have_instructions = (((*glyph).have_instructions as i32)
@@ -1566,17 +1916,19 @@ pub unsafe fn ReadCompositeGlyphData_62(
         {
             arg_size = (arg_size).wrapping_add(8_usize);
         }
-        if !(unsafe { woff2_Buffer::Skip(&mut (*buffer), arg_size) }) {
+        if !(woff2_Buffer::Skip(LvalueRef::bind(&raw mut (*buffer)), arg_size)) {
             return false;
         }
     }
-    if (((unsafe { woff2_Buffer::offset(&(*(buffer).cast_const())) }).wrapping_sub(start_offset))
+    if (((woff2_Buffer::offset(LvalueRef::bind(&raw const (*(buffer).cast_const()))))
+        .wrapping_sub(start_offset))
         > ((<u32>::MAX) as usize))
     {
         return false;
     }
-    (*glyph).composite_data_size = (((unsafe { woff2_Buffer::offset(&(*(buffer).cast_const())) })
-        .wrapping_sub(start_offset)) as u32);
+    (*glyph).composite_data_size =
+        (((woff2_Buffer::offset(LvalueRef::bind(&raw const (*(buffer).cast_const()))))
+            .wrapping_sub(start_offset)) as u32);
     return true;
 }
 pub unsafe fn ReadGlyph_63(
@@ -1584,57 +1936,82 @@ pub unsafe fn ReadGlyph_63(
     mut len: usize,
     mut glyph: *mut woff2_Glyph,
 ) -> bool {
-    object_unsafe!(buffer, woff2_Buffer(data, len));
+    object!(buffer, woff2_Buffer::constructor_1(data, len));
     let mut num_contours: i16 = 0_i16;
-    if !(unsafe { woff2_Buffer::ReadS16(&mut buffer, (&mut num_contours as *mut i16)) }) {
+    if !(woff2_Buffer::ReadS16(
+        LvalueRef::bind(&raw mut buffer),
+        (&mut num_contours as *mut i16),
+    )) {
         return false;
     }
-    if (((!(unsafe { woff2_Buffer::ReadS16(&mut buffer, (&mut (*glyph).x_min as *mut i16)) }))
-        || (!(unsafe { woff2_Buffer::ReadS16(&mut buffer, (&mut (*glyph).y_min as *mut i16)) })))
-        || (!(unsafe { woff2_Buffer::ReadS16(&mut buffer, (&mut (*glyph).x_max as *mut i16)) })))
-        || (!(unsafe { woff2_Buffer::ReadS16(&mut buffer, (&mut (*glyph).y_max as *mut i16)) }))
-    {
+    if (((!(woff2_Buffer::ReadS16(
+        LvalueRef::bind(&raw mut buffer),
+        (&mut (*glyph).x_min as *mut i16),
+    ))) || (!(woff2_Buffer::ReadS16(
+        LvalueRef::bind(&raw mut buffer),
+        (&mut (*glyph).y_min as *mut i16),
+    )))) || (!(woff2_Buffer::ReadS16(
+        LvalueRef::bind(&raw mut buffer),
+        (&mut (*glyph).x_max as *mut i16),
+    )))) || (!(woff2_Buffer::ReadS16(
+        LvalueRef::bind(&raw mut buffer),
+        (&mut (*glyph).y_max as *mut i16),
+    ))) {
         return false;
     }
     if ((num_contours as i32) == (0)) {
         return true;
     }
     if ((num_contours as i32) > (0)) {
-        (*glyph)
-            .contours
-            .resize_with((num_contours as usize), || Default::default());
+        CxxVector::resize(
+            (&mut (*glyph).contours).bind_lvalue(),
+            (num_contours as usize),
+        );
         let mut last_point_index: u16 = 0_u16;
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (num_contours as i32)) {
                 'for_body: {
                     let mut point_index: u16 = 0_u16;
-                    if !(unsafe {
-                        woff2_Buffer::ReadU16(&mut buffer, (&mut point_index as *mut u16))
-                    }) {
+                    if !(woff2_Buffer::ReadU16(
+                        LvalueRef::bind(&raw mut buffer),
+                        (&mut point_index as *mut u16),
+                    )) {
                         return false;
                     }
                     let mut num_points: u16 = ((((point_index as i32) - (last_point_index as i32))
                         + (if ((i) == (0)) { 1 } else { 0 }))
                         as u16);
-                    (&mut (*glyph)).contours[(i as usize)]
-                        .resize_with((num_points as usize), || <woff2_Glyph_Point>::default());
+                    CxxVector::resize(
+                        (&mut *CxxVector::element(
+                            (&mut (*glyph).contours).bind_lvalue(),
+                            (i as usize),
+                        ))
+                            .bind_lvalue(),
+                        (num_points as usize),
+                    );
                     last_point_index = point_index;
                 }
                 i.prefix_inc();
             }
         }
-        if !(unsafe {
-            woff2_Buffer::ReadU16(&mut buffer, (&mut (*glyph).instructions_size as *mut u16))
-        }) {
+        if !(woff2_Buffer::ReadU16(
+            LvalueRef::bind(&raw mut buffer),
+            (&mut (*glyph).instructions_size as *mut u16),
+        )) {
             return false;
         }
         (*glyph).instructions_data =
-            data.offset((unsafe { woff2_Buffer::offset(&buffer) }) as isize);
-        if !(unsafe { woff2_Buffer::Skip(&mut buffer, ((*glyph).instructions_size as usize)) }) {
+            data.offset((woff2_Buffer::offset(LvalueRef::bind(&raw const buffer))) as isize);
+        if !(woff2_Buffer::Skip(
+            LvalueRef::bind(&raw mut buffer),
+            ((*glyph).instructions_size as usize),
+        )) {
             return false;
         }
-        let mut flags: Vec<Vec<u8>> = Vec::from_fn((num_contours as usize), |_| Default::default());
+        object!(flags, (CxxVector<CxxVector<u8>>), |flags| {
+            Constructor::constructor((flags), ((num_contours as usize),))
+        });
         {
             let mut flag: u8 = 0_u8;
             let mut flag_repeat: u8 = 0_u8;
@@ -1642,19 +2019,34 @@ pub unsafe fn ReadGlyph_63(
                 let mut i: i32 = 0;
                 'loop_: while ((i) < (num_contours as i32)) {
                     'for_body: {
-                        flags[(i as usize)]
-                            .resize_with((&mut (*glyph)).contours[(i as usize)].len(), || 0_u8);
+                        CxxVector::resize(
+                            (&mut *CxxVector::element((&mut flags).bind_lvalue(), (i as usize)))
+                                .bind_lvalue(),
+                            (CxxVector::size(
+                                (&mut *CxxVector::element(
+                                    (&mut (*glyph).contours).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                    .bind_lvalue_const(),
+                            )),
+                        );
                         {
                             let mut j: usize = 0_usize;
-                            'loop_: while ((j) < ((&mut (*glyph)).contours[(i as usize)].len())) {
+                            'loop_: while ((j)
+                                < (CxxVector::size(
+                                    (&mut *CxxVector::element(
+                                        (&mut (*glyph).contours).bind_lvalue(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue_const(),
+                                )))
+                            {
                                 'for_body: {
                                     if ((flag_repeat as i32) == (0)) {
-                                        if !(unsafe {
-                                            woff2_Buffer::ReadU8(
-                                                &mut buffer,
-                                                (&mut flag as *mut u8),
-                                            )
-                                        }) {
+                                        if !(woff2_Buffer::ReadU8(
+                                            LvalueRef::bind(&raw mut buffer),
+                                            (&mut flag as *mut u8),
+                                        )) {
                                             return false;
                                         }
                                         if (((flag as i32)
@@ -1663,21 +2055,33 @@ pub unsafe fn ReadGlyph_63(
                                             )))
                                             != 0)
                                         {
-                                            if !(unsafe {
-                                                woff2_Buffer::ReadU8(
-                                                    &mut buffer,
-                                                    (&mut flag_repeat as *mut u8),
-                                                )
-                                            }) {
+                                            if !(woff2_Buffer::ReadU8(
+                                                LvalueRef::bind(&raw mut buffer),
+                                                (&mut flag_repeat as *mut u8),
+                                            )) {
                                                 return false;
                                             }
                                         }
                                     } else {
                                         flag_repeat.postfix_dec();
                                     }
-                                    flags[(i as usize)][(j)] = flag;
-                                    (&mut (*glyph)).contours[(i as usize)][(j)].on_curve = (((flag
-                                        as i32)
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut flags).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    )) = flag;
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut (*glyph).contours).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    ))
+                                    .on_curve = (((flag as i32)
                                         & (*std::cell::LazyCell::force_mut(
                                             &mut *&raw mut kFLAG_ONCURVE_49,
                                         )))
@@ -1691,8 +2095,16 @@ pub unsafe fn ReadGlyph_63(
                 }
             }
         }
-        if (!(flags.is_empty())) && (!(flags[(0_usize)].is_empty())) {
-            (*glyph).overlap_simple_flag_set = (((flags[(0_usize)][(0_usize)] as i32)
+        if (!(CxxVector::empty((&mut flags).bind_lvalue_const())))
+            && (!(CxxVector::empty(
+                (&mut *CxxVector::element((&mut flags).bind_lvalue(), (0_usize)))
+                    .bind_lvalue_const(),
+            )))
+        {
+            (*glyph).overlap_simple_flag_set = ((((*CxxVector::element(
+                (&mut *CxxVector::element((&mut flags).bind_lvalue(), (0_usize))).bind_lvalue(),
+                (0_usize),
+            )) as i32)
                 & (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_OVERLAP_SIMPLE_55)))
                 != 0);
         }
@@ -1703,9 +2115,24 @@ pub unsafe fn ReadGlyph_63(
                 'for_body: {
                     {
                         let mut j: usize = 0_usize;
-                        'loop_: while ((j) < ((&mut (*glyph)).contours[(i as usize)].len())) {
+                        'loop_: while ((j)
+                            < (CxxVector::size(
+                                (&mut *CxxVector::element(
+                                    (&mut (*glyph).contours).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                    .bind_lvalue_const(),
+                            )))
+                        {
                             'for_body: {
-                                let mut flag: u8 = flags[(i as usize)][(j)];
+                                let mut flag: u8 = (*CxxVector::element(
+                                    (&mut *CxxVector::element(
+                                        (&mut flags).bind_lvalue(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue(),
+                                    (j),
+                                ));
                                 if (((flag as i32)
                                     & (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kFLAG_XSHORT_50,
@@ -1713,9 +2140,10 @@ pub unsafe fn ReadGlyph_63(
                                     != 0)
                                 {
                                     let mut x_delta: u8 = 0_u8;
-                                    if !(unsafe {
-                                        woff2_Buffer::ReadU8(&mut buffer, (&mut x_delta as *mut u8))
-                                    }) {
+                                    if !(woff2_Buffer::ReadU8(
+                                        LvalueRef::bind(&raw mut buffer),
+                                        (&mut x_delta as *mut u8),
+                                    )) {
                                         return false;
                                     }
                                     let mut sign: i32 = if (((flag as i32)
@@ -1728,8 +2156,15 @@ pub unsafe fn ReadGlyph_63(
                                     } else {
                                         -1_i32
                                     };
-                                    (&mut (*glyph)).contours[(i as usize)][(j)].x =
-                                        ((prev_x) + ((sign) * (x_delta as i32)));
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut (*glyph).contours).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    ))
+                                    .x = ((prev_x) + ((sign) * (x_delta as i32)));
                                 } else {
                                     let mut x_delta: i16 = 0_i16;
                                     if !(((flag as i32)
@@ -1738,19 +2173,32 @@ pub unsafe fn ReadGlyph_63(
                                         )))
                                         != 0)
                                     {
-                                        if !(unsafe {
-                                            woff2_Buffer::ReadS16(
-                                                &mut buffer,
-                                                (&mut x_delta as *mut i16),
-                                            )
-                                        }) {
+                                        if !(woff2_Buffer::ReadS16(
+                                            LvalueRef::bind(&raw mut buffer),
+                                            (&mut x_delta as *mut i16),
+                                        )) {
                                             return false;
                                         }
                                     }
-                                    (&mut (*glyph)).contours[(i as usize)][(j)].x =
-                                        ((prev_x) + (x_delta as i32));
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut (*glyph).contours).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    ))
+                                    .x = ((prev_x) + (x_delta as i32));
                                 }
-                                prev_x = (&mut (*glyph)).contours[(i as usize)][(j)].x;
+                                prev_x = (*CxxVector::element(
+                                    (&mut *CxxVector::element(
+                                        (&mut (*glyph).contours).bind_lvalue(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue(),
+                                    (j),
+                                ))
+                                .x;
                             }
                             j.prefix_inc();
                         }
@@ -1766,9 +2214,24 @@ pub unsafe fn ReadGlyph_63(
                 'for_body: {
                     {
                         let mut j: usize = 0_usize;
-                        'loop_: while ((j) < ((&mut (*glyph)).contours[(i as usize)].len())) {
+                        'loop_: while ((j)
+                            < (CxxVector::size(
+                                (&mut *CxxVector::element(
+                                    (&mut (*glyph).contours).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                    .bind_lvalue_const(),
+                            )))
+                        {
                             'for_body: {
-                                let mut flag: u8 = flags[(i as usize)][(j)];
+                                let mut flag: u8 = (*CxxVector::element(
+                                    (&mut *CxxVector::element(
+                                        (&mut flags).bind_lvalue(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue(),
+                                    (j),
+                                ));
                                 if (((flag as i32)
                                     & (*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kFLAG_YSHORT_51,
@@ -1776,9 +2239,10 @@ pub unsafe fn ReadGlyph_63(
                                     != 0)
                                 {
                                     let mut y_delta: u8 = 0_u8;
-                                    if !(unsafe {
-                                        woff2_Buffer::ReadU8(&mut buffer, (&mut y_delta as *mut u8))
-                                    }) {
+                                    if !(woff2_Buffer::ReadU8(
+                                        LvalueRef::bind(&raw mut buffer),
+                                        (&mut y_delta as *mut u8),
+                                    )) {
                                         return false;
                                     }
                                     let mut sign: i32 = if (((flag as i32)
@@ -1791,8 +2255,15 @@ pub unsafe fn ReadGlyph_63(
                                     } else {
                                         -1_i32
                                     };
-                                    (&mut (*glyph)).contours[(i as usize)][(j)].y =
-                                        ((prev_y) + ((sign) * (y_delta as i32)));
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut (*glyph).contours).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    ))
+                                    .y = ((prev_y) + ((sign) * (y_delta as i32)));
                                 } else {
                                     let mut y_delta: i16 = 0_i16;
                                     if !(((flag as i32)
@@ -1801,19 +2272,32 @@ pub unsafe fn ReadGlyph_63(
                                         )))
                                         != 0)
                                     {
-                                        if !(unsafe {
-                                            woff2_Buffer::ReadS16(
-                                                &mut buffer,
-                                                (&mut y_delta as *mut i16),
-                                            )
-                                        }) {
+                                        if !(woff2_Buffer::ReadS16(
+                                            LvalueRef::bind(&raw mut buffer),
+                                            (&mut y_delta as *mut i16),
+                                        )) {
                                             return false;
                                         }
                                     }
-                                    (&mut (*glyph)).contours[(i as usize)][(j)].y =
-                                        ((prev_y) + (y_delta as i32));
+                                    (*CxxVector::element(
+                                        (&mut *CxxVector::element(
+                                            (&mut (*glyph).contours).bind_lvalue(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue(),
+                                        (j),
+                                    ))
+                                    .y = ((prev_y) + (y_delta as i32));
                                 }
-                                prev_y = (&mut (*glyph)).contours[(i as usize)][(j)].y;
+                                prev_y = (*CxxVector::element(
+                                    (&mut *CxxVector::element(
+                                        (&mut (*glyph).contours).bind_lvalue(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue(),
+                                    (j),
+                                ))
+                                .y;
                             }
                             j.prefix_inc();
                         }
@@ -1823,19 +2307,22 @@ pub unsafe fn ReadGlyph_63(
             }
         }
     } else if ((num_contours as i32) == (-1_i32)) {
-        if !(unsafe { ReadCompositeGlyphData_62((&mut buffer as *mut woff2_Buffer), glyph) }) {
+        if !(ReadCompositeGlyphData_62((&mut buffer as *mut woff2_Buffer), glyph)) {
             return false;
         }
         if (*glyph).have_instructions {
-            if !(unsafe {
-                woff2_Buffer::ReadU16(&mut buffer, (&mut (*glyph).instructions_size as *mut u16))
-            }) {
+            if !(woff2_Buffer::ReadU16(
+                LvalueRef::bind(&raw mut buffer),
+                (&mut (*glyph).instructions_size as *mut u16),
+            )) {
                 return false;
             }
             (*glyph).instructions_data =
-                data.offset((unsafe { woff2_Buffer::offset(&buffer) }) as isize);
-            if !(unsafe { woff2_Buffer::Skip(&mut buffer, ((*glyph).instructions_size as usize)) })
-            {
+                data.offset((woff2_Buffer::offset(LvalueRef::bind(&raw const buffer))) as isize);
+            if !(woff2_Buffer::Skip(
+                LvalueRef::bind(&raw mut buffer),
+                ((*glyph).instructions_size as usize),
+            )) {
                 return false;
             }
         } else {
@@ -1846,115 +2333,193 @@ pub unsafe fn ReadGlyph_63(
     }
     return true;
 }
-pub unsafe fn StoreBbox_64(glyph: *const woff2_Glyph, mut offset: *mut usize, mut dst: *mut u8) {
-    (unsafe { Store16_31(((*glyph).x_min as i32), offset, dst) });
-    (unsafe { Store16_31(((*glyph).y_min as i32), offset, dst) });
-    (unsafe { Store16_31(((*glyph).x_max as i32), offset, dst) });
-    (unsafe { Store16_31(((*glyph).y_max as i32), offset, dst) });
-}
-pub unsafe fn StoreInstructions_65(
-    glyph: *const woff2_Glyph,
+pub unsafe fn StoreBbox_64(
+    glyph: LvalueRef<Const<woff2_Glyph>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
 ) {
-    (unsafe { Store16_31(((*glyph).instructions_size as i32), offset, dst) });
-    (unsafe {
+    let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+    Store16_31(((*glyph).x_min as i32), offset, dst);
+    Store16_31(((*glyph).y_min as i32), offset, dst);
+    Store16_31(((*glyph).x_max as i32), offset, dst);
+    Store16_31(((*glyph).y_max as i32), offset, dst);
+}
+pub unsafe fn StoreInstructions_65(
+    glyph: LvalueRef<Const<woff2_Glyph>>,
+    mut offset: *mut usize,
+    mut dst: *mut u8,
+) {
+    let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+    Store16_31(((*glyph).instructions_size as i32), offset, dst);
+    ({
         let _data: *const u8 = (*glyph).instructions_data;
         let _len: usize = ((*glyph).instructions_size as usize);
         StoreBytes_32(_data, _len, offset, dst)
     });
 }
 pub unsafe fn StoreEndPtsOfContours_66(
-    glyph: *const woff2_Glyph,
+    glyph: LvalueRef<Const<woff2_Glyph>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
 ) -> bool {
+    let glyph = (glyph.as_ptr() as *const woff2_Glyph);
     let mut end_point: i32 = -1_i32;
-    'loop_: for contour in IterRange::new((*glyph).contours.begin(), (*glyph).contours.end()) {
-        let contour: *const Vec<woff2_Glyph_Point> = &(*contour.iter_deref());
-        end_point = ((end_point as usize).wrapping_add((*contour).len())) as i32;
-        if (((*contour).len()) > ((<u16>::MAX) as usize)) || ((end_point) > ((<u16>::MAX) as i32)) {
-            return false;
+    {
+        object!(
+            __begin2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__begin2| (__begin2).write(CxxVector::begin_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        object!(
+            __end2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__end2| (__end2).write(CxxVector::end_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let contour: *const CxxVector<woff2_Glyph_Point> =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            end_point = ((end_point as usize)
+                .wrapping_add(CxxVector::size((contour).bind_lvalue_const())))
+                as i32;
+            if ((CxxVector::size((contour).bind_lvalue_const())) > ((<u16>::MAX) as usize))
+                || ((end_point) > ((<u16>::MAX) as i32))
+            {
+                return false;
+            }
+            Store16_31(end_point, offset, dst);
         }
-        (unsafe { Store16_31(end_point, offset, dst) });
     }
     return true;
 }
 pub unsafe fn StorePoints_67(
-    glyph: *const woff2_Glyph,
+    glyph: LvalueRef<Const<woff2_Glyph>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
     mut dst_size: usize,
 ) -> bool {
+    let glyph = (glyph.as_ptr() as *const woff2_Glyph);
     let mut previous_flag: i32 = -1_i32;
     let mut repeat_count: i32 = 0;
     let mut last_x: i32 = 0;
     let mut last_y: i32 = 0;
     let mut x_bytes: usize = 0_usize;
     let mut y_bytes: usize = 0_usize;
-    'loop_: for contour in IterRange::new((*glyph).contours.begin(), (*glyph).contours.end()) {
-        let contour: *const Vec<woff2_Glyph_Point> = &(*contour.iter_deref());
-        'loop_: for point in IterRange::new((*contour).begin(), (*contour).end()) {
-            let point: *const woff2_Glyph_Point = &(*point.iter_deref());
-            let mut flag: i32 = if (*point).on_curve {
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_ONCURVE_49))
-            } else {
-                0
-            };
-            if ((previous_flag) == (-1_i32)) && ((*glyph).overlap_simple_flag_set) {
-                flag = ((flag)
-                    | (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_OVERLAP_SIMPLE_55)));
-            }
-            let mut dx: i32 = (((*point).x) - (last_x));
-            let mut dy: i32 = (((*point).y) - (last_y));
-            if ((dx) == (0)) {
-                flag |= (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_XREPEATSIGN_53));
-            } else if ((dx) > (-256_i32)) && ((dx) < (256)) {
-                flag |= ((*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_XSHORT_50))
-                    | (if ((dx) > (0)) {
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_XREPEATSIGN_53))
+    {
+        object!(
+            __begin2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__begin2| (__begin2).write(CxxVector::begin_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        object!(
+            __end2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__end2| (__end2).write(CxxVector::end_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let contour: *const CxxVector<woff2_Glyph_Point> =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            {
+                object!(
+                    __begin3,
+                    (RandomAccessIterator<woff2_Glyph_Point>),
+                    |__begin3| (__begin3)
+                        .write(CxxVector::begin_const((contour).bind_lvalue_const()))
+                );
+                object!(
+                    __end3,
+                    (RandomAccessIterator<woff2_Glyph_Point>),
+                    |__end3| (__end3).write(CxxVector::end_const((contour).bind_lvalue_const()))
+                );
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin3).bind_lvalue(),
+                    (&mut __end3).bind_lvalue_const(),
+                ) {
+                    let point: *const woff2_Glyph_Point =
+                        &(*Indirection::indirection((&mut __begin3).bind_lvalue_const()).as_ptr());
+                    let mut flag: i32 = if (*point).on_curve {
+                        (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_ONCURVE_49))
                     } else {
                         0
-                    }));
-                x_bytes = (x_bytes).wrapping_add(1_usize);
-            } else {
-                x_bytes = (x_bytes).wrapping_add(2_usize);
-            }
-            if ((dy) == (0)) {
-                flag |= (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_YREPEATSIGN_54));
-            } else if ((dy) > (-256_i32)) && ((dy) < (256)) {
-                flag |= ((*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_YSHORT_51))
-                    | (if ((dy) > (0)) {
-                        (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_YREPEATSIGN_54))
-                    } else {
-                        0
-                    }));
-                y_bytes = (y_bytes).wrapping_add(1_usize);
-            } else {
-                y_bytes = (y_bytes).wrapping_add(2_usize);
-            }
-            if ((flag) == (previous_flag)) && ((repeat_count) != (255)) {
-                (*dst.offset(((*offset).wrapping_sub(1_usize)) as isize)) =
-                    (((*dst.offset(((*offset).wrapping_sub(1_usize)) as isize)) as i32)
-                        | (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_REPEAT_52)))
-                        as u8;
-                repeat_count.postfix_inc();
-            } else {
-                if ((repeat_count) != (0)) {
-                    if ((*offset) >= (dst_size)) {
-                        return false;
+                    };
+                    if ((previous_flag) == (-1_i32)) && ((*glyph).overlap_simple_flag_set) {
+                        flag = ((flag)
+                            | (*std::cell::LazyCell::force_mut(
+                                &mut *&raw mut kFLAG_OVERLAP_SIMPLE_55,
+                            )));
                     }
-                    (*dst.offset(((*offset).postfix_inc()) as isize)) = (repeat_count as u8);
+                    let mut dx: i32 = (((*point).x) - (last_x));
+                    let mut dy: i32 = (((*point).y) - (last_y));
+                    if ((dx) == (0)) {
+                        flag |=
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_XREPEATSIGN_53));
+                    } else if ((dx) > (-256_i32)) && ((dx) < (256)) {
+                        flag |= ((*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_XSHORT_50))
+                            | (if ((dx) > (0)) {
+                                (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut kFLAG_XREPEATSIGN_53,
+                                ))
+                            } else {
+                                0
+                            }));
+                        x_bytes = (x_bytes).wrapping_add(1_usize);
+                    } else {
+                        x_bytes = (x_bytes).wrapping_add(2_usize);
+                    }
+                    if ((dy) == (0)) {
+                        flag |=
+                            (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_YREPEATSIGN_54));
+                    } else if ((dy) > (-256_i32)) && ((dy) < (256)) {
+                        flag |= ((*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_YSHORT_51))
+                            | (if ((dy) > (0)) {
+                                (*std::cell::LazyCell::force_mut(
+                                    &mut *&raw mut kFLAG_YREPEATSIGN_54,
+                                ))
+                            } else {
+                                0
+                            }));
+                        y_bytes = (y_bytes).wrapping_add(1_usize);
+                    } else {
+                        y_bytes = (y_bytes).wrapping_add(2_usize);
+                    }
+                    if ((flag) == (previous_flag)) && ((repeat_count) != (255)) {
+                        (*dst.offset(((*offset).wrapping_sub(1_usize)) as isize)) =
+                            (((*dst.offset(((*offset).wrapping_sub(1_usize)) as isize)) as i32)
+                                | (*std::cell::LazyCell::force_mut(&mut *&raw mut kFLAG_REPEAT_52)))
+                                as u8;
+                        repeat_count.postfix_inc();
+                    } else {
+                        if ((repeat_count) != (0)) {
+                            if ((*offset) >= (dst_size)) {
+                                return false;
+                            }
+                            (*dst.offset(((*offset).postfix_inc()) as isize)) =
+                                (repeat_count as u8);
+                        }
+                        if ((*offset) >= (dst_size)) {
+                            return false;
+                        }
+                        (*dst.offset(((*offset).postfix_inc()) as isize)) = (flag as u8);
+                        repeat_count = 0;
+                    }
+                    last_x = (*point).x;
+                    last_y = (*point).y;
+                    previous_flag = flag;
                 }
-                if ((*offset) >= (dst_size)) {
-                    return false;
-                }
-                (*dst.offset(((*offset).postfix_inc()) as isize)) = (flag as u8);
-                repeat_count = 0;
             }
-            last_x = (*point).x;
-            last_y = (*point).y;
-            previous_flag = flag;
         }
     }
     if ((repeat_count) != (0)) {
@@ -1970,36 +2535,74 @@ pub unsafe fn StorePoints_67(
     let mut y_offset: usize = (*offset).wrapping_add(x_bytes);
     last_x = 0;
     last_y = 0;
-    'loop_: for contour in IterRange::new((*glyph).contours.begin(), (*glyph).contours.end()) {
-        let contour: *const Vec<woff2_Glyph_Point> = &(*contour.iter_deref());
-        'loop_: for point in IterRange::new((*contour).begin(), (*contour).end()) {
-            let point: *const woff2_Glyph_Point = &(*point.iter_deref());
-            let mut dx: i32 = (((*point).x) - (last_x));
-            let mut dy: i32 = (((*point).y) - (last_y));
-            if ((dx) == (0)) {
-            } else if ((dx) > (-256_i32)) && ((dx) < (256)) {
-                (*dst.offset((x_offset.postfix_inc()) as isize)) = ((dx.abs()) as u8);
-            } else {
-                (unsafe { Store16_31(dx, (&mut x_offset as *mut usize), dst) });
+    {
+        object!(
+            __begin2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__begin2| (__begin2).write(CxxVector::begin_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        object!(
+            __end2,
+            (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+            |__end2| (__end2).write(CxxVector::end_const(
+                (&(*glyph).contours).bind_lvalue_const()
+            ))
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let contour: *const CxxVector<woff2_Glyph_Point> =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            {
+                object!(
+                    __begin3,
+                    (RandomAccessIterator<woff2_Glyph_Point>),
+                    |__begin3| (__begin3)
+                        .write(CxxVector::begin_const((contour).bind_lvalue_const()))
+                );
+                object!(
+                    __end3,
+                    (RandomAccessIterator<woff2_Glyph_Point>),
+                    |__end3| (__end3).write(CxxVector::end_const((contour).bind_lvalue_const()))
+                );
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin3).bind_lvalue(),
+                    (&mut __end3).bind_lvalue_const(),
+                ) {
+                    let point: *const woff2_Glyph_Point =
+                        &(*Indirection::indirection((&mut __begin3).bind_lvalue_const()).as_ptr());
+                    let mut dx: i32 = (((*point).x) - (last_x));
+                    let mut dy: i32 = (((*point).y) - (last_y));
+                    if ((dx) == (0)) {
+                    } else if ((dx) > (-256_i32)) && ((dx) < (256)) {
+                        (*dst.offset((x_offset.postfix_inc()) as isize)) = (((dx).abs()) as u8);
+                    } else {
+                        Store16_31(dx, (&mut x_offset as *mut usize), dst);
+                    }
+                    if ((dy) == (0)) {
+                    } else if ((dy) > (-256_i32)) && ((dy) < (256)) {
+                        (*dst.offset((y_offset.postfix_inc()) as isize)) = (((dy).abs()) as u8);
+                    } else {
+                        Store16_31(dy, (&mut y_offset as *mut usize), dst);
+                    }
+                    last_x += dx;
+                    last_y += dy;
+                }
             }
-            if ((dy) == (0)) {
-            } else if ((dy) > (-256_i32)) && ((dy) < (256)) {
-                (*dst.offset((y_offset.postfix_inc()) as isize)) = ((dy.abs()) as u8);
-            } else {
-                (unsafe { Store16_31(dy, (&mut y_offset as *mut usize), dst) });
-            }
-            last_x += dx;
-            last_y += dy;
         }
     }
     (*offset) = y_offset;
     return true;
 }
 pub unsafe fn StoreGlyph_68(
-    glyph: *const woff2_Glyph,
+    glyph: LvalueRef<Const<woff2_Glyph>>,
     mut dst: *mut u8,
     mut dst_size: *mut usize,
 ) -> bool {
+    let glyph = (glyph.as_ptr() as *const woff2_Glyph);
     let mut offset: usize = 0_usize;
     if (((*glyph).composite_data_size) > (0_u32)) {
         if (((*dst_size) as u64)
@@ -2014,40 +2617,45 @@ pub unsafe fn StoreGlyph_68(
         {
             return false;
         }
-        (unsafe { Store16_31(-1_i32, (&mut offset as *mut usize), dst) });
-        (unsafe { StoreBbox_64(glyph, (&mut offset as *mut usize), dst) });
-        (unsafe {
+        Store16_31(-1_i32, (&mut offset as *mut usize), dst);
+        StoreBbox_64(LvalueRef::bind(glyph), (&mut offset as *mut usize), dst);
+        ({
             let _data: *const u8 = (*glyph).composite_data;
             let _len: usize = ((*glyph).composite_data_size as usize);
             StoreBytes_32(_data, _len, (&mut offset as *mut usize), dst)
         });
         if (*glyph).have_instructions {
-            (unsafe { StoreInstructions_65(glyph, (&mut offset as *mut usize), dst) });
+            StoreInstructions_65(LvalueRef::bind(glyph), (&mut offset as *mut usize), dst);
         }
-    } else if (((*glyph).contours.len()) > (0_usize)) {
-        if (((*glyph).contours.len()) > ((<i16>::MAX) as usize)) {
+    } else if ((CxxVector::size((&(*glyph).contours).bind_lvalue_const())) > (0_usize)) {
+        if ((CxxVector::size((&(*glyph).contours).bind_lvalue_const())) > ((<i16>::MAX) as usize)) {
             return false;
         }
         if (((*dst_size) as u64)
-            < (((12_u64 as u64)
-                .wrapping_add((((2_usize).wrapping_mul((*glyph).contours.len())) as u64)))
+            < (((12_u64 as u64).wrapping_add(
+                (((2_usize).wrapping_mul(CxxVector::size((&(*glyph).contours).bind_lvalue_const())))
+                    as u64),
+            ))
             .wrapping_add(((*glyph).instructions_size as u64))))
         {
             return false;
         }
-        (unsafe {
-            Store16_31(
-                (((*glyph).contours.len()) as i32),
-                (&mut offset as *mut usize),
-                dst,
-            )
-        });
-        (unsafe { StoreBbox_64(glyph, (&mut offset as *mut usize), dst) });
-        if !(unsafe { StoreEndPtsOfContours_66(glyph, (&mut offset as *mut usize), dst) }) {
+        Store16_31(
+            ((CxxVector::size((&(*glyph).contours).bind_lvalue_const())) as i32),
+            (&mut offset as *mut usize),
+            dst,
+        );
+        StoreBbox_64(LvalueRef::bind(glyph), (&mut offset as *mut usize), dst);
+        if !(StoreEndPtsOfContours_66(LvalueRef::bind(glyph), (&mut offset as *mut usize), dst)) {
             return false;
         }
-        (unsafe { StoreInstructions_65(glyph, (&mut offset as *mut usize), dst) });
-        if !(unsafe { StorePoints_67(glyph, (&mut offset as *mut usize), dst, (*dst_size)) }) {
+        StoreInstructions_65(LvalueRef::bind(glyph), (&mut offset as *mut usize), dst);
+        if !(StorePoints_67(
+            LvalueRef::bind(glyph),
+            (&mut offset as *mut usize),
+            dst,
+            (*dst_size),
+        )) {
             return false;
         }
     }
@@ -2079,9 +2687,9 @@ pub unsafe fn StoreLoca_72(
     mut dst: *mut u8,
 ) {
     if ((index_fmt) == (0)) {
-        (unsafe { Store16_31((((value) >> (1)) as i32), offset, dst) });
+        Store16_31((((value) >> (1)) as i32), offset, dst);
     } else {
-        (unsafe { StoreU32_30(value, offset, dst) });
+        StoreU32_30(value, offset, dst);
     }
 }
 pub unsafe fn WriteNormalizedLoca_73(
@@ -2089,73 +2697,65 @@ pub unsafe fn WriteNormalizedLoca_73(
     mut num_glyphs: i32,
     mut font: *mut woff2_Font,
 ) -> bool {
-    let mut glyf_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-        )
-    });
-    let mut loca_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-        )
-    });
+    let mut glyf_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+    );
+    let mut loca_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+    );
     let mut glyph_sz: i32 = if ((index_fmt) == (0)) { 2 } else { 4 };
-    (*loca_table).buffer.resize_with(
-        (((unsafe { Round4_69(((num_glyphs) + (1))) }) * (glyph_sz)) as usize),
-        || 0_u8,
+    CxxVector::resize(
+        (&mut (*loca_table).buffer).bind_lvalue(),
+        (((Round4_69(((num_glyphs) + (1)))) * (glyph_sz)) as usize),
     );
     (*loca_table).length = ((((num_glyphs) + (1)) * (glyph_sz)) as u32);
     let mut glyf_dst: *mut u8 = if (num_glyphs != 0) {
-        (&mut (&mut (*glyf_table)).buffer[(0_usize)] as *mut u8)
+        (&mut (*CxxVector::element((&mut (*glyf_table).buffer).bind_lvalue(), (0_usize)))
+            as *mut u8)
     } else {
         std::ptr::null_mut()
     };
-    let mut loca_dst: *mut u8 = (&mut (&mut (*loca_table)).buffer[(0_usize)] as *mut u8);
+    let mut loca_dst: *mut u8 =
+        (&mut (*CxxVector::element((&mut (*loca_table).buffer).bind_lvalue(), (0_usize)))
+            as *mut u8);
     let mut glyf_offset: u32 = 0_u32;
     let mut loca_offset: usize = 0_usize;
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (num_glyphs)) {
             'for_body: {
-                (unsafe {
-                    StoreLoca_72(
-                        index_fmt,
-                        glyf_offset,
-                        (&mut loca_offset as *mut usize),
-                        loca_dst,
-                    )
-                });
-                object_unsafe!(glyph, woff2_Glyph);
+                StoreLoca_72(
+                    index_fmt,
+                    glyf_offset,
+                    (&mut loca_offset as *mut usize),
+                    loca_dst,
+                );
+                object!(glyph, woff2_Glyph::constructor_1());
                 let mut glyph_data: *const u8 = std::ptr::null();
                 let mut glyph_size: usize = 0_usize;
-                if (!(unsafe {
-                    GetGlyphData_47(
-                        &(*font),
-                        i,
-                        (&mut glyph_data as *mut *const u8),
-                        (&mut glyph_size as *mut usize),
-                    )
-                })) || (((glyph_size) > (0_usize))
-                    && (!(unsafe {
-                        ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph))
-                    })))
+                if (!(GetGlyphData_47(
+                    LvalueRef::bind(&(*font)),
+                    i,
+                    (&mut glyph_data as *mut *const u8),
+                    (&mut glyph_size as *mut usize),
+                ))) || (((glyph_size) > (0_usize))
+                    && (!(ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph)))))
                 {
                     return false;
                 }
                 let mut glyf_dst_size: usize =
-                    ((*glyf_table).buffer.len()).wrapping_sub((glyf_offset as usize));
-                if !(unsafe {
-                    StoreGlyph_68(
-                        &glyph,
-                        glyf_dst.offset((glyf_offset) as isize),
-                        (&mut glyf_dst_size as *mut usize),
-                    )
-                }) {
+                    (CxxVector::size((&mut (*glyf_table).buffer).bind_lvalue_const()))
+                        .wrapping_sub((glyf_offset as usize));
+                if !(StoreGlyph_68(
+                    LvalueRef::bind(&glyph),
+                    glyf_dst.offset((glyf_offset) as isize),
+                    (&mut glyf_dst_size as *mut usize),
+                )) {
                     return false;
                 }
-                glyf_dst_size = ((unsafe { Round4_70((glyf_dst_size as u64)) }) as usize);
+                glyf_dst_size = (Round4_70((glyf_dst_size as u64)) as usize);
                 if (((glyf_dst_size) > ((<u32>::MAX) as usize))
                     || (((glyf_offset).wrapping_add((glyf_dst_size as u32))) < (glyf_offset)))
                     || (((index_fmt) == (0))
@@ -2169,26 +2769,27 @@ pub unsafe fn WriteNormalizedLoca_73(
             i.prefix_inc();
         }
     }
-    (unsafe {
-        StoreLoca_72(
-            index_fmt,
-            glyf_offset,
-            (&mut loca_offset as *mut usize),
-            loca_dst,
-        )
-    });
-    (*glyf_table)
-        .buffer
-        .resize_with((glyf_offset as usize), || 0_u8);
+    StoreLoca_72(
+        index_fmt,
+        glyf_offset,
+        (&mut loca_offset as *mut usize),
+        loca_dst,
+    );
+    CxxVector::resize(
+        (&mut (*glyf_table).buffer).bind_lvalue(),
+        (glyf_offset as usize),
+    );
     (*glyf_table).data = (if (glyf_offset != 0) {
-        (&mut (&mut (*glyf_table)).buffer[(0_usize)] as *mut u8)
+        (&mut (*CxxVector::element((&mut (*glyf_table).buffer).bind_lvalue(), (0_usize)))
+            as *mut u8)
     } else {
         std::ptr::null_mut()
     })
     .cast_const();
     (*glyf_table).length = glyf_offset;
     (*loca_table).data = (if (loca_offset != 0) {
-        (&mut (&mut (*loca_table)).buffer[(0_usize)] as *mut u8)
+        (&mut (*CxxVector::element((&mut (*loca_table).buffer).bind_lvalue(), (0_usize)))
+            as *mut u8)
     } else {
         std::ptr::null_mut()
     })
@@ -2197,57 +2798,52 @@ pub unsafe fn WriteNormalizedLoca_73(
 }
 pub unsafe fn MakeEditableBuffer_74(mut font: *mut woff2_Font, mut tableTag: i32) -> bool {
     let mut table: *mut woff2_Font_Table =
-        (unsafe { woff2_Font::FindTable_2(&mut (*font), (tableTag as u32)) });
+        woff2_Font::FindTable_2(LvalueRef::bind(&raw mut (*font)), (tableTag as u32));
     if (table).is_null() {
         return false;
     }
-    if (unsafe { woff2_Font_Table::IsReused(&(*(table).cast_const())) }) {
+    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*(table).cast_const()))) {
         return true;
     }
-    let mut sz: i32 = ((unsafe { Round4_71((*table).length) }) as i32);
-    (*table).buffer.resize_with((sz as usize), || 0_u8);
-    let mut buf: *mut u8 = (&mut (&mut (*table)).buffer[(0_usize)] as *mut u8);
+    let mut sz: i32 = (Round4_71((*table).length) as i32);
+    CxxVector::resize((&mut (*table).buffer).bind_lvalue(), (sz as usize));
+    let mut buf: *mut u8 =
+        (&mut (*CxxVector::element((&mut (*table).buffer).bind_lvalue(), (0_usize))) as *mut u8);
     {
         let mut __tmp_0 = { (buf as *mut ::libc::c_void) };
         let mut __tmp_1 = { ((*table).data as *const ::libc::c_void) };
         let mut __tmp_2 = { ((*table).length as usize) };
-        if __tmp_2 != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, __tmp_2)
+        if (__tmp_2) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (__tmp_2))
         }
-        __tmp_0
+        (__tmp_0)
     };
     if ((((sz as u32) > ((*table).length)) as i64) != 0) {
         {
             let mut __tmp_3 = { (buf.offset(((*table).length) as isize) as *mut ::libc::c_void) };
-            let byte_0 = __tmp_3 as *mut u8;
+            let byte_0 = (__tmp_3) as *mut u8;
             for offset in 0..(((sz as u32).wrapping_sub((*table).length)) as usize) {
-                *byte_0.offset(offset as isize) = 0 as u8;
+                *byte_0.offset(offset as isize) = (0) as u8;
             }
-            __tmp_3
+            (__tmp_3)
         };
     }
     (*table).data = (buf).cast_const();
     return true;
 }
 pub unsafe fn NormalizeGlyphs_75(mut font: *mut woff2_Font) -> bool {
-    let mut head_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
-    let mut glyf_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-        )
-    });
-    let mut loca_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-        )
-    });
+    let mut head_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
+    let mut glyf_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+    );
+    let mut loca_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+    );
     if (head_table).is_null() {
         return false;
     }
@@ -2257,51 +2853,70 @@ pub unsafe fn NormalizeGlyphs_75(mut font: *mut woff2_Font) -> bool {
     if ((((glyf_table).is_null()) as i32) != (((loca_table).is_null()) as i32)) {
         return false;
     }
-    if (((unsafe { woff2_Font_Table::IsReused(&(*(loca_table).cast_const())) }) as i32)
-        != ((unsafe { woff2_Font_Table::IsReused(&(*(glyf_table).cast_const())) }) as i32))
+    if ((woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*(loca_table).cast_const())))
+        as i32)
+        != (woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*(glyf_table).cast_const())))
+            as i32))
     {
         return false;
     }
-    if (unsafe { woff2_Font_Table::IsReused(&(*(loca_table).cast_const())) }) {
+    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*(loca_table).cast_const()))) {
         return true;
     }
     let mut index_fmt: i32 = ((*(*head_table).data.offset((51) as isize)) as i32);
-    let mut num_glyphs: i32 = (unsafe { NumGlyphs_45(&(*font)) });
+    let mut num_glyphs: i32 = NumGlyphs_45(LvalueRef::bind(&(*font)));
     let mut max_normalized_glyf_size: usize =
         ((((1.1_f64) * ((*glyf_table).length as f64)) + (((2) * (num_glyphs)) as f64)) as usize);
-    (*glyf_table)
-        .buffer
-        .resize_with(max_normalized_glyf_size, || 0_u8);
-    if !(unsafe { WriteNormalizedLoca_73(index_fmt, num_glyphs, font) }) {
+    CxxVector::resize(
+        (&mut (*glyf_table).buffer).bind_lvalue(),
+        (max_normalized_glyf_size),
+    );
+    if !(WriteNormalizedLoca_73(index_fmt, num_glyphs, font)) {
         if ((index_fmt) != (0)) {
             return false;
         }
         index_fmt = 1;
-        if !(unsafe { WriteNormalizedLoca_73(index_fmt, num_glyphs, font) }) {
+        if !(WriteNormalizedLoca_73(index_fmt, num_glyphs, font)) {
             return false;
         }
-        (&mut (*head_table)).buffer[(51_usize)] = 1_u8;
+        (*CxxVector::element((&mut (*head_table).buffer).bind_lvalue(), (51_usize))) = 1_u8;
     }
     return true;
 }
 pub unsafe fn NormalizeOffsets_76(mut font: *mut woff2_Font) -> bool {
     let mut offset: u32 = (((12) + ((16) * ((*font).num_tables as i32))) as u32);
-    let mut __tmp_4: Vec<u32> = (unsafe { woff2_Font::OutputOrderedTags(&(*(font).cast_const())) });
-    let __range1: *mut Vec<u32> = &mut __tmp_4;
-    'loop_: for tag in IterRange::new((*__range1).begin(), (*__range1).end()) {
-        let mut tag: u32 = (*tag.iter_deref());
-        let table: *mut woff2_Font_Table = &mut (*(*font)
-            .tables
-            .subscript(&tag, || <woff2_Font_Table>::default()));
-        (*table).offset = offset;
-        offset = (offset).wrapping_add((unsafe { Round4_71((*table).length) }));
+    {
+        temporary!(__tmp_4: CxxVector<u32> = ZeroInitialization::zero_init());
+        let __range1: *mut CxxVector<u32> = temporary!(
+            __tmp_4,
+            woff2_Font::OutputOrderedTags(
+                LvalueRef::bind(&raw const (*(font).cast_const())),
+                &raw mut __tmp_4,
+            )
+        );
+        object!(__begin1, (RandomAccessIterator<u32>), |__begin1| (__begin1)
+            .write(CxxVector::begin((__range1).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<u32>), |__end1| (__end1)
+            .write(CxxVector::end((__range1).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let mut tag: u32 =
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let table: *mut woff2_Font_Table = &mut (*((*font).tables)
+                .subscript(&(tag), || <woff2_Font_Table>::default_constructed()));
+            (*table).offset = offset;
+            offset = (offset).wrapping_add(Round4_71((*table).length));
+        }
     }
     return true;
 }
-pub unsafe fn ComputeHeaderChecksum_77(font: *const woff2_Font) -> u32 {
+pub unsafe fn ComputeHeaderChecksum_77(font: LvalueRef<Const<woff2_Font>>) -> u32 {
+    let font = (font.as_ptr() as *const woff2_Font);
     let mut checksum: u32 = (*font).flavor;
     let mut max_pow2: u16 = (if ((*font).num_tables != 0) {
-        (unsafe { Log2Floor_25(((*font).num_tables as u32)) })
+        Log2Floor_25(((*font).num_tables as u32))
     } else {
         0
     } as u16);
@@ -2316,26 +2931,40 @@ pub unsafe fn ComputeHeaderChecksum_77(font: *const woff2_Font) -> u32 {
         .wrapping_add((((((*font).num_tables as i32) << (16)) | (search_range as i32)) as u32));
     checksum =
         (checksum).wrapping_add(((((max_pow2 as i32) << (16)) | (range_shift as i32)) as u32));
-    'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-        let mut table: *const woff2_Font_Table = (&(*i).1 as *const woff2_Font_Table);
-        if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-            table = ((*table).reuse_of).cast_const();
+    {
+        object!(
+            __begin2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin2| (__begin2).write(((*font).tables).begin())
+        );
+        object!(
+            __end2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end2| (__end2).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let i: *const (u32, woff2_Font_Table) =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            let mut table: *const woff2_Font_Table = (&(*i).1 as *const woff2_Font_Table);
+            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                table = ((*table).reuse_of).cast_const();
+            }
+            checksum = (checksum).wrapping_add((*table).tag);
+            checksum = (checksum).wrapping_add((*table).checksum);
+            checksum = (checksum).wrapping_add((*table).offset);
+            checksum = (checksum).wrapping_add((*table).length);
         }
-        checksum = (checksum).wrapping_add((*table).tag);
-        checksum = (checksum).wrapping_add((*table).checksum);
-        checksum = (checksum).wrapping_add((*table).offset);
-        checksum = (checksum).wrapping_add((*table).length);
     }
     return checksum;
 }
 pub unsafe fn FixChecksums_78(mut font: *mut woff2_Font) -> bool {
-    let mut head_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
+    let mut head_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
     if (head_table).is_null() {
         return false;
     }
@@ -2345,45 +2974,61 @@ pub unsafe fn FixChecksums_78(mut font: *mut woff2_Font) -> bool {
     if (((*head_table).length) < (12_u32)) {
         return false;
     }
-    let mut head_buf: *mut u8 = (&mut (&mut (*head_table)).buffer[(0_usize)] as *mut u8);
+    let mut head_buf: *mut u8 =
+        (&mut (*CxxVector::element((&mut (*head_table).buffer).bind_lvalue(), (0_usize)))
+            as *mut u8);
     let mut offset: usize = 8_usize;
-    (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), head_buf) });
+    StoreU32_30(0_u32, (&mut offset as *mut usize), head_buf);
     let mut file_checksum: u32 = 0_u32;
     let mut head_checksum: u32 = 0_u32;
-    'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let i: *mut (u32, woff2_Font_Table) = &mut (*i.iter_deref());
-        let mut table: *mut woff2_Font_Table = (&mut (*i).1 as *mut woff2_Font_Table);
-        if (unsafe { woff2_Font_Table::IsReused(&(*(table).cast_const())) }) {
-            table = (*table).reuse_of;
-        }
-        (*table).checksum = (unsafe {
-            let _buf: *const u8 = (*table).data;
-            let _size: usize = ((*table).length as usize);
-            ComputeULongSum_26(_buf, _size)
-        });
-        file_checksum = (file_checksum).wrapping_add((*table).checksum);
-        if (((*table).tag) == (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1))) {
-            head_checksum = (*table).checksum;
+    {
+        object!(
+            __begin1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin1| (__begin1).write(((*font).tables).begin())
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end1| (__end1).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let i: *mut (u32, woff2_Font_Table) =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let mut table: *mut woff2_Font_Table = (&mut (*i).1 as *mut woff2_Font_Table);
+            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*(table).cast_const()))) {
+                table = (*table).reuse_of;
+            }
+            (*table).checksum = ({
+                let _buf: *const u8 = (*table).data;
+                let _size: usize = ((*table).length as usize);
+                ComputeULongSum_26(_buf, _size)
+            });
+            file_checksum = (file_checksum).wrapping_add((*table).checksum);
+            if (((*table).tag) == (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)))
+            {
+                head_checksum = (*table).checksum;
+            }
         }
     }
-    file_checksum = (file_checksum).wrapping_add((unsafe { ComputeHeaderChecksum_77(&(*font)) }));
+    file_checksum =
+        (file_checksum).wrapping_add(ComputeHeaderChecksum_77(LvalueRef::bind(&(*font))));
     offset = 8_usize;
-    (unsafe {
-        StoreU32_30(
-            (2981146554_u32 as u32).wrapping_sub(file_checksum),
-            (&mut offset as *mut usize),
-            head_buf,
-        )
-    });
+    StoreU32_30(
+        (2981146554_u32 as u32).wrapping_sub(file_checksum),
+        (&mut offset as *mut usize),
+        head_buf,
+    );
     return true;
 }
 pub unsafe fn MarkTransformed_79(mut font: *mut woff2_Font) -> bool {
-    let mut head_table: *mut woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    });
+    let mut head_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    );
     if (head_table).is_null() {
         return false;
     }
@@ -2394,89 +3039,139 @@ pub unsafe fn MarkTransformed_79(mut font: *mut woff2_Font) -> bool {
         return false;
     }
     let mut head_flags: i32 = ((*(*head_table).data.offset((16) as isize)) as i32);
-    (&mut (*head_table)).buffer[(16_usize)] = (((head_flags) | (8)) as u8);
+    (*CxxVector::element((&mut (*head_table).buffer).bind_lvalue(), (16_usize))) =
+        (((head_flags) | (8)) as u8);
     return true;
 }
 pub unsafe fn NormalizeWithoutFixingChecksums_80(mut font: *mut woff2_Font) -> bool {
-    return (((((unsafe {
-        MakeEditableBuffer_74(
-            font,
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)) as i32),
-        )
-    }) && (unsafe { RemoveDigitalSignature_48(font) }))
-        && (unsafe { MarkTransformed_79(font) }))
-        && (unsafe { NormalizeGlyphs_75(font) }))
-        && (unsafe { NormalizeOffsets_76(font) }));
+    return (((((MakeEditableBuffer_74(
+        font,
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)) as i32),
+    )) && (RemoveDigitalSignature_48(font)))
+        && (MarkTransformed_79(font)))
+        && (NormalizeGlyphs_75(font)))
+        && (NormalizeOffsets_76(font)));
 }
 pub unsafe fn NormalizeFont_81(mut font: *mut woff2_Font) -> bool {
-    return ((unsafe { NormalizeWithoutFixingChecksums_80(font) })
-        && (unsafe { FixChecksums_78(font) }));
+    return ((NormalizeWithoutFixingChecksums_80(font)) && (FixChecksums_78(font)));
 }
 pub unsafe fn NormalizeFontCollection_82(mut font_collection: *mut woff2_FontCollection) -> bool {
-    if (((*font_collection).fonts.len()) == (1_usize)) {
-        return (unsafe {
-            NormalizeFont_81((&mut (&mut (*font_collection)).fonts[(0_usize)] as *mut woff2_Font))
-        });
+    if ((CxxVector::size((&mut (*font_collection).fonts).bind_lvalue_const())) == (1_usize)) {
+        return NormalizeFont_81(
+            (&mut (*CxxVector::element((&mut (*font_collection).fonts).bind_lvalue(), (0_usize)))
+                as *mut woff2_Font),
+        );
     }
-    let mut offset: u32 = ((unsafe {
+    let mut offset: u32 = (({
         let _header_version: u32 = (*font_collection).header_version;
-        let _num_fonts: u32 = (((*font_collection).fonts.len()) as u32);
+        let _num_fonts: u32 =
+            ((CxxVector::size((&mut (*font_collection).fonts).bind_lvalue_const())) as u32);
         CollectionHeaderSize_27(_header_version, _num_fonts)
     }) as u32);
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *mut woff2_Font = &mut (*font.iter_deref());
-        if !(unsafe { NormalizeWithoutFixingChecksums_80((font)) }) {
-            (unsafe {
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *mut woff2_Font =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if !(NormalizeWithoutFixingChecksums_80((font))) {
                 libc::fprintf(
-                    libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
+                    c_stderr() as *mut ::libc::FILE,
                     c"Font normalization failed.\n".as_ptr() as *const libc::c_char,
-                )
-            });
-            return false;
+                );
+                return false;
+            }
+            offset = ((offset as usize).wrapping_add(
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut kSfntHeaderSize_23)).wrapping_add(
+                    (*std::cell::LazyCell::force_mut(&mut *&raw mut kSfntEntrySize_24))
+                        .wrapping_mul(((*font).num_tables as usize)),
+                ),
+            )) as u32;
         }
-        offset = ((offset as usize).wrapping_add(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kSfntHeaderSize_23)).wrapping_add(
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kSfntEntrySize_24))
-                    .wrapping_mul(((*font).num_tables as usize)),
-            ),
-        )) as u32;
     }
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *mut woff2_Font = &mut (*font.iter_deref());
-        let mut __tmp_5: Vec<u32> = (unsafe { woff2_Font::OutputOrderedTags(&(*font)) });
-        let __range2: *mut Vec<u32> = &mut __tmp_5;
-        'loop_: for tag in IterRange::new((*__range2).begin(), (*__range2).end()) {
-            let mut tag: u32 = (*tag.iter_deref());
-            let table: *mut woff2_Font_Table = &mut (*(*font)
-                .tables
-                .subscript(&tag, || <woff2_Font_Table>::default()));
-            if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-                (*table).offset = (*(*table).reuse_of).offset;
-            } else {
-                (*table).offset = offset;
-                offset = (offset).wrapping_add((unsafe { Round4_71((*table).length) }));
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *mut woff2_Font =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            {
+                temporary!(__tmp_5: CxxVector<u32> = ZeroInitialization::zero_init());
+                let __range2: *mut CxxVector<u32> = temporary!(
+                    __tmp_5,
+                    woff2_Font::OutputOrderedTags(
+                        LvalueRef::bind(&raw const (*font)),
+                        &raw mut __tmp_5,
+                    )
+                );
+                object!(__begin2, (RandomAccessIterator<u32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((__range2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<u32>), |__end2| (__end2)
+                    .write(CxxVector::end((__range2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
+                ) {
+                    let mut tag: u32 =
+                        (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                    let table: *mut woff2_Font_Table = &mut (*((*font).tables)
+                        .subscript(&(tag), || <woff2_Font_Table>::default_constructed()));
+                    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                        (*table).offset = (*(*table).reuse_of).offset;
+                    } else {
+                        (*table).offset = offset;
+                        offset = (offset).wrapping_add(Round4_71((*table).length));
+                    }
+                }
             }
         }
     }
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *mut woff2_Font = &mut (*font.iter_deref());
-        if !(unsafe { FixChecksums_78((font)) }) {
-            (unsafe {
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *mut woff2_Font =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if !(FixChecksums_78((font))) {
                 libc::fprintf(
-                    libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
+                    c_stderr() as *mut ::libc::FILE,
                     c"Failed to fix checksums\n".as_ptr() as *const libc::c_char,
-                )
-            });
-            return false;
+                );
+                return false;
+            }
         }
     }
     return true;
@@ -2487,185 +3182,285 @@ pub static mut FLAG_WE_HAVE_INSTRUCTIONS_84: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { ((1) << (8)) });
 pub static mut FLAG_OVERLAP_SIMPLE_BITMAP_85: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { ((1) << (0)) });
-pub unsafe fn WriteBytes_86(mut out: *mut Vec<u8>, mut data: *const u8, mut len: usize) {
+pub unsafe fn WriteBytes_86(mut out: *mut CxxVector<u8>, mut data: *const u8, mut len: usize) {
     if ((len) == (0_usize)) {
         return;
     }
-    let mut offset: usize = (*(out).cast_const()).len();
-    (*out).resize_with((offset).wrapping_add(len), || 0_u8);
+    let mut offset: usize = CxxVector::size(((out).cast_const()).bind_lvalue_const());
+    CxxVector::resize((out).bind_lvalue(), ((offset).wrapping_add(len)));
     {
-        let mut __tmp_0 = { ((&mut (&mut (*out))[(offset)] as *mut u8) as *mut ::libc::c_void) };
+        let mut __tmp_0 = {
+            ((&mut (*CxxVector::element((out).bind_lvalue(), (offset))) as *mut u8)
+                as *mut ::libc::c_void)
+        };
         let mut __tmp_1 = { (data as *const ::libc::c_void) };
-        if len != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, len)
+        if (len) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (len))
         }
-        __tmp_0
+        (__tmp_0)
     };
 }
-pub unsafe fn WriteBytes_87(mut out: *mut Vec<u8>, in_: *const Vec<u8>) {
+pub unsafe fn WriteBytes_87(mut out: *mut CxxVector<u8>, in_: LvalueRef<Const<CxxVector<u8>>>) {
+    let in_ = (in_.as_ptr() as *const CxxVector<u8>);
     {
         let mut i: usize = 0_usize;
-        'loop_: while ((i) < ((*in_).len())) {
+        'loop_: while ((i) < (CxxVector::size((in_).bind_lvalue_const()))) {
             'for_body: {
-                (*out).push_copied(&(&(*in_))[(i)]);
+                CxxVector::push_back(
+                    (out).bind_lvalue(),
+                    (&*CxxVector::element_const((in_).bind_lvalue_const(), (i)))
+                        .bind_lvalue_const(),
+                );
             }
             i.prefix_inc();
         }
     }
 }
-pub unsafe fn WriteUShort_88(mut out: *mut Vec<u8>, mut value: i32) {
-    {
-        let mut __tmp_2: u8 = (((value) >> (8)) as u8);
-        (*out).push_moved(&mut __tmp_2)
-    };
-    {
-        let mut __tmp_3: u8 = (((value) & (255)) as u8);
-        (*out).push_moved(&mut __tmp_3)
-    };
+pub unsafe fn WriteUShort_88(mut out: *mut CxxVector<u8>, mut value: i32) {
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut (((value) >> (8)) as u8)).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut (((value) & (255)) as u8)).bind_rvalue(),
+    );
 }
-pub unsafe fn WriteLong_89(mut out: *mut Vec<u8>, mut value: i32) {
-    {
-        let mut __tmp_4: u8 = ((((value) >> (24)) & (255)) as u8);
-        (*out).push_moved(&mut __tmp_4)
-    };
-    {
-        let mut __tmp_5: u8 = ((((value) >> (16)) & (255)) as u8);
-        (*out).push_moved(&mut __tmp_5)
-    };
-    {
-        let mut __tmp_6: u8 = ((((value) >> (8)) & (255)) as u8);
-        (*out).push_moved(&mut __tmp_6)
-    };
-    {
-        let mut __tmp_7: u8 = (((value) & (255)) as u8);
-        (*out).push_moved(&mut __tmp_7)
-    };
+pub unsafe fn WriteLong_89(mut out: *mut CxxVector<u8>, mut value: i32) {
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut ((((value) >> (24)) & (255)) as u8)).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut ((((value) >> (16)) & (255)) as u8)).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut ((((value) >> (8)) & (255)) as u8)).bind_rvalue(),
+    );
+    CxxVector::push_back_rvalue(
+        (out).bind_lvalue(),
+        (&mut (((value) & (255)) as u8)).bind_rvalue(),
+    );
 }
 #[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
 #[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DefaultInitializableUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-    Default,
+    Clone, VaArg, CppRecord, DefaultInitializable, Memberwise, CopyConstructible, Swappable,
 )]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1, i32)]
 pub struct GlyfEncoder_90 {
-    n_contour_stream_: Vec<u8>,
-    n_points_stream_: Vec<u8>,
-    flag_byte_stream_: Vec<u8>,
-    composite_stream_: Vec<u8>,
-    bbox_bitmap_: Vec<u8>,
-    bbox_stream_: Vec<u8>,
-    glyph_stream_: Vec<u8>,
-    instruction_stream_: Vec<u8>,
-    overlap_bitmap_: Vec<u8>,
+    n_contour_stream_: CxxVector<u8>,
+    n_points_stream_: CxxVector<u8>,
+    flag_byte_stream_: CxxVector<u8>,
+    composite_stream_: CxxVector<u8>,
+    bbox_bitmap_: CxxVector<u8>,
+    bbox_stream_: CxxVector<u8>,
+    glyph_stream_: CxxVector<u8>,
+    instruction_stream_: CxxVector<u8>,
+    overlap_bitmap_: CxxVector<u8>,
     n_glyphs_: i32,
 }
 impl GlyfEncoder_90 {
-    pub unsafe fn construct(&mut self, mut num_glyphs: i32) {
-        (&raw mut self.n_contour_stream_).write(Vec::new());
-        (&raw mut self.n_points_stream_).write(Vec::new());
-        (&raw mut self.flag_byte_stream_).write(Vec::new());
-        (&raw mut self.composite_stream_).write(Vec::new());
-        (&raw mut self.bbox_bitmap_).write(Vec::new());
-        (&raw mut self.bbox_stream_).write(Vec::new());
-        (&raw mut self.glyph_stream_).write(Vec::new());
-        (&raw mut self.instruction_stream_).write(Vec::new());
-        (&raw mut self.overlap_bitmap_).write(Vec::new());
-        (&raw mut self.n_glyphs_).write(num_glyphs);
-        self.bbox_bitmap_
-            .resize_with((((((num_glyphs) + (31)) >> (5)) << (2)) as usize), || 0_u8);
+    pub unsafe fn constructor_1(this: *mut Self, mut num_glyphs: i32) {
+        DefaultConstructible::default_constructor((&raw mut (*this).n_contour_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).n_points_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).flag_byte_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).composite_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).bbox_bitmap_));
+        DefaultConstructible::default_constructor((&raw mut (*this).bbox_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).glyph_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).instruction_stream_));
+        DefaultConstructible::default_constructor((&raw mut (*this).overlap_bitmap_));
+        (&raw mut (*this).n_glyphs_).write(num_glyphs);
+        CxxVector::resize(
+            (&mut (*this).bbox_bitmap_).bind_lvalue(),
+            (((((num_glyphs) + (31)) >> (5)) << (2)) as usize),
+        );
     }
-    pub unsafe fn Encode(&mut self, mut glyph_id: i32, glyph: *const woff2_Glyph) -> bool {
+    pub unsafe fn Encode(
+        this: LvalueRef<Self>,
+        mut glyph_id: i32,
+        glyph: LvalueRef<Const<woff2_Glyph>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
         if (((*glyph).composite_data_size) > (0_u32)) {
-            (unsafe { GlyfEncoder_90::WriteCompositeGlyph(self, glyph_id, glyph) });
-        } else if (((*glyph).contours.len()) > (0_usize)) {
-            (unsafe { GlyfEncoder_90::WriteSimpleGlyph(self, glyph_id, glyph) });
+            GlyfEncoder_90::WriteCompositeGlyph(
+                LvalueRef::bind(this),
+                glyph_id,
+                LvalueRef::bind(glyph),
+            );
+        } else if ((CxxVector::size((&(*glyph).contours).bind_lvalue_const())) > (0_usize)) {
+            GlyfEncoder_90::WriteSimpleGlyph(
+                LvalueRef::bind(this),
+                glyph_id,
+                LvalueRef::bind(glyph),
+            );
         } else {
-            (unsafe { WriteUShort_88((&mut self.n_contour_stream_ as *mut Vec<u8>), 0) });
+            WriteUShort_88((&mut (*this).n_contour_stream_ as *mut CxxVector<u8>), 0);
         }
         return true;
     }
-    pub unsafe fn GetTransformedGlyfBytes(&mut self, mut result: *mut Vec<u8>) {
-        (unsafe { WriteUShort_88(result, 0) });
-        (unsafe {
-            WriteUShort_88(
-                result,
-                if self.overlap_bitmap_.is_empty() {
-                    0
-                } else {
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut FLAG_OVERLAP_SIMPLE_BITMAP_85))
-                },
-            )
-        });
-        (unsafe { WriteUShort_88(result, self.n_glyphs_) });
-        (unsafe { WriteUShort_88(result, 0) });
-        (unsafe { WriteLong_89(result, ((self.n_contour_stream_.len()) as i32)) });
-        (unsafe { WriteLong_89(result, ((self.n_points_stream_.len()) as i32)) });
-        (unsafe { WriteLong_89(result, ((self.flag_byte_stream_.len()) as i32)) });
-        (unsafe { WriteLong_89(result, ((self.glyph_stream_.len()) as i32)) });
-        (unsafe { WriteLong_89(result, ((self.composite_stream_.len()) as i32)) });
-        (unsafe {
-            WriteLong_89(
-                result,
-                (((self.bbox_bitmap_.len()).wrapping_add(self.bbox_stream_.len())) as i32),
-            )
-        });
-        (unsafe { WriteLong_89(result, ((self.instruction_stream_.len()) as i32)) });
-        (unsafe { WriteBytes_87(result, &self.n_contour_stream_) });
-        (unsafe { WriteBytes_87(result, &self.n_points_stream_) });
-        (unsafe { WriteBytes_87(result, &self.flag_byte_stream_) });
-        (unsafe { WriteBytes_87(result, &self.glyph_stream_) });
-        (unsafe { WriteBytes_87(result, &self.composite_stream_) });
-        (unsafe { WriteBytes_87(result, &self.bbox_bitmap_) });
-        (unsafe { WriteBytes_87(result, &self.bbox_stream_) });
-        (unsafe { WriteBytes_87(result, &self.instruction_stream_) });
-        if !(self.overlap_bitmap_.is_empty()) {
-            (unsafe { WriteBytes_87(result, &self.overlap_bitmap_) });
+    pub unsafe fn GetTransformedGlyfBytes(this: LvalueRef<Self>, mut result: *mut CxxVector<u8>) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        WriteUShort_88(result, 0);
+        WriteUShort_88(
+            result,
+            if CxxVector::empty((&mut (*this).overlap_bitmap_).bind_lvalue_const()) {
+                0
+            } else {
+                (*std::cell::LazyCell::force_mut(&mut *&raw mut FLAG_OVERLAP_SIMPLE_BITMAP_85))
+            },
+        );
+        WriteUShort_88(result, (*this).n_glyphs_);
+        WriteUShort_88(result, 0);
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).n_contour_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).n_points_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).flag_byte_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).glyph_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).composite_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteLong_89(
+            result,
+            (((CxxVector::size((&mut (*this).bbox_bitmap_).bind_lvalue_const())).wrapping_add(
+                CxxVector::size((&mut (*this).bbox_stream_).bind_lvalue_const()),
+            )) as i32),
+        );
+        WriteLong_89(
+            result,
+            ((CxxVector::size((&mut (*this).instruction_stream_).bind_lvalue_const())) as i32),
+        );
+        WriteBytes_87(result, LvalueRef::bind(&(*this).n_contour_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).n_points_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).flag_byte_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).glyph_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).composite_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).bbox_bitmap_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).bbox_stream_));
+        WriteBytes_87(result, LvalueRef::bind(&(*this).instruction_stream_));
+        if !(CxxVector::empty((&mut (*this).overlap_bitmap_).bind_lvalue_const())) {
+            WriteBytes_87(result, LvalueRef::bind(&(*this).overlap_bitmap_));
         }
     }
-    unsafe fn WriteInstructions(&mut self, glyph: *const woff2_Glyph) {
-        (unsafe {
-            Write255UShort_10(
-                (&mut self.glyph_stream_ as *mut Vec<u8>),
-                ((*glyph).instructions_size as i32),
-            )
-        });
-        (unsafe {
+    unsafe fn WriteInstructions(this: LvalueRef<Self>, glyph: LvalueRef<Const<woff2_Glyph>>) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+        Write255UShort_10(
+            (&mut (*this).glyph_stream_ as *mut CxxVector<u8>),
+            ((*glyph).instructions_size as i32),
+        );
+        ({
             let _data: *const u8 = (*glyph).instructions_data;
             let _len: usize = ((*glyph).instructions_size as usize);
-            WriteBytes_86((&mut self.instruction_stream_ as *mut Vec<u8>), _data, _len)
+            WriteBytes_86(
+                (&mut (*this).instruction_stream_ as *mut CxxVector<u8>),
+                _data,
+                _len,
+            )
         });
     }
-    unsafe fn ShouldWriteSimpleGlyphBbox(&mut self, glyph: *const woff2_Glyph) -> bool {
-        if ((*glyph).contours.is_empty()) || ((&(*glyph)).contours[(0_usize)].is_empty()) {
+    unsafe fn ShouldWriteSimpleGlyphBbox(
+        this: LvalueRef<Self>,
+        glyph: LvalueRef<Const<woff2_Glyph>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+        if (CxxVector::empty((&(*glyph).contours).bind_lvalue_const()))
+            || (CxxVector::empty(
+                (&*CxxVector::element_const((&(*glyph).contours).bind_lvalue_const(), (0_usize)))
+                    .bind_lvalue_const(),
+            ))
+        {
             return ((((*glyph).x_min != 0) || ((*glyph).y_min != 0)) || ((*glyph).x_max != 0))
                 || ((*glyph).y_max != 0);
         }
-        let mut x_min: i16 = ((&(*glyph)).contours[(0_usize)][(0_usize)].x as i16);
-        let mut y_min: i16 = ((&(*glyph)).contours[(0_usize)][(0_usize)].y as i16);
+        let mut x_min: i16 = ((*CxxVector::element_const(
+            (&*CxxVector::element_const((&(*glyph).contours).bind_lvalue_const(), (0_usize)))
+                .bind_lvalue_const(),
+            (0_usize),
+        ))
+        .x as i16);
+        let mut y_min: i16 = ((*CxxVector::element_const(
+            (&*CxxVector::element_const((&(*glyph).contours).bind_lvalue_const(), (0_usize)))
+                .bind_lvalue_const(),
+            (0_usize),
+        ))
+        .y as i16);
         let mut x_max: i16 = x_min;
         let mut y_max: i16 = y_min;
-        'loop_: for contour in IterRange::new((*glyph).contours.begin(), (*glyph).contours.end()) {
-            let contour: *const Vec<woff2_Glyph_Point> = &(*contour.iter_deref());
-            'loop_: for point in IterRange::new((*contour).begin(), (*contour).end()) {
-                let point: *const woff2_Glyph_Point = &(*point.iter_deref());
-                if (((*point).x) < (x_min as i32)) {
-                    x_min = ((*point).x as i16);
-                }
-                if (((*point).x) > (x_max as i32)) {
-                    x_max = ((*point).x as i16);
-                }
-                if (((*point).y) < (y_min as i32)) {
-                    y_min = ((*point).y as i16);
-                }
-                if (((*point).y) > (y_max as i32)) {
-                    y_max = ((*point).y as i16);
+        {
+            object!(
+                __begin2,
+                (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+                |__begin2| (__begin2).write(CxxVector::begin_const(
+                    (&(*glyph).contours).bind_lvalue_const()
+                ))
+            );
+            object!(
+                __end2,
+                (RandomAccessIterator<CxxVector<woff2_Glyph_Point>>),
+                |__end2| (__end2).write(CxxVector::end_const(
+                    (&(*glyph).contours).bind_lvalue_const()
+                ))
+            );
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let contour: *const CxxVector<woff2_Glyph_Point> =
+                    &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                {
+                    object!(
+                        __begin3,
+                        (RandomAccessIterator<woff2_Glyph_Point>),
+                        |__begin3| (__begin3)
+                            .write(CxxVector::begin_const((contour).bind_lvalue_const()))
+                    );
+                    object!(
+                        __end3,
+                        (RandomAccessIterator<woff2_Glyph_Point>),
+                        |__end3| (__end3)
+                            .write(CxxVector::end_const((contour).bind_lvalue_const()))
+                    );
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin3).bind_lvalue(),
+                        (&mut __end3).bind_lvalue_const(),
+                    ) {
+                        let point: *const woff2_Glyph_Point =
+                            &(*Indirection::indirection((&mut __begin3).bind_lvalue_const())
+                                .as_ptr());
+                        if (((*point).x) < (x_min as i32)) {
+                            x_min = ((*point).x as i16);
+                        }
+                        if (((*point).x) > (x_max as i32)) {
+                            x_max = ((*point).x as i16);
+                        }
+                        if (((*point).y) < (y_min as i32)) {
+                            y_min = ((*point).y as i16);
+                        }
+                        if (((*point).y) > (y_max as i32)) {
+                            y_max = ((*point).y as i16);
+                        }
+                    }
                 }
             }
         }
@@ -2683,28 +3478,51 @@ impl GlyfEncoder_90 {
         }
         return false;
     }
-    unsafe fn WriteSimpleGlyph(&mut self, mut glyph_id: i32, glyph: *const woff2_Glyph) {
+    unsafe fn WriteSimpleGlyph(
+        this: LvalueRef<Self>,
+        mut glyph_id: i32,
+        glyph: LvalueRef<Const<woff2_Glyph>>,
+    ) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
         if (*glyph).overlap_simple_flag_set {
-            (unsafe { GlyfEncoder_90::EnsureOverlapBitmap(self) });
-            self.overlap_bitmap_[(((glyph_id) >> (3)) as usize)] =
-                ((self.overlap_bitmap_[(((glyph_id) >> (3)) as usize)] as i32)
-                    | ((128) >> ((glyph_id) & (7)))) as u8;
+            GlyfEncoder_90::EnsureOverlapBitmap(LvalueRef::bind(this));
+            match (
+                { ((128) >> ((glyph_id) & (7))) },
+                &mut (*CxxVector::element(
+                    (&mut (*this).overlap_bitmap_).bind_lvalue(),
+                    (((glyph_id) >> (3)) as usize),
+                )),
+            ) {
+                (__tmp_2, __tmp_3) => {
+                    (*__tmp_3) = (((*__tmp_3) as i32) | __tmp_2) as u8;
+                }
+            };
         }
-        let mut num_contours: i32 = (((*glyph).contours.len()) as i32);
-        (unsafe { WriteUShort_88((&mut self.n_contour_stream_ as *mut Vec<u8>), num_contours) });
-        if (unsafe { GlyfEncoder_90::ShouldWriteSimpleGlyphBbox(self, glyph) }) {
-            (unsafe { GlyfEncoder_90::WriteBbox(self, glyph_id, glyph) });
+        let mut num_contours: i32 =
+            ((CxxVector::size((&(*glyph).contours).bind_lvalue_const())) as i32);
+        WriteUShort_88(
+            (&mut (*this).n_contour_stream_ as *mut CxxVector<u8>),
+            num_contours,
+        );
+        if GlyfEncoder_90::ShouldWriteSimpleGlyphBbox(LvalueRef::bind(this), LvalueRef::bind(glyph))
+        {
+            GlyfEncoder_90::WriteBbox(LvalueRef::bind(this), glyph_id, LvalueRef::bind(glyph));
         }
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (num_contours)) {
                 'for_body: {
-                    (unsafe {
-                        Write255UShort_10(
-                            (&mut self.n_points_stream_ as *mut Vec<u8>),
-                            (((&(*glyph)).contours[(i as usize)].len()) as i32),
-                        )
-                    });
+                    Write255UShort_10(
+                        (&mut (*this).n_points_stream_ as *mut CxxVector<u8>),
+                        ((CxxVector::size(
+                            (&*CxxVector::element_const(
+                                (&(*glyph).contours).bind_lvalue_const(),
+                                (i as usize),
+                            ))
+                                .bind_lvalue_const(),
+                        )) as i32),
+                    );
                 }
                 i.postfix_inc();
             }
@@ -2715,23 +3533,51 @@ impl GlyfEncoder_90 {
             let mut i: i32 = 0;
             'loop_: while ((i) < (num_contours)) {
                 'for_body: {
-                    let mut num_points: i32 = (((&(*glyph)).contours[(i as usize)].len()) as i32);
+                    let mut num_points: i32 = ((CxxVector::size(
+                        (&*CxxVector::element_const(
+                            (&(*glyph).contours).bind_lvalue_const(),
+                            (i as usize),
+                        ))
+                            .bind_lvalue_const(),
+                    )) as i32);
                     {
                         let mut j: i32 = 0;
                         'loop_: while ((j) < (num_points)) {
                             'for_body: {
-                                let mut x: i32 = (&(*glyph)).contours[(i as usize)][(j as usize)].x;
-                                let mut y: i32 = (&(*glyph)).contours[(i as usize)][(j as usize)].y;
+                                let mut x: i32 = (*CxxVector::element_const(
+                                    (&*CxxVector::element_const(
+                                        (&(*glyph).contours).bind_lvalue_const(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue_const(),
+                                    (j as usize),
+                                ))
+                                .x;
+                                let mut y: i32 = (*CxxVector::element_const(
+                                    (&*CxxVector::element_const(
+                                        (&(*glyph).contours).bind_lvalue_const(),
+                                        (i as usize),
+                                    ))
+                                        .bind_lvalue_const(),
+                                    (j as usize),
+                                ))
+                                .y;
                                 let mut dx: i32 = ((x) - (lastX));
                                 let mut dy: i32 = ((y) - (lastY));
-                                (unsafe {
-                                    GlyfEncoder_90::WriteTriplet(
-                                        self,
-                                        (&(*glyph)).contours[(i as usize)][(j as usize)].on_curve,
-                                        dx,
-                                        dy,
-                                    )
-                                });
+                                GlyfEncoder_90::WriteTriplet(
+                                    LvalueRef::bind(this),
+                                    (*CxxVector::element_const(
+                                        (&*CxxVector::element_const(
+                                            (&(*glyph).contours).bind_lvalue_const(),
+                                            (i as usize),
+                                        ))
+                                            .bind_lvalue_const(),
+                                        (j as usize),
+                                    ))
+                                    .on_curve,
+                                    dx,
+                                    dy,
+                                );
                                 lastX = x;
                                 lastY = y;
                             }
@@ -2743,166 +3589,187 @@ impl GlyfEncoder_90 {
             }
         }
         if ((num_contours) > (0)) {
-            (unsafe { GlyfEncoder_90::WriteInstructions(self, glyph) });
+            GlyfEncoder_90::WriteInstructions(LvalueRef::bind(this), LvalueRef::bind(glyph));
         }
     }
-    unsafe fn WriteCompositeGlyph(&mut self, mut glyph_id: i32, glyph: *const woff2_Glyph) {
-        (unsafe { WriteUShort_88((&mut self.n_contour_stream_ as *mut Vec<u8>), -1_i32) });
-        (unsafe { GlyfEncoder_90::WriteBbox(self, glyph_id, glyph) });
-        (unsafe {
+    unsafe fn WriteCompositeGlyph(
+        this: LvalueRef<Self>,
+        mut glyph_id: i32,
+        glyph: LvalueRef<Const<woff2_Glyph>>,
+    ) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+        WriteUShort_88(
+            (&mut (*this).n_contour_stream_ as *mut CxxVector<u8>),
+            -1_i32,
+        );
+        GlyfEncoder_90::WriteBbox(LvalueRef::bind(this), glyph_id, LvalueRef::bind(glyph));
+        ({
             let _data: *const u8 = (*glyph).composite_data;
             let _len: usize = ((*glyph).composite_data_size as usize);
-            WriteBytes_86((&mut self.composite_stream_ as *mut Vec<u8>), _data, _len)
+            WriteBytes_86(
+                (&mut (*this).composite_stream_ as *mut CxxVector<u8>),
+                _data,
+                _len,
+            )
         });
         if (*glyph).have_instructions {
-            (unsafe { GlyfEncoder_90::WriteInstructions(self, glyph) });
+            GlyfEncoder_90::WriteInstructions(LvalueRef::bind(this), LvalueRef::bind(glyph));
         }
     }
-    unsafe fn WriteBbox(&mut self, mut glyph_id: i32, glyph: *const woff2_Glyph) {
-        self.bbox_bitmap_[(((glyph_id) >> (3)) as usize)] =
-            ((self.bbox_bitmap_[(((glyph_id) >> (3)) as usize)] as i32)
-                | ((128) >> ((glyph_id) & (7)))) as u8;
-        (unsafe {
-            WriteUShort_88(
-                (&mut self.bbox_stream_ as *mut Vec<u8>),
-                ((*glyph).x_min as i32),
-            )
-        });
-        (unsafe {
-            WriteUShort_88(
-                (&mut self.bbox_stream_ as *mut Vec<u8>),
-                ((*glyph).y_min as i32),
-            )
-        });
-        (unsafe {
-            WriteUShort_88(
-                (&mut self.bbox_stream_ as *mut Vec<u8>),
-                ((*glyph).x_max as i32),
-            )
-        });
-        (unsafe {
-            WriteUShort_88(
-                (&mut self.bbox_stream_ as *mut Vec<u8>),
-                ((*glyph).y_max as i32),
-            )
-        });
+    unsafe fn WriteBbox(
+        this: LvalueRef<Self>,
+        mut glyph_id: i32,
+        glyph: LvalueRef<Const<woff2_Glyph>>,
+    ) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let glyph = (glyph.as_ptr() as *const woff2_Glyph);
+        match (
+            { ((128) >> ((glyph_id) & (7))) },
+            &mut (*CxxVector::element(
+                (&mut (*this).bbox_bitmap_).bind_lvalue(),
+                (((glyph_id) >> (3)) as usize),
+            )),
+        ) {
+            (__tmp_4, __tmp_5) => {
+                (*__tmp_5) = (((*__tmp_5) as i32) | __tmp_4) as u8;
+            }
+        };
+        WriteUShort_88(
+            (&mut (*this).bbox_stream_ as *mut CxxVector<u8>),
+            ((*glyph).x_min as i32),
+        );
+        WriteUShort_88(
+            (&mut (*this).bbox_stream_ as *mut CxxVector<u8>),
+            ((*glyph).y_min as i32),
+        );
+        WriteUShort_88(
+            (&mut (*this).bbox_stream_ as *mut CxxVector<u8>),
+            ((*glyph).x_max as i32),
+        );
+        WriteUShort_88(
+            (&mut (*this).bbox_stream_ as *mut CxxVector<u8>),
+            ((*glyph).y_max as i32),
+        );
     }
-    unsafe fn WriteTriplet(&mut self, mut on_curve: bool, mut x: i32, mut y: i32) {
-        let mut abs_x: i32 = x.abs();
-        let mut abs_y: i32 = y.abs();
+    unsafe fn WriteTriplet(this: LvalueRef<Self>, mut on_curve: bool, mut x: i32, mut y: i32) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        let mut abs_x: i32 = (x).abs();
+        let mut abs_y: i32 = (y).abs();
         let mut on_curve_bit: i32 = if on_curve { 0 } else { 128 };
         let mut x_sign_bit: i32 = if ((x) < (0)) { 0 } else { 1 };
         let mut y_sign_bit: i32 = if ((y) < (0)) { 0 } else { 1 };
         let mut xy_sign_bits: i32 = ((x_sign_bit) + ((2) * (y_sign_bit)));
         if ((x) == (0)) && ((abs_y) < (1280)) {
-            {
-                let mut __tmp_8: u8 =
-                    ((((on_curve_bit) + (((abs_y) & (3840)) >> (7))) + (y_sign_bit)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_8)
-            };
-            {
-                let mut __tmp_9: u8 = (((abs_y) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_9)
-            };
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut ((((on_curve_bit) + (((abs_y) & (3840)) >> (7))) + (y_sign_bit)) as u8))
+                    .bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_y) & (255)) as u8)).bind_rvalue(),
+            );
         } else if ((y) == (0)) && ((abs_x) < (1280)) {
-            {
-                let mut __tmp_10: u8 = (((((on_curve_bit) + (10)) + (((abs_x) & (3840)) >> (7)))
-                    + (x_sign_bit)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_10)
-            };
-            {
-                let mut __tmp_11: u8 = (((abs_x) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_11)
-            };
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut (((((on_curve_bit) + (10)) + (((abs_x) & (3840)) >> (7))) + (x_sign_bit))
+                    as u8))
+                    .bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_x) & (255)) as u8)).bind_rvalue(),
+            );
         } else if ((abs_x) < (65)) && ((abs_y) < (65)) {
-            {
-                let mut __tmp_12: u8 = ((((((on_curve_bit) + (20)) + (((abs_x) - (1)) & (48)))
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut ((((((on_curve_bit) + (20)) + (((abs_x) - (1)) & (48)))
                     + ((((abs_y) - (1)) & (48)) >> (2)))
-                    + (xy_sign_bits)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_12)
-            };
-            {
-                let mut __tmp_13: u8 =
-                    ((((((abs_x) - (1)) & (15)) << (4)) | (((abs_y) - (1)) & (15))) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_13)
-            };
+                    + (xy_sign_bits)) as u8))
+                    .bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut ((((((abs_x) - (1)) & (15)) << (4)) | (((abs_y) - (1)) & (15))) as u8))
+                    .bind_rvalue(),
+            );
         } else if ((abs_x) < (769)) && ((abs_y) < (769)) {
-            {
-                let mut __tmp_14: u8 = ((((((on_curve_bit) + (84))
-                    + ((12) * ((((abs_x) - (1)) & (768)) >> (8))))
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut ((((((on_curve_bit) + (84)) + ((12) * ((((abs_x) - (1)) & (768)) >> (8))))
                     + ((((abs_y) - (1)) & (768)) >> (6)))
-                    + (xy_sign_bits)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_14)
-            };
-            {
-                let mut __tmp_15: u8 = ((((abs_x) - (1)) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_15)
-            };
-            {
-                let mut __tmp_16: u8 = ((((abs_y) - (1)) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_16)
-            };
+                    + (xy_sign_bits)) as u8))
+                    .bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut ((((abs_x) - (1)) & (255)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut ((((abs_y) - (1)) & (255)) as u8)).bind_rvalue(),
+            );
         } else if ((abs_x) < (4096)) && ((abs_y) < (4096)) {
-            {
-                let mut __tmp_17: u8 = ((((on_curve_bit) + (120)) + (xy_sign_bits)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_17)
-            };
-            {
-                let mut __tmp_18: u8 = (((abs_x) >> (4)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_18)
-            };
-            {
-                let mut __tmp_19: u8 = (((((abs_x) & (15)) << (4)) | ((abs_y) >> (8))) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_19)
-            };
-            {
-                let mut __tmp_20: u8 = (((abs_y) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_20)
-            };
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut ((((on_curve_bit) + (120)) + (xy_sign_bits)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_x) >> (4)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((((abs_x) & (15)) << (4)) | ((abs_y) >> (8))) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_y) & (255)) as u8)).bind_rvalue(),
+            );
         } else {
-            {
-                let mut __tmp_21: u8 = ((((on_curve_bit) + (124)) + (xy_sign_bits)) as u8);
-                self.flag_byte_stream_.push_moved(&mut __tmp_21)
-            };
-            {
-                let mut __tmp_22: u8 = (((abs_x) >> (8)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_22)
-            };
-            {
-                let mut __tmp_23: u8 = (((abs_x) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_23)
-            };
-            {
-                let mut __tmp_24: u8 = (((abs_y) >> (8)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_24)
-            };
-            {
-                let mut __tmp_25: u8 = (((abs_y) & (255)) as u8);
-                self.glyph_stream_.push_moved(&mut __tmp_25)
-            };
+            CxxVector::push_back_rvalue(
+                (&mut (*this).flag_byte_stream_).bind_lvalue(),
+                (&mut ((((on_curve_bit) + (124)) + (xy_sign_bits)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_x) >> (8)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_x) & (255)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_y) >> (8)) as u8)).bind_rvalue(),
+            );
+            CxxVector::push_back_rvalue(
+                (&mut (*this).glyph_stream_).bind_lvalue(),
+                (&mut (((abs_y) & (255)) as u8)).bind_rvalue(),
+            );
         }
     }
-    unsafe fn EnsureOverlapBitmap(&mut self) {
-        if self.overlap_bitmap_.is_empty() {
-            self.overlap_bitmap_
-                .resize_with(((((self.n_glyphs_) + (7)) >> (3)) as usize), || 0_u8);
+    unsafe fn EnsureOverlapBitmap(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut GlyfEncoder_90);
+        if CxxVector::empty((&mut (*this).overlap_bitmap_).bind_lvalue_const()) {
+            CxxVector::resize(
+                (&mut (*this).overlap_bitmap_).bind_lvalue(),
+                (((((*this).n_glyphs_) + (7)) >> (3)) as usize),
+            );
         }
     }
 }
 pub unsafe fn TransformGlyfAndLocaTables_91(mut font: *mut woff2_Font) -> bool {
-    let mut glyf_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-        )
-    })
+    let mut glyf_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+    ))
     .cast_const();
-    let mut loca_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-        )
-    })
+    let mut loca_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
+    ))
     .cast_const();
     if ((loca_table).is_null()) && ((glyf_table).is_null()) {
         return true;
@@ -2910,87 +3777,72 @@ pub unsafe fn TransformGlyfAndLocaTables_91(mut font: *mut woff2_Font) -> bool {
     if ((((glyf_table).is_null()) as i32) != (((loca_table).is_null()) as i32)) {
         return false;
     }
-    if (((unsafe { woff2_Font_Table::IsReused(&(*loca_table)) }) as i32)
-        != ((unsafe { woff2_Font_Table::IsReused(&(*glyf_table)) }) as i32))
+    if ((woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*loca_table))) as i32)
+        != (woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*glyf_table))) as i32))
     {
         return false;
     }
-    if (unsafe { woff2_Font_Table::IsReused(&(*loca_table)) }) {
+    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*loca_table))) {
         return true;
     }
-    let mut transformed_glyf: *mut woff2_Font_Table = {
-        let mut __tmp_26: u32;
-        (&mut (*{
-            __tmp_26 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0))
-                ^ (2155905152_u32));
-            &raw mut (*(*font).tables.subscript_move(
-                &mut __tmp_26,
-                |__k| cpp_move_unsafe!(__k),
-                || <woff2_Font_Table>::default(),
-            ))
-        }) as *mut woff2_Font_Table)
-    };
-    let mut transformed_loca: *mut woff2_Font_Table = {
-        let mut __tmp_27: u32;
-        (&mut (*{
-            __tmp_27 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2))
-                ^ (2155905152_u32));
-            &raw mut (*(*font).tables.subscript_move(
-                &mut __tmp_27,
-                |__k| cpp_move_unsafe!(__k),
-                || <woff2_Font_Table>::default(),
-            ))
-        }) as *mut woff2_Font_Table)
-    };
-    let mut num_glyphs: i32 = (unsafe { NumGlyphs_45(&(*font)) });
-    object_unsafe!(encoder, GlyfEncoder_90(num_glyphs));
+    let mut transformed_glyf: *mut woff2_Font_Table = (&mut (*((*font).tables).subscript_move(
+        (&mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0))
+            ^ (2155905152_u32))),
+        || <woff2_Font_Table>::default_constructed(),
+    )) as *mut woff2_Font_Table);
+    let mut transformed_loca: *mut woff2_Font_Table = (&mut (*((*font).tables).subscript_move(
+        (&mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2))
+            ^ (2155905152_u32))),
+        || <woff2_Font_Table>::default_constructed(),
+    )) as *mut woff2_Font_Table);
+    let mut num_glyphs: i32 = NumGlyphs_45(LvalueRef::bind(&(*font)));
+    object!(encoder, GlyfEncoder_90::constructor_1(num_glyphs));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (num_glyphs)) {
             'for_body: {
-                object_unsafe!(glyph, woff2_Glyph);
+                object!(glyph, woff2_Glyph::constructor_1());
                 let mut glyph_data: *const u8 = std::ptr::null();
                 let mut glyph_size: usize = 0_usize;
-                if (!(unsafe {
-                    GetGlyphData_47(
-                        &(*font),
-                        i,
-                        (&mut glyph_data as *mut *const u8),
-                        (&mut glyph_size as *mut usize),
-                    )
-                })) || (((glyph_size) > (0_usize))
-                    && (!(unsafe {
-                        ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph))
-                    })))
+                if (!(GetGlyphData_47(
+                    LvalueRef::bind(&(*font)),
+                    i,
+                    (&mut glyph_data as *mut *const u8),
+                    (&mut glyph_size as *mut usize),
+                ))) || (((glyph_size) > (0_usize))
+                    && (!(ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph)))))
                 {
                     return false;
                 }
-                (unsafe { GlyfEncoder_90::Encode(&mut encoder, i, &glyph) });
+                GlyfEncoder_90::Encode(
+                    LvalueRef::bind(&raw mut encoder),
+                    i,
+                    LvalueRef::bind(&glyph),
+                );
             }
             i.prefix_inc();
         }
     }
-    (unsafe {
-        GlyfEncoder_90::GetTransformedGlyfBytes(
-            &mut encoder,
-            (&mut (*transformed_glyf).buffer as *mut Vec<u8>),
-        )
-    });
-    let mut head_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
-        )
-    })
+    GlyfEncoder_90::GetTransformedGlyfBytes(
+        LvalueRef::bind(&raw mut encoder),
+        (&mut (*transformed_glyf).buffer as *mut CxxVector<u8>),
+    );
+    let mut head_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHeadTableTag_1)),
+    ))
     .cast_const();
     if ((head_table).is_null()) || (((*head_table).length) < (52_u32)) {
         return false;
     }
-    (&mut (*transformed_glyf)).buffer[(7_usize)] = (*(*head_table).data.offset((51) as isize));
+    (*CxxVector::element((&mut (*transformed_glyf).buffer).bind_lvalue(), (7_usize))) =
+        (*(*head_table).data.offset((51) as isize));
     (*transformed_glyf).tag =
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)) ^ (2155905152_u32));
-    (*transformed_glyf).length = (((*transformed_glyf).buffer.len()) as u32);
-    (*transformed_glyf).data = ((*transformed_glyf).buffer.as_mut_ptr()).cast_const();
+    (*transformed_glyf).length =
+        ((CxxVector::size((&mut (*transformed_glyf).buffer).bind_lvalue_const())) as u32);
+    (*transformed_glyf).data =
+        (CxxVector::data((&mut (*transformed_glyf).buffer).bind_lvalue())).cast_const();
     (*transformed_loca).tag =
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)) ^ (2155905152_u32));
     (*transformed_loca).length = 0_u32;
@@ -2998,26 +3850,20 @@ pub unsafe fn TransformGlyfAndLocaTables_91(mut font: *mut woff2_Font) -> bool {
     return true;
 }
 pub unsafe fn TransformHmtxTable_92(mut font: *mut woff2_Font) -> bool {
-    let mut glyf_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-        )
-    })
+    let mut glyf_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
+    ))
     .cast_const();
-    let mut hmtx_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHmtxTableTag_5)),
-        )
-    })
+    let mut hmtx_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHmtxTableTag_5)),
+    ))
     .cast_const();
-    let mut hhea_table: *const woff2_Font_Table = (unsafe {
-        woff2_Font::FindTable_2(
-            &mut (*font),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kHheaTableTag_6)),
-        )
-    })
+    let mut hhea_table: *const woff2_Font_Table = (woff2_Font::FindTable_2(
+        LvalueRef::bind(&raw mut (*font)),
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kHheaTableTag_6)),
+    ))
     .cast_const();
     if ((hmtx_table).is_null()) || ((glyf_table).is_null()) {
         return true;
@@ -3025,74 +3871,95 @@ pub unsafe fn TransformHmtxTable_92(mut font: *mut woff2_Font) -> bool {
     if (hhea_table).is_null() {
         return false;
     }
-    object_unsafe!(
+    object!(
         hhea_buf,
-        woff2_Buffer((*hhea_table).data, ((*hhea_table).length as usize))
+        woff2_Buffer::constructor_1((*hhea_table).data, ((*hhea_table).length as usize))
     );
     let mut num_hmetrics: u16 = 0_u16;
-    if (!(unsafe { woff2_Buffer::Skip(&mut hhea_buf, 34_usize) }))
-        || (!(unsafe { woff2_Buffer::ReadU16(&mut hhea_buf, (&mut num_hmetrics as *mut u16)) }))
+    if (!(woff2_Buffer::Skip(LvalueRef::bind(&raw mut hhea_buf), 34_usize)))
+        || (!(woff2_Buffer::ReadU16(
+            LvalueRef::bind(&raw mut hhea_buf),
+            (&mut num_hmetrics as *mut u16),
+        )))
     {
         return false;
     }
     if ((num_hmetrics as i32) < (1)) {
         return false;
     }
-    let mut num_glyphs: i32 = (unsafe { NumGlyphs_45(&(*font)) });
-    let mut advance_widths: Vec<u16> = Vec::new();
-    let mut proportional_lsbs: Vec<i16> = Vec::new();
-    let mut monospace_lsbs: Vec<i16> = Vec::new();
+    let mut num_glyphs: i32 = NumGlyphs_45(LvalueRef::bind(&(*font)));
+    object!(advance_widths, (CxxVector<u16>), |advance_widths| {
+        DefaultConstructible::default_constructor((advance_widths))
+    });
+    object!(proportional_lsbs, (CxxVector<i16>), |proportional_lsbs| {
+        DefaultConstructible::default_constructor((proportional_lsbs))
+    });
+    object!(monospace_lsbs, (CxxVector<i16>), |monospace_lsbs| {
+        DefaultConstructible::default_constructor((monospace_lsbs))
+    });
     let mut remove_proportional_lsb: bool = true;
     let mut remove_monospace_lsb: bool = (((num_glyphs) - (num_hmetrics as i32)) > (0));
-    object_unsafe!(
+    object!(
         hmtx_buf,
-        woff2_Buffer((*hmtx_table).data, ((*hmtx_table).length as usize))
+        woff2_Buffer::constructor_1((*hmtx_table).data, ((*hmtx_table).length as usize))
     );
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (num_glyphs)) {
             'for_body: {
-                object_unsafe!(glyph, woff2_Glyph);
+                object!(glyph, woff2_Glyph::constructor_1());
                 let mut glyph_data: *const u8 = std::ptr::null();
                 let mut glyph_size: usize = 0_usize;
-                if (!(unsafe {
-                    GetGlyphData_47(
-                        &(*font),
-                        i,
-                        (&mut glyph_data as *mut *const u8),
-                        (&mut glyph_size as *mut usize),
-                    )
-                })) || (((glyph_size) > (0_usize))
-                    && (!(unsafe {
-                        ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph))
-                    })))
+                if (!(GetGlyphData_47(
+                    LvalueRef::bind(&(*font)),
+                    i,
+                    (&mut glyph_data as *mut *const u8),
+                    (&mut glyph_size as *mut usize),
+                ))) || (((glyph_size) > (0_usize))
+                    && (!(ReadGlyph_63(glyph_data, glyph_size, (&mut glyph as *mut woff2_Glyph)))))
                 {
                     return false;
                 }
                 let mut advance_width: u16 = 0_u16;
                 let mut lsb: i16 = 0_i16;
                 if ((i) < (num_hmetrics as i32)) {
-                    if !(unsafe {
-                        woff2_Buffer::ReadU16(&mut hmtx_buf, (&mut advance_width as *mut u16))
-                    }) {
+                    if !(woff2_Buffer::ReadU16(
+                        LvalueRef::bind(&raw mut hmtx_buf),
+                        (&mut advance_width as *mut u16),
+                    )) {
                         return false;
                     }
-                    if !(unsafe { woff2_Buffer::ReadS16(&mut hmtx_buf, (&mut lsb as *mut i16)) }) {
+                    if !(woff2_Buffer::ReadS16(
+                        LvalueRef::bind(&raw mut hmtx_buf),
+                        (&mut lsb as *mut i16),
+                    )) {
                         return false;
                     }
                     if ((glyph_size) > (0_usize)) && ((glyph.x_min as i32) != (lsb as i32)) {
                         remove_proportional_lsb = false;
                     }
-                    advance_widths.push_copied(&mut advance_width);
-                    proportional_lsbs.push_copied(&mut lsb);
+                    CxxVector::push_back(
+                        (&mut advance_widths).bind_lvalue(),
+                        (&mut advance_width).bind_lvalue_const(),
+                    );
+                    CxxVector::push_back(
+                        (&mut proportional_lsbs).bind_lvalue(),
+                        (&mut lsb).bind_lvalue_const(),
+                    );
                 } else {
-                    if !(unsafe { woff2_Buffer::ReadS16(&mut hmtx_buf, (&mut lsb as *mut i16)) }) {
+                    if !(woff2_Buffer::ReadS16(
+                        LvalueRef::bind(&raw mut hmtx_buf),
+                        (&mut lsb as *mut i16),
+                    )) {
                         return false;
                     }
                     if ((glyph_size) > (0_usize)) && ((glyph.x_min as i32) != (lsb as i32)) {
                         remove_monospace_lsb = false;
                     }
-                    monospace_lsbs.push_copied(&mut lsb);
+                    CxxVector::push_back(
+                        (&mut monospace_lsbs).bind_lvalue(),
+                        (&mut lsb).bind_lvalue_const(),
+                    );
                 }
                 if (!(remove_proportional_lsb)) && (!(remove_monospace_lsb)) {
                     return true;
@@ -3101,105 +3968,116 @@ pub unsafe fn TransformHmtxTable_92(mut font: *mut woff2_Font) -> bool {
             i.postfix_inc();
         }
     }
-    let mut transformed_hmtx: *mut woff2_Font_Table = {
-        let mut __tmp_28: u32;
-        (&mut (*{
-            __tmp_28 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut kHmtxTableTag_5))
-                ^ (2155905152_u32));
-            &raw mut (*(*font).tables.subscript_move(
-                &mut __tmp_28,
-                |__k| cpp_move_unsafe!(__k),
-                || <woff2_Font_Table>::default(),
-            ))
-        }) as *mut woff2_Font_Table)
-    };
+    let mut transformed_hmtx: *mut woff2_Font_Table = (&mut (*((*font).tables).subscript_move(
+        (&mut ((*std::cell::LazyCell::force_mut(&mut *&raw mut kHmtxTableTag_5))
+            ^ (2155905152_u32))),
+        || <woff2_Font_Table>::default_constructed(),
+    )) as *mut woff2_Font_Table);
     let mut flags: u8 = 0_u8;
-    let mut transformed_size: usize =
-        (1_usize).wrapping_add((2_usize).wrapping_mul(advance_widths.len()));
+    let mut transformed_size: usize = (1_usize).wrapping_add(
+        (2_usize).wrapping_mul(CxxVector::size((&mut advance_widths).bind_lvalue_const())),
+    );
     if remove_proportional_lsb {
         flags = ((flags as i32) | 1) as u8;
     } else {
-        transformed_size = ((transformed_size as u64)
-            .wrapping_add(((2_usize).wrapping_mul(proportional_lsbs.len()) as u64)))
-            as usize;
+        transformed_size = ((transformed_size as u64).wrapping_add(
+            ((2_usize).wrapping_mul(CxxVector::size(
+                (&mut proportional_lsbs).bind_lvalue_const(),
+            )) as u64),
+        )) as usize;
     }
     if remove_monospace_lsb {
         flags = ((flags as i32) | ((1) << (1))) as u8;
     } else {
-        transformed_size = ((transformed_size as u64)
-            .wrapping_add(((2_usize).wrapping_mul(monospace_lsbs.len()) as u64)))
-            as usize;
+        transformed_size = ((transformed_size as u64).wrapping_add(
+            ((2_usize).wrapping_mul(CxxVector::size((&mut monospace_lsbs).bind_lvalue_const()))
+                as u64),
+        )) as usize;
     }
-    if transformed_size > (*transformed_hmtx).buffer.capacity() as usize {
-        let len_0 = (*transformed_hmtx).buffer.len();
-        (*transformed_hmtx)
-            .buffer
-            .reserve_exact(transformed_size - len_0 as usize);
-    };
-    let mut out: *mut Vec<u8> = (&mut (*transformed_hmtx).buffer as *mut Vec<u8>);
-    (unsafe { WriteBytes_86(out, (&mut flags as *mut u8).cast_const(), 1_usize) });
-    'loop_: for advance_width in IterRange::new(advance_widths.begin(), advance_widths.end()) {
-        let mut advance_width: u16 = (*advance_width.iter_deref());
-        (unsafe { WriteUShort_88(out, (advance_width as i32)) });
+    CxxVector::reserve(
+        (&mut (*transformed_hmtx).buffer).bind_lvalue(),
+        (transformed_size),
+    );
+    let mut out: *mut CxxVector<u8> = (&mut (*transformed_hmtx).buffer as *mut CxxVector<u8>);
+    WriteBytes_86(out, (&mut flags as *mut u8).cast_const(), 1_usize);
+    {
+        object!(__begin1, (RandomAccessIterator<u16>), |__begin1| (__begin1)
+            .write(CxxVector::begin((&mut advance_widths).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<u16>), |__end1| (__end1)
+            .write(CxxVector::end((&mut advance_widths).bind_lvalue())));
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let mut advance_width: u16 =
+                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            WriteUShort_88(out, (advance_width as i32));
+        }
     }
     if !(remove_proportional_lsb) {
-        'loop_: for lsb in IterRange::new(proportional_lsbs.begin(), proportional_lsbs.end()) {
-            let mut lsb: i16 = (*lsb.iter_deref());
-            (unsafe { WriteUShort_88(out, (lsb as i32)) });
+        {
+            object!(__begin2, (RandomAccessIterator<i16>), |__begin2| (__begin2)
+                .write(CxxVector::begin((&mut proportional_lsbs).bind_lvalue())));
+            object!(__end2, (RandomAccessIterator<i16>), |__end2| (__end2)
+                .write(CxxVector::end((&mut proportional_lsbs).bind_lvalue())));
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let mut lsb: i16 =
+                    (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                WriteUShort_88(out, (lsb as i32));
+            }
         }
     }
     if !(remove_monospace_lsb) {
-        'loop_: for lsb in IterRange::new(monospace_lsbs.begin(), monospace_lsbs.end()) {
-            let mut lsb: i16 = (*lsb.iter_deref());
-            (unsafe { WriteUShort_88(out, (lsb as i32)) });
+        {
+            object!(__begin2, (RandomAccessIterator<i16>), |__begin2| (__begin2)
+                .write(CxxVector::begin((&mut monospace_lsbs).bind_lvalue())));
+            object!(__end2, (RandomAccessIterator<i16>), |__end2| (__end2)
+                .write(CxxVector::end((&mut monospace_lsbs).bind_lvalue())));
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let mut lsb: i16 =
+                    (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                WriteUShort_88(out, (lsb as i32));
+            }
         }
     }
     (*transformed_hmtx).tag =
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut kHmtxTableTag_5)) ^ (2155905152_u32));
     (*transformed_hmtx).flag_byte = (((1) << (6)) as u8);
-    (*transformed_hmtx).length = (((*transformed_hmtx).buffer.len()) as u32);
-    (*transformed_hmtx).data = ((*transformed_hmtx).buffer.as_mut_ptr()).cast_const();
+    (*transformed_hmtx).length =
+        ((CxxVector::size((&mut (*transformed_hmtx).buffer).bind_lvalue_const())) as u32);
+    (*transformed_hmtx).data =
+        (CxxVector::data((&mut (*transformed_hmtx).buffer).bind_lvalue())).cast_const();
     return true;
 }
 #[repr(C)]
-#[derive(
-    Clone,
-    VaArg,
-    FnPtrArg,
-    ZeroInitializationUnsafe,
-    DestructibleUnsafe,
-    MemberwiseUnsafe,
-    CopyConstructibleUnsafe,
-    SwappableUnsafe,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
 #[memberwise(move_constructor, copy_assign, move_assign)]
+#[derive(Constructors)]
+#[constructor(constructor_1)]
 pub struct woff2_WOFF2Params {
     pub extended_metadata: Vec<libc::c_char>,
     pub brotli_quality: i32,
     pub allow_transforms: bool,
 }
-impl DefaultConstructibleUnsafe for woff2_WOFF2Params {
-    unsafe fn default_constructor(&mut self) {
-        (&raw mut self.extended_metadata).write(
+impl woff2_WOFF2Params {
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).extended_metadata).write(
             std::slice::from_raw_parts(
-                c"".as_ptr(),
-                (0..).take_while(|&i| *c"".as_ptr().add(i) != 0).count() + 1,
+                (c"".as_ptr()),
+                (0..).take_while(|&i| *(c"".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec(),
         );
-        (&raw mut self.brotli_quality).write(11);
-        (&raw mut self.allow_transforms).write(true);
-    }
-}
-impl Default for woff2_WOFF2Params {
-    fn default() -> Self {
-        unsafe {
-            {
-                let mut __v: woff2_WOFF2Params = <woff2_WOFF2Params>::zero_init();
-                DefaultConstructibleUnsafe::default_constructor(&mut __v);
-                __v
-            }
-        }
+        (&raw mut (*this).brotli_quality).write(11);
+        (&raw mut (*this).allow_transforms).write(true);
     }
 }
 pub static mut kWoff2HeaderSize_93: std::cell::LazyCell<usize> =
@@ -3215,14 +4093,14 @@ pub unsafe fn Compress_95(
     mut quality: i32,
 ) -> bool {
     let mut compressed_len: usize = ((*result_len) as usize);
-    if ((BrotliEncoderCompress_unsafe(
-        quality,
-        22,
-        mode,
-        len,
-        data,
+    if ((BrotliEncoderCompress(
+        (quality),
+        (22),
+        (mode),
+        (len),
+        (data),
         (&mut compressed_len as *mut usize),
-        result,
+        (result),
     )) == (0))
     {
         return false;
@@ -3237,7 +4115,7 @@ pub unsafe fn Woff2Compress_96(
     mut result_len: *mut u32,
     mut quality: i32,
 ) -> bool {
-    return (unsafe { Compress_95(data, len, result, result_len, (BROTLI_MODE_FONT), quality) });
+    return Compress_95(data, len, result, result_len, (BROTLI_MODE_FONT), quality);
 }
 pub unsafe fn TextCompress_97(
     mut data: *const u8,
@@ -3246,7 +4124,7 @@ pub unsafe fn TextCompress_97(
     mut result_len: *mut u32,
     mut quality: i32,
 ) -> bool {
-    return (unsafe { Compress_95(data, len, result, result_len, (BROTLI_MODE_TEXT), quality) });
+    return Compress_95(data, len, result, result_len, (BROTLI_MODE_TEXT), quality);
 }
 pub unsafe fn KnownTableIndex_98(mut tag: u32) -> i32 {
     {
@@ -3266,156 +4144,268 @@ pub unsafe fn KnownTableIndex_98(mut tag: u32) -> i32 {
     return 63;
 }
 pub unsafe fn StoreTableEntry_99(
-    table: *const woff2_Table,
+    table: LvalueRef<Const<woff2_Table>>,
     mut offset: *mut usize,
     mut dst: *mut u8,
 ) {
-    let mut flag_byte: u8 = (((((*table).flags) & (192_u32))
-        | ((unsafe { KnownTableIndex_98((*table).tag) }) as u32))
-        as u8);
+    let table = (table.as_ptr() as *const woff2_Table);
+    let mut flag_byte: u8 =
+        (((((*table).flags) & (192_u32)) | (KnownTableIndex_98((*table).tag) as u32)) as u8);
     (*dst.offset(((*offset).postfix_inc()) as isize)) = flag_byte;
     if (((flag_byte as i32) & (63)) == (63)) {
-        (unsafe { StoreU32_30((*table).tag, offset, dst) });
+        StoreU32_30((*table).tag, offset, dst);
     }
-    (unsafe { StoreBase128_19(((*table).src_length as usize), offset, dst) });
+    StoreBase128_19(((*table).src_length as usize), offset, dst);
     if ((((*table).flags)
         & (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2FlagsTransform_21)))
         != (0_u32))
     {
-        (unsafe { StoreBase128_19(((*table).transform_length as usize), offset, dst) });
+        StoreBase128_19(((*table).transform_length as usize), offset, dst);
     }
 }
-pub unsafe fn TableEntrySize_100(table: *const woff2_Table) -> usize {
-    let mut flag_byte: u8 = ((unsafe { KnownTableIndex_98((*table).tag) }) as u8);
+pub unsafe fn TableEntrySize_100(table: LvalueRef<Const<woff2_Table>>) -> usize {
+    let table = (table.as_ptr() as *const woff2_Table);
+    let mut flag_byte: u8 = (KnownTableIndex_98((*table).tag) as u8);
     let mut size: usize = (if (((flag_byte as i32) & (63)) != (63)) {
         1
     } else {
         5
     } as usize);
-    size = (size).wrapping_add((unsafe { Base128Size_18(((*table).src_length as usize)) }));
+    size = (size).wrapping_add(Base128Size_18(((*table).src_length as usize)));
     if ((((*table).flags)
         & (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2FlagsTransform_21)))
         != (0_u32))
     {
-        size =
-            (size).wrapping_add((unsafe { Base128Size_18(((*table).transform_length as usize)) }));
+        size = (size).wrapping_add(Base128Size_18(((*table).transform_length as usize)));
     }
     return size;
 }
 pub unsafe fn ComputeWoff2Length_101(
-    font_collection: *const woff2_FontCollection,
-    tables: *const Vec<woff2_Table>,
-    mut index_by_tag_offset: UnsafeMap<(u32, u32), ((u32, u32), u16)>,
+    font_collection: LvalueRef<Const<woff2_FontCollection>>,
+    tables: LvalueRef<Const<CxxVector<woff2_Table>>>,
+    index_by_tag_offset: ParameterObject<Map<(u32, u32), ((u32, u32), u16)>>,
     mut compressed_data_length: usize,
     mut extended_metadata_length: usize,
 ) -> usize {
+    let index_by_tag_offset =
+        (index_by_tag_offset.as_ptr() as *mut Map<(u32, u32), ((u32, u32), u16)>);
+    let font_collection = (font_collection.as_ptr() as *const woff2_FontCollection);
+    let tables = (tables.as_ptr() as *const CxxVector<woff2_Table>);
     let mut size: usize = (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2HeaderSize_93));
-    'loop_: for table in IterRange::new((*tables).begin(), (*tables).end()) {
-        let table: *const woff2_Table = &(*table.iter_deref());
-        size = (size).wrapping_add((unsafe { TableEntrySize_100(table) }));
+    {
+        object!(__begin2, (RandomAccessIterator<woff2_Table>), |__begin2| {
+            (__begin2).write(CxxVector::begin_const((tables).bind_lvalue_const()))
+        });
+        object!(__end2, (RandomAccessIterator<woff2_Table>), |__end2| {
+            (__end2).write(CxxVector::end_const((tables).bind_lvalue_const()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let table: *const woff2_Table =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            size = (size).wrapping_add(TableEntrySize_100(LvalueRef::bind(table)));
+        }
     }
     if (((*font_collection).flavor)
         == (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
         size = (size).wrapping_add(4_usize);
-        size = (size)
-            .wrapping_add((unsafe { Size255UShort_9((((*font_collection).fonts.len()) as u16)) }));
-        size = ((size as u64)
-            .wrapping_add(((4_usize).wrapping_mul((*font_collection).fonts.len()) as u64)))
-            as usize;
-        'loop_: for font in IterRange::new(
-            (*font_collection).fonts.begin(),
-            (*font_collection).fonts.end(),
-        ) {
-            let font: *const woff2_Font = &(*font.iter_deref());
-            size =
-                (size).wrapping_add((unsafe { Size255UShort_9((((*font).tables.len()) as u16)) }));
-            'loop_: for entry in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-                let entry: *const (u32, woff2_Font_Table) = &(*entry.iter_deref());
-                let table: *const woff2_Font_Table = &(*entry).1;
-                if ((((*table).tag) & (2155905152_u32)) != 0) {
-                    continue 'loop_;
+        size = (size).wrapping_add(Size255UShort_9(
+            ((CxxVector::size((&(*font_collection).fonts).bind_lvalue_const())) as u16),
+        ));
+        size = ((size as u64).wrapping_add(
+            ((4_usize).wrapping_mul(CxxVector::size(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+            )) as u64),
+        )) as usize;
+        {
+            object!(__begin3, (RandomAccessIterator<woff2_Font>), |__begin3| {
+                (__begin3).write(CxxVector::begin_const(
+                    (&(*font_collection).fonts).bind_lvalue_const(),
+                ))
+            });
+            object!(__end3, (RandomAccessIterator<woff2_Font>), |__end3| {
+                (__end3).write(CxxVector::end_const(
+                    (&(*font_collection).fonts).bind_lvalue_const(),
+                ))
+            });
+            'loop_: for _ in Iterator::new(
+                (&mut __begin3).bind_lvalue(),
+                (&mut __end3).bind_lvalue_const(),
+            ) {
+                let font: *const woff2_Font =
+                    &(*Indirection::indirection((&mut __begin3).bind_lvalue_const()).as_ptr());
+                size = (size).wrapping_add(Size255UShort_9(((((*font).tables).len()) as u16)));
+                {
+                    object!(
+                        __begin4,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__begin4| (__begin4).write(((*font).tables).begin())
+                    );
+                    object!(
+                        __end4,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__end4| (__end4).write(((*font).tables).end())
+                    );
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin4).bind_lvalue(),
+                        (&mut __end4).bind_lvalue_const(),
+                    ) {
+                        let entry: *const (u32, woff2_Font_Table) =
+                            &(*Indirection::indirection((&mut __begin4).bind_lvalue_const())
+                                .as_ptr());
+                        let table: *const woff2_Font_Table = &(*entry).1;
+                        if ((((*table).tag) & (2155905152_u32)) != 0) {
+                            continue 'loop_;
+                        }
+                        let mut tag_offset: (u32, u32) = (((*table).tag), ((*table).offset));
+                        let mut table_index: u16 =
+                            (*(*index_by_tag_offset).subscript(&(tag_offset), || 0_u16));
+                        size = (size).wrapping_add(Size255UShort_9(table_index));
+                    }
                 }
-                let mut tag_offset: (u32, u32) = ((*table).tag, (*table).offset);
-                let mut table_index: u16 = (*index_by_tag_offset.subscript(&tag_offset, || 0_u16));
-                size = (size).wrapping_add((unsafe { Size255UShort_9(table_index) }));
             }
         }
     }
     size = (size).wrapping_add(compressed_data_length);
-    size = ((unsafe { Round4_70((size as u64)) }) as usize);
+    size = (Round4_70((size as u64)) as usize);
     size = (size).wrapping_add(extended_metadata_length);
     return size;
 }
-pub unsafe fn ComputeUncompressedLength_102(font: *const woff2_Font) -> usize {
+pub unsafe fn ComputeUncompressedLength_102(font: LvalueRef<Const<woff2_Font>>) -> usize {
+    let font = (font.as_ptr() as *const woff2_Font);
     let mut size: usize = (((12) + ((16) * ((*font).num_tables as i32))) as usize);
-    'loop_: for entry in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let entry: *const (u32, woff2_Font_Table) = &(*entry.iter_deref());
-        let table: *const woff2_Font_Table = &(*entry).1;
-        if ((((*table).tag) & (2155905152_u32)) != 0) {
-            continue 'loop_;
+    {
+        object!(
+            __begin2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin2| (__begin2).write(((*font).tables).begin())
+        );
+        object!(
+            __end2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end2| (__end2).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let entry: *const (u32, woff2_Font_Table) =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            let table: *const woff2_Font_Table = &(*entry).1;
+            if ((((*table).tag) & (2155905152_u32)) != 0) {
+                continue 'loop_;
+            }
+            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                continue 'loop_;
+            }
+            size = (size).wrapping_add((Round4_71((*table).length) as usize));
         }
-        if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-            continue 'loop_;
-        }
-        size = (size).wrapping_add(((unsafe { Round4_71((*table).length) }) as usize));
     }
     return size;
 }
-pub unsafe fn ComputeUncompressedLength_103(font_collection: *const woff2_FontCollection) -> usize {
+pub unsafe fn ComputeUncompressedLength_103(
+    font_collection: LvalueRef<Const<woff2_FontCollection>>,
+) -> usize {
+    let font_collection = (font_collection.as_ptr() as *const woff2_FontCollection);
     if (((*font_collection).flavor)
         != (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
-        return (unsafe { ComputeUncompressedLength_102(&(&(*font_collection)).fonts[(0_usize)]) });
+        return ComputeUncompressedLength_102(LvalueRef::bind(
+            &(*CxxVector::element_const(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+                (0_usize),
+            )),
+        ));
     }
-    let mut size: usize = (unsafe {
+    let mut size: usize = ({
         let _header_version: u32 = (*font_collection).header_version;
-        let _num_fonts: u32 = (((*font_collection).fonts.len()) as u32);
+        let _num_fonts: u32 =
+            ((CxxVector::size((&(*font_collection).fonts).bind_lvalue_const())) as u32);
         CollectionHeaderSize_27(_header_version, _num_fonts)
     });
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *const woff2_Font = &(*font.iter_deref());
-        size = (size).wrapping_add((unsafe { ComputeUncompressedLength_102(font) }));
+    {
+        object!(__begin2, (RandomAccessIterator<woff2_Font>), |__begin2| {
+            (__begin2).write(CxxVector::begin_const(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+            ))
+        });
+        object!(__end2, (RandomAccessIterator<woff2_Font>), |__end2| {
+            (__end2).write(CxxVector::end_const(
+                (&(*font_collection).fonts).bind_lvalue_const(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let font: *const woff2_Font =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            size = (size).wrapping_add(ComputeUncompressedLength_102(LvalueRef::bind(font)));
+        }
     }
     return size;
 }
-pub unsafe fn ComputeTotalTransformLength_104(font: *const woff2_Font) -> usize {
+pub unsafe fn ComputeTotalTransformLength_104(font: LvalueRef<Const<woff2_Font>>) -> usize {
+    let font = (font.as_ptr() as *const woff2_Font);
     let mut total: usize = 0_usize;
-    'loop_: for i in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-        let i: *const (u32, woff2_Font_Table) = &(*i.iter_deref());
-        let table: *const woff2_Font_Table = &(*i).1;
-        if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-            continue 'loop_;
-        }
-        if ((((*table).tag) & (2155905152_u32)) != 0)
-            || (!(!(unsafe {
-                woff2_Font::FindTable_3(&(*font), (((*table).tag) ^ (2155905152_u32)))
-            })
-            .is_null()))
-        {
-            total = (total).wrapping_add(((*table).length as usize));
+    {
+        object!(
+            __begin2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__begin2| (__begin2).write(((*font).tables).begin())
+        );
+        object!(
+            __end2,
+            (BidirectionalIterator<(u32, woff2_Font_Table)>),
+            |__end2| (__end2).write(((*font).tables).end())
+        );
+        'loop_: for _ in Iterator::new(
+            (&mut __begin2).bind_lvalue(),
+            (&mut __end2).bind_lvalue_const(),
+        ) {
+            let i: *const (u32, woff2_Font_Table) =
+                &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+            let table: *const woff2_Font_Table = &(*i).1;
+            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                continue 'loop_;
+            }
+            if ((((*table).tag) & (2155905152_u32)) != 0)
+                || (!(!(woff2_Font::FindTable_3(
+                    LvalueRef::bind(&raw const (*font)),
+                    (((*table).tag) ^ (2155905152_u32)),
+                ))
+                .is_null()))
+            {
+                total = (total).wrapping_add(((*table).length as usize));
+            }
         }
     }
     return total;
 }
 pub unsafe fn MaxWOFF2CompressedSize_105(mut data: *const u8, mut length: usize) -> usize {
-    return (unsafe {
-        let mut _extended_metadata: Vec<libc::c_char> = std::slice::from_raw_parts(
-            c"".as_ptr(),
-            (0..).take_while(|&i| *c"".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec();
-        MaxWOFF2CompressedSize_106(data, length, &mut _extended_metadata)
-    });
+    return {
+        temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_0 = std::slice::from_raw_parts(
+                    (c"".as_ptr()),
+                    (0..).take_while(|&i| *(c"".as_ptr()).add(i) != 0).count() + 1
+                )
+                .to_vec()
+            );
+            MaxWOFF2CompressedSize_106(data, length, LvalueRef::bind(&mut __tmp_0))
+        })
+    };
 }
 pub unsafe fn MaxWOFF2CompressedSize_106(
     mut data: *const u8,
     mut length: usize,
-    extended_metadata: *const Vec<libc::c_char>,
+    extended_metadata: LvalueRef<Const<Vec<libc::c_char>>>,
 ) -> usize {
+    let extended_metadata = (extended_metadata.as_ptr() as *const Vec<libc::c_char>);
     return (((length).wrapping_add(1024_usize) as u64)
         .wrapping_add((((*extended_metadata).len() - 1) as u64)) as usize);
 }
@@ -3423,19 +4413,30 @@ pub unsafe fn CompressedBufferSize_107(mut original_size: u32) -> u32 {
     return ((((1.2_f64) * (original_size as f64)) + (10240_f64)) as u32);
 }
 pub unsafe fn TransformFontCollection_108(mut font_collection: *mut woff2_FontCollection) -> bool {
-    'loop_: for font in IterRange::new(
-        (*font_collection).fonts.begin(),
-        (*font_collection).fonts.end(),
-    ) {
-        let font: *mut woff2_Font = &mut (*font.iter_deref());
-        if !(unsafe { TransformGlyfAndLocaTables_91((font)) }) {
-            (unsafe {
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end(
+                (&mut (*font_collection).fonts).bind_lvalue(),
+            ))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *mut woff2_Font =
+                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            if !(TransformGlyfAndLocaTables_91((font))) {
                 libc::fprintf(
-                    libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
+                    c_stderr() as *mut ::libc::FILE,
                     c"glyf/loca transformation failed.\n".as_ptr() as *const libc::c_char,
-                )
-            });
-            return false;
+                );
+                return false;
+            }
         }
     }
     return true;
@@ -3446,435 +4447,638 @@ pub unsafe fn ConvertTTFToWOFF2_109(
     mut result: *mut u8,
     mut result_length: *mut usize,
 ) -> bool {
-    object_unsafe!(params, woff2_WOFF2Params);
-    return (unsafe { ConvertTTFToWOFF2_110(data, length, result, result_length, &params) });
+    object!(params, woff2_WOFF2Params::constructor_1());
+    return ConvertTTFToWOFF2_110(
+        data,
+        length,
+        result,
+        result_length,
+        LvalueRef::bind(&params),
+    );
 }
 pub unsafe fn ConvertTTFToWOFF2_110(
     mut data: *const u8,
     mut length: usize,
     mut result: *mut u8,
     mut result_length: *mut usize,
-    params: *const woff2_WOFF2Params,
+    params: LvalueRef<Const<woff2_WOFF2Params>>,
 ) -> bool {
-    object_unsafe!(font_collection, woff2_FontCollection);
-    if !(unsafe {
-        ReadFontCollection_37(
-            data,
-            length,
-            (&mut font_collection as *mut woff2_FontCollection),
-        )
-    }) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"Parsing of the input font failed.\n".as_ptr() as *const libc::c_char,
-            )
-        });
+    let params = (params.as_ptr() as *const woff2_WOFF2Params);
+    object!(font_collection, woff2_FontCollection::constructor_1());
+    if !(ReadFontCollection_37(
+        data,
+        length,
+        (&mut font_collection as *mut woff2_FontCollection),
+    )) {
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"Parsing of the input font failed.\n".as_ptr() as *const libc::c_char,
+        );
         return false;
     }
-    if !(unsafe { NormalizeFontCollection_82((&mut font_collection as *mut woff2_FontCollection)) })
-    {
+    if !(NormalizeFontCollection_82((&mut font_collection as *mut woff2_FontCollection))) {
         return false;
     }
     if ((*params).allow_transforms)
-        && (!(unsafe {
-            TransformFontCollection_108((&mut font_collection as *mut woff2_FontCollection))
-        }))
+        && (!(TransformFontCollection_108((&mut font_collection as *mut woff2_FontCollection))))
     {
         return false;
     } else {
-        'loop_: for font in
-            IterRange::new(font_collection.fonts.begin(), font_collection.fonts.end())
         {
-            let font: *mut woff2_Font = &mut (*font.iter_deref());
-            let mut glyf_table: *mut woff2_Font_Table = (unsafe {
-                woff2_Font::FindTable_2(
-                    &mut (*font),
+            object!(__begin2, (RandomAccessIterator<woff2_Font>), |__begin2| {
+                (__begin2).write(CxxVector::begin((&mut font_collection.fonts).bind_lvalue()))
+            });
+            object!(__end2, (RandomAccessIterator<woff2_Font>), |__end2| {
+                (__end2).write(CxxVector::end((&mut font_collection.fonts).bind_lvalue()))
+            });
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let font: *mut woff2_Font =
+                    &mut (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                let mut glyf_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+                    LvalueRef::bind(&raw mut (*font)),
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut kGlyfTableTag_0)),
-                )
-            });
-            let mut loca_table: *mut woff2_Font_Table = (unsafe {
-                woff2_Font::FindTable_2(
-                    &mut (*font),
+                );
+                let mut loca_table: *mut woff2_Font_Table = woff2_Font::FindTable_2(
+                    LvalueRef::bind(&raw mut (*font)),
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut kLocaTableTag_2)),
-                )
-            });
-            if !(glyf_table).is_null() {
-                (*glyf_table).flag_byte = (((*glyf_table).flag_byte as i32) | 192) as u8;
-            }
-            if !(loca_table).is_null() {
-                (*loca_table).flag_byte = (((*loca_table).flag_byte as i32) | 192) as u8;
+                );
+                if !(glyf_table).is_null() {
+                    (*glyf_table).flag_byte = (((*glyf_table).flag_byte as i32) | 192) as u8;
+                }
+                if !(loca_table).is_null() {
+                    (*loca_table).flag_byte = (((*loca_table).flag_byte as i32) | 192) as u8;
+                }
             }
         }
     }
     let mut total_transform_length: usize = 0_usize;
-    'loop_: for font in IterRange::new(font_collection.fonts.begin(), font_collection.fonts.end()) {
-        let font: *const woff2_Font = &(*font.iter_deref());
-        total_transform_length = (total_transform_length)
-            .wrapping_add((unsafe { ComputeTotalTransformLength_104(font) }));
-    }
-    let mut compression_buffer_size: usize =
-        ((unsafe { CompressedBufferSize_107((total_transform_length as u32)) }) as usize);
-    let mut compression_buf: Vec<u8> = Vec::from_fn(compression_buffer_size, |_| 0_u8);
-    let mut total_compressed_length: u32 = (compression_buffer_size as u32);
-    let mut transform_buf: Vec<u8> = Vec::from_fn(total_transform_length, |_| 0_u8);
-    let mut transform_offset: usize = 0_usize;
-    'loop_: for font in IterRange::new(font_collection.fonts.begin(), font_collection.fonts.end()) {
-        let font: *const woff2_Font = &(*font.iter_deref());
-        let mut __tmp_0: Vec<u32> = (unsafe { woff2_Font::OutputOrderedTags(&(*font)) });
-        let __range2: *mut Vec<u32> = &mut __tmp_0;
-        'loop_: for tag in IterRange::new((*__range2).begin(), (*__range2).end()) {
-            let tag: u32 = (*tag.iter_deref());
-            let original: *const woff2_Font_Table =
-                &raw const (*(*font).tables.get(&tag).expect("out of range!")).1;
-            if (unsafe { woff2_Font_Table::IsReused(&(*original)) }) {
-                continue 'loop_;
-            }
-            if (((tag) & (2155905152_u32)) != 0) {
-                continue 'loop_;
-            }
-            let mut table_to_store: *const woff2_Font_Table =
-                (unsafe { woff2_Font::FindTable_3(&(*font), ((tag) ^ (2155905152_u32))) });
-            if (table_to_store).is_null() {
-                table_to_store = (original);
-            }
-            (unsafe {
-                let _data: *const u8 = (*table_to_store).data;
-                let _len: usize = ((*table_to_store).length as usize);
-                StoreBytes_32(
-                    _data,
-                    _len,
-                    (&mut transform_offset as *mut usize),
-                    (&mut transform_buf[(0_usize)] as *mut u8),
-                )
-            });
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin((&mut font_collection.fonts).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end((&mut font_collection.fonts).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *const woff2_Font =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            total_transform_length = (total_transform_length)
+                .wrapping_add(ComputeTotalTransformLength_104(LvalueRef::bind(font)));
         }
     }
-    if !(unsafe {
-        Woff2Compress_96(
-            (transform_buf.as_mut_ptr()).cast_const(),
-            total_transform_length,
-            (&mut compression_buf[(0_usize)] as *mut u8),
-            (&mut total_compressed_length as *mut u32),
-            (*params).brotli_quality,
-        )
-    }) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"Compression of combined table failed.\n".as_ptr() as *const libc::c_char,
-            )
+    let mut compression_buffer_size: usize =
+        (CompressedBufferSize_107((total_transform_length as u32)) as usize);
+    object!(compression_buf, (CxxVector<u8>), |compression_buf| {
+        Constructor::constructor((compression_buf), ((compression_buffer_size),))
+    });
+    let mut total_compressed_length: u32 = (compression_buffer_size as u32);
+    object!(transform_buf, (CxxVector<u8>), |transform_buf| {
+        Constructor::constructor((transform_buf), ((total_transform_length),))
+    });
+    let mut transform_offset: usize = 0_usize;
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin((&mut font_collection.fonts).bind_lvalue()))
         });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end((&mut font_collection.fonts).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *const woff2_Font =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            {
+                temporary!(__tmp_1: CxxVector<u32> = ZeroInitialization::zero_init());
+                let __range2: *mut CxxVector<u32> = temporary!(
+                    __tmp_1,
+                    woff2_Font::OutputOrderedTags(
+                        LvalueRef::bind(&raw const (*font)),
+                        &raw mut __tmp_1,
+                    )
+                );
+                object!(__begin2, (RandomAccessIterator<u32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((__range2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<u32>), |__end2| (__end2)
+                    .write(CxxVector::end((__range2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
+                ) {
+                    let tag: u32 =
+                        (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                    let original: *const woff2_Font_Table =
+                        &raw const (*((*font).tables).get(&(tag)).expect("out of range!")).1;
+                    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*original))) {
+                        continue 'loop_;
+                    }
+                    if (((tag) & (2155905152_u32)) != 0) {
+                        continue 'loop_;
+                    }
+                    let mut table_to_store: *const woff2_Font_Table = woff2_Font::FindTable_3(
+                        LvalueRef::bind(&raw const (*font)),
+                        ((tag) ^ (2155905152_u32)),
+                    );
+                    if (table_to_store).is_null() {
+                        table_to_store = (original);
+                    }
+                    ({
+                        let _data: *const u8 = (*table_to_store).data;
+                        let _len: usize = ((*table_to_store).length as usize);
+                        StoreBytes_32(
+                            _data,
+                            _len,
+                            (&mut transform_offset as *mut usize),
+                            (&mut (*CxxVector::element(
+                                (&mut transform_buf).bind_lvalue(),
+                                (0_usize),
+                            )) as *mut u8),
+                        )
+                    });
+                }
+            }
+        }
+    }
+    if !(Woff2Compress_96(
+        (CxxVector::data((&mut transform_buf).bind_lvalue())).cast_const(),
+        total_transform_length,
+        (&mut (*CxxVector::element((&mut compression_buf).bind_lvalue(), (0_usize))) as *mut u8),
+        (&mut total_compressed_length as *mut u32),
+        (*params).brotli_quality,
+    )) {
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"Compression of combined table failed.\n".as_ptr() as *const libc::c_char,
+        );
         return false;
     }
-    (unsafe {
-        libc::fprintf(
-            libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-            c"Compressed %zu to %u.\n".as_ptr() as *const libc::c_char,
-            (total_transform_length),
-            (total_compressed_length),
-        )
-    });
+    libc::fprintf(
+        c_stderr() as *mut ::libc::FILE,
+        c"Compressed %zu to %u.\n".as_ptr() as *const libc::c_char,
+        (total_transform_length),
+        (total_compressed_length),
+    );
     let mut compressed_metadata_buf_length: u32 =
-        (unsafe { CompressedBufferSize_107((((*params).extended_metadata.len() - 1) as u32)) });
-    let mut compressed_metadata_buf: Vec<u8> =
-        Vec::from_fn((compressed_metadata_buf_length as usize), |_| 0_u8);
-    if (((*params).extended_metadata.len() - 1) > (0_usize)) {
-        if !(unsafe {
-            let _data: *const u8 = (((*params).extended_metadata.as_ptr()) as *const u8);
-            let _len: usize = ((*params).extended_metadata.len() - 1);
+        CompressedBufferSize_107(((((*params).extended_metadata).len() - 1) as u32));
+    object!(
+        compressed_metadata_buf,
+        (CxxVector<u8>),
+        |compressed_metadata_buf| Constructor::constructor(
+            (compressed_metadata_buf),
+            ((compressed_metadata_buf_length as usize),)
+        )
+    );
+    if ((((*params).extended_metadata).len() - 1) > (0_usize)) {
+        if !({
+            let _data: *const u8 = ((((*params).extended_metadata).as_ptr()) as *const u8);
+            let _len: usize = (((*params).extended_metadata).len() - 1);
             let _quality: i32 = (*params).brotli_quality;
             TextCompress_97(
                 _data,
                 _len,
-                compressed_metadata_buf.as_mut_ptr(),
+                CxxVector::data((&mut compressed_metadata_buf).bind_lvalue()),
                 (&mut compressed_metadata_buf_length as *mut u32),
                 _quality,
             )
         }) {
-            (unsafe {
-                libc::fprintf(
-                    libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                    c"Compression of extended metadata failed.\n".as_ptr() as *const libc::c_char,
-                )
-            });
+            libc::fprintf(
+                c_stderr() as *mut ::libc::FILE,
+                c"Compression of extended metadata failed.\n".as_ptr() as *const libc::c_char,
+            );
             return false;
         }
     } else {
         compressed_metadata_buf_length = 0_u32;
     }
-    let mut tables: Vec<woff2_Table> = Vec::new();
-    let mut index_by_tag_offset: UnsafeMap<(u32, u32), ((u32, u32), u16)> = UnsafeMap::new();
-    'loop_: for font in IterRange::new(font_collection.fonts.begin(), font_collection.fonts.end()) {
-        let font: *const woff2_Font = &(*font.iter_deref());
-        let mut __tmp_1: Vec<u32> = (unsafe { woff2_Font::OutputOrderedTags(&(*font)) });
-        let __range2: *mut Vec<u32> = &mut __tmp_1;
-        'loop_: for tag in IterRange::new((*__range2).begin(), (*__range2).end()) {
-            let tag: u32 = (*tag.iter_deref());
-            let src_table: *const woff2_Font_Table =
-                &raw const (*(*font).tables.get(&tag).expect("out of range!")).1;
-            if (unsafe { woff2_Font_Table::IsReused(&(*src_table)) }) {
-                continue 'loop_;
+    object!(tables, (CxxVector<woff2_Table>), |tables| {
+        DefaultConstructible::default_constructor((tables))
+    });
+    let mut index_by_tag_offset: Map<(u32, u32), ((u32, u32), u16)> = Map::new();
+    let _dtor_index_by_tag_offset =
+        std::mem::DropGuard::new(&raw mut index_by_tag_offset, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
+            (__begin1).write(CxxVector::begin((&mut font_collection.fonts).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
+            (__end1).write(CxxVector::end((&mut font_collection.fonts).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let font: *const woff2_Font =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            {
+                temporary!(__tmp_2: CxxVector<u32> = ZeroInitialization::zero_init());
+                let __range2: *mut CxxVector<u32> = temporary!(
+                    __tmp_2,
+                    woff2_Font::OutputOrderedTags(
+                        LvalueRef::bind(&raw const (*font)),
+                        &raw mut __tmp_2,
+                    )
+                );
+                object!(__begin2, (RandomAccessIterator<u32>), |__begin2| (__begin2)
+                    .write(CxxVector::begin((__range2).bind_lvalue())));
+                object!(__end2, (RandomAccessIterator<u32>), |__end2| (__end2)
+                    .write(CxxVector::end((__range2).bind_lvalue())));
+                'loop_: for _ in Iterator::new(
+                    (&mut __begin2).bind_lvalue(),
+                    (&mut __end2).bind_lvalue_const(),
+                ) {
+                    let tag: u32 =
+                        (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                    let src_table: *const woff2_Font_Table =
+                        &raw const (*((*font).tables).get(&(tag)).expect("out of range!")).1;
+                    if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*src_table))) {
+                        continue 'loop_;
+                    }
+                    let mut tag_offset: (u32, u32) = (((*src_table).tag), ((*src_table).offset));
+                    if {
+                        temporary!(__tmp_3: BidirectionalIterator<((u32, u32), u16)> = ZeroInitialization::zero_init());
+                        temporary!(__tmp_4: BidirectionalIterator<((u32, u32), u16)> = ZeroInitialization::zero_init());
+                        Cpp17EqualityComparable::is_equal(
+                            (temporary!(
+                                __tmp_3,
+                                (&raw mut __tmp_3).write((index_by_tag_offset).find(&(tag_offset)))
+                            ))
+                            .bind_lvalue_const(),
+                            (temporary!(
+                                __tmp_4,
+                                (&raw mut __tmp_4).write((index_by_tag_offset).end())
+                            ))
+                            .bind_lvalue_const(),
+                        )
+                    } {
+                        (*(index_by_tag_offset).subscript(&(tag_offset), || 0_u16)) =
+                            ((CxxVector::size((&mut tables).bind_lvalue_const())) as u16);
+                    } else {
+                        return false;
+                    }
+                    let mut table: woff2_Table = <woff2_Table>::default();
+                    table.tag = (*src_table).tag;
+                    table.flags = ((*src_table).flag_byte as u32);
+                    table.src_length = (*src_table).length;
+                    table.transform_length = (*src_table).length;
+                    let mut transformed_data: *const u8 = (*src_table).data;
+                    let mut transformed_table: *const woff2_Font_Table = woff2_Font::FindTable_3(
+                        LvalueRef::bind(&raw const (*font)),
+                        (((*src_table).tag) ^ (2155905152_u32)),
+                    );
+                    if !((transformed_table).is_null()) {
+                        table.flags = ((*transformed_table).flag_byte as u32);
+                        table.flags |= (*std::cell::LazyCell::force_mut(
+                            &mut *&raw mut kWoff2FlagsTransform_21,
+                        ));
+                        table.transform_length = (*transformed_table).length;
+                        transformed_data = (*transformed_table).data;
+                    }
+                    CxxVector::push_back(
+                        (&mut tables).bind_lvalue(),
+                        (&mut table).bind_lvalue_const(),
+                    );
+                }
             }
-            let mut tag_offset: (u32, u32) = ((*src_table).tag, (*src_table).offset);
-            if index_by_tag_offset.find(&tag_offset) == index_by_tag_offset.end() {
-                (*index_by_tag_offset.subscript(&tag_offset, || 0_u16)) = ((tables.len()) as u16);
-            } else {
-                return false;
-            }
-            let mut table: woff2_Table = <woff2_Table>::default();
-            table.tag = (*src_table).tag;
-            table.flags = ((*src_table).flag_byte as u32);
-            table.src_length = (*src_table).length;
-            table.transform_length = (*src_table).length;
-            let mut transformed_data: *const u8 = (*src_table).data;
-            let mut transformed_table: *const woff2_Font_Table = (unsafe {
-                woff2_Font::FindTable_3(&(*font), (((*src_table).tag) ^ (2155905152_u32)))
-            });
-            if !((transformed_table).is_null()) {
-                table.flags = ((*transformed_table).flag_byte as u32);
-                table.flags |=
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2FlagsTransform_21));
-                table.transform_length = (*transformed_table).length;
-                transformed_data = (*transformed_table).data;
-            }
-            tables.push_copied(&mut table);
         }
     }
-    let mut woff2_length: usize = (unsafe {
-        ComputeWoff2Length_101(
-            &font_collection,
-            &tables,
-            copy_constructed_unsafe(&mut index_by_tag_offset),
-            (total_compressed_length as usize),
-            (compressed_metadata_buf_length as usize),
-        )
-    });
-    if ((woff2_length) > (*result_length)) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"Result allocation was too small (%zd vs %zd bytes).\n".as_ptr()
-                    as *const libc::c_char,
-                (*result_length),
-                (woff2_length),
+    let mut woff2_length: usize = {
+        temporary!(__tmp_5: Map<(u32, u32), ((u32, u32), u16)> = ZeroInitialization::zero_init());
+        ({
+            temporary!(
+                __tmp_5,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_5),
+                    (&raw const *(&mut index_by_tag_offset)).bind_lvalue_const()
+                )
+            );
+            ComputeWoff2Length_101(
+                LvalueRef::bind(&font_collection),
+                LvalueRef::bind(&tables),
+                ParameterObject::bind(&mut __tmp_5),
+                (total_compressed_length as usize),
+                (compressed_metadata_buf_length as usize),
             )
-        });
+        })
+    };
+    if ((woff2_length) > (*result_length)) {
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"Result allocation was too small (%zd vs %zd bytes).\n".as_ptr()
+                as *const libc::c_char,
+            (*result_length),
+            (woff2_length),
+        );
         return false;
     }
     (*result_length) = woff2_length;
     let mut offset: usize = 0_usize;
-    (unsafe {
-        StoreU32_30(
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2Signature_20)),
-            (&mut offset as *mut usize),
-            result,
-        )
-    });
+    StoreU32_30(
+        (*std::cell::LazyCell::force_mut(&mut *&raw mut kWoff2Signature_20)),
+        (&mut offset as *mut usize),
+        result,
+    );
     if ((font_collection.flavor)
         != (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
-        (unsafe {
-            StoreU32_30(
-                font_collection.fonts[(0_usize)].flavor,
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-    } else {
-        (unsafe {
-            StoreU32_30(
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)),
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-    }
-    (unsafe { StoreU32_30((woff2_length as u32), (&mut offset as *mut usize), result) });
-    (unsafe { Store16_31(((tables.len()) as i32), (&mut offset as *mut usize), result) });
-    (unsafe { Store16_31(0, (&mut offset as *mut usize), result) });
-    (unsafe {
         StoreU32_30(
-            ((unsafe { ComputeUncompressedLength_103(&font_collection) }) as u32),
+            (*CxxVector::element((&mut font_collection.fonts).bind_lvalue(), (0_usize))).flavor,
             (&mut offset as *mut usize),
             result,
-        )
-    });
-    (unsafe { StoreU32_30(total_compressed_length, (&mut offset as *mut usize), result) });
-    (unsafe { Store16_31(1, (&mut offset as *mut usize), result) });
-    (unsafe { Store16_31(0, (&mut offset as *mut usize), result) });
-    if ((compressed_metadata_buf_length) > (0_u32)) {
-        (unsafe {
-            StoreU32_30(
-                (((woff2_length).wrapping_sub((compressed_metadata_buf_length as usize))) as u32),
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-        (unsafe {
-            StoreU32_30(
-                compressed_metadata_buf_length,
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-        (unsafe {
-            StoreU32_30(
-                (((*params).extended_metadata.len() - 1) as u32),
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
+        );
     } else {
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), result) });
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), result) });
-        (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), result) });
+        StoreU32_30(
+            (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)),
+            (&mut offset as *mut usize),
+            result,
+        );
     }
-    (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), result) });
-    (unsafe { StoreU32_30(0_u32, (&mut offset as *mut usize), result) });
-    'loop_: for table in IterRange::new(tables.begin(), tables.end()) {
-        let table: *const woff2_Table = &(*table.iter_deref());
-        (unsafe { StoreTableEntry_99(table, (&mut offset as *mut usize), result) });
+    StoreU32_30((woff2_length as u32), (&mut offset as *mut usize), result);
+    Store16_31(
+        ((CxxVector::size((&mut tables).bind_lvalue_const())) as i32),
+        (&mut offset as *mut usize),
+        result,
+    );
+    Store16_31(0, (&mut offset as *mut usize), result);
+    StoreU32_30(
+        (ComputeUncompressedLength_103(LvalueRef::bind(&font_collection)) as u32),
+        (&mut offset as *mut usize),
+        result,
+    );
+    StoreU32_30(total_compressed_length, (&mut offset as *mut usize), result);
+    Store16_31(1, (&mut offset as *mut usize), result);
+    Store16_31(0, (&mut offset as *mut usize), result);
+    if ((compressed_metadata_buf_length) > (0_u32)) {
+        StoreU32_30(
+            (((woff2_length).wrapping_sub((compressed_metadata_buf_length as usize))) as u32),
+            (&mut offset as *mut usize),
+            result,
+        );
+        StoreU32_30(
+            compressed_metadata_buf_length,
+            (&mut offset as *mut usize),
+            result,
+        );
+        StoreU32_30(
+            ((((*params).extended_metadata).len() - 1) as u32),
+            (&mut offset as *mut usize),
+            result,
+        );
+    } else {
+        StoreU32_30(0_u32, (&mut offset as *mut usize), result);
+        StoreU32_30(0_u32, (&mut offset as *mut usize), result);
+        StoreU32_30(0_u32, (&mut offset as *mut usize), result);
+    }
+    StoreU32_30(0_u32, (&mut offset as *mut usize), result);
+    StoreU32_30(0_u32, (&mut offset as *mut usize), result);
+    {
+        object!(__begin1, (RandomAccessIterator<woff2_Table>), |__begin1| {
+            (__begin1).write(CxxVector::begin((&mut tables).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<woff2_Table>), |__end1| {
+            (__end1).write(CxxVector::end((&mut tables).bind_lvalue()))
+        });
+        'loop_: for _ in Iterator::new(
+            (&mut __begin1).bind_lvalue(),
+            (&mut __end1).bind_lvalue_const(),
+        ) {
+            let table: *const woff2_Table =
+                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            StoreTableEntry_99(LvalueRef::bind(table), (&mut offset as *mut usize), result);
+        }
     }
     if ((font_collection.flavor)
         == (*std::cell::LazyCell::force_mut(&mut *&raw mut kTtcFontFlavor_22)))
     {
-        (unsafe {
-            StoreU32_30(
-                font_collection.header_version,
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-        (unsafe {
-            Store255UShort_11(
-                ((font_collection.fonts.len()) as i32),
-                (&mut offset as *mut usize),
-                result,
-            )
-        });
-        'loop_: for font in
-            IterRange::new(font_collection.fonts.begin(), font_collection.fonts.end())
+        StoreU32_30(
+            font_collection.header_version,
+            (&mut offset as *mut usize),
+            result,
+        );
+        Store255UShort_11(
+            ((CxxVector::size((&mut font_collection.fonts).bind_lvalue_const())) as i32),
+            (&mut offset as *mut usize),
+            result,
+        );
         {
-            let font: *const woff2_Font = &(*font.iter_deref());
-            let mut num_tables: u16 = 0_u16;
-            'loop_: for entry in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-                let entry: *const (u32, woff2_Font_Table) = &(*entry.iter_deref());
-                let table: *const woff2_Font_Table = &(*entry).1;
-                if ((((*table).tag) & (2155905152_u32)) != 0) {
-                    continue 'loop_;
-                }
-                num_tables.postfix_inc();
-            }
-            (unsafe {
-                Store255UShort_11((num_tables as i32), (&mut offset as *mut usize), result)
+            object!(__begin2, (RandomAccessIterator<woff2_Font>), |__begin2| {
+                (__begin2).write(CxxVector::begin((&mut font_collection.fonts).bind_lvalue()))
             });
-            (unsafe { StoreU32_30((*font).flavor, (&mut offset as *mut usize), result) });
-            'loop_: for entry in IterRange::new((*font).tables.begin(), (*font).tables.end()) {
-                let entry: *const (u32, woff2_Font_Table) = &(*entry.iter_deref());
-                let table: *const woff2_Font_Table = &(*entry).1;
-                if ((((*table).tag) & (2155905152_u32)) != 0) {
-                    continue 'loop_;
+            object!(__end2, (RandomAccessIterator<woff2_Font>), |__end2| {
+                (__end2).write(CxxVector::end((&mut font_collection.fonts).bind_lvalue()))
+            });
+            'loop_: for _ in Iterator::new(
+                (&mut __begin2).bind_lvalue(),
+                (&mut __end2).bind_lvalue_const(),
+            ) {
+                let font: *const woff2_Font =
+                    &(*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                let mut num_tables: u16 = 0_u16;
+                {
+                    object!(
+                        __begin3,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__begin3| (__begin3).write(((*font).tables).begin())
+                    );
+                    object!(
+                        __end3,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__end3| (__end3).write(((*font).tables).end())
+                    );
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin3).bind_lvalue(),
+                        (&mut __end3).bind_lvalue_const(),
+                    ) {
+                        let entry: *const (u32, woff2_Font_Table) =
+                            &(*Indirection::indirection((&mut __begin3).bind_lvalue_const())
+                                .as_ptr());
+                        let table: *const woff2_Font_Table = &(*entry).1;
+                        if ((((*table).tag) & (2155905152_u32)) != 0) {
+                            continue 'loop_;
+                        }
+                        num_tables.postfix_inc();
+                    }
                 }
-                let mut table_offset: u32 = if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-                    (*(*table).reuse_of).offset
-                } else {
-                    (*table).offset
-                };
-                let mut table_length: u32 = if (unsafe { woff2_Font_Table::IsReused(&(*table)) }) {
-                    (*(*table).reuse_of).length
-                } else {
-                    (*table).length
-                };
-                let mut tag_offset: (u32, u32) = ((*table).tag, table_offset);
-                if index_by_tag_offset.find(&tag_offset) == index_by_tag_offset.end() {
-                    (unsafe {
-                        libc::fprintf(
-                            libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                            c"Missing table index for offset 0x%08x\n".as_ptr()
-                                as *const libc::c_char,
-                            (table_offset),
-                        )
-                    });
-                    return false;
+                Store255UShort_11((num_tables as i32), (&mut offset as *mut usize), result);
+                StoreU32_30((*font).flavor, (&mut offset as *mut usize), result);
+                {
+                    object!(
+                        __begin3,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__begin3| (__begin3).write(((*font).tables).begin())
+                    );
+                    object!(
+                        __end3,
+                        (BidirectionalIterator<(u32, woff2_Font_Table)>),
+                        |__end3| (__end3).write(((*font).tables).end())
+                    );
+                    'loop_: for _ in Iterator::new(
+                        (&mut __begin3).bind_lvalue(),
+                        (&mut __end3).bind_lvalue_const(),
+                    ) {
+                        let entry: *const (u32, woff2_Font_Table) =
+                            &(*Indirection::indirection((&mut __begin3).bind_lvalue_const())
+                                .as_ptr());
+                        let table: *const woff2_Font_Table = &(*entry).1;
+                        if ((((*table).tag) & (2155905152_u32)) != 0) {
+                            continue 'loop_;
+                        }
+                        let mut table_offset: u32 =
+                            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                                (*(*table).reuse_of).offset
+                            } else {
+                                (*table).offset
+                            };
+                        let mut table_length: u32 =
+                            if woff2_Font_Table::IsReused(LvalueRef::bind(&raw const (*table))) {
+                                (*(*table).reuse_of).length
+                            } else {
+                                (*table).length
+                            };
+                        let mut tag_offset: (u32, u32) = (((*table).tag), (table_offset));
+                        if {
+                            temporary!(__tmp_6: BidirectionalIterator<((u32, u32), u16)> = ZeroInitialization::zero_init());
+                            temporary!(__tmp_7: BidirectionalIterator<((u32, u32), u16)> = ZeroInitialization::zero_init());
+                            Cpp17EqualityComparable::is_equal(
+                                (temporary!(
+                                    __tmp_6,
+                                    (&raw mut __tmp_6)
+                                        .write((index_by_tag_offset).find(&(tag_offset)))
+                                ))
+                                .bind_lvalue_const(),
+                                (temporary!(
+                                    __tmp_7,
+                                    (&raw mut __tmp_7).write((index_by_tag_offset).end())
+                                ))
+                                .bind_lvalue_const(),
+                            )
+                        } {
+                            libc::fprintf(
+                                c_stderr() as *mut ::libc::FILE,
+                                c"Missing table index for offset 0x%08x\n".as_ptr()
+                                    as *const libc::c_char,
+                                (table_offset),
+                            );
+                            return false;
+                        }
+                        let mut index: u16 =
+                            (*(index_by_tag_offset).subscript(&(tag_offset), || 0_u16));
+                        Store255UShort_11((index as i32), (&mut offset as *mut usize), result);
+                    }
                 }
-                let mut index: u16 = (*index_by_tag_offset.subscript(&tag_offset, || 0_u16));
-                (unsafe { Store255UShort_11((index as i32), (&mut offset as *mut usize), result) });
             }
         }
     }
-    (unsafe {
-        StoreBytes_32(
-            (&mut compression_buf[(0_usize)] as *mut u8).cast_const(),
-            (total_compressed_length as usize),
-            (&mut offset as *mut usize),
-            result,
-        )
-    });
-    offset = ((unsafe { Round4_70((offset as u64)) }) as usize);
-    (unsafe {
-        StoreBytes_32(
-            (compressed_metadata_buf.as_mut_ptr()).cast_const(),
-            (compressed_metadata_buf_length as usize),
-            (&mut offset as *mut usize),
-            result,
-        )
-    });
+    StoreBytes_32(
+        (&mut (*CxxVector::element((&mut compression_buf).bind_lvalue(), (0_usize))) as *mut u8)
+            .cast_const(),
+        (total_compressed_length as usize),
+        (&mut offset as *mut usize),
+        result,
+    );
+    offset = (Round4_70((offset as u64)) as usize);
+    StoreBytes_32(
+        (CxxVector::data((&mut compressed_metadata_buf).bind_lvalue())).cast_const(),
+        (compressed_metadata_buf_length as usize),
+        (&mut offset as *mut usize),
+        result,
+    );
     if ((*result_length) != (offset)) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"Mismatch between computed and actual length (%zd vs %zd)\n".as_ptr()
-                    as *const libc::c_char,
-                (*result_length),
-                (offset),
-            )
-        });
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"Mismatch between computed and actual length (%zd vs %zd)\n".as_ptr()
+                as *const libc::c_char,
+            (*result_length),
+            (offset),
+        );
         return false;
     }
     return true;
 }
-pub unsafe fn GetFileContent_111(mut filename: Vec<libc::c_char>) -> Vec<libc::c_char> {
+pub unsafe fn GetFileContent_111(
+    __return: *mut Vec<libc::c_char>,
+    filename: ParameterObject<Vec<libc::c_char>>,
+) {
+    let filename = (filename.as_ptr() as *mut Vec<libc::c_char>);
     let mut ifs: ::std::fs::File = {
         use ::std::os::unix::ffi::OsStrExt;
         ::std::fs::File::open(::std::ffi::OsStr::from_bytes(
-            ::std::ffi::CStr::from_ptr(filename.as_ptr()).to_bytes(),
+            ::std::ffi::CStr::from_ptr(((*filename).as_ptr())).to_bytes(),
         ))
         .unwrap()
     };
-    return {
+    let _dtor_ifs = std::mem::DropGuard::new(&raw mut ifs, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
+    __return.write({
         let mut __bytes: Vec<u8> = Vec::new();
-        let mut __f = &ifs;
-        __f.read_to_end(&mut __bytes)
+        (&*((&mut ifs as *const ::std::fs::File) as *mut ::std::fs::File))
+            .read_to_end(&mut __bytes)
             .expect("couldn't read the file");
         let mut __buf: Vec<libc::c_char> = __bytes.iter().map(|&b| b as libc::c_char).collect();
         __buf.push(0);
         __buf
-    };
+    });
+    return;
 }
 pub unsafe fn SetFileContents_112(
-    mut filename: Vec<libc::c_char>,
-    mut start: UnsafeRandomAccessIterator<libc::c_char>,
-    mut end: UnsafeRandomAccessIterator<libc::c_char>,
+    filename: ParameterObject<Vec<libc::c_char>>,
+    start: ParameterObject<RandomAccessIterator<libc::c_char>>,
+    end: ParameterObject<RandomAccessIterator<libc::c_char>>,
 ) {
+    let filename = (filename.as_ptr() as *mut Vec<libc::c_char>);
+    let start = (start.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
+    let end = (end.as_ptr() as *mut RandomAccessIterator<libc::c_char>);
     let mut ofs: ::std::fs::File = {
         use ::std::os::unix::ffi::OsStrExt;
         ::std::fs::File::create(::std::ffi::OsStr::from_bytes(
-            ::std::ffi::CStr::from_ptr(filename.as_ptr()).to_bytes(),
+            ::std::ffi::CStr::from_ptr(((*filename).as_ptr())).to_bytes(),
         ))
         .unwrap()
     };
+    let _dtor_ofs = std::mem::DropGuard::new(&raw mut ofs, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
-        let mut __tmp_0 = { (end).clone() };
-        let mut __it = (start).clone();
-        let __out = &mut ofs;
-        let mut __bytes: Vec<u8> = Vec::new();
-        while __it != __tmp_0 {
-            __bytes.push(*__it.iter_deref() as u8);
-            __it.iter_inc();
+        temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            let mut __tmp_0 = { (&mut ofs).bind_lvalue().as_ptr() };
+            let __it = (temporary!(
+                __tmp_1,
+                CopyConstructible::copy_constructor(
+                    (&raw mut __tmp_1),
+                    (start).bind_lvalue_const()
+                )
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_2,
+                CopyConstructible::copy_constructor((&raw mut __tmp_2), (end).bind_lvalue_const())
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __out = &mut *(__tmp_0);
+            let mut __bytes: Vec<u8> = Vec::new();
+            while NotEqualComparable::is_not_equal(
+                __it.bind_lvalue_const(),
+                __last.bind_lvalue_const(),
+            ) {
+                __bytes.push(*Indirection::indirection(__it.bind_lvalue_const()).as_ptr() as u8);
+                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+            }
+            __out.write_all(&__bytes);
+            (__tmp_0)
         }
-        __out.write_all(&__bytes);
-        __out.try_clone().unwrap()
     };
 }
 pub fn main() {
@@ -3894,100 +5098,123 @@ pub fn main() {
 }
 unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
     if ((argc) != (2)) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"One argument, the input filename, must be provided.\n".as_ptr()
-                    as *const libc::c_char,
-            )
-        });
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"One argument, the input filename, must be provided.\n".as_ptr()
+                as *const libc::c_char,
+        );
         return 1;
     }
     let mut filename: Vec<libc::c_char> = {
-        let mut __tmp_1 = { (*argv.offset((1) as isize)).cast_const() };
+        let mut __tmp_3 = { (*argv.offset((1) as isize)).cast_const() };
         std::slice::from_raw_parts(
-            __tmp_1,
-            (0..).take_while(|&i| *__tmp_1.add(i) != 0).count() + 1,
+            (__tmp_3),
+            (0..).take_while(|&i| *(__tmp_3).add(i) != 0).count() + 1,
         )
         .to_vec()
     };
+    let _dtor_filename = std::mem::DropGuard::new(&raw mut filename, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut outfilename: Vec<libc::c_char> = {
-        let mut __tmp2 = {
-            let __range = 0_usize
+        let mut __tmp2 = ({
+            let __range = (0_usize)
                 ..::std::cmp::min(
-                    0_usize
-                        + match filename.iter().rposition(|&c| {
-                            ::std::ffi::CStr::from_ptr(c".".as_ptr())
+                    (0_usize)
+                        + (match (filename).iter().rposition(|&c| {
+                            ::std::ffi::CStr::from_ptr((c".".as_ptr()))
                                 .to_bytes()
                                 .contains(&(c as u8))
                         }) {
                             Some(idx) => idx,
                             None => usize::MAX,
-                        },
+                        }),
                     (*(&mut filename as *const Vec<libc::c_char>)).len() - 1,
                 );
             let mut __tmp1 = (&*(&mut filename as *const Vec<libc::c_char>))[__range].to_vec();
             __tmp1.push(0);
             __tmp1
-        }
-        .clone();
+        });
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-            c".woff2".as_ptr(),
-            (0..).position(|i| *c".woff2".as_ptr().add(i) == 0).unwrap(),
+            (c".woff2".as_ptr()),
+            (0..)
+                .position(|i| *(c".woff2".as_ptr()).add(i) == 0)
+                .unwrap(),
         ));
         __tmp2.push(0);
         __tmp2
     };
-    (unsafe {
-        libc::fprintf(
-            libcc2rs::stdout_unsafe() as *mut ::libc::FILE,
-            c"Processing %s => %s\n".as_ptr() as *const libc::c_char,
-            (filename.as_ptr()),
-            (outfilename.as_ptr()),
-        )
+    let _dtor_outfilename = std::mem::DropGuard::new(&raw mut outfilename, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut input: Vec<libc::c_char> = (unsafe { GetFileContent_111(filename.clone()) });
-    let mut input_data: *const u8 = ((input.as_ptr()) as *const u8);
-    let mut output_size: usize =
-        (unsafe { MaxWOFF2CompressedSize_105(input_data, (input.len() - 1)) });
+    libc::fprintf(
+        c_stdout() as *mut ::libc::FILE,
+        c"Processing %s => %s\n".as_ptr() as *const libc::c_char,
+        ((filename).as_ptr()),
+        ((outfilename).as_ptr()),
+    );
+    object!(input, (Vec<libc::c_char>), |input| {
+        temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_4 = (filename).clone());
+            GetFileContent_111(input, ParameterObject::bind(&mut __tmp_4))
+        })
+    });
+    let mut input_data: *const u8 = (((input).as_ptr()) as *const u8);
+    let mut output_size: usize = MaxWOFF2CompressedSize_105(input_data, ((input).len() - 1));
     let mut output: Vec<libc::c_char> = vec![(0 as libc::c_char); (output_size) as usize]
         .iter()
         .cloned()
         .chain(std::iter::once(0))
         .collect();
+    let _dtor_output = std::mem::DropGuard::new(&raw mut output, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut output_data: *mut u8 =
         ((&mut output[(0_usize)] as *mut libc::c_char) as *mut libc::c_char as *mut u8);
-    object_unsafe!(params, woff2_WOFF2Params);
-    if !(unsafe {
-        ConvertTTFToWOFF2_110(
-            input_data,
-            (input.len() - 1),
-            output_data,
-            (&mut output_size as *mut usize),
-            &params,
-        )
-    }) {
-        (unsafe {
-            libc::fprintf(
-                libcc2rs::stderr_unsafe() as *mut ::libc::FILE,
-                c"Compression failed.\n".as_ptr() as *const libc::c_char,
-            )
-        });
+    object!(params, woff2_WOFF2Params::constructor_1());
+    if !(ConvertTTFToWOFF2_110(
+        input_data,
+        ((input).len() - 1),
+        output_data,
+        (&mut output_size as *mut usize),
+        LvalueRef::bind(&params),
+    )) {
+        libc::fprintf(
+            c_stderr() as *mut ::libc::FILE,
+            c"Compression failed.\n".as_ptr() as *const libc::c_char,
+        );
         return 1;
     }
     {
-        output.pop();
-        output.resize((output_size) as usize, 0);
-        output.push(0)
+        (output).pop();
+        (output).resize((output_size) as usize, 0);
+        (output).push(0)
     };
-    (unsafe {
-        let _start: UnsafeRandomAccessIterator<libc::c_char> =
-            UnsafeRandomAccessIterator::Vec(output.as_mut_ptr());
-        let _end: UnsafeRandomAccessIterator<libc::c_char> =
-            UnsafeRandomAccessIterator::Vec(output.as_mut_ptr().add(output.len() - 1));
-        SetFileContents_112(outfilename.clone(), _start, _end)
-    });
+    {
+        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
+        ({
+            temporary!(__tmp_5 = (outfilename).clone());
+            temporary!(
+                __tmp_6,
+                (&raw mut __tmp_6).write(RandomAccessIterator::Vec((output).as_mut_ptr()))
+            );
+            temporary!(
+                __tmp_7,
+                (&raw mut __tmp_7).write(RandomAccessIterator::Vec(
+                    (output).as_mut_ptr().add((output).len() - 1)
+                ))
+            );
+            SetFileContents_112(
+                ParameterObject::bind(&mut __tmp_5),
+                ParameterObject::bind(&mut __tmp_6),
+                ParameterObject::bind(&mut __tmp_7),
+            )
+        })
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

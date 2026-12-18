@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -26,7 +27,7 @@ pub unsafe fn largest_prime_1(mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (n)) {
             'for_body: {
-                if (unsafe { is_prime_0(i) }) {
+                if is_prime_0(i) {
                     max = i;
                 }
             }
@@ -43,7 +44,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 270000;
-    let mut largest: i32 = (unsafe { largest_prime_1(N) });
+    let mut largest: i32 = largest_prime_1(N);
     write!(
         (*libcc2rs::cout_unsafe()),
         "The largest prime < {:} is: {:}\n",

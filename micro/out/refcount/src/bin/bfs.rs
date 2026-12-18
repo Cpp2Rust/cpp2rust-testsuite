@@ -6,17 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(32)]
 pub struct Queue {
     #[offset(0)]
@@ -29,17 +21,37 @@ pub struct Queue {
     #[offset(24)]
     pub capacity: usize,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+impl Queue {
+    pub fn enqueue(this: LvalueRef<Self>, mut elem: i32) {
+        let this = this.as_pointer();
+        if (this.with(|__s| __s.back) == this.with(|__s| __s.capacity)) {
+            return;
+        }
+        elem!(
+            this.with(|__s| __s.elems.clone()),
+            field!(this, back).with_mut(|__v| __v.postfix_inc())
+        )
+        .write((elem as u32));
+    }
+    pub fn dequeue(this: LvalueRef<Self>) -> u32 {
+        let this = this.as_pointer();
+        if ({ Queue::empty(LvalueRef::bind(this.clone())) }) {
+            return (-1_i32 as u32);
+        }
+        return (elem!(
+            this.with(|__s| __s.elems.clone()),
+            field!(this, front).with_mut(|__v| __v.postfix_inc())
+        )
+        .read());
+    }
+    pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
+        return (this.with(|__s| __s.front) == this.with(|__s| __s.back));
+    }
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct GraphNode {
     #[offset(0)]
@@ -48,17 +60,9 @@ pub struct GraphNode {
     #[byte_size(8)]
     pub next: Ptr<GraphNode>,
 }
-#[derive(
-    Clone,
-    Record,
-    ByteRepr,
-    ZeroInitialization,
-    VaArg,
-    FnPtrArg,
-    TriviallyDefaultConstructible,
-    TriviallyCopyable,
-    Default,
-)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -67,7 +71,21 @@ pub struct Graph {
     #[byte_size(8)]
     pub adj: Ptr<Ptr<GraphNode>>,
 }
-pub fn BFS_0(graph: Ptr<Graph>, mut start_vertex: u32) -> Ptr<u32> {
+impl Graph {
+    pub fn push(this: LvalueRef<Self>, mut src: u32, mut dst: u32) {
+        let this = this.as_pointer();
+        elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
+            vertex: dst,
+            next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
+        }));
+        elem!(this.with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
+            vertex: src,
+            next: (elem!(this.with(|__s| __s.adj.clone()), dst).read()),
+        }));
+    }
+}
+pub fn BFS_0(graph: LvalueRef<Const<Graph>>, mut start_vertex: u32) -> Ptr<u32> {
+    let graph = graph.as_pointer();
     let Q: Value<Queue> = Rc::new(RefCell::new(Queue {
         elems: Ptr::alloc_array(
             (0..(graph.with(|__s| __s.V) as usize))
@@ -99,9 +117,10 @@ pub fn BFS_0(graph: Ptr<Graph>, mut start_vertex: u32) -> Ptr<u32> {
         }
     }
     elem!(visited, start_vertex).write(true);
-    ({ QueueImpl::enqueue(&Q.as_pointer(), (start_vertex as i32)) });
-    'loop_: while !({ QueueImpl::empty(&Q.as_pointer()) }) {
-        let mut current_vertex: i32 = (({ QueueImpl::dequeue(&Q.as_pointer()) }) as i32);
+    ({ Queue::enqueue(LvalueRef::bind(Q.as_pointer()), (start_vertex as i32)) });
+    'loop_: while !({ Queue::empty(LvalueRef::bind(Q.as_pointer())) }) {
+        let mut current_vertex: i32 =
+            (({ Queue::dequeue(LvalueRef::bind(Q.as_pointer())) }) as i32);
         {
             let mut head: Ptr<GraphNode> =
                 (elem!(graph.with(|__s| __s.adj.clone()), current_vertex).read());
@@ -110,7 +129,7 @@ pub fn BFS_0(graph: Ptr<Graph>, mut start_vertex: u32) -> Ptr<u32> {
                     let mut adj_vertex: i32 = (head.with(|__s| __s.vertex) as i32);
                     if !(elem!(visited, adj_vertex).read()) {
                         elem!(visited, adj_vertex).write(true);
-                        ({ QueueImpl::enqueue(&Q.as_pointer(), adj_vertex) });
+                        ({ Queue::enqueue(LvalueRef::bind(Q.as_pointer()), adj_vertex) });
                         elem!(pred, adj_vertex).write((current_vertex as u32));
                     }
                 }
@@ -163,8 +182,8 @@ fn main_0() -> i32 {
                                     'for_body: {
                                         if ((((c).wrapping_add(step)) as usize) < N) {
                                             ({
-                                                GraphImpl::push(
-                                                    &graph.as_pointer(),
+                                                Graph::push(
+                                                    LvalueRef::bind(graph.as_pointer()),
                                                     current,
                                                     ((((r as usize).wrapping_mul(N)).wrapping_add(
                                                         (((c).wrapping_add(step)) as usize),
@@ -183,8 +202,8 @@ fn main_0() -> i32 {
                                     'for_body: {
                                         if ((((r).wrapping_add(step)) as usize) < N) {
                                             ({
-                                                GraphImpl::push(
-                                                    &graph.as_pointer(),
+                                                Graph::push(
+                                                    LvalueRef::bind(graph.as_pointer()),
                                                     current,
                                                     ((((((r).wrapping_add(step)) as usize)
                                                         .wrapping_mul(N))
@@ -205,7 +224,7 @@ fn main_0() -> i32 {
             r.prefix_inc();
         }
     }
-    let mut pred: Ptr<u32> = ({ BFS_0(graph.as_pointer(), 0_u32) });
+    let mut pred: Ptr<u32> = ({ BFS_0(LvalueRef::bind(graph.as_pointer()), 0_u32) });
     {
         let mut i: u32 = 0_u32;
         'loop_: while ((i as usize) < V) {
@@ -232,50 +251,5 @@ fn main_0() -> i32 {
     { (*graph.borrow()).adj.clone() }.delete();
     pred.delete();
     return 0;
-}
-pub trait GraphImpl {
-    fn push(&self, src: u32, dst: u32);
-}
-impl GraphImpl for Ptr<Graph> {
-    fn push(&self, mut src: u32, mut dst: u32) {
-        elem!((*self).with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
-            vertex: dst,
-            next: (elem!((*self).with(|__s| __s.adj.clone()), src).read()),
-        }));
-        elem!((*self).with(|__s| __s.adj.clone()), dst).write(Ptr::alloc(GraphNode {
-            vertex: src,
-            next: (elem!((*self).with(|__s| __s.adj.clone()), dst).read()),
-        }));
-    }
-}
-pub trait QueueImpl {
-    fn enqueue(&self, elem: i32);
-    fn dequeue(&self) -> u32;
-    fn empty(&self) -> bool;
-}
-impl QueueImpl for Ptr<Queue> {
-    fn enqueue(&self, mut elem: i32) {
-        if ((*self).with(|__s| __s.back) == (*self).with(|__s| __s.capacity)) {
-            return;
-        }
-        elem!(
-            (*self).with(|__s| __s.elems.clone()),
-            field!((*self), back).with_mut(|__v| __v.postfix_inc())
-        )
-        .write((elem as u32));
-    }
-    fn dequeue(&self) -> u32 {
-        if ({ QueueImpl::empty(self) }) {
-            return (-1_i32 as u32);
-        }
-        return (elem!(
-            (*self).with(|__s| __s.elems.clone()),
-            field!((*self), front).with_mut(|__v| __v.postfix_inc())
-        )
-        .read());
-    }
-    fn empty(&self) -> bool {
-        return ((*self).with(|__s| __s.front) == (*self).with(|__s| __s.back));
-    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -1,7 +1,8 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
@@ -62,10 +63,8 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((i) < (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0))) {
                         'for_body: {
                             let mut p: *mut i32 = (*row).as_mut_ptr();
-                            (unsafe {
-                                smooth_1(p, (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0)))
-                            });
-                            out += (unsafe {
+                            smooth_1(p, (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0)));
+                            out += ({
                                 let _p: *const i32 = (p).cast_const();
                                 let _end: *const i32 = (p.offset(
                                     (*std::cell::LazyCell::force_mut(&mut *&raw mut N_0)) as isize,

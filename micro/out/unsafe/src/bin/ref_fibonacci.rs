@@ -1,19 +1,21 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn fib_0(n: *mut u64) {
+pub unsafe fn fib_0(n: LvalueRef<u64>) {
+    let n = (n.as_ptr() as *mut u64);
     if ((*n) == (0_u64)) || ((*n) == (1_u64)) {
         return;
     }
     let mut n_1: u64 = (*n).wrapping_sub(1_u64);
     let mut n_2: u64 = (*n).wrapping_sub(2_u64);
-    (unsafe { fib_0(&mut n_1) });
-    (unsafe { fib_0(&mut n_2) });
+    fib_0(LvalueRef::bind(&mut n_1));
+    fib_0(LvalueRef::bind(&mut n_2));
     (*n) = (n_1).wrapping_add(n_2);
 }
 pub fn main() {
@@ -24,7 +26,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: u64 = 45_u64;
-    (unsafe { fib_0(&mut n) });
+    fib_0(LvalueRef::bind(&mut n));
     write!((*libcc2rs::cout_unsafe()), "Fibonacci number: {:}\n", n,);
     return 0;
 }

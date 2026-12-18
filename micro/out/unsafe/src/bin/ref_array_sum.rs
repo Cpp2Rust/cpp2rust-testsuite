@@ -1,12 +1,14 @@
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
-use libcc2rs::*;
+use libcc2rs::unsafe_model::*;
 use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn initialize_0(array: *mut Option<Box<[i32]>>, mut N: i32) {
+pub unsafe fn initialize_0(array: LvalueRef<Option<Box<[i32]>>>, mut N: i32) {
+    let array = (array.as_ptr() as *mut Option<Box<[i32]>>);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -51,8 +53,11 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut array: Option<Box<[i32]>> =
                     Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-                (unsafe { initialize_0(&mut array, N) });
-                out += (unsafe { sum_1((&mut array as *mut Option<Box<[i32]>>), N) });
+                let _dtor_array = std::mem::DropGuard::new(&raw mut array, |__p| unsafe {
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+                });
+                initialize_0(LvalueRef::bind(&mut array), N);
+                out += sum_1((&mut array as *mut Option<Box<[i32]>>), N);
             }
             k.prefix_inc();
         }
