@@ -71,12 +71,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 400;
-    object!(a, (CxxVector<CxxVector<i32>>), |a| {
-        DefaultConstructible::default_constructor((a))
-    });
-    object!(b, (CxxVector<CxxVector<i32>>), |b| {
-        DefaultConstructible::default_constructor((b))
-    });
+    object!(a, (CxxVector<CxxVector<i32>>), |a| Constructor::construct(
+        (a),
+        ()
+    ));
+    object!(b, (CxxVector<CxxVector<i32>>), |b| Constructor::construct(
+        (b),
+        ()
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -87,7 +89,7 @@ unsafe fn main_0() -> i32 {
                         (&mut a).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((&raw mut __tmp_0), ((N as usize),))
+                            Constructor::construct((&raw mut __tmp_0), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -98,7 +100,7 @@ unsafe fn main_0() -> i32 {
                         (&mut b).bind_lvalue(),
                         (temporary!(
                             __tmp_1,
-                            Constructor::constructor((&raw mut __tmp_1), ((N as usize),))
+                            Constructor::construct((&raw mut __tmp_1), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -130,9 +132,10 @@ unsafe fn main_0() -> i32 {
         let mut r: i32 = 0;
         'loop_: while ((r) < (5)) {
             'for_body: {
-                object!(c, (CxxVector<CxxVector<i32>>), |c| {
-                    DefaultConstructible::default_constructor((c))
-                });
+                object!(c, (CxxVector<CxxVector<i32>>), |c| Constructor::construct(
+                    (c),
+                    ()
+                ));
                 {
                     let mut i: i32 = 0;
                     'loop_: while ((i) < (N)) {
@@ -143,10 +146,7 @@ unsafe fn main_0() -> i32 {
                                     (&mut c).bind_lvalue(),
                                     (temporary!(
                                         __tmp_2,
-                                        Constructor::constructor(
-                                            (&raw mut __tmp_2),
-                                            ((N as usize),)
-                                        )
+                                        Constructor::construct((&raw mut __tmp_2), ((N as usize),))
                                     ))
                                     .bind_rvalue(),
                                 )

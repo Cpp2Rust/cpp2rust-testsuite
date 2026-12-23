@@ -31,7 +31,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut N: i32 = 2000;
     object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
-        DefaultConstructible::default_constructor((grid.clone()))
+        Constructor::construct((grid.clone()), ())
     });
     {
         let mut i: i32 = 0;
@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                         (grid.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((__tmp_0.as_pointer()), ((N as usize),))
+                            Constructor::construct((__tmp_0.as_pointer()), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )

@@ -78,12 +78,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 400;
-    object!(a, (CxxVector<CxxVector<i32>>), |a| {
-        DefaultConstructible::default_constructor((a.clone()))
-    });
-    object!(b, (CxxVector<CxxVector<i32>>), |b| {
-        DefaultConstructible::default_constructor((b.clone()))
-    });
+    object!(a, (CxxVector<CxxVector<i32>>), |a| Constructor::construct(
+        (a.clone()),
+        ()
+    ));
+    object!(b, (CxxVector<CxxVector<i32>>), |b| Constructor::construct(
+        (b.clone()),
+        ()
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -94,7 +96,7 @@ fn main_0() -> i32 {
                         (a.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((__tmp_0.as_pointer()), ((N as usize),))
+                            Constructor::construct((__tmp_0.as_pointer()), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -105,7 +107,7 @@ fn main_0() -> i32 {
                         (b.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_1,
-                            Constructor::constructor((__tmp_1.as_pointer()), ((N as usize),))
+                            Constructor::construct((__tmp_1.as_pointer()), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -139,9 +141,10 @@ fn main_0() -> i32 {
         let mut r: i32 = 0;
         'loop_: while (r < 5) {
             'for_body: {
-                object!(c, (CxxVector<CxxVector<i32>>), |c| {
-                    DefaultConstructible::default_constructor((c.clone()))
-                });
+                object!(c, (CxxVector<CxxVector<i32>>), |c| Constructor::construct(
+                    (c.clone()),
+                    ()
+                ));
                 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {
@@ -152,7 +155,7 @@ fn main_0() -> i32 {
                                     (c.as_pointer()).bind_lvalue(),
                                     (temporary!(
                                         __tmp_2,
-                                        Constructor::constructor(
+                                        Constructor::construct(
                                             (__tmp_2.as_pointer()),
                                             ((N as usize),)
                                         )

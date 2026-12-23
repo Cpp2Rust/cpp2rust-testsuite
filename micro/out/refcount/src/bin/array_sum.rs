@@ -20,9 +20,7 @@ fn main_0() -> i32 {
                 let array: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
                     RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
                 ))));
-                let _dtor_array = std::mem::DropGuard::new(array.clone(), |__p| {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-                });
+                let _dtor_array = DestroyGuard::new(&array);
                 {
                     let mut i: i32 = 0;
                     'loop_: while (i < N) {

@@ -53,9 +53,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut array: Option<Box<[i32]>> =
                     Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-                let _dtor_array = std::mem::DropGuard::new(&raw mut array, |__p| unsafe {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                });
+                let _dtor_array = DestroyGuard::new(&raw mut array);
                 initialize_0(LvalueRef::bind(&mut array), N);
                 out += sum_1((&mut array as *mut Option<Box<[i32]>>), N);
             }

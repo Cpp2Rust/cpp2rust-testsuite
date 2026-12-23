@@ -125,8 +125,8 @@ pub const brunsli_JPEGReadError_INVALID_QUANT_TBL_PRECISION: brunsli_JPEGReadErr
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_JPEGQuantTable {
     pub values: [i32; 64],
     pub precision: i32,
@@ -144,8 +144,8 @@ impl brunsli_JPEGQuantTable {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_JPEGHuffmanCode {
     pub counts: [i32; 17],
     pub values: [i32; 257],
@@ -163,6 +163,7 @@ impl brunsli_JPEGHuffmanCode {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_JPEGComponentScanInfo {
     pub comp_idx: u8,
@@ -172,6 +173,7 @@ pub struct brunsli_JPEGComponentScanInfo {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
     pub block_idx: i32,
@@ -180,10 +182,9 @@ pub struct brunsli_JPEGScanInfo_ExtraZeroRunInfo {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_JPEGScanInfo {
     pub Ss: i32,
     pub Se: i32,
@@ -195,6 +196,28 @@ pub struct brunsli_JPEGScanInfo {
     pub extra_zero_runs: CxxVector<brunsli_JPEGScanInfo_ExtraZeroRunInfo>,
 }
 impl brunsli_JPEGScanInfo {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<brunsli_JPEGScanInfo>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_JPEGScanInfo);
+        (&raw mut (*this).Ss).write((*_a0).Ss);
+        (&raw mut (*this).Se).write((*_a0).Se);
+        (&raw mut (*this).Ah).write((*_a0).Ah);
+        (&raw mut (*this).Al).write((*_a0).Al);
+        (&raw mut (*this).num_components).write((*_a0).num_components);
+        for __i in 0..4 {
+            Constructor::construct(
+                &raw mut (*(&raw mut (*this).components))[__i],
+                ((&raw mut ((&mut (*_a0)).components)[__i]).bind_rvalue(),),
+            );
+        }
+        Constructor::construct(
+            (&raw mut (*this).reset_points),
+            ((&mut (*_a0).reset_points).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).extra_zero_runs),
+            ((&mut (*_a0).extra_zero_runs).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).Ss).write(0_i32);
         (&raw mut (*this).Se).write(0_i32);
@@ -204,17 +227,16 @@ impl brunsli_JPEGScanInfo {
         (&raw mut (*this).components).write(std::array::from_fn::<_, 4, _>(|_| {
             <brunsli_JPEGComponentScanInfo>::default()
         }));
-        DefaultConstructible::default_constructor((&raw mut (*this).reset_points));
-        DefaultConstructible::default_constructor((&raw mut (*this).extra_zero_runs));
+        Constructor::construct((&raw mut (*this).reset_points), ());
+        Constructor::construct((&raw mut (*this).extra_zero_runs), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_JPEGComponent {
     pub id: i32,
     pub h_samp_factor: i32,
@@ -234,16 +256,29 @@ impl brunsli_JPEGComponent {
         (&raw mut (*this).width_in_blocks).write(0_u32);
         (&raw mut (*this).height_in_blocks).write(0_u32);
         (&raw mut (*this).num_blocks).write(0_u32);
-        DefaultConstructible::default_constructor((&raw mut (*this).coeffs));
+        Constructor::construct((&raw mut (*this).coeffs), ());
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<brunsli_JPEGComponent>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_JPEGComponent);
+        (&raw mut (*this).id).write((*_a0).id);
+        (&raw mut (*this).h_samp_factor).write((*_a0).h_samp_factor);
+        (&raw mut (*this).v_samp_factor).write((*_a0).v_samp_factor);
+        (&raw mut (*this).quant_idx).write((*_a0).quant_idx);
+        (&raw mut (*this).width_in_blocks).write((*_a0).width_in_blocks);
+        (&raw mut (*this).height_in_blocks).write((*_a0).height_in_blocks);
+        (&raw mut (*this).num_blocks).write((*_a0).num_blocks);
+        Constructor::construct(
+            (&raw mut (*this).coeffs),
+            ((&mut (*_a0).coeffs).bind_rvalue(),),
+        );
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_JPEGData {
     pub width: i32,
     pub height: i32,
@@ -278,20 +313,75 @@ impl brunsli_JPEGData {
         (&raw mut (*this).MCU_rows).write(0);
         (&raw mut (*this).MCU_cols).write(0);
         (&raw mut (*this).restart_interval).write(0);
-        DefaultConstructible::default_constructor((&raw mut (*this).app_data));
-        DefaultConstructible::default_constructor((&raw mut (*this).com_data));
-        DefaultConstructible::default_constructor((&raw mut (*this).quant));
-        DefaultConstructible::default_constructor((&raw mut (*this).huffman_code));
-        DefaultConstructible::default_constructor((&raw mut (*this).components));
-        DefaultConstructible::default_constructor((&raw mut (*this).scan_info));
-        DefaultConstructible::default_constructor((&raw mut (*this).marker_order));
-        DefaultConstructible::default_constructor((&raw mut (*this).inter_marker_data));
-        DefaultConstructible::default_constructor((&raw mut (*this).tail_data));
+        Constructor::construct((&raw mut (*this).app_data), ());
+        Constructor::construct((&raw mut (*this).com_data), ());
+        Constructor::construct((&raw mut (*this).quant), ());
+        Constructor::construct((&raw mut (*this).huffman_code), ());
+        Constructor::construct((&raw mut (*this).components), ());
+        Constructor::construct((&raw mut (*this).scan_info), ());
+        Constructor::construct((&raw mut (*this).marker_order), ());
+        Constructor::construct((&raw mut (*this).inter_marker_data), ());
+        Constructor::construct((&raw mut (*this).tail_data), ());
         (&raw mut (*this).original_jpg).write(std::ptr::null());
         (&raw mut (*this).original_jpg_size).write(0_usize);
         (&raw mut (*this).error).write(brunsli_JPEGReadError_OK);
         (&raw mut (*this).has_zero_padding_bit).write(false);
-        DefaultConstructible::default_constructor((&raw mut (*this).padding_bits));
+        Constructor::construct((&raw mut (*this).padding_bits), ());
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<brunsli_JPEGData>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_JPEGData);
+        (&raw mut (*this).width).write((*_a0).width);
+        (&raw mut (*this).height).write((*_a0).height);
+        (&raw mut (*this).version).write((*_a0).version);
+        (&raw mut (*this).max_h_samp_factor).write((*_a0).max_h_samp_factor);
+        (&raw mut (*this).max_v_samp_factor).write((*_a0).max_v_samp_factor);
+        (&raw mut (*this).MCU_rows).write((*_a0).MCU_rows);
+        (&raw mut (*this).MCU_cols).write((*_a0).MCU_cols);
+        (&raw mut (*this).restart_interval).write((*_a0).restart_interval);
+        Constructor::construct(
+            (&raw mut (*this).app_data),
+            ((&mut (*_a0).app_data).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).com_data),
+            ((&mut (*_a0).com_data).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).quant),
+            ((&mut (*_a0).quant).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).huffman_code),
+            ((&mut (*_a0).huffman_code).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).components),
+            ((&mut (*_a0).components).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).scan_info),
+            ((&mut (*_a0).scan_info).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).marker_order),
+            ((&mut (*_a0).marker_order).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).inter_marker_data),
+            ((&mut (*_a0).inter_marker_data).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).tail_data),
+            ((&mut (*_a0).tail_data).bind_rvalue(),),
+        );
+        (&raw mut (*this).original_jpg).write((*_a0).original_jpg);
+        (&raw mut (*this).original_jpg_size).write((*_a0).original_jpg_size);
+        (&raw mut (*this).error).write((*_a0).error);
+        (&raw mut (*this).has_zero_padding_bit).write((*_a0).has_zero_padding_bit);
+        Constructor::construct(
+            (&raw mut (*this).padding_bits),
+            ((&mut (*_a0).padding_bits).bind_rvalue(),),
+        );
     }
 }
 pub unsafe fn JPEGDataIs420_15(jpg: LvalueRef<Const<brunsli_JPEGData>>) -> bool {
@@ -1018,6 +1108,96 @@ pub static mut AppData_0xe2_63: std::cell::LazyCell<[u8; 3161]> =
             255_u8,
         ]
     });
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGComponentScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGComponentScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for brunsli_JPEGComponentScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGScanInfo_ExtraZeroRunInfo {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGQuantTable {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGHuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGComponent {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_JPEGScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGScanInfo_ExtraZeroRunInfo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGQuantTable {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGHuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGComponent {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        brunsli_JPEGComponent::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_JPEGScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        brunsli_JPEGScanInfo::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
 pub unsafe fn BrunsliUnalignedRead16_66(mut p: *const ::libc::c_void) -> u16 {
     let mut t: u16 = 0_u16;
     {
@@ -1071,35 +1251,22 @@ pub unsafe fn BrunsliUnalignedWrite64_70(mut p: *mut ::libc::c_void, mut v: u64)
 }
 pub unsafe fn Append_71(mut dst: *mut CxxVector<u8>, mut begin: *const u8, mut end: *const u8) {
     {
-        temporary!(__tmp_6: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: *const u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_7: *const u8 = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: *const u8 = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<u8> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::insert_iterators(
-                (dst).bind_lvalue(),
-                (temporary!(
-                    __tmp_5,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_5),
-                        (temporary!(
-                            __tmp_6,
-                            (&raw mut __tmp_6).write(CxxVector::end((dst).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const()
-                    )
-                ))
-                .bind_parameter_object(),
-                (temporary!(__tmp_7 = begin)).bind_parameter_object(),
-                (temporary!(__tmp_8 = end)).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                    __return.write((*__arg0));
-                },
-            ));
-        }
+        CxxVector::insert_iterators(
+            (dst).bind_lvalue(),
+            (temporary!(
+                __tmp_5,
+                Constructor::construct(
+                    (&raw mut __tmp_5),
+                    ((&mut (CxxVector::end((dst).bind_lvalue()))).bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (temporary!(__tmp_6 = begin)).bind_parameter_object(),
+            (temporary!(__tmp_7 = end)).bind_parameter_object(),
+        )
     };
 }
 pub unsafe fn Append_72(mut dst: *mut CxxVector<u8>, mut begin: *const u8, mut length: usize) {
@@ -1176,10 +1343,9 @@ pub static mut kInitProbCount_81: std::cell::LazyCell<u8> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 pub struct brunsli_Prob {
     prob8: u8,
     total: u8,
@@ -1608,10 +1774,9 @@ pub unsafe fn IsEmptyBlockContext_106(mut prev: *const i32, mut x: i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_ComponentStateDC {
     pub width: i32,
     pub is_zero_prob: brunsli_Prob,
@@ -1626,18 +1791,18 @@ impl brunsli_ComponentStateDC {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).width).write(0);
         (&raw mut (*this).is_zero_prob).write(<brunsli_Prob>::default());
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*this).is_empty_block_prob),
             (
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumIsEmptyBlockContexts_105))
                     as usize),
             ),
         );
-        Constructor::constructor((&raw mut (*this).sign_prob), ((9_usize),));
-        Constructor::constructor((&raw mut (*this).first_extra_bit_prob), ((10_usize),));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_is_nonempty));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_abs_coeff));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_sign));
+        Constructor::construct((&raw mut (*this).sign_prob), ((9_usize),));
+        Constructor::construct((&raw mut (*this).first_extra_bit_prob), ((10_usize),));
+        Constructor::construct((&raw mut (*this).prev_is_nonempty), ());
+        Constructor::construct((&raw mut (*this).prev_abs_coeff), ());
+        Constructor::construct((&raw mut (*this).prev_sign), ());
         brunsli_ComponentStateDC::InitAll(LvalueRef::bind(this));
     }
     pub unsafe fn SetWidth(this: LvalueRef<Self>, mut w: i32) {
@@ -1657,14 +1822,42 @@ impl brunsli_ComponentStateDC {
             (((w) + (1)) as usize),
         );
     }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<brunsli_ComponentStateDC>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_ComponentStateDC);
+        (&raw mut (*this).width).write((*_a0).width);
+        (&raw mut (*this).is_zero_prob).write((*_a0).is_zero_prob.clone());
+        Constructor::construct(
+            (&raw mut (*this).is_empty_block_prob),
+            ((&mut (*_a0).is_empty_block_prob).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).sign_prob),
+            ((&mut (*_a0).sign_prob).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).first_extra_bit_prob),
+            ((&mut (*_a0).first_extra_bit_prob).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_is_nonempty),
+            ((&mut (*_a0).prev_is_nonempty).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_abs_coeff),
+            ((&mut (*_a0).prev_abs_coeff).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_sign),
+            ((&mut (*_a0).prev_sign).bind_rvalue(),),
+        );
+    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_ComponentState {
     pub width: i32,
     pub context_offset: i32,
@@ -1687,7 +1880,7 @@ impl brunsli_ComponentState {
         (&raw mut (*this).order).write([0_u32; 64]);
         (&raw mut (*this).mult_row).write([0_i32; 64]);
         (&raw mut (*this).mult_col).write([0_i32; 64]);
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*this).is_zero_prob),
             (
                 ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kNumNonzeroBuckets_90)) as i32)
@@ -1695,7 +1888,7 @@ impl brunsli_ComponentState {
                     as usize),
             ),
         );
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*this).sign_prob),
             ((((((2_usize).wrapping_mul(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut kMaxAverageContext_82)),
@@ -1708,17 +1901,17 @@ impl brunsli_ComponentState {
         (&raw mut (*this).num_nonzero_prob).write(std::array::from_fn::<_, 2016, _>(|_| {
             <brunsli_Prob>::default()
         }));
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*this).first_extra_bit_prob),
             (
                 (((10) * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)))
                     as usize),
             ),
         );
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_is_nonempty));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_num_nonzeros));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_abs_coeff));
-        DefaultConstructible::default_constructor((&raw mut (*this).prev_sign));
+        Constructor::construct((&raw mut (*this).prev_is_nonempty), ());
+        Constructor::construct((&raw mut (*this).prev_num_nonzeros), ());
+        Constructor::construct((&raw mut (*this).prev_abs_coeff), ());
+        Constructor::construct((&raw mut (*this).prev_sign), ());
         brunsli_ComponentState::InitAll(LvalueRef::bind(this));
     }
     pub unsafe fn SetWidth(this: LvalueRef<Self>, mut w: i32) {
@@ -1773,6 +1966,51 @@ impl brunsli_ComponentState {
                     .wrapping_mul((::std::mem::size_of::<brunsli_Prob>() as u64))
                     as u64),
             ) as usize);
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<brunsli_ComponentState>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_ComponentState);
+        (&raw mut (*this).width).write((*_a0).width);
+        (&raw mut (*this).context_offset).write((*_a0).context_offset);
+        (&raw mut (*this).order).write(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0).order[(__i)]
+        }));
+        (&raw mut (*this).mult_row).write(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0).mult_row[(__i)]
+        }));
+        (&raw mut (*this).mult_col).write(std::array::from_fn::<_, 64, _>(|__i: usize| {
+            (*_a0).mult_col[(__i)]
+        }));
+        Constructor::construct(
+            (&raw mut (*this).is_zero_prob),
+            ((&mut (*_a0).is_zero_prob).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).sign_prob),
+            ((&mut (*_a0).sign_prob).bind_rvalue(),),
+        );
+        (&raw mut (*this).num_nonzero_prob).write(std::array::from_fn::<_, 2016, _>(
+            |__i: usize| (*_a0).num_nonzero_prob[(__i)].clone(),
+        ));
+        Constructor::construct(
+            (&raw mut (*this).first_extra_bit_prob),
+            ((&mut (*_a0).first_extra_bit_prob).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_is_nonempty),
+            ((&mut (*_a0).prev_is_nonempty).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_num_nonzeros),
+            ((&mut (*_a0).prev_num_nonzeros).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_abs_coeff),
+            ((&mut (*_a0).prev_abs_coeff).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).prev_sign),
+            ((&mut (*_a0).prev_sign).bind_rvalue(),),
+        );
     }
 }
 pub static mut kSqrt2_107: std::cell::LazyCell<f64> =
@@ -2341,39 +2579,51 @@ impl brunsli_ComponentState {
         }
     }
 }
+impl Constructor<()> for brunsli_Prob {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_Prob {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_Prob {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args).clone());
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_PermutationCoder {
     values_: CxxVector<u8>,
 }
 impl brunsli_PermutationCoder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).values_));
+        Constructor::construct((&raw mut (*this).values_), ());
     }
     pub unsafe fn Init(this: LvalueRef<Self>, values: ParameterObject<CxxVector<u8>>) {
         let values = (values.as_ptr() as *mut CxxVector<u8>);
         let this = (this.as_ptr() as *mut brunsli_PermutationCoder);
-        &mut *MoveAssignable::move_assign(
-            (&mut (*this).values_).bind_lvalue(),
-            (values).bind_rvalue(),
-        )
-        .as_ptr();
+        MoveAssignable::move_assign((&mut (*this).values_).bind_lvalue(), (values).bind_rvalue())
+            .as_ptr();
     }
     pub unsafe fn Clear(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut brunsli_PermutationCoder);
         {
             temporary!(__tmp_0: CxxVector<u8> = ZeroInitialization::zero_init());
             Swappable::swap(
-                (temporary!(
-                    __tmp_0,
-                    DefaultConstructible::default_constructor((&raw mut __tmp_0))
-                ))
-                .bind_lvalue(),
+                (temporary!(__tmp_0, Constructor::construct((&raw mut __tmp_0), ()))).bind_lvalue(),
                 (&mut (*this).values_).bind_lvalue(),
             )
         };
@@ -2398,37 +2648,28 @@ impl brunsli_PermutationCoder {
         }
         (*value) = (*CxxVector::element((&mut (*this).values_).bind_lvalue(), (code)));
         {
-            temporary!(__tmp_3: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
             temporary!(__tmp_2: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
             temporary!(__tmp_1: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
-            {
-                let mut __v: RandomAccessIterator<u8> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::erase(
-                    (&mut (*this).values_).bind_lvalue(),
-                    (temporary!(
-                        __tmp_1,
-                        CopyConstructible::copy_constructor(
-                            (&raw mut __tmp_1),
-                            (temporary!(
-                                __tmp_2,
-                                Addition::addition(
-                                    (&raw mut __tmp_2),
-                                    (temporary!(
-                                        __tmp_3,
-                                        (&raw mut __tmp_3).write(CxxVector::begin(
-                                            (&mut (*this).values_).bind_lvalue()
-                                        ))
-                                    ))
+            CxxVector::erase(
+                (&mut (*this).values_).bind_lvalue(),
+                (temporary!(
+                    __tmp_1,
+                    Constructor::construct(
+                        (&raw mut __tmp_1),
+                        ((temporary!(
+                            __tmp_2,
+                            Addition::addition(
+                                (&raw mut __tmp_2),
+                                (&mut (CxxVector::begin((&mut (*this).values_).bind_lvalue())))
                                     .bind_lvalue_const(),
-                                    (&(code as isize)).bind_lvalue_const()
-                                )
-                            ))
-                            .bind_lvalue_const()
-                        )
-                    ))
-                    .bind_parameter_object(),
-                ));
-            }
+                                (&(code as isize)).bind_lvalue_const()
+                            )
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+            )
         };
         return true;
     }
@@ -2440,62 +2681,47 @@ impl brunsli_PermutationCoder {
     ) -> bool {
         let this = (this.as_ptr() as *mut brunsli_PermutationCoder);
         object!(it, (RandomAccessIterator<u8>), |it| {
+            temporary!(__tmp_3: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
             temporary!(__tmp_4: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
-            temporary!(__tmp_5: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
             {
-                let __it = (temporary!(
-                    __tmp_4,
-                    (&raw mut __tmp_4)
-                        .write(CxxVector::begin((&mut (*this).values_).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
-                let __last = (temporary!(
-                    __tmp_5,
-                    (&raw mut __tmp_5).write(CxxVector::end((&mut (*this).values_).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __it =
+                    (temporary!(__tmp_3 = CxxVector::begin((&mut (*this).values_).bind_lvalue())))
+                        .bind_parameter_object()
+                        .as_ptr();
+                let __last =
+                    (temporary!(__tmp_4 = CxxVector::end((&mut (*this).values_).bind_lvalue())))
+                        .bind_parameter_object()
+                        .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.bind_lvalue_const()),
                     (&(value)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it), __it.bind_rvalue());
+                Constructor::construct((it), (__it.bind_rvalue(),));
             }
         });
-        if {
-            temporary!(__tmp_6: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
-            Cpp17EqualityComparable::is_equal(
-                (&mut it).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_6,
-                    (&raw mut __tmp_6).write(CxxVector::end((&mut (*this).values_).bind_lvalue()))
-                ))
-                .bind_lvalue_const(),
-            )
-        } {
+        if Cpp17EqualityComparable::is_equal(
+            (&mut it).bind_lvalue_const(),
+            (&mut (CxxVector::end((&mut (*this).values_).bind_lvalue()))).bind_lvalue_const(),
+        ) {
             return false;
         }
         {
-            temporary!(__tmp_8: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
+            temporary!(__tmp_6: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
             (*code) = ((match ((temporary!(
-                __tmp_8,
-                (&raw mut __tmp_8).write(CxxVector::begin((&mut (*this).values_).bind_lvalue()))
+                __tmp_6 = CxxVector::begin((&mut (*this).values_).bind_lvalue())
             ) as *const RandomAccessIterator<u8>),)
             {
-                (__tmp_7,) => {
+                (__tmp_5,) => {
                     let mut __r: isize = 0;
                     Subtraction::subtraction(
                         &raw mut __r,
                         (&mut it).bind_lvalue_const(),
-                        (__tmp_7).bind_lvalue_const(),
+                        (__tmp_5).bind_lvalue_const(),
                     );
                     __r
                 }
@@ -2503,27 +2729,28 @@ impl brunsli_PermutationCoder {
         };
         (*nbits) = brunsli_PermutationCoder::num_bits(LvalueRef::bind((this).cast_const()));
         {
-            temporary!(__tmp_9: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
-            {
-                let mut __v: RandomAccessIterator<u8> = ZeroInitialization::zero_init();
-                (&raw mut __v).write(CxxVector::erase(
-                    (&mut (*this).values_).bind_lvalue(),
-                    (temporary!(
-                        __tmp_9,
-                        CopyConstructible::copy_constructor(
-                            (&raw mut __tmp_9),
-                            (&mut it).bind_lvalue_const()
-                        )
-                    ))
-                    .bind_parameter_object(),
-                ));
-            }
+            temporary!(__tmp_7: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
+            CxxVector::erase(
+                (&mut (*this).values_).bind_lvalue(),
+                (temporary!(
+                    __tmp_7,
+                    Constructor::construct((&raw mut __tmp_7), ((&mut it).bind_lvalue_const(),))
+                ))
+                .bind_parameter_object(),
+            )
         };
         return true;
     }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<brunsli_PermutationCoder>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_PermutationCoder);
+        Constructor::construct(
+            (&raw mut (*this).values_),
+            ((&mut (*_a0).values_).bind_rvalue(),),
+        );
+    }
 }
 pub unsafe fn ComputeLehmerCode_112(mut sigma: *const u32, len: usize, mut code: *mut u32) {
-    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::construct(
         (items),
         ((len),)
     ));
@@ -2541,46 +2768,33 @@ pub unsafe fn ComputeLehmerCode_112(mut sigma: *const u32, len: usize, mut code:
         'loop_: while ((i) < (len)) {
             'for_body: {
                 object!(it, (RandomAccessIterator<u32>), |it| {
-                    temporary!(__tmp_10: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_11: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_8: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_9: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     {
-                        let __it = (temporary!(
-                            __tmp_10,
-                            (&raw mut __tmp_10).write(CxxVector::begin((&mut items).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_11,
-                            (&raw mut __tmp_11).write(CxxVector::end((&mut items).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
+                        let __it =
+                            (temporary!(__tmp_8 = CxxVector::begin((&mut items).bind_lvalue())))
+                                .bind_parameter_object()
+                                .as_ptr();
+                        let __last =
+                            (temporary!(__tmp_9 = CxxVector::end((&mut items).bind_lvalue())))
+                                .bind_parameter_object()
+                                .as_ptr();
                         while NotEqualComparable::is_not_equal(
                             __it.bind_lvalue_const(),
                             __last.bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
+                            Indirection::indirection(__it.bind_lvalue_const()),
                             (&(*sigma.offset((i) as isize))).bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.bind_lvalue());
                         }
-                        MoveConstructible::move_constructor((it), __it.bind_rvalue());
+                        Constructor::construct((it), (__it.bind_rvalue(),));
                     }
                 });
-                if {
-                    temporary!(__tmp_12: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    !(NotEqualComparable::is_not_equal(
-                        (&mut it).bind_lvalue_const(),
-                        (temporary!(
-                            __tmp_12,
-                            (&raw mut __tmp_12).write(CxxVector::end((&mut items).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),
-                    ))
-                } {
+                if !(NotEqualComparable::is_not_equal(
+                    (&mut it).bind_lvalue_const(),
+                    (&mut (CxxVector::end((&mut items).bind_lvalue()))).bind_lvalue_const(),
+                )) {
                     BrunsliDumpAndAbort_79(
                         c"lehmer_code.cc".as_ptr(),
                         21,
@@ -2589,40 +2803,36 @@ pub unsafe fn ComputeLehmerCode_112(mut sigma: *const u32, len: usize, mut code:
                     'loop_: while true {}
                 };
                 {
-                    temporary!(__tmp_14: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_11: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     (*code.offset((i) as isize)) = ((match ((temporary!(
-                        __tmp_14,
-                        (&raw mut __tmp_14).write(CxxVector::begin((&mut items).bind_lvalue()))
+                        __tmp_11 = CxxVector::begin((&mut items).bind_lvalue())
                     )
                         as *const RandomAccessIterator<u32>),)
                     {
-                        (__tmp_13,) => {
+                        (__tmp_10,) => {
                             let mut __r: isize = 0;
                             Subtraction::subtraction(
                                 &raw mut __r,
                                 (&mut it).bind_lvalue_const(),
-                                (__tmp_13).bind_lvalue_const(),
+                                (__tmp_10).bind_lvalue_const(),
                             );
                             __r
                         }
                     }) as u32)
                 };
                 {
-                    temporary!(__tmp_15: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    {
-                        let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
-                        (&raw mut __v).write(CxxVector::erase(
-                            (&mut items).bind_lvalue(),
-                            (temporary!(
-                                __tmp_15,
-                                CopyConstructible::copy_constructor(
-                                    (&raw mut __tmp_15),
-                                    (&mut it).bind_lvalue_const()
-                                )
-                            ))
-                            .bind_parameter_object(),
-                        ));
-                    }
+                    temporary!(__tmp_12: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    CxxVector::erase(
+                        (&mut items).bind_lvalue(),
+                        (temporary!(
+                            __tmp_12,
+                            Constructor::construct(
+                                (&raw mut __tmp_12),
+                                ((&mut it).bind_lvalue_const(),)
+                            )
+                        ))
+                        .bind_parameter_object(),
+                    )
                 };
             }
             i.prefix_inc();
@@ -2634,7 +2844,7 @@ pub unsafe fn DecodeLehmerCode_113(
     mut len: usize,
     mut sigma: *mut u32,
 ) -> bool {
-    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::construct(
         (items),
         ((len),)
     ));
@@ -2658,37 +2868,28 @@ pub unsafe fn DecodeLehmerCode_113(
                 let value: u32 =
                     (*CxxVector::element((&mut items).bind_lvalue(), (index as usize)));
                 {
-                    temporary!(__tmp_18: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_17: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    temporary!(__tmp_16: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    {
-                        let mut __v: RandomAccessIterator<u32> = ZeroInitialization::zero_init();
-                        (&raw mut __v).write(CxxVector::erase(
-                            (&mut items).bind_lvalue(),
-                            (temporary!(
-                                __tmp_16,
-                                CopyConstructible::copy_constructor(
-                                    (&raw mut __tmp_16),
-                                    (temporary!(
-                                        __tmp_17,
-                                        Addition::addition(
-                                            (&raw mut __tmp_17),
-                                            (temporary!(
-                                                __tmp_18,
-                                                (&raw mut __tmp_18).write(CxxVector::begin(
-                                                    (&mut items).bind_lvalue()
-                                                ))
-                                            ))
+                    temporary!(__tmp_14: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    temporary!(__tmp_13: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+                    CxxVector::erase(
+                        (&mut items).bind_lvalue(),
+                        (temporary!(
+                            __tmp_13,
+                            Constructor::construct(
+                                (&raw mut __tmp_13),
+                                ((temporary!(
+                                    __tmp_14,
+                                    Addition::addition(
+                                        (&raw mut __tmp_14),
+                                        (&mut (CxxVector::begin((&mut items).bind_lvalue())))
                                             .bind_lvalue_const(),
-                                            (&(index as isize)).bind_lvalue_const()
-                                        )
-                                    ))
-                                    .bind_lvalue_const()
-                                )
-                            ))
-                            .bind_parameter_object(),
-                        ));
-                    }
+                                        (&(index as isize)).bind_lvalue_const()
+                                    )
+                                ))
+                                .bind_lvalue_const(),)
+                            )
+                        ))
+                        .bind_parameter_object(),
+                    )
                 };
                 (*sigma.offset((i) as isize)) = value;
             }
@@ -2865,8 +3066,8 @@ pub static mut kBitMask_120: std::cell::LazyCell<[i32; 17]> = std::cell::LazyCel
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, *const u8 , usize , bool )]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_WordSource {
     pub data_: *const u8,
     pub len_: usize,
@@ -2916,8 +3117,8 @@ impl brunsli_WordSource {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_BitSource {
     pub val_: u32,
     pub bit_pos_: i32,
@@ -2979,6 +3180,7 @@ impl Default for brunsli_BitSource {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_ANSSymbolInfo {
     pub offset_: u16,
@@ -2988,8 +3190,8 @@ pub struct brunsli_ANSSymbolInfo {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_ANSDecodingData {
     pub map_: [brunsli_ANSSymbolInfo; 1024],
 }
@@ -3010,8 +3212,8 @@ impl Default for brunsli_ANSDecodingData {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_ANSDecoder {
     state_: u32,
 }
@@ -3097,6 +3299,7 @@ impl brunsli_ANSDecodingData {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_BrunsliBitReader {
     pub next_: *const u8,
@@ -3244,8 +3447,6 @@ pub unsafe fn BrunsliBitReaderCanRead_134(
         ((((n_bits).wrapping_sub(((*br).num_bits_ as usize))).wrapping_add(7_usize)) >> (3));
     return (((*br).next_.offset((num_extra_bytes) as isize)) <= ((*br).end_));
 }
-impl brunsli_JPEGScanInfo {}
-impl brunsli_JPEGComponent {}
 pub type brunsli_BrunsliStatus = u32;
 pub const brunsli_BrunsliStatus_BRUNSLI_OK: brunsli_BrunsliStatus = 0;
 pub const brunsli_BrunsliStatus_BRUNSLI_NON_REPRESENTABLE: brunsli_BrunsliStatus = 1;
@@ -3261,8 +3462,7 @@ pub const brunsli_BrunsliDecoder_Status_NEEDS_MORE_OUTPUT: brunsli_BrunsliDecode
 pub const brunsli_BrunsliDecoder_Status_ERROR: brunsli_BrunsliDecoder_Status = 2;
 pub const brunsli_BrunsliDecoder_Status_DONE: brunsli_BrunsliDecoder_Status = 3;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord)]
 pub struct brunsli_BrunsliDecoder {
     jpg_: Option<Box<brunsli_JPEGData>>,
     state_: Option<Box<brunsli_internal_dec_State>>,
@@ -3303,13 +3503,11 @@ impl brunsli_BrunsliDecoder {
         };
     }
 }
-impl brunsli_ComponentStateDC {}
-impl brunsli_ComponentState {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_BinaryArithmeticDecoder {
     low_: u32,
     high_: u32,
@@ -3369,6 +3567,7 @@ impl Default for brunsli_BinaryArithmeticDecoder {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_HuffmanCode {
     pub bits: u8,
@@ -3377,7 +3576,8 @@ pub struct brunsli_HuffmanCode {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_JPEGOutput {
     cb: Option<unsafe fn(*mut ::libc::c_void, *const u8, usize) -> usize>,
     data: *mut ::libc::c_void,
@@ -3406,6 +3606,7 @@ impl brunsli_JPEGOutput {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_internal_dec_ComponentMeta {
     pub context_offset: usize,
@@ -3457,10 +3658,8 @@ impl brunsli_internal_dec_State {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_Arena_brunsli_HuffmanCode_ {
     pub capacity: usize,
     pub storage: Option<Box<[brunsli_HuffmanCode]>>,
@@ -3484,6 +3683,14 @@ impl brunsli_Arena_brunsli_HuffmanCode_ {
         (*this).capacity = 0_usize;
         ((*this).storage) = None;
     }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_Arena_brunsli_HuffmanCode_>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_Arena_brunsli_HuffmanCode_);
+        (&raw mut (*this).capacity).write((*_a0).capacity);
+        (&raw mut (*this).storage).write(((*_a0).storage).take());
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).capacity).write(0_usize);
         (&raw mut (*this).storage).write(None);
@@ -3492,26 +3699,29 @@ impl brunsli_Arena_brunsli_HuffmanCode_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_HuffmanDecodingData {
     pub table_: CxxVector<brunsli_HuffmanCode>,
 }
 impl brunsli_HuffmanDecodingData {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<brunsli_HuffmanDecodingData>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_HuffmanDecodingData);
+        Constructor::construct(
+            (&raw mut (*this).table_),
+            ((&mut (*_a0).table_).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).table_));
+        Constructor::construct((&raw mut (*this).table_), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_2, *const u8 , usize )]
-#[constructor(constructor_3, usize)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_OutputChunk {
     pub next: *const u8,
     pub len: usize,
@@ -3531,7 +3741,7 @@ impl brunsli_internal_dec_OutputChunk {
             let mut __tmp_2 = {
                 {
                     let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-                    Constructor::constructor((__p), ((size),));
+                    Constructor::construct((__p), ((size),));
                     __p
                 }
             };
@@ -3561,7 +3771,7 @@ impl brunsli_internal_dec_OutputChunk {
             let mut __tmp_3 = {
                 {
                     let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__p),
                         ((&mut ((*bytes).clone())).bind_parameter_object(),),
                     );
@@ -3585,15 +3795,17 @@ impl brunsli_internal_dec_OutputChunk {
         .cast_const();
         (*this).len = CxxInitializerList::size((bytes).bind_lvalue_const());
     }
-}
-impl Constructor<()> for brunsli_internal_dec_OutputChunk {
-    unsafe fn constructor(this: *mut Self, _: ()) {
-        brunsli_internal_dec_OutputChunk::constructor_3(this, 0_usize);
+    pub unsafe fn constructor_7(this: *mut Self, _a0: RvalueRef<brunsli_internal_dec_OutputChunk>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_OutputChunk);
+        (&raw mut (*this).next).write((*_a0).next);
+        (&raw mut (*this).len).write((*_a0).len);
+        (&raw mut (*this).buffer).write(((*_a0).buffer).take());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_HuffmanCodeTable {
     pub depth: [i32; 256],
@@ -3602,10 +3814,8 @@ pub struct brunsli_HuffmanCodeTable {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_BitWriter {
     pub healthy: bool,
     pub output: *mut Vec<brunsli_internal_dec_OutputChunk>,
@@ -3616,6 +3826,19 @@ pub struct brunsli_internal_dec_BitWriter {
     pub put_bits: i32,
 }
 impl brunsli_internal_dec_BitWriter {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<brunsli_internal_dec_BitWriter>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_BitWriter);
+        (&raw mut (*this).healthy).write((*_a0).healthy);
+        (&raw mut (*this).output).write((*_a0).output);
+        brunsli_internal_dec_OutputChunk::constructor_7(
+            &raw mut (*this).chunk,
+            RvalueRef::bind(&mut (*_a0).chunk),
+        );
+        (&raw mut (*this).data).write((*_a0).data);
+        (&raw mut (*this).pos).write((*_a0).pos);
+        (&raw mut (*this).put_buffer).write((*_a0).put_buffer);
+        (&raw mut (*this).put_bits).write((*_a0).put_bits);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).healthy).write(false);
         (&raw mut (*this).output).write(std::ptr::null_mut());
@@ -3629,10 +3852,9 @@ impl brunsli_internal_dec_BitWriter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_DCTCodingState {
     pub eob_run_: i32,
     pub cur_ac_huff_: *const brunsli_HuffmanCodeTable,
@@ -3640,10 +3862,23 @@ pub struct brunsli_internal_dec_DCTCodingState {
     pub refinement_bits_count_: usize,
 }
 impl brunsli_internal_dec_DCTCodingState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_DCTCodingState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_DCTCodingState);
+        (&raw mut (*this).eob_run_).write((*_a0).eob_run_);
+        (&raw mut (*this).cur_ac_huff_).write((*_a0).cur_ac_huff_);
+        Constructor::construct(
+            (&raw mut (*this).refinement_bits_),
+            ((&mut (*_a0).refinement_bits_).bind_rvalue(),),
+        );
+        (&raw mut (*this).refinement_bits_count_).write((*_a0).refinement_bits_count_);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).eob_run_).write(0_i32);
         (&raw mut (*this).cur_ac_huff_).write(std::ptr::null());
-        DefaultConstructible::default_constructor((&raw mut (*this).refinement_bits_));
+        Constructor::construct((&raw mut (*this).refinement_bits_), ());
         (&raw mut (*this).refinement_bits_count_).write(0_usize);
     }
 }
@@ -3655,10 +3890,8 @@ pub const brunsli_internal_dec_EncodeScanState_Stage_BODY:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_EncodeScanState {
     pub stage: brunsli_internal_dec_EncodeScanState_Stage,
     pub mcu_y: i32,
@@ -3674,6 +3907,32 @@ pub struct brunsli_internal_dec_EncodeScanState {
     pub next_reset_point: i32,
 }
 impl brunsli_internal_dec_EncodeScanState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_EncodeScanState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_EncodeScanState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        (&raw mut (*this).mcu_y).write((*_a0).mcu_y);
+        brunsli_internal_dec_BitWriter::constructor_3(
+            &raw mut (*this).bw,
+            RvalueRef::bind(&mut (*_a0).bw),
+        );
+        (&raw mut (*this).last_dc_coeff).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).last_dc_coeff[(__i)]
+        }));
+        (&raw mut (*this).restarts_to_go).write((*_a0).restarts_to_go);
+        (&raw mut (*this).next_restart_marker).write((*_a0).next_restart_marker);
+        (&raw mut (*this).block_scan_index).write((*_a0).block_scan_index);
+        brunsli_internal_dec_DCTCodingState::constructor_3(
+            &raw mut (*this).coding_state,
+            RvalueRef::bind(&mut (*_a0).coding_state),
+        );
+        (&raw mut (*this).extra_zero_runs_pos).write((*_a0).extra_zero_runs_pos);
+        (&raw mut (*this).next_extra_zero_run_index).write((*_a0).next_extra_zero_run_index);
+        (&raw mut (*this).next_reset_point_pos).write((*_a0).next_reset_point_pos);
+        (&raw mut (*this).next_reset_point).write((*_a0).next_reset_point);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_EncodeScanState_Stage_HEAD);
         (&raw mut (*this).mcu_y).write(0_i32);
@@ -3699,10 +3958,8 @@ pub const brunsli_internal_dec_SerializationState_Stage_DONE:
 pub const brunsli_internal_dec_SerializationState_Stage_ERROR:
     brunsli_internal_dec_SerializationState_Stage = 3;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_SerializationState {
     pub stage: brunsli_internal_dec_SerializationState_Stage,
     pub output_queue: Vec<brunsli_internal_dec_OutputChunk>,
@@ -3722,6 +3979,40 @@ pub struct brunsli_internal_dec_SerializationState {
     pub scan_state: brunsli_internal_dec_EncodeScanState,
 }
 impl brunsli_internal_dec_SerializationState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_SerializationState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_SerializationState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        Constructor::construct(
+            (&raw mut (*this).output_queue),
+            ((&raw mut ((*_a0).output_queue)).bind_rvalue(),),
+        );
+        (&raw mut (*this).section_index).write((*_a0).section_index);
+        (&raw mut (*this).dht_index).write((*_a0).dht_index);
+        (&raw mut (*this).dqt_index).write((*_a0).dqt_index);
+        (&raw mut (*this).app_index).write((*_a0).app_index);
+        (&raw mut (*this).com_index).write((*_a0).com_index);
+        (&raw mut (*this).data_index).write((*_a0).data_index);
+        (&raw mut (*this).scan_index).write((*_a0).scan_index);
+        Constructor::construct(
+            (&raw mut (*this).dc_huff_table),
+            ((&mut (*_a0).dc_huff_table).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).ac_huff_table),
+            ((&mut (*_a0).ac_huff_table).bind_rvalue(),),
+        );
+        (&raw mut (*this).pad_bits).write((*_a0).pad_bits);
+        (&raw mut (*this).pad_bits_end).write((*_a0).pad_bits_end);
+        (&raw mut (*this).seen_dri_marker).write((*_a0).seen_dri_marker);
+        (&raw mut (*this).is_progressive).write((*_a0).is_progressive);
+        brunsli_internal_dec_EncodeScanState::constructor_3(
+            &raw mut (*this).scan_state,
+            RvalueRef::bind(&mut (*_a0).scan_state),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_SerializationState_Stage_INIT);
         (&raw mut (*this).output_queue).write(Vec::new());
@@ -3732,8 +4023,8 @@ impl brunsli_internal_dec_SerializationState {
         (&raw mut (*this).com_index).write(0);
         (&raw mut (*this).data_index).write(0);
         (&raw mut (*this).scan_index).write(0);
-        DefaultConstructible::default_constructor((&raw mut (*this).dc_huff_table));
-        DefaultConstructible::default_constructor((&raw mut (*this).ac_huff_table));
+        Constructor::construct((&raw mut (*this).dc_huff_table), ());
+        Constructor::construct((&raw mut (*this).ac_huff_table), ());
         (&raw mut (*this).pad_bits).write(std::ptr::null());
         (&raw mut (*this).pad_bits_end).write(std::ptr::null());
         (&raw mut (*this).seen_dri_marker).write(false);
@@ -3744,10 +4035,9 @@ impl brunsli_internal_dec_SerializationState {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_AcDcState {
     pub next_mcu_y: i32,
     pub next_component: usize,
@@ -3758,21 +4048,31 @@ pub struct brunsli_internal_dec_AcDcState {
     pub dc: CxxVector<brunsli_ComponentStateDC>,
 }
 impl brunsli_internal_dec_AcDcState {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<brunsli_internal_dec_AcDcState>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_AcDcState);
+        (&raw mut (*this).next_mcu_y).write((*_a0).next_mcu_y);
+        (&raw mut (*this).next_component).write((*_a0).next_component);
+        (&raw mut (*this).next_iy).write((*_a0).next_iy);
+        (&raw mut (*this).next_x).write((*_a0).next_x);
+        (&raw mut (*this).ac_coeffs_order_decoded).write((*_a0).ac_coeffs_order_decoded);
+        Constructor::construct((&raw mut (*this).ac), ((&mut (*_a0).ac).bind_rvalue(),));
+        Constructor::construct((&raw mut (*this).dc), ((&mut (*_a0).dc).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).next_mcu_y).write(0);
         (&raw mut (*this).next_component).write(0_usize);
         (&raw mut (*this).next_iy).write(0);
         (&raw mut (*this).next_x).write(0);
         (&raw mut (*this).ac_coeffs_order_decoded).write(false);
-        DefaultConstructible::default_constructor((&raw mut (*this).ac));
-        DefaultConstructible::default_constructor((&raw mut (*this).dc));
+        Constructor::construct((&raw mut (*this).ac), ());
+        Constructor::construct((&raw mut (*this).dc), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_internal_dec_SectionState {
     pub tag: usize,
     pub is_active: bool,
@@ -3820,8 +4120,8 @@ pub const brunsli_internal_dec_HeaderState_Stage_DONE: brunsli_internal_dec_Head
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_internal_dec_HeaderState {
     pub stage: usize,
     pub section: brunsli_internal_dec_SectionState,
@@ -3848,19 +4148,29 @@ pub const brunsli_internal_dec_FallbackState_Stage_DONE: brunsli_internal_dec_Fa
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_FallbackState {
     pub stage: usize,
     pub storage: CxxVector<u8>,
 }
 impl brunsli_internal_dec_FallbackState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_FallbackState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_FallbackState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        Constructor::construct(
+            (&raw mut (*this).storage),
+            ((&mut (*_a0).storage).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage)
             .write((brunsli_internal_dec_FallbackState_Stage_READ_TAG as usize));
-        DefaultConstructible::default_constructor((&raw mut (*this).storage));
+        Constructor::construct((&raw mut (*this).storage), ());
     }
 }
 pub type brunsli_internal_dec_SectionHeaderState_Stage = u32;
@@ -3875,8 +4185,8 @@ pub const brunsli_internal_dec_SectionHeaderState_Stage_DONE:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_internal_dec_SectionHeaderState {
     pub stage: usize,
 }
@@ -3919,10 +4229,9 @@ pub const brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 pub struct brunsli_internal_dec_MetadataState {
     pub short_marker_count: usize,
     pub marker: u8,
@@ -3975,8 +4284,8 @@ pub const brunsli_internal_dec_VarintState_Stage_READ_DATA: brunsli_internal_dec
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct brunsli_internal_dec_VarintState {
     pub stage: brunsli_internal_dec_VarintState_Stage,
     pub value: usize,
@@ -4058,10 +4367,9 @@ pub const brunsli_internal_dec_JpegInternalsState_Stage_DONE:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_JpegInternalsState {
     pub stage: brunsli_internal_dec_JpegInternalsState_Stage,
     pub have_dri: bool,
@@ -4085,6 +4393,32 @@ pub struct brunsli_internal_dec_JpegInternalsState {
     pub intermarker_length: usize,
 }
 impl brunsli_internal_dec_JpegInternalsState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_JpegInternalsState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_JpegInternalsState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        (&raw mut (*this).have_dri).write((*_a0).have_dri);
+        (&raw mut (*this).num_scans).write((*_a0).num_scans);
+        (&raw mut (*this).dht_count).write((*_a0).dht_count);
+        (&raw mut (*this).br).write((*_a0).br);
+        (&raw mut (*this).is_known_last_huffman_code).write((*_a0).is_known_last_huffman_code);
+        (&raw mut (*this).terminal_huffman_code_count).write((*_a0).terminal_huffman_code_count);
+        (&raw mut (*this).is_dc_table).write((*_a0).is_dc_table);
+        (&raw mut (*this).total_count).write((*_a0).total_count);
+        (&raw mut (*this).space).write((*_a0).space);
+        (&raw mut (*this).max_len).write((*_a0).max_len);
+        (&raw mut (*this).max_count).write((*_a0).max_count);
+        (&raw mut (*this).i).write((*_a0).i);
+        brunsli_PermutationCoder::constructor_4(&raw mut (*this).p, RvalueRef::bind(&mut (*_a0).p));
+        (&raw mut (*this).varint).write((*_a0).varint);
+        (&raw mut (*this).j).write((*_a0).j);
+        (&raw mut (*this).last_block_idx).write((*_a0).last_block_idx);
+        (&raw mut (*this).last_num).write((*_a0).last_num);
+        (&raw mut (*this).num_padding_bits).write((*_a0).num_padding_bits);
+        (&raw mut (*this).intermarker_length).write((*_a0).intermarker_length);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_JpegInternalsState_Stage_INIT);
         (&raw mut (*this).have_dri).write(false);
@@ -4134,10 +4468,9 @@ pub const brunsli_internal_dec_QuantDataState_Stage_FINISH:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_QuantDataState {
     pub stage: brunsli_internal_dec_QuantDataState_Stage,
     pub br: brunsli_BrunsliBitReader,
@@ -4150,6 +4483,24 @@ pub struct brunsli_internal_dec_QuantDataState {
     pub predictor: CxxVector<u8>,
 }
 impl brunsli_internal_dec_QuantDataState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_QuantDataState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_QuantDataState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        (&raw mut (*this).br).write((*_a0).br);
+        (&raw mut (*this).i).write((*_a0).i);
+        (&raw mut (*this).j).write((*_a0).j);
+        (&raw mut (*this).data_precision).write((*_a0).data_precision);
+        (&raw mut (*this).vs).write((*_a0).vs);
+        (&raw mut (*this).delta).write((*_a0).delta);
+        (&raw mut (*this).sign).write((*_a0).sign);
+        Constructor::construct(
+            (&raw mut (*this).predictor),
+            ((&mut (*_a0).predictor).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_QuantDataState_Stage_INIT);
         (&raw mut (*this).br).write(<brunsli_BrunsliBitReader>::default());
@@ -4159,7 +4510,7 @@ impl brunsli_internal_dec_QuantDataState {
         (&raw mut (*this).vs).write(<brunsli_internal_dec_VarintState>::default());
         (&raw mut (*this).delta).write(0_i32);
         (&raw mut (*this).sign).write(0_i32);
-        DefaultConstructible::default_constructor((&raw mut (*this).predictor));
+        Constructor::construct((&raw mut (*this).predictor), ());
     }
 }
 pub type brunsli_internal_dec_HistogramDataState_Stage = u32;
@@ -4182,10 +4533,8 @@ pub const brunsli_internal_dec_HistogramDataState_Stage_DONE:
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_HistogramDataState {
     pub stage: brunsli_internal_dec_HistogramDataState_Stage,
     pub br: brunsli_BrunsliBitReader,
@@ -4196,23 +4545,41 @@ pub struct brunsli_internal_dec_HistogramDataState {
     pub arena: brunsli_Arena_brunsli_HuffmanCode_,
 }
 impl brunsli_internal_dec_HistogramDataState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_HistogramDataState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_HistogramDataState);
+        (&raw mut (*this).stage).write((*_a0).stage);
+        (&raw mut (*this).br).write((*_a0).br);
+        (&raw mut (*this).max_run_length_prefix).write((*_a0).max_run_length_prefix);
+        (&raw mut (*this).entropy).write(((*_a0).entropy).take());
+        (&raw mut (*this).i).write((*_a0).i);
+        Constructor::construct(
+            (&raw mut (*this).counts),
+            ((&mut (*_a0).counts).bind_rvalue(),),
+        );
+        brunsli_Arena_brunsli_HuffmanCode_::constructor_3(
+            &raw mut (*this).arena,
+            RvalueRef::bind(&mut (*_a0).arena),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_HistogramDataState_Stage_INIT);
         (&raw mut (*this).br).write(<brunsli_BrunsliBitReader>::default());
         (&raw mut (*this).max_run_length_prefix).write(0_usize);
         (&raw mut (*this).entropy).write(None);
         (&raw mut (*this).i).write(0_usize);
-        DefaultConstructible::default_constructor((&raw mut (*this).counts));
+        Constructor::construct((&raw mut (*this).counts), ());
         brunsli_Arena_brunsli_HuffmanCode_::constructor_1(&raw mut (*this).arena);
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct brunsli_internal_dec_Buffer {
     pub data_len: usize,
     pub borrowed_len: usize,
@@ -4222,20 +4589,27 @@ pub struct brunsli_internal_dec_Buffer {
     pub external_len: usize,
 }
 impl brunsli_internal_dec_Buffer {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<brunsli_internal_dec_Buffer>) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_Buffer);
+        (&raw mut (*this).data_len).write((*_a0).data_len);
+        (&raw mut (*this).borrowed_len).write((*_a0).borrowed_len);
+        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+        (&raw mut (*this).external_data).write((*_a0).external_data);
+        (&raw mut (*this).external_pos).write((*_a0).external_pos);
+        (&raw mut (*this).external_len).write((*_a0).external_len);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).data_len).write(0_usize);
         (&raw mut (*this).borrowed_len).write(0_usize);
-        DefaultConstructible::default_constructor((&raw mut (*this).data));
+        Constructor::construct((&raw mut (*this).data), ());
         (&raw mut (*this).external_data).write(std::ptr::null());
         (&raw mut (*this).external_pos).write(0_usize);
         (&raw mut (*this).external_len).write(0_usize);
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct brunsli_internal_dec_InternalState {
     pub ac_dc: brunsli_internal_dec_AcDcState,
     pub section: brunsli_internal_dec_SectionState,
@@ -4263,6 +4637,66 @@ pub struct brunsli_internal_dec_InternalState {
     pub serialization: brunsli_internal_dec_SerializationState,
 }
 impl brunsli_internal_dec_InternalState {
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<brunsli_internal_dec_InternalState>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut brunsli_internal_dec_InternalState);
+        brunsli_internal_dec_AcDcState::constructor_3(
+            &raw mut (*this).ac_dc,
+            RvalueRef::bind(&mut (*_a0).ac_dc),
+        );
+        (&raw mut (*this).section).write((*_a0).section);
+        (&raw mut (*this).header).write((*_a0).header.clone());
+        brunsli_internal_dec_FallbackState::constructor_3(
+            &raw mut (*this).fallback,
+            RvalueRef::bind(&mut (*_a0).fallback),
+        );
+        (&raw mut (*this).section_header).write((*_a0).section_header);
+        (&raw mut (*this).metadata).write((*_a0).metadata.clone());
+        brunsli_internal_dec_JpegInternalsState::constructor_3(
+            &raw mut (*this).internals,
+            RvalueRef::bind(&mut (*_a0).internals),
+        );
+        brunsli_internal_dec_QuantDataState::constructor_3(
+            &raw mut (*this).quant,
+            RvalueRef::bind(&mut (*_a0).quant),
+        );
+        brunsli_internal_dec_HistogramDataState::constructor_3(
+            &raw mut (*this).histogram,
+            RvalueRef::bind(&mut (*_a0).histogram),
+        );
+        Constructor::construct(
+            (&raw mut (*this).context_map_),
+            ((&mut (*_a0).context_map_).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).entropy_codes_),
+            ((&mut (*_a0).entropy_codes_).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).block_state_),
+            ((&mut (*_a0).block_state_).bind_rvalue(),),
+        );
+        (&raw mut (*this).is_meta_warm).write((*_a0).is_meta_warm);
+        (&raw mut (*this).shallow_histograms).write((*_a0).shallow_histograms);
+        (&raw mut (*this).num_contexts).write((*_a0).num_contexts);
+        (&raw mut (*this).num_histograms).write((*_a0).num_histograms);
+        (&raw mut (*this).subdecoders_initialized).write((*_a0).subdecoders_initialized);
+        (&raw mut (*this).ans_decoder).write((*_a0).ans_decoder);
+        (&raw mut (*this).bit_reader).write((*_a0).bit_reader);
+        (&raw mut (*this).arith_decoder).write((*_a0).arith_decoder);
+        (&raw mut (*this).result).write((*_a0).result);
+        (&raw mut (*this).last_stage).write((*_a0).last_stage);
+        brunsli_internal_dec_Buffer::constructor_3(
+            &raw mut (*this).buffer,
+            RvalueRef::bind(&mut (*_a0).buffer),
+        );
+        brunsli_internal_dec_SerializationState::constructor_3(
+            &raw mut (*this).serialization,
+            RvalueRef::bind(&mut (*_a0).serialization),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         brunsli_internal_dec_AcDcState::constructor_1(&raw mut (*this).ac_dc);
         (&raw mut (*this).section).write(<brunsli_internal_dec_SectionState>::default());
@@ -4274,9 +4708,9 @@ impl brunsli_internal_dec_InternalState {
         brunsli_internal_dec_JpegInternalsState::constructor_1(&raw mut (*this).internals);
         brunsli_internal_dec_QuantDataState::constructor_1(&raw mut (*this).quant);
         brunsli_internal_dec_HistogramDataState::constructor_1(&raw mut (*this).histogram);
-        DefaultConstructible::default_constructor((&raw mut (*this).context_map_));
-        DefaultConstructible::default_constructor((&raw mut (*this).entropy_codes_));
-        DefaultConstructible::default_constructor((&raw mut (*this).block_state_));
+        Constructor::construct((&raw mut (*this).context_map_), ());
+        Constructor::construct((&raw mut (*this).entropy_codes_), ());
+        Constructor::construct((&raw mut (*this).block_state_), ());
         (&raw mut (*this).is_meta_warm).write(false);
         (&raw mut (*this).shallow_histograms).write(false);
         (&raw mut (*this).num_contexts).write(0_usize);
@@ -4549,7 +4983,7 @@ pub unsafe fn GenerateApp0Marker_147(__return: *mut CxxVector<u8>, mut app0_stat
         temporary!(__tmp_4: *const u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: *const u8 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((app0_marker), ());
+            Constructor::construct((app0_marker), ());
             let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((app0_marker).bind_lvalue());
             CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                 (app0_marker).bind_lvalue(),
@@ -4565,11 +4999,6 @@ pub unsafe fn GenerateApp0Marker_147(__return: *mut CxxVector<u8>, mut app0_stat
                         .offset((17) as isize)
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -4603,22 +5032,20 @@ pub unsafe fn GenerateApp0Marker_147(__return: *mut CxxVector<u8>, mut app0_stat
             (*__tmp_9)
         }
     };
-    MoveConstructible::move_constructor((__return), (&mut app0_marker).bind_rvalue());
+    Constructor::construct((__return), ((&mut app0_marker).bind_rvalue(),));
     return;
 }
 pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8, mut code: u8) {
-    object!(s, (CxxVector<u8>), |s| {
-        DefaultConstructible::default_constructor((s))
-    });
+    object!(s, (CxxVector<u8>), |s| Constructor::construct((s), ()));
     if ((marker as i32) == (128)) {
         {
             temporary!(__tmp_11: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_12: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_10: CxxVector<u8> = ZeroInitialization::zero_init());
-            &mut *MoveAssignable::move_assign(
+            MoveAssignable::move_assign(
                 (&mut s).bind_lvalue(),
                 (temporary!(__tmp_10, {
-                    Constructor::constructor((&raw mut __tmp_10), ());
+                    Constructor::construct((&raw mut __tmp_10), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_10).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -4637,11 +5064,6 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
                                     .offset((3161) as isize)
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *const u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 }))
                 .bind_rvalue(),
@@ -4654,10 +5076,10 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
             temporary!(__tmp_14: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_15: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_13: CxxVector<u8> = ZeroInitialization::zero_init());
-            &mut *MoveAssignable::move_assign(
+            MoveAssignable::move_assign(
                 (&mut s).bind_lvalue(),
                 (temporary!(__tmp_13, {
-                    Constructor::constructor((&raw mut __tmp_13), ());
+                    Constructor::construct((&raw mut __tmp_13), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_13).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -4676,11 +5098,6 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
                                     .offset((18) as isize)
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *const u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 }))
                 .bind_rvalue(),
@@ -4701,10 +5118,10 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
             temporary!(__tmp_17: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_18: *const u8 = ZeroInitialization::zero_init());
             temporary!(__tmp_16: CxxVector<u8> = ZeroInitialization::zero_init());
-            &mut *MoveAssignable::move_assign(
+            MoveAssignable::move_assign(
                 (&mut s).bind_lvalue(),
                 (temporary!(__tmp_16, {
-                    Constructor::constructor((&raw mut __tmp_16), ());
+                    Constructor::construct((&raw mut __tmp_16), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_16).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -4723,11 +5140,6 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
                                     .offset((15) as isize)
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *const u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 }))
                 .bind_rvalue(),
@@ -4736,7 +5148,7 @@ pub unsafe fn GenerateAppMarker_148(__return: *mut CxxVector<u8>, mut marker: u8
         };
         (*CxxVector::element((&mut s).bind_lvalue(), (10_usize))) = code;
     }
-    MoveConstructible::move_constructor((__return), (&mut s).bind_rvalue());
+    Constructor::construct((__return), ((&mut s).bind_rvalue(),));
     return;
 }
 pub unsafe fn ProcessMetaData_149(
@@ -4754,11 +5166,11 @@ pub unsafe fn ProcessMetaData_149(
                     if (((*state).marker as i32) == (217)) {
                         {
                             temporary!(__tmp_19: CxxVector<u8> = ZeroInitialization::zero_init());
-                            &mut *MoveAssignable::move_assign(
+                            MoveAssignable::move_assign(
                                 (&mut (*jpg).tail_data).bind_lvalue(),
                                 (temporary!(
                                     __tmp_19,
-                                    DefaultConstructible::default_constructor((&raw mut __tmp_19))
+                                    Constructor::construct((&raw mut __tmp_19), ())
                                 ))
                                 .bind_rvalue(),
                             )
@@ -4878,39 +5290,15 @@ pub unsafe fn ProcessMetaData_149(
                     }
                     {
                         temporary!(__tmp_22: *mut u8 = ZeroInitialization::zero_init());
-                        temporary!(__tmp_23: *mut u8 = ZeroInitialization::zero_init());
-                        {
-                            let mut __init: CxxVector<u8> = {
-                                let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
-                                {
-                                    Constructor::constructor((&raw mut __v), ());
-                                    let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end(
-                                        (&raw mut __v).bind_lvalue(),
-                                    );
-                                    CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
-                                        (&raw mut __v).bind_lvalue(),
-                                        ParameterObject::bind(&raw mut __pos),
-                                        (temporary!(__tmp_22 = head.as_mut_ptr()))
-                                            .bind_parameter_object(),
-                                        (temporary!(
-                                            __tmp_23 = head.as_mut_ptr().offset((3) as isize)
-                                        ))
-                                        .bind_parameter_object(),
-                                        |__dst, __src| {
-                                            let (__return, (__arg0,)) = (__dst, (__src,));
-                                            let __arg0 = (__arg0.as_ptr() as *mut u8);
-                                            __return.write((*__arg0));
-                                        },
-                                    );
-                                };
-                                __v
-                            };
-                            CxxVector::push_back_rvalue(
-                                (dest).bind_lvalue(),
-                                RvalueRef::<CxxVector<u8>>::bind(&raw mut __init),
-                            );
-                            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-                        }
+                        CxxVector::emplace_back(
+                            (dest).bind_lvalue(),
+                            (
+                                (&mut head as *mut [u8; 3]),
+                                <RvalueRef<*mut u8>>::bind(temporary!(
+                                    __tmp_22 = head.as_mut_ptr().offset((3) as isize)
+                                )),
+                            ),
+                        );
                     };
                     (*state).multibyte_sink = (&mut *CxxVector::back((dest).bind_lvalue()));
                     (*state).stage = (if (((*state).remaining_multibyte_length) > (0_usize)) {
@@ -4924,14 +5312,14 @@ pub unsafe fn ProcessMetaData_149(
                     == (brunsli_internal_dec_MetadataState_Stage_READ_MULTIBYTE as usize) =>
                 {
                     let mut chunk_size: usize = (({
+                        temporary!(__tmp_23: u64 = ZeroInitialization::zero_init());
                         temporary!(__tmp_24: u64 = ZeroInitialization::zero_init());
-                        temporary!(__tmp_25: u64 = ZeroInitialization::zero_init());
                         {
-                            temporary!(__tmp_24 = ((*state).remaining_multibyte_length as u64));
-                            temporary!(__tmp_25 = ((len).wrapping_sub(pos) as u64));
+                            temporary!(__tmp_23 = ((*state).remaining_multibyte_length as u64));
+                            temporary!(__tmp_24 = ((len).wrapping_sub(pos) as u64));
                             (*{
-                                let __a: *const _ = (&mut __tmp_24);
-                                let __b: *const _ = (&mut __tmp_25);
+                                let __a: *const _ = (&mut __tmp_23);
+                                let __b: *const _ = (&mut __tmp_24);
                                 if LessThanComparable::is_less(
                                     __b.bind_lvalue_const(),
                                     __a.bind_lvalue_const(),
@@ -4989,18 +5377,11 @@ pub unsafe fn DecodeHuffmanCode_150(
                     }
                     (*js).is_known_last_huffman_code =
                         (BrunsliBitReaderRead_126(br, 1_u32) as usize);
-                    {
-                        let mut __init: brunsli_JPEGHuffmanCode = {
-                            let mut __v: brunsli_JPEGHuffmanCode = ZeroInitialization::zero_init();
-                            brunsli_JPEGHuffmanCode::constructor_1(&raw mut __v);
-                            __v
-                        };
-                        CxxVector::push_back_rvalue(
-                            (&mut (*jpg).huffman_code).bind_lvalue(),
-                            RvalueRef::<brunsli_JPEGHuffmanCode>::bind(&raw mut __init),
-                        );
-                        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-                    };
+                    CxxVector::emplace_back((&mut (*jpg).huffman_code).bind_lvalue(), {
+                        let mut __v: brunsli_JPEGHuffmanCode = ZeroInitialization::zero_init();
+                        brunsli_JPEGHuffmanCode::constructor_1(&raw mut __v);
+                        __v
+                    });
                     (*js).stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_HUFFMAN_SIMPLE;
                     continue 'loop_;
                 }
@@ -5028,11 +5409,11 @@ pub unsafe fn DecodeHuffmanCode_150(
                             let mut huff_table_idx: i32 =
                                 (BrunsliBitReaderRead_126(br, 1_u32) as i32);
                             {
-                                let mut __tmp_26 = {
+                                let mut __tmp_25 = {
                                     ((&mut (&mut (*huff)).counts[(1_usize)] as *mut i32)
                                         as *mut ::libc::c_void)
                                 };
-                                let mut __tmp_27 = {
+                                let mut __tmp_26 = {
                                     ((*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kStockDCHuffmanCodeCounts_54,
                                     ))[(huff_table_idx) as usize]
@@ -5041,19 +5422,19 @@ pub unsafe fn DecodeHuffmanCode_150(
                                 };
                                 if (::std::mem::size_of::<[i32; 16]>()) != 0 {
                                     ::std::ptr::copy_nonoverlapping(
-                                        (__tmp_27),
                                         (__tmp_26),
+                                        (__tmp_25),
                                         (::std::mem::size_of::<[i32; 16]>()),
                                     )
                                 }
-                                (__tmp_26)
+                                (__tmp_25)
                             };
                             {
-                                let mut __tmp_28 = {
+                                let mut __tmp_27 = {
                                     ((&mut (&mut (*huff)).values[(0_usize)] as *mut i32)
                                         as *mut ::libc::c_void)
                                 };
-                                let mut __tmp_29 = {
+                                let mut __tmp_28 = {
                                     ((*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kStockDCHuffmanCodeValues_55,
                                     ))[(huff_table_idx) as usize]
@@ -5062,22 +5443,22 @@ pub unsafe fn DecodeHuffmanCode_150(
                                 };
                                 if (::std::mem::size_of::<[i32; 13]>()) != 0 {
                                     ::std::ptr::copy_nonoverlapping(
-                                        (__tmp_29),
                                         (__tmp_28),
+                                        (__tmp_27),
                                         (::std::mem::size_of::<[i32; 13]>()),
                                     )
                                 }
-                                (__tmp_28)
+                                (__tmp_27)
                             };
                         } else {
                             let mut huff_table_idx: i32 =
                                 (BrunsliBitReaderRead_126(br, 1_u32) as i32);
                             {
-                                let mut __tmp_30 = {
+                                let mut __tmp_29 = {
                                     ((&mut (&mut (*huff)).counts[(1_usize)] as *mut i32)
                                         as *mut ::libc::c_void)
                                 };
-                                let mut __tmp_31 = {
+                                let mut __tmp_30 = {
                                     ((*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kStockACHuffmanCodeCounts_57,
                                     ))[(huff_table_idx) as usize]
@@ -5086,19 +5467,19 @@ pub unsafe fn DecodeHuffmanCode_150(
                                 };
                                 if (::std::mem::size_of::<[i32; 16]>()) != 0 {
                                     ::std::ptr::copy_nonoverlapping(
-                                        (__tmp_31),
                                         (__tmp_30),
+                                        (__tmp_29),
                                         (::std::mem::size_of::<[i32; 16]>()),
                                     )
                                 }
-                                (__tmp_30)
+                                (__tmp_29)
                             };
                             {
-                                let mut __tmp_32 = {
+                                let mut __tmp_31 = {
                                     ((&mut (&mut (*huff)).values[(0_usize)] as *mut i32)
                                         as *mut ::libc::c_void)
                                 };
-                                let mut __tmp_33 = {
+                                let mut __tmp_32 = {
                                     ((*std::cell::LazyCell::force_mut(
                                         &mut *&raw mut kStockACHuffmanCodeValues_59,
                                     ))[(huff_table_idx) as usize]
@@ -5107,43 +5488,43 @@ pub unsafe fn DecodeHuffmanCode_150(
                                 };
                                 if (::std::mem::size_of::<[i32; 163]>()) != 0 {
                                     ::std::ptr::copy_nonoverlapping(
-                                        (__tmp_33),
                                         (__tmp_32),
+                                        (__tmp_31),
                                         (::std::mem::size_of::<[i32; 163]>()),
                                     )
                                 }
-                                (__tmp_32)
+                                (__tmp_31)
                             };
                         }
                         (*js).stage = brunsli_internal_dec_JpegInternalsState_Stage_HUFFMAN_UPDATE;
                     } else {
                         {
+                            temporary!(__tmp_34: *const u8 = ZeroInitialization::zero_init());
                             temporary!(__tmp_35: *const u8 = ZeroInitialization::zero_init());
                             temporary!(__tmp_36: *const u8 = ZeroInitialization::zero_init());
                             temporary!(__tmp_37: *const u8 = ZeroInitialization::zero_init());
-                            temporary!(__tmp_38: *const u8 = ZeroInitialization::zero_init());
-                            temporary!(__tmp_34: CxxVector<u8> = ZeroInitialization::zero_init());
+                            temporary!(__tmp_33: CxxVector<u8> = ZeroInitialization::zero_init());
                             ({
                                 temporary!(
-                                    __tmp_34,
+                                    __tmp_33,
                                     if (*js).is_dc_table {
                                         {
-                                            Constructor::constructor((&raw mut __tmp_34), ());
+                                            Constructor::construct((&raw mut __tmp_33), ());
                                             let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end(
-                                                (&raw mut __tmp_34).bind_lvalue(),
+                                                (&raw mut __tmp_33).bind_lvalue(),
                                             );
                                             CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
-                                                (&raw mut __tmp_34).bind_lvalue(),
+                                                (&raw mut __tmp_33).bind_lvalue(),
                                                 ParameterObject::bind(&raw mut __pos),
                                                 (temporary!(
-                                                    __tmp_35 = (*std::cell::LazyCell::force_mut(
+                                                    __tmp_34 = (*std::cell::LazyCell::force_mut(
                                                         &mut *&raw mut kDefaultDCValues_60
                                                     ))
                                                     .as_ptr()
                                                 ))
                                                 .bind_parameter_object(),
                                                 (temporary!(
-                                                    __tmp_36 = (*std::cell::LazyCell::force_mut(
+                                                    __tmp_35 = (*std::cell::LazyCell::force_mut(
                                                         &mut *&raw mut kDefaultDCValues_60
                                                     ))
                                                     .as_ptr()
@@ -5155,31 +5536,26 @@ pub unsafe fn DecodeHuffmanCode_150(
                                                     )
                                                 ))
                                                 .bind_parameter_object(),
-                                                |__dst, __src| {
-                                                    let (__return, (__arg0,)) = (__dst, (__src,));
-                                                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                                                    __return.write((*__arg0));
-                                                },
                                             );
                                         };
                                     } else {
                                         {
-                                            Constructor::constructor((&raw mut __tmp_34), ());
+                                            Constructor::construct((&raw mut __tmp_33), ());
                                             let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end(
-                                                (&raw mut __tmp_34).bind_lvalue(),
+                                                (&raw mut __tmp_33).bind_lvalue(),
                                             );
                                             CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
-                                                (&raw mut __tmp_34).bind_lvalue(),
+                                                (&raw mut __tmp_33).bind_lvalue(),
                                                 ParameterObject::bind(&raw mut __pos),
                                                 (temporary!(
-                                                    __tmp_37 = (*std::cell::LazyCell::force_mut(
+                                                    __tmp_36 = (*std::cell::LazyCell::force_mut(
                                                         &mut *&raw mut kDefaultACValues_61
                                                     ))
                                                     .as_ptr()
                                                 ))
                                                 .bind_parameter_object(),
                                                 (temporary!(
-                                                    __tmp_38 = (*std::cell::LazyCell::force_mut(
+                                                    __tmp_37 = (*std::cell::LazyCell::force_mut(
                                                         &mut *&raw mut kDefaultACValues_61
                                                     ))
                                                     .as_ptr()
@@ -5191,18 +5567,13 @@ pub unsafe fn DecodeHuffmanCode_150(
                                                     )
                                                 ))
                                                 .bind_parameter_object(),
-                                                |__dst, __src| {
-                                                    let (__return, (__arg0,)) = (__dst, (__src,));
-                                                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                                                    __return.write((*__arg0));
-                                                },
                                             );
                                         };
                                     }
                                 );
                                 brunsli_PermutationCoder::Init(
                                     LvalueRef::bind(&raw mut (*js).p),
-                                    ParameterObject::bind(&mut __tmp_34),
+                                    ParameterObject::bind(&mut __tmp_33),
                                 )
                             })
                         };
@@ -5253,17 +5624,17 @@ pub unsafe fn DecodeHuffmanCode_150(
                         )) as usize)
                             .wrapping_sub((*js).i);
                         let mut count_limit: usize = (({
+                            temporary!(__tmp_38: u64 = ZeroInitialization::zero_init());
                             temporary!(__tmp_39: u64 = ZeroInitialization::zero_init());
-                            temporary!(__tmp_40: u64 = ZeroInitialization::zero_init());
                             {
                                 temporary!(
-                                    __tmp_39 =
+                                    __tmp_38 =
                                         (((*js).max_count).wrapping_sub((*js).total_count) as u64)
                                 );
-                                temporary!(__tmp_40 = ((((*js).space) >> (shift)) as u64));
+                                temporary!(__tmp_39 = ((((*js).space) >> (shift)) as u64));
                                 (*{
-                                    let __a: *const _ = (&mut __tmp_39);
-                                    let __b: *const _ = (&mut __tmp_40);
+                                    let __a: *const _ = (&mut __tmp_38);
+                                    let __b: *const _ = (&mut __tmp_39);
                                     if LessThanComparable::is_less(
                                         __b.bind_lvalue_const(),
                                         __a.bind_lvalue_const(),
@@ -5436,7 +5807,7 @@ if ! ( DecodeVarint_144 ( ( & mut ( * js ) . varint as *mut brunsli_internal_dec
 } let mut block_idx : i32 = ( ( ( ( ( * js ) . last_block_idx ) + ( ( ( * js ) . varint . value as i32 ) ) ) ) + ( 1 ) ) ;
 ;
 ;
-{let mut __init: i32  = block_idx ; CxxVector::push_back_rvalue((& mut ( * si ) . reset_points ).bind_lvalue(), RvalueRef::<i32 >::bind(&raw mut __init)); Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));} ;
+CxxVector::emplace_back((& mut ( * si ) . reset_points ).bind_lvalue(), block_idx ); ;
 ( * js ) . last_block_idx = block_idx ;
 if ( ( ( * js ) . last_block_idx ) > ( ( ( ( 1 ) << ( 30 ) ) ) ) ) { return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN ;
 } ( * js ) . stage = brunsli_internal_dec_JpegInternalsState_Stage_READ_SCAN_RESET_POINT_CONTINUATION ;
@@ -5924,6 +6295,7 @@ pub unsafe fn DecodeEmptyAcBlock_158(mut prev_sgn: *mut i32, mut prev_abs: *mut 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct brunsli_AcBlockCookie {
     pub x: i32,
@@ -6464,14 +6836,14 @@ pub unsafe fn SkipAvailableBytes_167(
 ) -> usize {
     let mut available: usize = GetBytesAvailable_166(state);
     let mut skip_bytes: usize = {
+        temporary!(__tmp_40: u64 = ZeroInitialization::zero_init());
         temporary!(__tmp_41: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_42: u64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_41 = (available as u64));
-            temporary!(__tmp_42 = (len as u64));
+            temporary!(__tmp_40 = (available as u64));
+            temporary!(__tmp_41 = (len as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_41);
-                let __b: *const _ = (&mut __tmp_42);
+                let __a: *const _ = (&mut __tmp_40);
+                let __b: *const _ = (&mut __tmp_41);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -7003,16 +7375,16 @@ pub unsafe fn DecodeMetaDataSection_180(
         );
         'loop_: while true {
             let mut available_bytes: usize = (({
-                temporary!(__tmp_44: u64 = ZeroInitialization::zero_init());
-                temporary!(__tmp_46: u64 = ZeroInitialization::zero_init());
+                temporary!(__tmp_43: u64 = ZeroInitialization::zero_init());
+                temporary!(__tmp_45: u64 = ZeroInitialization::zero_init());
                 (*match (
-                    (temporary!(__tmp_44 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
-                    (temporary!(__tmp_46 = (RemainingSectionLength_174(state,) as u64))
+                    (temporary!(__tmp_43 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
+                    (temporary!(__tmp_45 = (RemainingSectionLength_174(state,) as u64))
                         as *const u64),
                 ) {
-                    (__tmp_43, __tmp_45) => {
-                        let __a: *const _ = (__tmp_43);
-                        let __b: *const _ = (__tmp_45);
+                    (__tmp_42, __tmp_44) => {
+                        let __a: *const _ = (__tmp_42);
+                        let __b: *const _ = (__tmp_44);
                         if LessThanComparable::is_less(
                             __b.bind_lvalue_const(),
                             __a.bind_lvalue_const(),
@@ -7113,15 +7485,15 @@ pub unsafe fn PrepareBitReader_182(
     mut state: *mut brunsli_internal_dec_State,
 ) {
     let mut chunk_len: usize = (({
-        temporary!(__tmp_48: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_50: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_47: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_49: u64 = ZeroInitialization::zero_init());
         (*match (
-            (temporary!(__tmp_48 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
-            (temporary!(__tmp_50 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
+            (temporary!(__tmp_47 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
+            (temporary!(__tmp_49 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
         ) {
-            (__tmp_47, __tmp_49) => {
-                let __a: *const _ = (__tmp_47);
-                let __b: *const _ = (__tmp_49);
+            (__tmp_46, __tmp_48) => {
+                let __a: *const _ = (__tmp_46);
+                let __b: *const _ = (__tmp_48);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -7146,15 +7518,15 @@ pub unsafe fn SuspendBitReader_183(
     mut result: brunsli_BrunsliStatus,
 ) -> brunsli_BrunsliStatus {
     let mut chunk_len: usize = (({
-        temporary!(__tmp_52: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_54: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_51: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_53: u64 = ZeroInitialization::zero_init());
         (*match (
-            (temporary!(__tmp_52 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
-            (temporary!(__tmp_54 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
+            (temporary!(__tmp_51 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
+            (temporary!(__tmp_53 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
         ) {
-            (__tmp_51, __tmp_53) => {
-                let __a: *const _ = (__tmp_51);
-                let __b: *const _ = (__tmp_53);
+            (__tmp_50, __tmp_52) => {
+                let __a: *const _ = (__tmp_50);
+                let __b: *const _ = (__tmp_52);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -7418,14 +7790,10 @@ pub unsafe fn DecodeJPEGInternalsSection_184(
             if !(BrunsliBitReaderCanRead_134(br, 1_usize)) {
                 return suspend_bit_reader.call(brunsli_BrunsliStatus_BRUNSLI_NOT_ENOUGH_DATA);
             }
-            {
-                let mut __init: i32 = (BrunsliBitReaderRead_126(br, 1_u32) as i32);
-                CxxVector::push_back_rvalue(
-                    (&mut (*jpg).padding_bits).bind_lvalue(),
-                    RvalueRef::<i32>::bind(&raw mut __init),
-                );
-                Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-            };
+            CxxVector::emplace_back(
+                (&mut (*jpg).padding_bits).bind_lvalue(),
+                (BrunsliBitReaderRead_126(br, 1_u32) as i32),
+            );
             (*js).i.prefix_inc();
         }
         suspend_bit_reader.call(brunsli_BrunsliStatus_BRUNSLI_OK);
@@ -7475,18 +7843,7 @@ pub unsafe fn DecodeJPEGInternalsSection_184(
                     if (((*js).intermarker_length) > (RemainingSectionLength_174(state))) {
                         return brunsli_BrunsliStatus_BRUNSLI_INVALID_BRN;
                     }
-                    {
-                        let mut __init: CxxVector<u8> = {
-                            let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
-                            DefaultConstructible::default_constructor((&raw mut __v));
-                            __v
-                        };
-                        CxxVector::push_back_rvalue(
-                            (&mut (*jpg).inter_marker_data).bind_lvalue(),
-                            RvalueRef::<CxxVector<u8>>::bind(&raw mut __init),
-                        );
-                        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-                    };
+                    CxxVector::emplace_back((&mut (*jpg).inter_marker_data).bind_lvalue(), ());
                     (*js).stage =
                         brunsli_internal_dec_JpegInternalsState_Stage_READ_INTERMARKER_DATA;
                     continue 'loop_;
@@ -7502,17 +7859,17 @@ pub unsafe fn DecodeJPEGInternalsSection_184(
                         .wrapping_sub((CxxVector::size((dest).bind_lvalue_const()) as u64))
                         as usize);
                     let mut piece_size: usize = (({
+                        temporary!(__tmp_55: u64 = ZeroInitialization::zero_init());
                         temporary!(__tmp_56: u64 = ZeroInitialization::zero_init());
-                        temporary!(__tmp_57: u64 = ZeroInitialization::zero_init());
                         {
-                            temporary!(__tmp_57 = (piece_limit as u64));
+                            temporary!(__tmp_56 = (piece_limit as u64));
                             (*match (
-                                (temporary!(__tmp_56 = (GetBytesAvailable_166(state,) as u64))
+                                (temporary!(__tmp_55 = (GetBytesAvailable_166(state,) as u64))
                                     as *const u64),
                             ) {
-                                (__tmp_55,) => {
-                                    let __a: *const _ = (&mut __tmp_57);
-                                    let __b: *const _ = (__tmp_55);
+                                (__tmp_54,) => {
+                                    let __a: *const _ = (&mut __tmp_56);
+                                    let __b: *const _ = (__tmp_54);
                                     if LessThanComparable::is_less(
                                         __b.bind_lvalue_const(),
                                         __a.bind_lvalue_const(),
@@ -7616,11 +7973,11 @@ pub unsafe fn DecodeQuantDataSection_186(
                 {
                     if (((*qs).i) >= (CxxVector::size((&mut (*jpg).quant).bind_lvalue_const()))) {
                         {
-                            temporary!(__tmp_58: CxxVector<u8> = ZeroInitialization::zero_init());
+                            temporary!(__tmp_57: CxxVector<u8> = ZeroInitialization::zero_init());
                             Swappable::swap(
                                 (temporary!(
-                                    __tmp_58,
-                                    DefaultConstructible::default_constructor((&raw mut __tmp_58))
+                                    __tmp_57,
+                                    Constructor::construct((&raw mut __tmp_57), ())
                                 ))
                                 .bind_lvalue(),
                                 (&mut (*qs).predictor).bind_lvalue(),
@@ -7978,7 +8335,7 @@ pub unsafe fn DecodeHistogramDataSection_187(
         let mut alphabet_size: usize =
             ((*s).num_histograms).wrapping_add((*hs).max_run_length_prefix);
         {
-            let mut __tmp_59 = {
+            let mut __tmp_58 = {
                 {
                     let __p: *mut brunsli_HuffmanDecodingData =
                         Box::leak(Box::new(<brunsli_HuffmanDecodingData>::zero_init()));
@@ -7986,10 +8343,10 @@ pub unsafe fn DecodeHistogramDataSection_187(
                     __p
                 }
             };
-            ((*hs).entropy) = if (__tmp_59).is_null() {
+            ((*hs).entropy) = if (__tmp_58).is_null() {
                 None
             } else {
-                Some(Box::from_raw((__tmp_59)))
+                Some(Box::from_raw((__tmp_58)))
             }
         };
         if !({
@@ -8081,13 +8438,10 @@ pub unsafe fn DecodeHistogramDataSection_187(
         }
         ((*hs).entropy) = None;
         {
-            temporary!(__tmp_60: CxxVector<u32> = ZeroInitialization::zero_init());
+            temporary!(__tmp_59: CxxVector<u32> = ZeroInitialization::zero_init());
             Swappable::swap(
-                (temporary!(
-                    __tmp_60,
-                    DefaultConstructible::default_constructor((&raw mut __tmp_60))
-                ))
-                .bind_lvalue(),
+                (temporary!(__tmp_59, Constructor::construct((&raw mut __tmp_59), ())))
+                    .bind_lvalue(),
                 (&mut (*hs).counts).bind_lvalue(),
             )
         };
@@ -8126,14 +8480,14 @@ pub unsafe fn DecodeDCDataSection_190(
         'loop_: while true {}
     };
     let mut chunk_len: usize = {
+        temporary!(__tmp_60: u64 = ZeroInitialization::zero_init());
         temporary!(__tmp_61: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_62: u64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_61 = (available as u64));
-            temporary!(__tmp_62 = (limit as u64));
+            temporary!(__tmp_60 = (available as u64));
+            temporary!(__tmp_61 = (limit as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_61);
-                let __b: *const _ = (&mut __tmp_62);
+                let __a: *const _ = (&mut __tmp_60);
+                let __b: *const _ = (&mut __tmp_61);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -8202,14 +8556,14 @@ pub unsafe fn DecodeACDataSection_191(
         'loop_: while true {}
     };
     let mut chunk_len: usize = {
+        temporary!(__tmp_62: u64 = ZeroInitialization::zero_init());
         temporary!(__tmp_63: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_64: u64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_63 = (available as u64));
-            temporary!(__tmp_64 = (limit as u64));
+            temporary!(__tmp_62 = (available as u64));
+            temporary!(__tmp_63 = (limit as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_63);
-                let __b: *const _ = (&mut __tmp_64);
+                let __a: *const _ = (&mut __tmp_62);
+                let __b: *const _ = (&mut __tmp_63);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -8333,14 +8687,14 @@ pub unsafe fn DecodeOriginalJpg_192(
                         (CxxVector::size((&mut (*fs).storage).bind_lvalue_const()) as u64),
                     ) as usize);
                     let mut to_copy: usize = {
+                        temporary!(__tmp_64: u64 = ZeroInitialization::zero_init());
                         temporary!(__tmp_65: u64 = ZeroInitialization::zero_init());
-                        temporary!(__tmp_66: u64 = ZeroInitialization::zero_init());
                         (({
-                            temporary!(__tmp_65 = (chunk_size as u64));
-                            temporary!(__tmp_66 = (remaining as u64));
+                            temporary!(__tmp_64 = (chunk_size as u64));
+                            temporary!(__tmp_65 = (remaining as u64));
                             (*{
-                                let __a: *const _ = (&mut __tmp_65);
-                                let __b: *const _ = (&mut __tmp_66);
+                                let __a: *const _ = (&mut __tmp_64);
+                                let __b: *const _ = (&mut __tmp_65);
                                 if LessThanComparable::is_less(
                                     __b.bind_lvalue_const(),
                                     __a.bind_lvalue_const(),
@@ -8353,28 +8707,14 @@ pub unsafe fn DecodeOriginalJpg_192(
                         }) as usize)
                     };
                     {
-                        temporary!(__tmp_67: RandomAccessIterator<u8> = ZeroInitialization::zero_init());
-                        temporary!(__tmp_68: *const u8 = ZeroInitialization::zero_init());
-                        {
-                            let mut __v: RandomAccessIterator<u8> = ZeroInitialization::zero_init();
-                            (&raw mut __v).write(CxxVector::insert_iterators(
-                                (&mut (*fs).storage).bind_lvalue(),
-                                (temporary!(
-                                    __tmp_67,
-                                    (&raw mut __tmp_67).write(CxxVector::end_const(
-                                        (&mut (*fs).storage).bind_lvalue_const()
-                                    ))
-                                ))
+                        temporary!(__tmp_66: *const u8 = ZeroInitialization::zero_init());
+                        CxxVector::insert_iterators(
+                            (&mut (*fs).storage).bind_lvalue(),
+                            (&mut (CxxVector::end_const((&mut (*fs).storage).bind_lvalue_const())))
                                 .bind_parameter_object(),
-                                (temporary!(__tmp_68 = src)).bind_parameter_object(),
-                                (&mut (src.offset((to_copy) as isize))).bind_parameter_object(),
-                                |__dst, __src| {
-                                    let (__return, (__arg0,)) = (__dst, (__src,));
-                                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                                    __return.write((*__arg0));
-                                },
-                            ));
-                        }
+                            (temporary!(__tmp_66 = src)).bind_parameter_object(),
+                            (&mut (src.offset((to_copy) as isize))).bind_parameter_object(),
+                        )
                     };
                     SkipBytes_165(state, to_copy);
                     if ((CxxVector::size((&mut (*fs).storage).bind_lvalue_const()))
@@ -8509,15 +8849,15 @@ pub unsafe fn ProcessSection_195(
         (!(is_known_section_tag)) || ((((*state).skip_tags) & (tag_bit as u32)) != 0);
     if skip_section {
         let mut to_skip: usize = (({
+            temporary!(__tmp_68: u64 = ZeroInitialization::zero_init());
             temporary!(__tmp_70: u64 = ZeroInitialization::zero_init());
-            temporary!(__tmp_72: u64 = ZeroInitialization::zero_init());
             (*match (
-                (temporary!(__tmp_70 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
-                (temporary!(__tmp_72 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
+                (temporary!(__tmp_68 = (GetBytesAvailable_166(state,) as u64)) as *const u64),
+                (temporary!(__tmp_70 = (RemainingSectionLength_174(state,) as u64)) as *const u64),
             ) {
-                (__tmp_69, __tmp_71) => {
-                    let __a: *const _ = (__tmp_69);
-                    let __b: *const _ = (__tmp_71);
+                (__tmp_67, __tmp_69) => {
+                    let __a: *const _ = (__tmp_67);
+                    let __b: *const _ = (__tmp_69);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -8841,16 +9181,16 @@ pub unsafe fn WarmupMeta_196(
                         * (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)));
                     (*m).b_stride = (*m).width_in_blocks;
                     {
-                        let mut __tmp_73 = { (((*m).quant).as_mut_ptr() as *mut ::libc::c_void) };
-                        let mut __tmp_74 = { (((*q).values).as_ptr() as *const ::libc::c_void) };
+                        let mut __tmp_71 = { (((*m).quant).as_mut_ptr() as *mut ::libc::c_void) };
+                        let mut __tmp_72 = { (((*q).values).as_ptr() as *const ::libc::c_void) };
                         if (((*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3))
                             as usize)
                             .wrapping_mul((::std::mem::size_of::<i32>() as usize)))
                             != 0
                         {
-                            ::std::ptr::copy_nonoverlapping((__tmp_74 ), (__tmp_73 ), (( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize ) ) . wrapping_mul ( ( ::std::mem::size_of::<i32>() as usize ) ) ))
+                            ::std::ptr::copy_nonoverlapping((__tmp_72 ), (__tmp_71 ), (( ( (*std::cell::LazyCell::force_mut(&mut *&raw mut kDCTBlockSize_3)) as usize ) ) . wrapping_mul ( ( ::std::mem::size_of::<i32>() as usize ) ) ))
                         }
-                        (__tmp_73)
+                        (__tmp_71)
                     };
                 }
                 c.prefix_inc();
@@ -8950,18 +9290,18 @@ pub unsafe fn LoadInput_200(mut state: *mut brunsli_internal_dec_State) {
     };
     let mut available: usize = ((*b).external_len).wrapping_sub((*b).external_pos);
     {
-        temporary!(__tmp_75: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_76: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_73: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_74: u64 = ZeroInitialization::zero_init());
         (*b).borrowed_len = (({
             temporary!(
-                __tmp_75 =
+                __tmp_73 =
                     ((*std::cell::LazyCell::force_mut(&mut *&raw mut kBufferMaxReadAhead_199))
                         as u64)
             );
-            temporary!(__tmp_76 = (available as u64));
+            temporary!(__tmp_74 = (available as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_75);
-                let __b: *const _ = (&mut __tmp_76);
+                let __a: *const _ = (&mut __tmp_73);
+                let __b: *const _ = (&mut __tmp_74);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -8971,17 +9311,17 @@ pub unsafe fn LoadInput_200(mut state: *mut brunsli_internal_dec_State) {
         }) as usize)
     };
     {
-        let mut __tmp_77 = {
+        let mut __tmp_75 = {
             (CxxVector::data((&mut (*b).data).bind_lvalue()).offset(((*b).data_len) as isize)
                 as *mut ::libc::c_void)
         };
-        let mut __tmp_78 =
+        let mut __tmp_76 =
             { ((*b).external_data.offset(((*b).external_pos) as isize) as *const ::libc::c_void) };
-        let mut __tmp_79 = { (*b).borrowed_len };
-        if (__tmp_79) != 0 {
-            ::std::ptr::copy_nonoverlapping((__tmp_78), (__tmp_77), (__tmp_79))
+        let mut __tmp_77 = { (*b).borrowed_len };
+        if (__tmp_77) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_76), (__tmp_75), (__tmp_77))
         }
-        (__tmp_77)
+        (__tmp_75)
     };
     (*state).data = (CxxVector::data((&mut (*b).data).bind_lvalue())).cast_const();
     (*state).pos = 0_usize;
@@ -9029,16 +9369,16 @@ pub unsafe fn UnloadInput_201(
         }
         (*b).data_len = available;
         {
-            let mut __tmp_80 =
+            let mut __tmp_78 =
                 { (CxxVector::data((&mut (*b).data).bind_lvalue()) as *mut ::libc::c_void) };
-            let mut __tmp_81 = {
+            let mut __tmp_79 = {
                 ((*b).external_data.offset(((*b).external_pos) as isize) as *const ::libc::c_void)
             };
-            let mut __tmp_82 = { (*b).data_len };
-            if (__tmp_82) != 0 {
-                ::std::ptr::copy_nonoverlapping((__tmp_81), (__tmp_80), (__tmp_82))
+            let mut __tmp_80 = { (*b).data_len };
+            if (__tmp_80) != 0 {
+                ::std::ptr::copy_nonoverlapping((__tmp_79), (__tmp_78), (__tmp_80))
             }
-            (__tmp_80)
+            (__tmp_78)
         };
         (*b).external_pos = ((*b).external_pos).wrapping_add(available);
         return false;
@@ -9070,17 +9410,17 @@ pub unsafe fn UnloadInput_201(
     };
     if (((*state).pos) > (0_usize)) && (((*b).data_len) > (0_usize)) {
         {
-            let mut __tmp_83 =
+            let mut __tmp_81 =
                 { (CxxVector::data((&mut (*b).data).bind_lvalue()) as *mut ::libc::c_void) };
-            let mut __tmp_84 = {
+            let mut __tmp_82 = {
                 (CxxVector::data((&mut (*b).data).bind_lvalue()).offset(((*state).pos) as isize)
                     as *const ::libc::c_void)
             };
-            let mut __tmp_85 = { (*b).data_len };
-            if (__tmp_85) != 0 {
-                ::std::ptr::copy_nonoverlapping((__tmp_84), (__tmp_83), (__tmp_85))
+            let mut __tmp_83 = { (*b).data_len };
+            if (__tmp_83) != 0 {
+                ::std::ptr::copy_nonoverlapping((__tmp_82), (__tmp_81), (__tmp_83))
             }
-            (__tmp_83)
+            (__tmp_81)
         };
     }
     if !(((*b).data_len)
@@ -9223,14 +9563,14 @@ pub unsafe fn BrunsliEstimateDecoderPeakMemoryUsage_205(mut data: *const u8, len
             as usize),
     );
     {
-        temporary!(__tmp_86: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_87: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_84: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_85: u64 = ZeroInitialization::zero_init());
         return ((((out_size).wrapping_add(jpeg_data_size) as u64).wrapping_add({
-            temporary!(__tmp_86 = (decode_peak as u64));
-            temporary!(__tmp_87 = (jpeg_writer_size as u64));
+            temporary!(__tmp_84 = (decode_peak as u64));
+            temporary!(__tmp_85 = (jpeg_writer_size as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_86);
-                let __b: *const _ = (&mut __tmp_87);
+                let __a: *const _ = (&mut __tmp_84);
+                let __b: *const _ = (&mut __tmp_85);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -9357,6 +9697,157 @@ static mut kSignatureLen_141: std::cell::LazyCell<usize> =
 static mut kSpan_153: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 16 });
 static mut kMinRequiredComponents_185: std::cell::LazyCell<[usize; 4]> =
     std::cell::LazyCell::new(|| unsafe { [3_usize, 1_usize, 3_usize, 0_usize] });
+pub struct OrphanRuleMarker;
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<CxxVector<u8>>,
+        (*mut [u8; 3], RvalueRef<*mut u8>),
+        OrphanRuleMarker,
+    > for CxxVector<u8>
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+        p: *mut CxxVector<u8>,
+        __args: (*mut [u8; 3], RvalueRef<*mut u8>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<CxxVector<u8>>);
+        let args_3 = (args_3.as_ptr() as *mut *mut u8);
+        &({
+            let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
+            {
+                temporary!(__tmp_86: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_87: *mut u8 = ZeroInitialization::zero_init());
+                {
+                    Constructor::construct((__p), ());
+                    let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((__p).bind_lvalue());
+                    CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
+                        (__p).bind_lvalue(),
+                        ParameterObject::bind(&raw mut __pos),
+                        (temporary!(__tmp_86 = (*args_2).as_mut_ptr())).bind_parameter_object(),
+                        (temporary!(__tmp_87 = (*args_3))).bind_parameter_object(),
+                    );
+                }
+            };
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<u8>>, (), OrphanRuleMarker>
+    for CxxVector<u8>
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<CxxVector<u8>>>,
+        p: *mut CxxVector<u8>,
+        __args: (),
+    ) {
+        let () = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<CxxVector<u8>>);
+        &({
+            let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
+            Constructor::construct((__p), ());
+            __p
+        });
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_HuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_ComponentState {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for brunsli_ComponentStateDC {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<()> for brunsli_ComponentStateDC {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        brunsli_ComponentStateDC::constructor_1(__return);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_ComponentStateDC {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        brunsli_ComponentStateDC::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<()> for brunsli_ComponentState {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        brunsli_ComponentState::constructor_1(__return);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_ComponentState {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        brunsli_ComponentState::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<()> for brunsli_JPEGComponent {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        brunsli_JPEGComponent::constructor_1(__return);
+    }
+}
+impl Constructor<()> for brunsli_JPEGScanInfo {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        brunsli_JPEGScanInfo::constructor_1(__return);
+    }
+}
+impl Constructor<()> for brunsli_JPEGQuantTable {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        brunsli_JPEGQuantTable::constructor_1(__return);
+    }
+}
+impl Constructor<()> for brunsli_ANSDecodingData {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_ANSDecodingData {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for brunsli_internal_dec_ComponentMeta {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_internal_dec_ComponentMeta {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_HuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
 pub unsafe fn MoveToFront_207(mut v: *mut u8, mut index: u8) {
     let mut value: u8 = (*v.offset((index) as isize));
     let mut i: u8 = index;
@@ -9543,30 +10034,20 @@ pub unsafe fn ReadHistogram_189(
         temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = 0) as *const i32),) {
             (__tmp_0,) => {
-                let __it = (temporary!(
-                    __tmp_2,
-                    (&raw mut __tmp_2).write(CxxVector::begin((counts).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
-                let __last = (temporary!(
-                    __tmp_3,
-                    (&raw mut __tmp_3).write(CxxVector::end((counts).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __it = (temporary!(__tmp_2 = CxxVector::begin((counts).bind_lvalue())))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __last = (temporary!(__tmp_3 = CxxVector::end((counts).bind_lvalue())))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
-                            (&(*__tmp_0)).bind_lvalue_const(),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *const i32);
-                        (*__lhs) = ((*__arg0) as u32);
-                    };
+                    <u32 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__it.bind_lvalue_const()),
+                        (&(*__tmp_0)).bind_lvalue_const(),
+                    );
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
             }
@@ -10046,7 +10527,7 @@ impl brunsli_HuffmanDecodingData {
             return false;
         }
         object!(code_lengths, (CxxVector<u8>), |code_lengths| {
-            Constructor::constructor(
+            Constructor::construct(
                 (code_lengths),
                 ((alphabet_size), (&mut (0_u8)).bind_lvalue_const()),
             )
@@ -10130,8 +10611,7 @@ impl brunsli_HuffmanDecodingData {
             temporary!(__tmp_7: *mut brunsli_HuffmanCode = ZeroInitialization::zero_init());
             temporary!(__tmp_8: *mut brunsli_HuffmanCode = ZeroInitialization::zero_init());
             temporary!(__tmp_6: CxxVector<brunsli_HuffmanCode> = ZeroInitialization::zero_init());
-            &mut *MoveAssignable::move_assign((& mut ( * this ) . table_ ).bind_lvalue(), (temporary!(__tmp_6, {Constructor::constructor((&raw mut __tmp_6), ()); let mut __pos = CxxVector::<brunsli_HuffmanCode , CxxAllocator<brunsli_HuffmanCode> >::end((&raw mut __tmp_6).bind_lvalue()); CxxVector::<brunsli_HuffmanCode , CxxAllocator<brunsli_HuffmanCode> >::insert_iterators( (&raw mut __tmp_6).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_7 = brunsli_Arena_brunsli_HuffmanCode_ :: data ( LvalueRef::bind(&raw mut ( * arena ) ) , ) )).bind_parameter_object(), (temporary!(__tmp_8 = brunsli_Arena_brunsli_HuffmanCode_ :: data ( LvalueRef::bind(&raw mut ( * arena ) ) , ) . offset ( ( table_size ) as isize ) )).bind_parameter_object(), |__dst, __src| { let (__return, (__arg0,)) = (__dst, (__src,)); let __arg0 = (__arg0.as_ptr() as *mut brunsli_HuffmanCode ); __return .write ( ( * __arg0 ) ) ;
-} , );} )).bind_rvalue()).as_ptr()
+            MoveAssignable::move_assign((& mut ( * this ) . table_ ).bind_lvalue(), (temporary!(__tmp_6, {Constructor::construct((&raw mut __tmp_6), ()); let mut __pos = CxxVector::<brunsli_HuffmanCode , CxxAllocator<brunsli_HuffmanCode> >::end((&raw mut __tmp_6).bind_lvalue()); CxxVector::<brunsli_HuffmanCode , CxxAllocator<brunsli_HuffmanCode> >::insert_iterators( (&raw mut __tmp_6).bind_lvalue(), ParameterObject::bind(&raw mut __pos), (temporary!(__tmp_7 = brunsli_Arena_brunsli_HuffmanCode_ :: data ( LvalueRef::bind(&raw mut ( * arena ) ) , ) )).bind_parameter_object(), (temporary!(__tmp_8 = brunsli_Arena_brunsli_HuffmanCode_ :: data ( LvalueRef::bind(&raw mut ( * arena ) ) , ) . offset ( ( table_size ) as isize ) )).bind_parameter_object(), );} )).bind_rvalue()).as_ptr()
         };
         return ((table_size) > (0_u32));
     }
@@ -10234,6 +10714,19 @@ static mut huff_220: std::cell::LazyCell<[brunsli_HuffmanCode; 16]> =
             },
         ]
     });
+impl Constructor<(LvalueRef<Self>,)> for brunsli_HuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for brunsli_HuffmanCode {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 pub unsafe fn GetNextKey_221(mut key: i32, mut len: usize) -> i32 {
     let mut step: i32 = (((1_u32) << ((len).wrapping_sub(1_usize))) as i32);
     'loop_: while (((key) & (step)) != 0) {
@@ -10297,7 +10790,7 @@ pub unsafe fn BuildHuffmanTable_218(
         return 0_u32;
     }
     object!(sorted_storage, (CxxVector<u16>), |sorted_storage| {
-        Constructor::constructor((sorted_storage), ((code_lengths_size),))
+        Constructor::construct((sorted_storage), ((code_lengths_size),))
     });
     let mut sorted: *mut u16 = CxxVector::data((&mut sorted_storage).bind_lvalue());
     {
@@ -10451,7 +10944,6 @@ impl brunsli_internal_dec_OutputChunk {
         (*this).next = (src as *const u8);
     }
 }
-impl brunsli_internal_dec_OutputChunk {}
 pub static mut kJpegPrecision_224: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 8 });
 pub static mut kBitWriterChunkSize_225: std::cell::LazyCell<usize> =
@@ -10496,14 +10988,17 @@ pub unsafe fn BitWriterInit_228(
 }
 pub unsafe fn SwapBuffer_229(mut bw: *mut brunsli_internal_dec_BitWriter) {
     (*bw).chunk.len = (*bw).pos;
-    (*(*bw).output).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
-            &raw mut __v,
-            RvalueRef::bind(&mut (*bw).chunk),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        (*(*bw).output).as_mut(),
+        (<RvalueRef<brunsli_internal_dec_OutputChunk>>::bind(
+            &mut (*bw).chunk,
+        ),),
+    );
     {
         temporary!(__tmp_1: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
         ({
@@ -10670,14 +11165,17 @@ pub unsafe fn BitWriterFinish_236(mut bw: *mut brunsli_internal_dec_BitWriter) {
         return;
     }
     (*bw).chunk.len = (*bw).pos;
-    (*(*bw).output).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
-            &raw mut __v,
-            RvalueRef::bind(&mut (*bw).chunk),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        (*(*bw).output).as_mut(),
+        (<RvalueRef<brunsli_internal_dec_OutputChunk>>::bind(
+            &mut (*bw).chunk,
+        ),),
+    );
     {
         temporary!(__tmp_2: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
         ({
@@ -10902,7 +11400,7 @@ pub unsafe fn EncodeSOI_241(mut state: *mut brunsli_internal_dec_SerializationSt
         ((*state).output_queue).push(
             ({
                 let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                brunsli_internal_dec_OutputChunk::constructor_7(
                     &raw mut __v,
                     RvalueRef::bind(temporary!(
                         __tmp_5,
@@ -10935,7 +11433,7 @@ pub unsafe fn EncodeEOI_242(
         ((*state).output_queue).push(
             ({
                 let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                brunsli_internal_dec_OutputChunk::constructor_7(
                     &raw mut __v,
                     RvalueRef::bind(temporary!(
                         __tmp_8,
@@ -10954,14 +11452,15 @@ pub unsafe fn EncodeEOI_242(
             }),
         )
     };
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_1_1(
-            &raw mut __v,
-            LvalueRef::bind(&(*jpg).tail_data),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        ((*state).output_queue).as_mut(),
+        (<LvalueRef<Const<CxxVector<u8>>>>::bind(&(*jpg).tail_data),),
+    );
     return true;
 }
 pub unsafe fn EncodeSOF_243(
@@ -10975,14 +11474,20 @@ pub unsafe fn EncodeSOF_243(
     }
     let n_comps: usize = CxxVector::size((&(*jpg).components).bind_lvalue_const());
     let marker_len: usize = (8_usize).wrapping_add((3_usize).wrapping_mul(n_comps));
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_3(
-            &raw mut __v,
-            (marker_len).wrapping_add(2_usize),
+    {
+        temporary!(__tmp_11: u64 = ZeroInitialization::zero_init());
+        deque_emplace_back::<
+            brunsli_internal_dec_OutputChunk,
+            CxxAllocator<brunsli_internal_dec_OutputChunk>,
+            _,
+            _,
+        >(
+            ((*state).output_queue).as_mut(),
+            (<RvalueRef<u64>>::bind(temporary!(
+                __tmp_11 = ((marker_len).wrapping_add(2_usize) as u64)
+            )),),
         );
-        __v
-    });
+    };
     let mut data: *mut u8 = CxxVector::data(
         (((*{
             let __n = ((*state).output_queue).len() - 1;
@@ -11047,14 +11552,20 @@ pub unsafe fn EncodeSOS_244(
     let scan_info = (scan_info.as_ptr() as *const brunsli_JPEGScanInfo);
     let n_scans: usize = (*scan_info).num_components;
     let marker_len: usize = (6_usize).wrapping_add((2_usize).wrapping_mul(n_scans));
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_3(
-            &raw mut __v,
-            (marker_len).wrapping_add(2_usize),
+    {
+        temporary!(__tmp_12: u64 = ZeroInitialization::zero_init());
+        deque_emplace_back::<
+            brunsli_internal_dec_OutputChunk,
+            CxxAllocator<brunsli_internal_dec_OutputChunk>,
+            _,
+            _,
+        >(
+            ((*state).output_queue).as_mut(),
+            (<RvalueRef<u64>>::bind(temporary!(
+                __tmp_12 = ((marker_len).wrapping_add(2_usize) as u64)
+            )),),
         );
-        __v
-    });
+    };
     let mut data: *mut u8 = CxxVector::data(
         (((*{
             let __n = ((*state).output_queue).len() - 1;
@@ -11134,14 +11645,20 @@ pub unsafe fn EncodeDHT_245(
             i.prefix_inc();
         }
     }
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_3(
-            &raw mut __v,
-            (marker_len).wrapping_add(2_usize),
+    {
+        temporary!(__tmp_13: u64 = ZeroInitialization::zero_init());
+        deque_emplace_back::<
+            brunsli_internal_dec_OutputChunk,
+            CxxAllocator<brunsli_internal_dec_OutputChunk>,
+            _,
+            _,
+        >(
+            ((*state).output_queue).as_mut(),
+            (<RvalueRef<u64>>::bind(temporary!(
+                __tmp_13 = ((marker_len).wrapping_add(2_usize) as u64)
+            )),),
         );
-        __v
-    });
+    };
     let mut data: *mut u8 = CxxVector::data(
         (((*{
             let __n = ((*state).output_queue).len() - 1;
@@ -11250,14 +11767,20 @@ pub unsafe fn EncodeDQT_246(
             i.prefix_inc();
         }
     }
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_3(
-            &raw mut __v,
-            (((marker_len) + (2)) as usize),
+    {
+        temporary!(__tmp_14: i32 = ZeroInitialization::zero_init());
+        deque_emplace_back::<
+            brunsli_internal_dec_OutputChunk,
+            CxxAllocator<brunsli_internal_dec_OutputChunk>,
+            _,
+            _,
+        >(
+            ((*state).output_queue).as_mut(),
+            (<RvalueRef<i32>>::bind(temporary!(
+                __tmp_14 = ((marker_len) + (2))
+            )),),
         );
-        __v
-    });
+    };
     let mut data: *mut u8 = CxxVector::data(
         (((*{
             let __n = ((*state).output_queue).len() - 1;
@@ -11319,14 +11842,14 @@ pub unsafe fn EncodeDRI_247(
         dri_marker,
         (brunsli_internal_dec_OutputChunk),
         |dri_marker| {
-            temporary!(__tmp_12: [ u8 ; 6] = ZeroInitialization::zero_init());
-            temporary!(__tmp_11: CxxInitializerList<u8> = ZeroInitialization::zero_init());
+            temporary!(__tmp_16: [ u8 ; 6] = ZeroInitialization::zero_init());
+            temporary!(__tmp_15: CxxInitializerList<u8> = ZeroInitialization::zero_init());
             brunsli_internal_dec_OutputChunk::constructor_4(
                 dri_marker,
                 ParameterObject::bind(temporary!(
-                    __tmp_11 = CxxInitializerList::new(
+                    __tmp_15 = CxxInitializerList::new(
                         (temporary!(
-                            __tmp_12 = [
+                            __tmp_16 = [
                                 255_u8,
                                 221_u8,
                                 0_u8,
@@ -11344,7 +11867,7 @@ pub unsafe fn EncodeDRI_247(
     ((*state).output_queue).push(
         ({
             let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-            <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+            brunsli_internal_dec_OutputChunk::constructor_7(
                 &raw mut __v,
                 RvalueRef::bind(&mut dri_marker),
             );
@@ -11358,21 +11881,21 @@ pub unsafe fn EncodeRestart_248(
     mut state: *mut brunsli_internal_dec_SerializationState,
 ) -> bool {
     {
-        temporary!(__tmp_15: [ u8 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: CxxInitializerList<u8> = ZeroInitialization::zero_init());
-        temporary!(__tmp_13: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: [ u8 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: CxxInitializerList<u8> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
         ((*state).output_queue).push(
             ({
                 let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                brunsli_internal_dec_OutputChunk::constructor_7(
                     &raw mut __v,
                     RvalueRef::bind(temporary!(
-                        __tmp_13,
+                        __tmp_17,
                         brunsli_internal_dec_OutputChunk::constructor_4(
-                            &raw mut __tmp_13,
+                            &raw mut __tmp_17,
                             ParameterObject::bind(temporary!(
-                                __tmp_14 = CxxInitializerList::new(
-                                    (temporary!(__tmp_15 = [255_u8, marker,]) as *const u8),
+                                __tmp_18 = CxxInitializerList::new(
+                                    (temporary!(__tmp_19 = [255_u8, marker,]) as *const u8),
                                     2
                                 )
                             ))
@@ -11396,21 +11919,21 @@ pub unsafe fn EncodeAPP_249(
         return false;
     }
     {
-        temporary!(__tmp_18: [ u8 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_17: CxxInitializerList<u8> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: [ u8 ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: CxxInitializerList<u8> = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
         ((*state).output_queue).push(
             ({
                 let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                brunsli_internal_dec_OutputChunk::constructor_7(
                     &raw mut __v,
                     RvalueRef::bind(temporary!(
-                        __tmp_16,
+                        __tmp_20,
                         brunsli_internal_dec_OutputChunk::constructor_4(
-                            &raw mut __tmp_16,
+                            &raw mut __tmp_20,
                             ParameterObject::bind(temporary!(
-                                __tmp_17 = CxxInitializerList::new(
-                                    (temporary!(__tmp_18 = [255_u8,]) as *const u8),
+                                __tmp_21 = CxxInitializerList::new(
+                                    (temporary!(__tmp_22 = [255_u8,]) as *const u8),
                                     1
                                 )
                             ))
@@ -11421,16 +11944,17 @@ pub unsafe fn EncodeAPP_249(
             }),
         )
     };
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_1_1(
-            &raw mut __v,
-            LvalueRef::bind(
-                &(*CxxVector::element_const((&(*jpg).app_data).bind_lvalue_const(), (app_index))),
-            ),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        ((*state).output_queue).as_mut(),
+        (<LvalueRef<Const<CxxVector<u8>>>>::bind(
+            &(*CxxVector::element_const((&(*jpg).app_data).bind_lvalue_const(), (app_index))),
+        ),),
+    );
     return true;
 }
 pub unsafe fn EncodeCOM_250(
@@ -11443,21 +11967,21 @@ pub unsafe fn EncodeCOM_250(
         return false;
     }
     {
-        temporary!(__tmp_21: [ u8 ; 1] = ZeroInitialization::zero_init());
-        temporary!(__tmp_20: CxxInitializerList<u8> = ZeroInitialization::zero_init());
-        temporary!(__tmp_19: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: [ u8 ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: CxxInitializerList<u8> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init());
         ((*state).output_queue).push(
             ({
                 let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-                <brunsli_internal_dec_OutputChunk as MoveConstructible>::move_constructor(
+                brunsli_internal_dec_OutputChunk::constructor_7(
                     &raw mut __v,
                     RvalueRef::bind(temporary!(
-                        __tmp_19,
+                        __tmp_23,
                         brunsli_internal_dec_OutputChunk::constructor_4(
-                            &raw mut __tmp_19,
+                            &raw mut __tmp_23,
                             ParameterObject::bind(temporary!(
-                                __tmp_20 = CxxInitializerList::new(
-                                    (temporary!(__tmp_21 = [255_u8,]) as *const u8),
+                                __tmp_24 = CxxInitializerList::new(
+                                    (temporary!(__tmp_25 = [255_u8,]) as *const u8),
                                     1
                                 )
                             ))
@@ -11468,16 +11992,17 @@ pub unsafe fn EncodeCOM_250(
             }),
         )
     };
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_1_1(
-            &raw mut __v,
-            LvalueRef::bind(
-                &(*CxxVector::element_const((&(*jpg).com_data).bind_lvalue_const(), (com_index))),
-            ),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        ((*state).output_queue).as_mut(),
+        (<LvalueRef<Const<CxxVector<u8>>>>::bind(
+            &(*CxxVector::element_const((&(*jpg).com_data).bind_lvalue_const(), (com_index))),
+        ),),
+    );
     return true;
 }
 pub unsafe fn EncodeInterMarkerData_251(
@@ -11489,19 +12014,17 @@ pub unsafe fn EncodeInterMarkerData_251(
     if ((index) >= (CxxVector::size((&(*jpg).inter_marker_data).bind_lvalue_const()))) {
         return false;
     }
-    ((*state).output_queue).push({
-        let mut __v: brunsli_internal_dec_OutputChunk = ZeroInitialization::zero_init();
-        brunsli_internal_dec_OutputChunk::constructor_1_1(
-            &raw mut __v,
-            LvalueRef::bind(
-                &(*CxxVector::element_const(
-                    (&(*jpg).inter_marker_data).bind_lvalue_const(),
-                    (index),
-                )),
-            ),
-        );
-        __v
-    });
+    deque_emplace_back::<
+        brunsli_internal_dec_OutputChunk,
+        CxxAllocator<brunsli_internal_dec_OutputChunk>,
+        _,
+        _,
+    >(
+        ((*state).output_queue).as_mut(),
+        (<LvalueRef<Const<CxxVector<u8>>>>::bind(
+            &(*CxxVector::element_const((&(*jpg).inter_marker_data).bind_lvalue_const(), (index))),
+        ),),
+    );
     return true;
 }
 pub unsafe fn EncodeDCTBlockSequential_252(
@@ -11942,12 +12465,12 @@ pub unsafe fn DoEncodeScan_255(
         (*ss).next_reset_point = (get_next_reset_point.call()).clone();
         (*ss).mcu_y = 0;
         {
-            let mut __tmp_22 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = (__tmp_22) as *mut u8;
+            let mut __tmp_26 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
+            let byte_0 = (__tmp_26) as *mut u8;
             for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                 *byte_0.offset(offset as isize) = (0) as u8;
             }
-            (__tmp_22)
+            (__tmp_26)
         };
         (*ss).stage = brunsli_internal_dec_EncodeScanState_Stage_BODY;
     }
@@ -12038,13 +12561,13 @@ pub unsafe fn DoEncodeScan_255(
                             (*ss).next_restart_marker &= 7;
                             (*ss).restarts_to_go = restart_interval;
                             {
-                                let mut __tmp_23 =
+                                let mut __tmp_27 =
                                     { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-                                let byte_0 = (__tmp_23) as *mut u8;
+                                let byte_0 = (__tmp_27) as *mut u8;
                                 for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                                     *byte_0.offset(offset as isize) = (0) as u8;
                                 }
-                                (__tmp_23)
+                                (__tmp_27)
                             };
                         }
                         {
@@ -12272,12 +12795,12 @@ pub unsafe fn DoEncodeScan_256(
         (*ss).next_reset_point = (get_next_reset_point.call()).clone();
         (*ss).mcu_y = 0;
         {
-            let mut __tmp_24 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = (__tmp_24) as *mut u8;
+            let mut __tmp_28 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
+            let byte_0 = (__tmp_28) as *mut u8;
             for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                 *byte_0.offset(offset as isize) = (0) as u8;
             }
-            (__tmp_24)
+            (__tmp_28)
         };
         (*ss).stage = brunsli_internal_dec_EncodeScanState_Stage_BODY;
     }
@@ -12368,13 +12891,13 @@ pub unsafe fn DoEncodeScan_256(
                             (*ss).next_restart_marker &= 7;
                             (*ss).restarts_to_go = restart_interval;
                             {
-                                let mut __tmp_25 =
+                                let mut __tmp_29 =
                                     { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-                                let byte_0 = (__tmp_25) as *mut u8;
+                                let byte_0 = (__tmp_29) as *mut u8;
                                 for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                                     *byte_0.offset(offset as isize) = (0) as u8;
                                 }
-                                (__tmp_25)
+                                (__tmp_29)
                             };
                         }
                         {
@@ -12591,12 +13114,12 @@ pub unsafe fn DoEncodeScan_257(
         (*ss).next_reset_point = (get_next_reset_point.call()).clone();
         (*ss).mcu_y = 0;
         {
-            let mut __tmp_26 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = (__tmp_26) as *mut u8;
+            let mut __tmp_30 = { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
+            let byte_0 = (__tmp_30) as *mut u8;
             for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                 *byte_0.offset(offset as isize) = (0) as u8;
             }
-            (__tmp_26)
+            (__tmp_30)
         };
         (*ss).stage = brunsli_internal_dec_EncodeScanState_Stage_BODY;
     }
@@ -12687,13 +13210,13 @@ pub unsafe fn DoEncodeScan_257(
                             (*ss).next_restart_marker &= 7;
                             (*ss).restarts_to_go = restart_interval;
                             {
-                                let mut __tmp_27 =
+                                let mut __tmp_31 =
                                     { ((*ss).last_dc_coeff.as_mut_ptr() as *mut ::libc::c_void) };
-                                let byte_0 = (__tmp_27) as *mut u8;
+                                let byte_0 = (__tmp_31) as *mut u8;
                                 for offset in 0..(::std::mem::size_of::<[i16; 4]>()) {
                                     *byte_0.offset(offset as isize) = (0) as u8;
                                 }
-                                (__tmp_27)
+                                (__tmp_31)
                             };
                         }
                         {
@@ -12963,14 +13486,14 @@ pub unsafe fn PushOutput_260(
         }
         let chunk: *mut brunsli_internal_dec_OutputChunk = &raw mut (&mut (*in_))[0];
         let mut to_copy: usize = {
-            temporary!(__tmp_28: u64 = ZeroInitialization::zero_init());
-            temporary!(__tmp_29: u64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_32: u64 = ZeroInitialization::zero_init());
+            temporary!(__tmp_33: u64 = ZeroInitialization::zero_init());
             (({
-                temporary!(__tmp_28 = ((*available_out) as u64));
-                temporary!(__tmp_29 = ((*chunk).len as u64));
+                temporary!(__tmp_32 = ((*available_out) as u64));
+                temporary!(__tmp_33 = ((*chunk).len as u64));
                 (*{
-                    let __a: *const _ = (&mut __tmp_28);
-                    let __b: *const _ = (&mut __tmp_29);
+                    let __a: *const _ = (&mut __tmp_32);
+                    let __b: *const _ = (&mut __tmp_33);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -12982,12 +13505,12 @@ pub unsafe fn PushOutput_260(
         };
         if ((to_copy) > (0_usize)) {
             {
-                let mut __tmp_30 = { ((*next_out) as *mut ::libc::c_void) };
-                let mut __tmp_31 = { ((*chunk).next as *const ::libc::c_void) };
+                let mut __tmp_34 = { ((*next_out) as *mut ::libc::c_void) };
+                let mut __tmp_35 = { ((*chunk).next as *const ::libc::c_void) };
                 if (to_copy) != 0 {
-                    ::std::ptr::copy_nonoverlapping((__tmp_31), (__tmp_30), (to_copy))
+                    ::std::ptr::copy_nonoverlapping((__tmp_35), (__tmp_34), (to_copy))
                 }
-                (__tmp_30)
+                (__tmp_34)
             };
             (*next_out) = (*next_out).wrapping_add(to_copy as usize);
             (*available_out) = (*available_out).wrapping_sub(to_copy);
@@ -13006,7 +13529,7 @@ pub unsafe fn WriteJpeg_261(
     let jpg = (jpg.as_ptr() as *const brunsli_JPEGData);
     object!(state, brunsli_internal_dec_State::constructor_1());
     state.stage = brunsli_internal_dec_Stage_DONE;
-    object!(buffer, (CxxVector<u8>), |buffer| Constructor::constructor(
+    object!(buffer, (CxxVector<u8>), |buffer| Constructor::construct(
         (buffer),
         ((16384_usize),)
     ));
@@ -13099,16 +13622,20 @@ pub unsafe fn SerializeJpeg_206(
                             (*ss).stage = brunsli_internal_dec_SerializationState_Stage_ERROR;
                             break;
                         }
-                        ((*ss).output_queue).push({
-                            let mut __v: brunsli_internal_dec_OutputChunk =
-                                ZeroInitialization::zero_init();
-                            brunsli_internal_dec_OutputChunk::constructor_2(
-                                &raw mut __v,
-                                (*jpg).original_jpg,
-                                (*jpg).original_jpg_size,
-                            );
-                            __v
-                        });
+                        deque_emplace_back::<
+                            brunsli_internal_dec_OutputChunk,
+                            CxxAllocator<brunsli_internal_dec_OutputChunk>,
+                            _,
+                            _,
+                        >(
+                            ((*ss).output_queue).as_mut(),
+                            (
+                                <LvalueRef<Const<*const u8>>>::bind(&(*jpg).original_jpg),
+                                <LvalueRef<Const<u64>>>::bind(
+                                    &*(&raw const (*jpg).original_jpg_size).cast::<u64>(),
+                                ),
+                            ),
+                        );
                         (*ss).stage = brunsli_internal_dec_SerializationState_Stage_DONE;
                         break;
                     }
@@ -13205,6 +13732,125 @@ pub unsafe fn SerializeJpeg_206(
     }
     panic!("ub: non-void function does not return a value")
 }
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
+    for brunsli_internal_dec_OutputChunk
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<Self>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            brunsli_internal_dec_OutputChunk::constructor_7(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<Self>,
+        (LvalueRef<Const<CxxVector<u8>>>,),
+        OrphanRuleMarker,
+    > for brunsli_internal_dec_OutputChunk
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (LvalueRef<Const<CxxVector<u8>>>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *const CxxVector<u8>);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            brunsli_internal_dec_OutputChunk::constructor_1_1(__p, LvalueRef::bind(args));
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<u64>,), OrphanRuleMarker>
+    for brunsli_internal_dec_OutputChunk
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<u64>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut u64);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            brunsli_internal_dec_OutputChunk::constructor_3(__p, ((*args) as usize));
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for brunsli_internal_dec_OutputChunk
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            brunsli_internal_dec_OutputChunk::constructor_3(__p, ((*args) as usize));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<Self>,
+        (LvalueRef<Const<*const u8>>, LvalueRef<Const<u64>>),
+        OrphanRuleMarker,
+    > for brunsli_internal_dec_OutputChunk
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (LvalueRef<Const<*const u8>>, LvalueRef<Const<u64>>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args_2 = (args_2.as_ptr() as *const *const u8);
+        let args_3 = (args_3.as_ptr() as *const u64);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            brunsli_internal_dec_OutputChunk::constructor_2(__p, (*args_2), ((*args_3) as usize));
+            __p
+        });
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_internal_dec_OutputChunk {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        brunsli_internal_dec_OutputChunk::constructor_7(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<()> for brunsli_HuffmanCodeTable {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for brunsli_HuffmanCodeTable {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
 impl brunsli_internal_dec_State {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).stage).write(brunsli_internal_dec_Stage_SIGNATURE);
@@ -13217,7 +13863,7 @@ impl brunsli_internal_dec_State {
         (&raw mut (*this).entropy_codes).write(std::ptr::null());
         (&raw mut (*this).use_legacy_context_model).write(false);
         (&raw mut (*this).is_storage_allocated).write(false);
-        DefaultConstructible::default_constructor((&raw mut (*this).meta));
+        Constructor::construct((&raw mut (*this).meta), ());
         (&raw mut (*this).internal).write(Some(Box::from_raw(
             ({
                 let __p: *mut brunsli_internal_dec_InternalState =
@@ -13239,10 +13885,7 @@ impl brunsli_internal_dec_State {
         (&raw mut (*this).entropy_codes).write((*_a0).entropy_codes);
         (&raw mut (*this).use_legacy_context_model).write((*_a0).use_legacy_context_model);
         (&raw mut (*this).is_storage_allocated).write((*_a0).is_storage_allocated);
-        MoveConstructible::move_constructor(
-            (&raw mut (*this).meta),
-            (&mut (*_a0).meta).bind_rvalue(),
-        );
+        Constructor::construct((&raw mut (*this).meta), ((&mut (*_a0).meta).bind_rvalue(),));
         (&raw mut (*this).internal).write(((*_a0).internal).take());
     }
 }
@@ -13430,9 +14073,7 @@ pub unsafe fn ProcessFile_267(
     let file_name = (file_name.as_ptr() as *const Vec<libc::c_char>);
     let outfile_name = (outfile_name.as_ptr() as *const Vec<libc::c_char>);
     let mut input: Vec<libc::c_char> = vec![0];
-    let _dtor_input = std::mem::DropGuard::new(&raw mut input, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_input = DestroyGuard::new(&raw mut input);
     let mut ok: bool = ReadFile_264(
         LvalueRef::bind(file_name),
         (&mut input as *mut Vec<libc::c_char>),
@@ -13441,9 +14082,7 @@ pub unsafe fn ProcessFile_267(
         return false;
     }
     let mut output: Vec<libc::c_char> = vec![0];
-    let _dtor_output = std::mem::DropGuard::new(&raw mut output, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_output = DestroyGuard::new(&raw mut output);
     {
         object!(jpg, brunsli_JPEGData::constructor_1());
         let mut input_data: *const u8 = (((input).as_ptr()) as *const u8);
@@ -13470,7 +14109,7 @@ pub unsafe fn ProcessFile_267(
         object!(
             writer,
             brunsli_JPEGOutput::constructor_1(
-                Some(StringWriter_262),
+                Some(StringWriter_262 as unsafe fn(*mut ::libc::c_void, *const u8, usize) -> usize),
                 ((&mut output as *mut Vec<libc::c_char>) as *mut ::libc::c_void)
             )
         );
@@ -13518,9 +14157,7 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
         )
         .to_vec()
     };
-    let _dtor_file_name = std::mem::DropGuard::new(&raw mut file_name, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_file_name = DestroyGuard::new(&raw mut file_name);
     if (file_name).len() <= 1 {
         libc::fprintf(
             c_stderr() as *mut ::libc::FILE,
@@ -13549,21 +14186,9 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
             .to_vec()
         }
     };
-    let _dtor_outfile_name = std::mem::DropGuard::new(&raw mut outfile_name, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_outfile_name = DestroyGuard::new(&raw mut outfile_name);
     let mut ok: bool = ProcessFile_267(LvalueRef::bind(&file_name), LvalueRef::bind(&outfile_name));
     return if ok { 0 } else { 1 };
-}
-impl Constructor<()> for brunsli_internal_dec_State {
-    unsafe fn constructor(this: *mut Self, _: ()) {
-        unreachable!("brunsli_internal_dec_State::default_constructor is never defined")
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for brunsli_internal_dec_State {
-    unsafe fn constructor(this: *mut Self, _: (RvalueRef<Self>,)) {
-        unreachable!("brunsli_internal_dec_State::move_constructor is never defined")
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const BRUNSLI_ANS_LOG_TAB_SIZE_0);

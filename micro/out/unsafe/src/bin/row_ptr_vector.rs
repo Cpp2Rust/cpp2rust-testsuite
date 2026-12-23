@@ -35,7 +35,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 2000;
     object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
-        DefaultConstructible::default_constructor((grid))
+        Constructor::construct((grid), ())
     });
     {
         let mut i: i32 = 0;
@@ -47,7 +47,7 @@ unsafe fn main_0() -> i32 {
                         (&mut grid).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((&raw mut __tmp_0), ((N as usize),))
+                            Constructor::construct((&raw mut __tmp_0), ((N as usize),))
                         ))
                         .bind_rvalue(),
                     )

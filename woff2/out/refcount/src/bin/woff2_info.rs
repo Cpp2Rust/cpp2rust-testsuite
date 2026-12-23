@@ -225,8 +225,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, Ptr< u8 > , usize )]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(24)]
 pub struct woff2_Buffer {
     #[offset(0)]
@@ -499,23 +499,24 @@ pub fn Write255UShort_10(mut out: Ptr<CxxVector<u8>>, mut value: i32) {
     }
 }
 pub fn Store255UShort_11(mut val: i32, mut offset: Ptr<usize>, mut dst: Ptr<u8>) {
-    object!(packed, (CxxVector<u8>), |packed| {
-        DefaultConstructible::default_constructor((packed.clone()))
-    });
+    object!(packed, (CxxVector<u8>), |packed| Constructor::construct(
+        (packed.clone()),
+        ()
+    ));
     ({ Write255UShort_10((packed.as_pointer()), val) });
     {
-        object!(__begin1, (RandomAccessIterator<u8>), |__begin1| (__begin1
-            .clone())
-        .write(CxxVector::begin((packed.as_pointer()).bind_lvalue())));
-        object!(__end1, (RandomAccessIterator<u8>), |__end1| (__end1
-            .clone())
-        .write(CxxVector::end((packed.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(CxxVector::begin(
+            (packed.as_pointer()).bind_lvalue(),
+        )));
+        let __end1: Value<RandomAccessIterator<u8>> = Rc::new(RefCell::new(CxxVector::end(
+            (packed.as_pointer()).bind_lvalue(),
+        )));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut packed_byte: u8 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             elem!(dst, offset.with_mut(|__v| __v.postfix_inc())).write(packed_byte);
@@ -643,6 +644,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct woff2_Point {
@@ -655,6 +657,7 @@ pub struct woff2_Point {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct woff2_Table {
@@ -683,17 +686,6 @@ impl woff2_Table {
         return ({ this.with(|__s| __s.tag) } < { other.with(|__s| __s.tag) });
     }
 }
-operators!(
-    woff2_Table,
-    is_less = |__lhs, __rhs| {
-        ({
-            woff2_Table::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn Log2Floor_25(mut n: u32) -> i32 {
     return if (n == 0_u32) {
         -1_i32
@@ -752,10 +744,9 @@ pub fn CollectionHeaderSize_27(mut header_version: u32, mut num_fonts: u32) -> u
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(64)]
 pub struct woff2_Font_Table {
     #[offset(0)]
@@ -779,23 +770,36 @@ pub struct woff2_Font_Table {
     pub flag_byte: u8,
 }
 impl woff2_Font_Table {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<woff2_Font_Table>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+        field!(this, checksum).write({ (*_a0.upgrade().deref()).checksum });
+        field!(this, offset).write({ (*_a0.upgrade().deref()).offset });
+        field!(this, length).write({ (*_a0.upgrade().deref()).length });
+        field!(this, data).write({ (*_a0.upgrade().deref()).data.clone() });
+        Constructor::construct(
+            (field_ptr!(this, buffer)),
+            ((field_ptr!(_a0, buffer)).bind_rvalue(),),
+        );
+        field!(this, reuse_of).write({ (*_a0.upgrade().deref()).reuse_of.clone() });
+        field!(this, flag_byte).write({ (*_a0.upgrade().deref()).flag_byte });
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_u32);
         field!(this, checksum).write(0_u32);
         field!(this, offset).write(0_u32);
         field!(this, length).write(0_u32);
         field!(this, data).write(Ptr::<u8>::null());
-        DefaultConstructible::default_constructor((field_ptr!(this, buffer)));
+        Constructor::construct((field_ptr!(this, buffer)), ());
         field!(this, reuse_of).write(Ptr::<woff2_Font_Table>::null());
         field!(this, flag_byte).write(0_u8);
     }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
 pub struct woff2_Font {
     #[offset(0)]
@@ -807,6 +811,12 @@ pub struct woff2_Font {
     pub tables: Map<u32, (Value<u32>, Value<woff2_Font_Table>)>,
 }
 impl woff2_Font {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<woff2_Font>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!(this, num_tables).write({ (*_a0.upgrade().deref()).num_tables });
+        field!(this, tables).write((field_ptr!(_a0, tables)).with_mut(std::mem::take));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, flavor).write(0_u32);
         field!(this, num_tables).write(0_u16);
@@ -815,10 +825,9 @@ impl woff2_Font {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(80)]
 pub struct woff2_FontCollection {
     #[offset(0)]
@@ -833,11 +842,21 @@ pub struct woff2_FontCollection {
     pub fonts: CxxVector<woff2_Font>,
 }
 impl woff2_FontCollection {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<woff2_FontCollection>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, flavor).write({ (*_a0.upgrade().deref()).flavor });
+        field!(this, header_version).write({ (*_a0.upgrade().deref()).header_version });
+        field!(this, tables).write((field_ptr!(_a0, tables)).with_mut(std::mem::take));
+        Constructor::construct(
+            (field_ptr!(this, fonts)),
+            ((field_ptr!(_a0, fonts)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, flavor).write(0_u32);
         field!(this, header_version).write(0_u32);
         field!(this, tables).write(Map::new());
-        DefaultConstructible::default_constructor((field_ptr!(this, fonts)));
+        Constructor::construct((field_ptr!(this, fonts)), ());
     }
 }
 pub fn StoreU32_28(mut dst: Ptr<u8>, mut offset: usize, mut x: u32) -> usize {
@@ -874,19 +893,14 @@ impl woff2_Font {
     pub fn FindTable_2(this: LvalueRef<Self>, tag: u32) -> Ptr<woff2_Font_Table> {
         let this = this.as_pointer();
         let tag: Value<u32> = Rc::new(RefCell::new(tag));
-        object!(
-            it,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |it| (it.clone()).write((field_ptr!(this, tables)).with(
-                |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                    __m.find(&(tag.as_pointer()))
-                }
-            ))
+        let it: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> = Rc::new(
+            RefCell::new(Map::find((field_ptr!(this, tables)), &(tag.as_pointer()))),
         );
-        return if {
-            temporary!(__tmp_1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Cpp17EqualityComparable::is_equal((it .as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_1, (__tmp_1.as_pointer()).write((field_ptr!(this , tables) ).with(|__m: &Map<u32 , (Value<u32 >, Value<woff2_Font_Table >)>| __m.end())) )).bind_lvalue_const())
-        } {
+        return if Cpp17EqualityComparable::is_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(Map::end((field_ptr!(this, tables)))))).as_pointer())
+                .bind_lvalue_const(),
+        ) {
             Ptr::<woff2_Font_Table>::null()
         } else {
             ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
@@ -902,19 +916,14 @@ impl woff2_Font {
     pub fn FindTable_3(this: LvalueRef<Const<Self>>, tag: u32) -> Ptr<woff2_Font_Table> {
         let this = this.as_pointer();
         let tag: Value<u32> = Rc::new(RefCell::new(tag));
-        object!(
-            it,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |it| (it.clone()).write((field_ptr!(this, tables)).with(
-                |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                    __m.find(&(tag.as_pointer()))
-                }
-            ))
+        let it: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> = Rc::new(
+            RefCell::new(Map::find((field_ptr!(this, tables)), &(tag.as_pointer()))),
         );
-        return if {
-            temporary!(__tmp_2: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Cpp17EqualityComparable::is_equal((it .as_pointer() ).bind_lvalue_const(), (temporary!(__tmp_2, (__tmp_2.as_pointer()).write((field_ptr!(this , tables) ).with(|__m: &Map<u32 , (Value<u32 >, Value<woff2_Font_Table >)>| __m.end())) )).bind_lvalue_const())
-        } {
+        return if Cpp17EqualityComparable::is_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(Map::end((field_ptr!(this, tables)))))).as_pointer())
+                .bind_lvalue_const(),
+        ) {
             Ptr::<woff2_Font_Table>::null()
         } else {
             ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
@@ -930,31 +939,19 @@ impl woff2_Font {
     pub fn OutputOrderedTags(this: LvalueRef<Const<Self>>, __return: Ptr<CxxVector<u32>>) {
         let this = this.as_pointer();
         object!(output_order, (CxxVector<u32>), |output_order| {
-            DefaultConstructible::default_constructor((output_order.clone()))
+            Constructor::construct((output_order.clone()), ())
         });
         {
-            object!(
-                __begin1,
-                (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-                |__begin1| (__begin1.clone()).write(
-                    (field_ptr!(this, tables))
-                        .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.begin())
-                )
-            );
-            object!(
-                __end1,
-                (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-                |__end1| (__end1.clone()).write(
-                    (field_ptr!(this, tables))
-                        .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
-                )
-            );
+            let __begin1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+                Rc::new(RefCell::new(Map::begin((field_ptr!(this, tables)))));
+            let __end1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+                Rc::new(RefCell::new(Map::end((field_ptr!(this, tables)))));
             'loop_: for _ in Iterator::new(
                 (__begin1.as_pointer()).bind_lvalue(),
                 (__end1.as_pointer()).bind_lvalue_const(),
             ) {
                 let i: Ptr<(Value<u32>, Value<woff2_Font_Table>)> =
-                    Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer();
                 let table: Ptr<woff2_Font_Table> = (*i.upgrade().deref()).1.as_pointer();
                 if ((table.with(|__s| __s.tag) & 2155905152_u32) != 0) {
@@ -967,186 +964,158 @@ impl woff2_Font {
             }
         }
         object!(glyf_loc, (RandomAccessIterator<u32>), |glyf_loc| {
-            temporary!(__tmp_3: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_1: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_2: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __it = (temporary!(
-                    __tmp_3,
-                    (__tmp_3.as_pointer())
-                        .write(CxxVector::begin((output_order.as_pointer()).bind_lvalue()))
+                    __tmp_1 = Rc::new(RefCell::new(CxxVector::begin(
+                        (output_order.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_4,
-                    (__tmp_4.as_pointer())
-                        .write(CxxVector::end((output_order.as_pointer()).bind_lvalue()))
+                    __tmp_2 = Rc::new(RefCell::new(CxxVector::end(
+                        (output_order.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     (kGlyfTableTag_0.with(|v| v.as_pointer()))
                         .clone()
                         .bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (glyf_loc.clone()),
-                    __it.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((glyf_loc.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         });
         object!(loca_loc, (RandomAccessIterator<u32>), |loca_loc| {
-            temporary!(__tmp_5: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_6: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_3: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 let __it = (temporary!(
-                    __tmp_5,
-                    (__tmp_5.as_pointer())
-                        .write(CxxVector::begin((output_order.as_pointer()).bind_lvalue()))
+                    __tmp_3 = Rc::new(RefCell::new(CxxVector::begin(
+                        (output_order.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_6,
-                    (__tmp_6.as_pointer())
-                        .write(CxxVector::end((output_order.as_pointer()).bind_lvalue()))
+                    __tmp_4 = Rc::new(RefCell::new(CxxVector::end(
+                        (output_order.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     (kLocaTableTag_2.with(|v| v.as_pointer()))
                         .clone()
                         .bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (loca_loc.clone()),
-                    __it.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((loca_loc.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         });
-        if {
-            temporary!(__tmp_7: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_8: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            (NotEqualComparable::is_not_equal(
-                (glyf_loc.as_pointer()).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_7,
-                    (__tmp_7.as_pointer())
-                        .write(CxxVector::end((output_order.as_pointer()).bind_lvalue()))
-                ))
-                .bind_lvalue_const(),
-            )) && (NotEqualComparable::is_not_equal(
-                (loca_loc.as_pointer()).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_8,
-                    (__tmp_8.as_pointer())
-                        .write(CxxVector::end((output_order.as_pointer()).bind_lvalue()))
-                ))
-                .bind_lvalue_const(),
-            ))
-        } {
+        if (NotEqualComparable::is_not_equal(
+            (glyf_loc.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(CxxVector::end(
+                (output_order.as_pointer()).bind_lvalue(),
+            ))))
+            .as_pointer())
+            .bind_lvalue_const(),
+        )) && (NotEqualComparable::is_not_equal(
+            (loca_loc.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(CxxVector::end(
+                (output_order.as_pointer()).bind_lvalue(),
+            ))))
+            .as_pointer())
+            .bind_lvalue_const(),
+        )) {
+            {
+                temporary!(__tmp_5: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                CxxVector::erase(
+                    (output_order.as_pointer()).bind_lvalue(),
+                    (temporary!(
+                        __tmp_5,
+                        Constructor::construct(
+                            (__tmp_5.as_pointer()),
+                            ((loca_loc.as_pointer()).bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object(),
+                )
+            };
             {
                 temporary!(__tmp_9: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    let __v: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(CxxVector::erase(
-                        (output_order.as_pointer()).bind_lvalue(),
-                        (temporary!(
-                            __tmp_9,
-                            CopyConstructible::copy_constructor(
-                                (__tmp_9.as_pointer()),
-                                (loca_loc.as_pointer()).bind_lvalue_const()
-                            )
-                        ))
-                        .bind_parameter_object(),
-                    ));
-                }
-            };
-            {
-                temporary!(__tmp_13: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_14: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_12: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_11: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 temporary!(__tmp_10: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    let __v: Value<RandomAccessIterator<u32>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(CxxVector::insert(
-                        (output_order.as_pointer()).bind_lvalue(),
-                        (temporary!(
-                            __tmp_10,
-                            CopyConstructible::copy_constructor(
-                                (__tmp_10.as_pointer()),
-                                (temporary!(__tmp_11, {
-                                    let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
-                                    Addition::addition(
-                                        (__tmp_11.as_pointer()),
-                                        (temporary!(__tmp_12, {
-                                            let __it = (temporary!(
-                                                __tmp_13,
-                                                (__tmp_13.as_pointer()).write(CxxVector::begin(
-                                                    (output_order.as_pointer()).bind_lvalue()
-                                                ))
-                                            ))
-                                            .bind_parameter_object();
-                                            let __last = (temporary!(
-                                                __tmp_14,
-                                                (__tmp_14.as_pointer()).write(CxxVector::end(
-                                                    (output_order.as_pointer()).bind_lvalue()
-                                                ))
-                                            ))
-                                            .bind_parameter_object();
-                                            while NotEqualComparable::is_not_equal(
+                temporary!(__tmp_8: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_7: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_6: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                CxxVector::insert(
+                    (output_order.as_pointer()).bind_lvalue(),
+                    (temporary!(
+                        __tmp_6,
+                        Constructor::construct(
+                            (__tmp_6.as_pointer()),
+                            ((temporary!(__tmp_7, {
+                                let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
+                                Addition::addition(
+                                    (__tmp_7.as_pointer()),
+                                    (temporary!(__tmp_8, {
+                                        let __it = (temporary!(
+                                            __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
+                                                (output_order.as_pointer()).bind_lvalue()
+                                            )))
+                                        ))
+                                        .bind_parameter_object();
+                                        let __last = (temporary!(
+                                            __tmp_10 = Rc::new(RefCell::new(CxxVector::end(
+                                                (output_order.as_pointer()).bind_lvalue()
+                                            )))
+                                        ))
+                                        .bind_parameter_object();
+                                        while NotEqualComparable::is_not_equal(
+                                            __it.as_pointer().bind_lvalue_const(),
+                                            __last.as_pointer().bind_lvalue_const(),
+                                        ) && !Cpp17EqualityComparable::is_equal(
+                                            Indirection::indirection(
                                                 __it.as_pointer().bind_lvalue_const(),
-                                                __last.as_pointer().bind_lvalue_const(),
-                                            ) && !Cpp17EqualityComparable::is_equal(
-                                                Indirection::indirection(
-                                                    __it.as_pointer().bind_lvalue_const(),
-                                                )
-                                                .as_pointer()
+                                            ),
+                                            (kGlyfTableTag_0.with(|v| v.as_pointer()))
+                                                .clone()
                                                 .bind_lvalue_const(),
-                                                (kGlyfTableTag_0.with(|v| v.as_pointer()))
-                                                    .clone()
-                                                    .bind_lvalue_const(),
-                                            ) {
-                                                PrefixIncrement::prefix_increment(
-                                                    __it.as_pointer().bind_lvalue(),
-                                                );
-                                            }
-                                            MoveConstructible::move_constructor(
-                                                (__tmp_12.as_pointer()),
-                                                __it.as_pointer().bind_rvalue(),
+                                        ) {
+                                            PrefixIncrement::prefix_increment(
+                                                __it.as_pointer().bind_lvalue(),
                                             );
-                                        }))
-                                        .bind_lvalue_const(),
-                                        __n.as_pointer().bind_lvalue_const(),
-                                    )
-                                }))
-                                .bind_lvalue_const()
-                            )
-                        ))
-                        .bind_parameter_object(),
-                        (kLocaTableTag_2.with(|v| v.as_pointer())).bind_lvalue_const(),
-                    ));
-                }
+                                        }
+                                        Constructor::construct(
+                                            (__tmp_8.as_pointer()),
+                                            (__it.as_pointer().bind_rvalue(),),
+                                        );
+                                    }))
+                                    .bind_lvalue_const(),
+                                    __n.as_pointer().bind_lvalue_const(),
+                                )
+                            }))
+                            .bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object(),
+                    (kLocaTableTag_2.with(|v| v.as_pointer())).bind_lvalue_const(),
+                )
             };
         }
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             (__return.clone()),
-            (output_order.as_pointer()).bind_rvalue(),
+            ((output_order.as_pointer()).bind_rvalue(),),
         );
         return;
     }
@@ -1167,9 +1136,7 @@ pub fn ReadTrueTypeFont_33(
         return false;
     }
     let intervals: Value<Map<u32, (Value<u32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_intervals = std::mem::DropGuard::new(intervals.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_intervals = DestroyGuard::new(&intervals);
     {
         let mut i: u16 = 0_u16;
         'loop_: while ({ (i as i32) } < { (font.with(|__s| __s.num_tables) as i32) }) {
@@ -1208,40 +1175,28 @@ pub fn ReadTrueTypeFont_33(
                     return false;
                 }
                 match (field_ptr!(table.as_pointer(), offset),) {
-                    (__tmp_15,) => ({ (*intervals.borrow_mut()).subscript((__tmp_15), || 0_u32) }),
+                    (__tmp_11,) => ({ (*intervals.borrow_mut()).subscript((__tmp_11), || 0_u32) }),
                 }
                 .write({ (*table.borrow()).length });
                 (*table.borrow_mut()).data = data.offset(({ (*table.borrow()).offset }) as isize);
-                if {
-                    temporary!(__tmp_16: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    temporary!(__tmp_17: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    NotEqualComparable::is_not_equal(
-                        (temporary!(
-                            __tmp_16,
-                            (__tmp_16.as_pointer()).write((field_ptr!(font, tables)).with(
-                                |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                                    __m.find(&(field_ptr!(table.as_pointer(), tag)))
-                                }
-                            ))
-                        ))
+                if NotEqualComparable::is_not_equal(
+                    ((Rc::new(RefCell::new(Map::find(
+                        (field_ptr!(font, tables)),
+                        &(field_ptr!(table.as_pointer(), tag)),
+                    ))))
+                    .as_pointer())
+                    .bind_lvalue_const(),
+                    ((Rc::new(RefCell::new(Map::end((field_ptr!(font, tables)))))).as_pointer())
                         .bind_lvalue_const(),
-                        (temporary!(
-                            __tmp_17,
-                            (__tmp_17.as_pointer()).write((field_ptr!(font, tables)).with(
-                                |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end()
-                            ))
-                        ))
-                        .bind_lvalue_const(),
-                    )
-                } {
+                ) {
                     return false;
                 }
                 assign!(
                     *match (field_ptr!(table.as_pointer(), tag),) {
-                        (__tmp_18,) => {
+                        (__tmp_12,) => {
                             field!(font, tables).with_mut(
                                 |__v: &mut Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                                    __v.subscript((__tmp_18), || {
+                                    __v.subscript((__tmp_12), || {
                                         <woff2_Font_Table>::default_constructed()
                                     })
                                 },
@@ -1257,27 +1212,17 @@ pub fn ReadTrueTypeFont_33(
         .wrapping_add((16_u64 as u64).wrapping_mul((font.with(|__s| __s.num_tables) as u64))))
         as u32);
     {
-        object!(
-            __begin1,
-            (BidirectionalIterator<(Value<u32>, Value<u32>)>),
-            |__begin1| (__begin1.clone()).write(
-                (intervals.as_pointer())
-                    .with(|__m: &Map<u32, (Value<u32>, Value<u32>)>| __m.begin())
-            )
-        );
-        object!(
-            __end1,
-            (BidirectionalIterator<(Value<u32>, Value<u32>)>),
-            |__end1| (__end1.clone()).write(
-                (intervals.as_pointer()).with(|__m: &Map<u32, (Value<u32>, Value<u32>)>| __m.end())
-            )
-        );
+        let __begin1: Value<BidirectionalIterator<(Value<u32>, Value<u32>)>> =
+            Rc::new(RefCell::new(Map::begin((intervals.as_pointer()))));
+        let __end1: Value<BidirectionalIterator<(Value<u32>, Value<u32>)>> =
+            Rc::new(RefCell::new(Map::end((intervals.as_pointer()))));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<u32>, Value<u32>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             if ({ (*(*i.upgrade().deref()).0.borrow()) } < { last_offset })
                 || ({
                     (*(*i.upgrade().deref()).0.borrow())
@@ -1315,51 +1260,28 @@ pub fn ReadCollectionFont_34(
         return false;
     }
     {
-        object!(
-            __begin1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__begin1| (__begin1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.begin())
-            )
-        );
-        object!(
-            __end1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__end1| (__end1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
-            )
-        );
+        let __begin1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::begin((field_ptr!(font, tables)))));
+        let __end1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::end((field_ptr!(font, tables)))));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let entry: Ptr<(Value<u32>, Value<woff2_Font_Table>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             let table: Ptr<woff2_Font_Table> = (*entry.upgrade().deref()).1.as_pointer();
-            if {
-                temporary!(__tmp_19: Value<BidirectionalIterator<(Value<u32>, Value<Ptr< woff2_Font_Table >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_20: Value<BidirectionalIterator<(Value<u32>, Value<Ptr< woff2_Font_Table >>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                Cpp17EqualityComparable::is_equal(
-                    (temporary!(
-                        __tmp_19,
-                        (__tmp_19.as_pointer()).write((all_tables).with(
-                            |__m: &Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>| {
-                                __m.find(&(field_ptr!(table, offset)))
-                            }
-                        ))
-                    ))
+            if Cpp17EqualityComparable::is_equal(
+                ((Rc::new(RefCell::new(Map::find(
+                    ((all_tables).clone()),
+                    &(field_ptr!(table, offset)),
+                ))))
+                .as_pointer())
+                .bind_lvalue_const(),
+                ((Rc::new(RefCell::new(Map::end(((all_tables).clone()))))).as_pointer())
                     .bind_lvalue_const(),
-                    (temporary!(
-                        __tmp_20,
-                        (__tmp_20.as_pointer()).write((all_tables).with(
-                            |__m: &Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>| __m.end()
-                        ))
-                    ))
-                    .bind_lvalue_const(),
-                )
-            } {
+            ) {
                 let __rhs = ({
                     woff2_Font::FindTable_2(
                         LvalueRef::bind((font).clone()),
@@ -1367,18 +1289,18 @@ pub fn ReadCollectionFont_34(
                     )
                 });
                 match (field_ptr!(table, offset),) {
-                    (__tmp_21,) => all_tables.with_mut(
+                    (__tmp_13,) => all_tables.with_mut(
                         |__v: &mut Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>| {
-                            __v.subscript((__tmp_21), || Ptr::<woff2_Font_Table>::null())
+                            __v.subscript((__tmp_13), || Ptr::<woff2_Font_Table>::null())
                         },
                     ),
                 }
                 .write(__rhs);
             } else {
                 let __rhs = (match (field_ptr!(table, offset),) {
-                    (__tmp_22,) => all_tables.with_mut(
+                    (__tmp_14,) => all_tables.with_mut(
                         |__v: &mut Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>| {
-                            __v.subscript((__tmp_22), || Ptr::<woff2_Font_Table>::null())
+                            __v.subscript((__tmp_14), || Ptr::<woff2_Font_Table>::null())
                         },
                     ),
                 }
@@ -1411,9 +1333,10 @@ pub fn ReadTrueTypeCollection_35(
     })) {
         return false;
     }
-    object!(offsets, (CxxVector<u32>), |offsets| {
-        DefaultConstructible::default_constructor((offsets.clone()))
-    });
+    object!(offsets, (CxxVector<u32>), |offsets| Constructor::construct(
+        (offsets.clone()),
+        ()
+    ));
     {
         let mut i: usize = 0_usize;
         'loop_: while (i < ((*num_fonts.borrow()) as usize)) {
@@ -1436,46 +1359,42 @@ pub fn ReadTrueTypeCollection_35(
         (field_ptr!(font_collection, fonts)).bind_lvalue(),
         (CxxVector::size((offsets.as_pointer()).bind_lvalue_const())),
     );
-    object!(font_it, (RandomAccessIterator<woff2_Font>), |font_it| {
-        (font_it.clone()).write(CxxVector::begin(
-            (field_ptr!(font_collection, fonts)).bind_lvalue(),
-        ))
-    });
+    let font_it: Value<RandomAccessIterator<woff2_Font>> = Rc::new(RefCell::new(CxxVector::begin(
+        (field_ptr!(font_collection, fonts)).bind_lvalue(),
+    )));
     let all_tables: Value<Map<u32, (Value<u32>, Value<Ptr<woff2_Font_Table>>)>> =
         Rc::new(RefCell::new(Map::new()));
-    let _dtor_all_tables = std::mem::DropGuard::new(all_tables.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_all_tables = DestroyGuard::new(&all_tables);
     {
-        object!(__begin1, (RandomAccessIterator<u32>), |__begin1| (__begin1
-            .clone())
-        .write(CxxVector::begin((offsets.as_pointer()).bind_lvalue())));
-        object!(__end1, (RandomAccessIterator<u32>), |__end1| (__end1
-            .clone())
-        .write(CxxVector::end((offsets.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(CxxVector::begin(
+            (offsets.as_pointer()).bind_lvalue(),
+        )));
+        let __end1: Value<RandomAccessIterator<u32>> = Rc::new(RefCell::new(CxxVector::end(
+            (offsets.as_pointer()).bind_lvalue(),
+        )));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut offset: u32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             if !({ woff2_Buffer::set_offset(LvalueRef::bind((file).clone()), (offset as usize)) }) {
                 return false;
             }
             let font: Ptr<woff2_Font> = {
-                temporary!(__tmp_23: Value<RandomAccessIterator<woff2_Font> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                Indirection::indirection(
+                temporary!(__tmp_15: Value<RandomAccessIterator<woff2_Font> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                (Indirection::indirection(
                     (temporary!(
-                        __tmp_23,
+                        __tmp_15,
                         PostfixIncrement::postfix_increment(
-                            (__tmp_23.as_pointer()),
+                            (__tmp_15.as_pointer()),
                             (font_it.as_pointer()).bind_lvalue()
                         )
                     ))
                     .bind_lvalue_const(),
-                )
+                ))
                 .as_pointer()
             };
             if !({
@@ -1543,28 +1462,17 @@ pub fn FontFileSize_38(font: LvalueRef<Const<woff2_Font>>) -> usize {
         .wrapping_add((16_u64 as u64).wrapping_mul((font.with(|__s| __s.num_tables) as u64))))
         as usize);
     {
-        object!(
-            __begin1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__begin1| (__begin1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.begin())
-            )
-        );
-        object!(
-            __end1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__end1| (__end1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
-            )
-        );
+        let __begin1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::begin((field_ptr!(font, tables)))));
+        let __end1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::end((field_ptr!(font, tables)))));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<u32>, Value<woff2_Font_Table>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             let table: Ptr<woff2_Font_Table> = (*i.upgrade().deref()).1.as_pointer();
             let mut padding_size: usize =
                 ((((4_u32).wrapping_sub((table.with(|__s| __s.length) & 3_u32))) & 3_u32) as usize);
@@ -1572,18 +1480,18 @@ pub fn FontFileSize_38(font: LvalueRef<Const<woff2_Font>>) -> usize {
                 .wrapping_add((table.with(|__s| __s.offset) as usize)))
             .wrapping_add((table.with(|__s| __s.length) as usize));
             {
-                temporary!(__tmp_24: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_25: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_16: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_17: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 max_offset = (({
-                    temporary!(__tmp_24 = Rc::new(RefCell::new((max_offset as u64))));
-                    temporary!(__tmp_25 = Rc::new(RefCell::new((end_offset as u64))));
+                    temporary!(__tmp_16 = Rc::new(RefCell::new((max_offset as u64))));
+                    temporary!(__tmp_17 = Rc::new(RefCell::new((end_offset as u64))));
                     (if LessThanComparable::is_less(
-                        (__tmp_24.as_pointer()).clone().bind_lvalue_const(),
-                        (__tmp_25.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_16.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_17.as_pointer()).clone().bind_lvalue_const(),
                     ) {
-                        (__tmp_25.as_pointer())
+                        (__tmp_17.as_pointer())
                     } else {
-                        (__tmp_24.as_pointer())
+                        (__tmp_16.as_pointer())
                     }
                     .read())
                 }) as usize)
@@ -1596,41 +1504,38 @@ pub fn FontCollectionFileSize_39(font_collection: LvalueRef<Const<woff2_FontColl
     let font_collection = font_collection.as_pointer();
     let mut max_offset: usize = 0_usize;
     {
-        object!(__begin1, (RandomAccessIterator<woff2_Font>), |__begin1| {
-            (__begin1.clone()).write(CxxVector::begin_const(
-                (field_ptr!(font_collection, fonts)).bind_lvalue_const(),
-            ))
-        });
-        object!(__end1, (RandomAccessIterator<woff2_Font>), |__end1| {
-            (__end1.clone()).write(CxxVector::end_const(
-                (field_ptr!(font_collection, fonts)).bind_lvalue_const(),
-            ))
-        });
+        let __begin1: Value<RandomAccessIterator<woff2_Font>> = Rc::new(RefCell::new(
+            CxxVector::begin_const((field_ptr!(font_collection, fonts)).bind_lvalue_const()),
+        ));
+        let __end1: Value<RandomAccessIterator<woff2_Font>> = Rc::new(RefCell::new(
+            CxxVector::end_const((field_ptr!(font_collection, fonts)).bind_lvalue_const()),
+        ));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let font: Ptr<woff2_Font> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
-                temporary!(__tmp_27: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_28: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_19: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                temporary!(__tmp_20: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                 max_offset = (({
-                    temporary!(__tmp_28 = Rc::new(RefCell::new((max_offset as u64))));
+                    temporary!(__tmp_20 = Rc::new(RefCell::new((max_offset as u64))));
                     (match (temporary!(
-                        __tmp_27 = Rc::new(RefCell::new(
+                        __tmp_19 = Rc::new(RefCell::new(
                             (({ FontFileSize_38(LvalueRef::bind((font).clone()),) }) as u64)
                         ))
                     ),)
                     {
-                        (__tmp_26,) => {
+                        (__tmp_18,) => {
                             if LessThanComparable::is_less(
-                                (__tmp_28.as_pointer()).clone().bind_lvalue_const(),
-                                ((__tmp_26).clone()).clone().bind_lvalue_const(),
+                                (__tmp_20.as_pointer()).clone().bind_lvalue_const(),
+                                ((__tmp_18).clone()).clone().bind_lvalue_const(),
                             ) {
-                                ((__tmp_26).clone())
+                                ((__tmp_18).clone())
                             } else {
-                                (__tmp_28.as_pointer())
+                                (__tmp_20.as_pointer())
                             }
                         }
                     }
@@ -1713,12 +1618,12 @@ pub fn WriteTable_43(
             return false;
         }
         {
-            let mut __tmp_29 = { (dst.offset((table.with(|__s| __s.offset)) as isize)).to_any() };
-            (__tmp_29).memcpy(
+            let mut __tmp_21 = { (dst.offset((table.with(|__s| __s.offset)) as isize)).to_any() };
+            (__tmp_21).memcpy(
                 &((table.with(|__s| __s.data.clone())).to_any()),
                 (table.with(|__s| __s.length) as usize),
             );
-            ((__tmp_29).clone())
+            ((__tmp_21).clone())
         };
         let mut padding_size: usize =
             ((((4_u32).wrapping_sub((table.with(|__s| __s.length) & 3_u32))) & 3_u32) as usize);
@@ -1735,13 +1640,13 @@ pub fn WriteTable_43(
             return false;
         }
         {
-            let mut __tmp_30 = {
+            let mut __tmp_22 = {
                 (dst.offset((table.with(|__s| __s.offset)) as isize)
                     .offset((table.with(|__s| __s.length)) as isize))
                 .to_any()
             };
-            (__tmp_30).memset((0) as u8, (padding_size));
-            ((__tmp_30).clone())
+            (__tmp_22).memset((0) as u8, (padding_size));
+            ((__tmp_22).clone())
         };
     }
     return true;
@@ -1783,28 +1688,17 @@ pub fn WriteFont_41(
     ({ Store16_31((max_pow2 as i32), (offset).clone(), (dst).clone()) });
     ({ Store16_31((range_shift as i32), (offset).clone(), (dst).clone()) });
     {
-        object!(
-            __begin1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__begin1| (__begin1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.begin())
-            )
-        );
-        object!(
-            __end1,
-            (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-            |__end1| (__end1.clone()).write(
-                (field_ptr!(font, tables))
-                    .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
-            )
-        );
+        let __begin1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::begin((field_ptr!(font, tables)))));
+        let __end1: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+            Rc::new(RefCell::new(Map::end((field_ptr!(font, tables)))));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<u32>, Value<woff2_Font_Table>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             if !({
                 WriteTable_43(
                     LvalueRef::bind({ (*i.upgrade().deref()).1.as_pointer() }),
@@ -2064,51 +1958,73 @@ pub fn GetGlyphData_47(
     return true;
 }
 pub fn RemoveDigitalSignature_48(mut font: Ptr<woff2_Font>) -> bool {
-    object!(
-        it,
-        (BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>),
-        |it| (it.clone()).write((field_ptr!(font, tables)).with(
-            |__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| {
-                __m.find(&(kDsigTableTag_3.with(|v| v.as_pointer())))
-            }
-        ))
-    );
-    if {
-        temporary!(__tmp_31: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        NotEqualComparable::is_not_equal(
-            (it.as_pointer()).bind_lvalue_const(),
-            (temporary!(
-                __tmp_31,
-                (__tmp_31.as_pointer()).write(
-                    (field_ptr!(font, tables))
-                        .with(|__m: &Map<u32, (Value<u32>, Value<woff2_Font_Table>)>| __m.end())
-                )
-            ))
+    let it: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
+        Rc::new(RefCell::new(Map::find(
+            (field_ptr!(font, tables)),
+            &(kDsigTableTag_3.with(|v| v.as_pointer())),
+        )));
+    if NotEqualComparable::is_not_equal(
+        (it.as_pointer()).bind_lvalue_const(),
+        ((Rc::new(RefCell::new(Map::end((field_ptr!(font, tables)))))).as_pointer())
             .bind_lvalue_const(),
-        )
-    } {
+    ) {
         {
-            temporary!(__tmp_32: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            {
-                let __v: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    (temporary!(
-                        __tmp_32,
-                        CopyConstructible::copy_constructor(
-                            (__tmp_32.as_pointer()),
-                            (it.as_pointer()).bind_lvalue_const()
-                        )
-                    ))
-                    .bind_parameter_object()
-                    .as_pointer()
-                    .with(|__it| Map::erase((field_ptr!(font, tables)), __it)),
-                );
-            }
+            temporary!(__tmp_23: Value<BidirectionalIterator<(Value<u32>, Value<woff2_Font_Table>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Map::erase(
+                (field_ptr!(font, tables)),
+                (temporary!(
+                    __tmp_23,
+                    Constructor::construct(
+                        (__tmp_23.as_pointer()),
+                        ((it.as_pointer()).bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+            )
         };
         field!(font, num_tables).write({ ((((*font.upgrade().deref()).tables).len()) as u16) });
     }
     return true;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for woff2_Font_Table {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()).clone());
+    }
+}
+impl Constructor<()> for woff2_Font_Table {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        woff2_Font_Table::constructor_1(__return.clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for woff2_Font_Table {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        woff2_Font_Table::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for woff2_Font {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()).clone());
+    }
+}
+impl Constructor<()> for woff2_Font {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        woff2_Font::constructor_1(__return.clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for woff2_Font {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        woff2_Font::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
 }
 pub fn GetFileContent_49(__return: Ptr<Vec<i8>>, filename: ParameterObject<Vec<i8>>) {
     let filename = filename.as_pointer();
@@ -2117,9 +2033,7 @@ pub fn GetFileContent_49(__return: Ptr<Vec<i8>>, filename: ParameterObject<Vec<i
             .with_c_os_str(|__path| ::std::fs::File::open(__path))
             .expect("Failed to open file"),
     ));
-    let _dtor_ifs = std::mem::DropGuard::new(ifs.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_ifs = DestroyGuard::new(&ifs);
     __return.write({
         use std::io::Read;
         let mut __bytes: Vec<u8> = Vec::new();
@@ -2147,9 +2061,7 @@ pub fn SetFileContents_50(
             .with_c_os_str(|__path| ::std::fs::File::create(__path))
             .expect("Failed to open file"),
     ));
-    let _dtor_ofs = std::mem::DropGuard::new(ofs.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_ofs = DestroyGuard::new(&ofs);
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -2157,17 +2069,17 @@ pub fn SetFileContents_50(
             let mut __tmp_0 = { (ofs.as_pointer()).bind_lvalue().as_pointer() };
             let __it = (temporary!(
                 __tmp_1,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_1.as_pointer()),
-                    ((start).clone()).bind_lvalue_const()
+                    (((start).clone()).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();
             let __last = (temporary!(
                 __tmp_2,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_2.as_pointer()),
-                    ((end).clone()).bind_lvalue_const()
+                    (((end).clone()).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();
@@ -2176,11 +2088,13 @@ pub fn SetFileContents_50(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                __bytes.push(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .read() as u8,
-                );
+                let __c: Value<i8> = Rc::new(RefCell::new(0));
+                let __r: Value<<RandomAccessIterator<i8> as Indirection>::IndirectionResult> =
+                    Rc::new(RefCell::new(Indirection::indirection(
+                        __it.as_pointer().bind_lvalue_const(),
+                    )));
+                ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
+                __bytes.push(__c.as_pointer().read() as u8);
                 PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
             }
             (__tmp_0).with(|__out| {
@@ -2246,9 +2160,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_filename = std::mem::DropGuard::new(filename.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_filename = DestroyGuard::new(&filename);
     let outfilename: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __tmp2 = ({
             let mut __tmp_3 = {
@@ -2273,9 +2185,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         __tmp2.push(0);
         __tmp2
     }));
-    let _dtor_outfilename = std::mem::DropGuard::new(outfilename.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_outfilename = DestroyGuard::new(&outfilename);
     fprintf!(
         libcc2rs::c_stdout(),
         b"Processing %s => %s\n",
@@ -2411,7 +2321,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     printf!(b"privOffset          %d\n", (*privOffset.borrow()));
     printf!(b"privLength          %d\n", (*privLength.borrow()));
     object!(table_tags, (CxxVector<u32>), |table_tags| {
-        DefaultConstructible::default_constructor((table_tags.clone()))
+        Constructor::construct((table_tags.clone()), ())
     });
     printf!(
         b"TableDirectory starts at +%zu\n",
